@@ -3,7 +3,7 @@ import { MAX_IMPORT_BYTES, MAX_SNAPSHOT_BYTES, parseGP, validatePublicBytes } fr
 import { createOrbit, meanOrbit, stateInto } from '../physics'
 import type { Entry, Snapshot } from '../shared'
 import type { Source, WorkerReply, WorkerRequest } from './buffers'
-import { cachedSnapshot, saveSnapshot } from './cache'
+import { cachedSnapshot, discardBrokenCopy, saveSnapshot } from './cache'
 import { catalogIndex } from './catalog-index'
 import { BENCH_SEED, DEMO_UTC, fromRecords, generated, historySample } from './generate'
 import { SPAN } from './policy'
@@ -75,7 +75,13 @@ async function load(source: Source): Promise<Snapshot> {
       if (source.cached) {
         const saved = await cachedSnapshot()
         if (!saved || saved.id !== source.id) throw Error('The stored snapshot is unavailable.')
-        return validatePublicBytes(saved.bytes, source.id)
+        try {
+          return await validatePublicBytes(saved.bytes, source.id)
+        } catch (error) {
+          if (globalThis.crypto?.subtle && saved.bytes instanceof Uint8Array)
+            await discardBrokenCopy(source.id, saved.bytes).catch(() => {})
+          throw error
+        }
       }
       const response = await fetch(`/api/snapshots/${source.id}`, {
         signal: AbortSignal.timeout(30_000),

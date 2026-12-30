@@ -146,6 +146,8 @@ export class Atlas {
   // repeatedly abort the same download or retry a rejected snapshot.
   private attemptedPublic?: string
   private failedPublic?: string
+  private serviceEdition?: Manifest
+  private rejectedCache?: string
   private media = matchMedia('(prefers-reduced-motion: reduce)')
   private pendingPublic?: { manifest: Manifest; cached: boolean }
   private latestCached = false
@@ -259,7 +261,10 @@ export class Atlas {
   }
   private consider(manifest: Manifest, cached = false) {
     const current = this.s.manifest
-    if (current?.kind === 'public' && current.generated > manifest.generated) {
+    if (
+      (current?.kind === 'public' && current.generated > manifest.generated) ||
+      (this.latestCached && this.s.latest && this.s.latest.generated > manifest.generated)
+    ) {
       this.patch({ status: 'Service returned an older publication. Keeping the newer local snapshot.' })
       return
     }
@@ -280,7 +285,10 @@ export class Atlas {
     clearTimeout(this.refreshTimer)
     const sequence = ++this.publicSequence
     let updating = false
-    let available = false
+    let service: Manifest | undefined
+    // Read only the small metadata here. The population worker verifies
+    // cached bytes and their exact edition before changing the active view.
+    const browser = !this.s.latest ? cachedManifest().catch(() => undefined) : undefined
     try {
       const response = await fetch('/api/manifest', {
         cache: 'no-store',
@@ -297,27 +305,35 @@ export class Atlas {
       if (result.manifest) {
         const meta = validateManifest(result.manifest)
         if (meta.kind !== 'public') throw Error()
-        this.consider(meta)
-        available = true
+        service = meta
+        this.serviceEdition = meta
       }
       if (manual)
-        this.notice(available ? 'Local cache checked.' : 'No public snapshot in the local cache yet.')
+        this.notice(service ? 'Local cache checked.' : 'No public snapshot in the local cache yet.')
     } catch {
       if (!this.stopped && sequence === this.publicSequence)
         this.patch({ status: 'Local snapshot service unavailable.' })
     }
     if (this.stopped || sequence !== this.publicSequence) return
-    if (!available && !this.s.latest) {
-      const saved = await cachedManifest().catch(() => undefined)
-      if (saved && !this.stopped && sequence === this.publicSequence) {
-        try {
-          const m = validateManifest(saved)
-          if (m.kind === 'public' && m.retain) this.consider(m, true)
-        } catch {
-          /* Discard invalid persisted data. */
+    const saved = await browser
+    if (this.stopped || sequence !== this.publicSequence) return
+    if (saved && saved.id !== this.rejectedCache) {
+      try {
+        const m = validateManifest(saved)
+        if (m.kind === 'public' && m.retain && (!service || m.generated > service.generated)) {
+          if (service)
+            this.patch({
+              status: 'Service returned an older publication. Checking the newer local snapshot.',
+            })
+          this.consider(m, true)
+          service = undefined
         }
+      } catch {
+        /* Discard invalid persisted data. */
       }
     }
+    if (service) this.consider(service)
+    if (!updating) this.recheck = 0
     if (this.stopped || sequence !== this.publicSequence || !this.s.prefs.autoRefresh) return
     const delay = updating && this.recheck++ < 45 ? 2500 : 300_000
     this.refreshTimer = window.setTimeout(() => void this.refresh(), delay)
@@ -389,6 +405,24 @@ export class Atlas {
               this.s.manifest ? 8500 : 0,
             )
         }
+        if (
+          plan.source.kind === 'public' &&
+          plan.source.cached &&
+          this.latestCached &&
+          this.s.latest?.id === plan.source.id
+        ) {
+          this.rejectedCache = plan.source.id
+          this.latestCached = false
+          this.attemptedPublic = undefined
+          this.patch({
+            latest: undefined,
+            status: 'Stored snapshot unavailable. Checking the local service.',
+          })
+          if (this.serviceEdition) {
+            this.consider(this.serviceEdition)
+            if (this.loading) return
+          }
+        }
         if (plan.source.kind === 'public' && !plan.source.cached) {
           const source = plan.source
           this.failedPublic = source.id
@@ -402,7 +436,13 @@ export class Atlas {
               }
               // A link or explicit switch always requires its exact edition.
               // Only untouched startup may fall back to a different public copy.
-              if (saved && plan.auto && !this.touched && this.s.manifest?.kind === 'demo') {
+              if (
+                saved &&
+                saved.id !== this.rejectedCache &&
+                plan.auto &&
+                !this.touched &&
+                this.s.manifest?.kind === 'demo'
+              ) {
                 try {
                   const meta = validateManifest(saved)
                   if (meta.retain && meta.kind === 'public') {
@@ -433,6 +473,17 @@ export class Atlas {
     if (plan.source.kind === 'public' && plan.source.cached && this.s.latest?.id === manifest.id) {
       this.latestCached = true
       this.failedPublic = undefined
+      if (this.serviceEdition && manifest.generated > this.serviceEdition.generated) {
+        this.patch({
+          status: 'Service returned an older publication. Keeping the newer local snapshot.',
+        })
+      }
+    }
+    if (plan.source.kind === 'public' && !plan.source.cached && this.rejectedCache) {
+      this.rejectedCache = undefined
+      this.patch({
+        status: 'Stored copy unavailable. Using a verified publication from the local service.',
+      })
     }
     this.pair = null
     pop.onPair = () => this.invalidate()

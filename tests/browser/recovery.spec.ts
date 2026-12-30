@@ -45,6 +45,57 @@ test('manifest polls leave an in-flight public transfer intact and refuse automa
   expect(attempts).toBe(1)
 })
 
+test('restart prefers newer verified browser data and falls back to the service if its bytes are damaged', async ({
+  page,
+}) => {
+  await open(page, true)
+  const edition = await page.evaluate(() => window.__apse.atlas.s.manifest?.id)
+  const older = await fake(wall - 120_000)
+  expect(edition).not.toBe(older.manifest.id)
+  await page.unrouteAll()
+  await page.route('**/api/manifest', (r) =>
+    r.fulfill({ json: { manifest: older.manifest, status: 'Previous publication' } }),
+  )
+  const calls: string[] = []
+  await page.route('**/api/snapshots/*', (r) => {
+    calls.push(r.request().url().split('/').pop() ?? '')
+    return r.fulfill({ body: older.bytes, contentType: 'application/json' })
+  })
+  await page.reload()
+  await ready(page, 'public')
+  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.id)).toBe(edition)
+  expect(await page.evaluate(() => window.__apse.atlas.s.status)).toContain('newer local snapshot')
+  expect(calls).toEqual([])
+  await page.evaluate(
+    (id) =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('apse.public', 1)
+        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const db = request.result
+          const tx = db.transaction('snapshot', 'readwrite')
+          tx.objectStore('snapshot').put({ id, bytes: new Uint8Array([0, 1]) }, 'last')
+          tx.oncomplete = () => {
+            db.close()
+            resolve()
+          }
+          tx.onabort = () => reject(tx.error)
+        }
+      }),
+    edition,
+  )
+  await page.reload()
+  await ready(page, 'public')
+  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.id)).toBe(older.manifest.id)
+  expect(calls).toEqual([older.manifest.id])
+  // The valid fallback also repairs the offline store for subsequent starts.
+  await page.route('**/api/manifest', (r) => r.fulfill({ json: { manifest: null, status: 'Offline' } }))
+  await page.reload()
+  await ready(page, 'public')
+  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.id)).toBe(older.manifest.id)
+  expect(calls).toEqual([older.manifest.id])
+})
+
 test('a broken new public edition preserves the last verified stored edition on untouched startup', async ({
   page,
 }) => {

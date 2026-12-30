@@ -61,7 +61,8 @@ export const saveSnapshot = (manifest: Manifest, bytes: Uint8Array) =>
     if (!manifest.retain || manifest.kind !== 'public') return
     const existing = store.get('meta')
     existing.onsuccess = () => {
-      if (existing.result?.fetched > manifest.fetched) return
+      // A metadata-only publication can reuse the previous GP fetch time.
+      if (existing.result?.generated > manifest.generated) return
       store.put(manifest, 'meta')
       store.put({ id: manifest.id, bytes }, 'last')
     }
@@ -69,3 +70,23 @@ export const saveSnapshot = (manifest: Manifest, bytes: Uint8Array) =>
 export const cachedSnapshot = () =>
   storage<{ id: string; bytes: Uint8Array } | undefined>('readonly', 'last')
 export const cachedManifest = () => storage<Manifest | undefined>('readonly', 'meta')
+
+// A damaged, newer edition would otherwise permanently block a validated
+// replacement. Compare again inside the transaction in case another tab
+// repaired the same edition or stored a new one during validation.
+export const discardBrokenCopy = (id: string, bytes: Uint8Array) =>
+  storage<void>('readwrite', (store) => {
+    const current = store.get('last')
+    current.onsuccess = () => {
+      const other = current.result
+      if (
+        other?.id !== id ||
+        !(other.bytes instanceof Uint8Array) ||
+        other.bytes.length !== bytes.length ||
+        !bytes.every((x, i) => x === other.bytes[i])
+      )
+        return
+      store.delete('last')
+      store.delete('meta')
+    }
+  })
