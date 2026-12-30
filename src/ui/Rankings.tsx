@@ -437,7 +437,12 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
   )
 }
 
-export default function Rankings({ a, s, initial }: WorkProps & { initial?: Association }) {
+export default function Rankings({
+  a,
+  s,
+  initial,
+  preserveFocus,
+}: WorkProps & { initial?: Association }) {
   const simulated = s.manifest?.kind === 'demo' || s.manifest?.kind === 'benchmark'
   const [by, setBy] = useState<Dimension>(initial?.by ?? (simulated ? 'owner' : 'country'))
   const [category, setType] = useState<Category | undefined>(
@@ -507,11 +512,12 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
     if (table.current) table.current.scrollTop = 0
   }
   useLayoutEffect(() => {
-    title.current?.focus({ preventScroll: true })
-  }, [])
+    if (!preserveFocus?.()) title.current?.focus({ preventScroll: true })
+  }, [preserveFocus])
   // At narrow widths the list and the detail are mutually exclusive. Focus only
   // after the layout has switched. The desktop group's Back button stays hidden.
   useLayoutEffect(() => {
+    if (preserveFocus?.()) return
     if (method || detail) {
       const back = columns.current?.querySelector<HTMLButtonElement>('.rank-detail > button')
       // A direct link can mount the detail before its parent dialog opens.
@@ -527,7 +533,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
       opener.current = null
       target?.focus()
     }
-  }, [detail, method])
+  }, [detail, method, preserveFocus])
   function goBack() {
     returning.current = true
     setMethod(false)

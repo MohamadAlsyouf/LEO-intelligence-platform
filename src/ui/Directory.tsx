@@ -195,7 +195,12 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
   )
 }
 
-export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuery?: string }) {
+export function Directory({
+  a,
+  s,
+  initialQuery = '',
+  preserveFocus,
+}: WorkProps & { initialQuery?: string }) {
   const title = useRef<HTMLHeadingElement>(null)
   const scroll = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -258,8 +263,8 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
   }, [matches, scope, category, activity, owner, sort, s.manifest])
 
   useLayoutEffect(() => {
-    title.current?.focus({ preventScroll: true })
-  }, [])
+    if (!preserveFocus?.()) title.current?.focus({ preventScroll: true })
+  }, [preserveFocus])
   useLayoutEffect(() => {
     if (expanded) detail.current?.scrollIntoView({ block: 'nearest' })
   }, [expanded])

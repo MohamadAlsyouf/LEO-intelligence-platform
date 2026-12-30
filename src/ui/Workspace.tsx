@@ -1,15 +1,24 @@
 import { BookOpen, ChartNoAxesColumn, Globe2, List, X } from 'lucide-react'
-import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Wordmark } from '../controls/Wordmark'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
+import { OnDemand, onDemand } from './onDemand'
 import './workbench.css'
 
-const Rankings = lazy(() => import('./Rankings'))
-const Directory = lazy(() => import('./Directory').then(({ Directory }) => ({ default: Directory })))
-const Guide = lazy(() => import('../study/Guide'))
-export type WorkProps = { a: Atlas; s: Model }
+const Rankings = onDemand(() => import('./Rankings'))
+const Directory = onDemand(async () => ({ default: (await import('./Directory')).Directory }))
+const Guide = onDemand(() => import('../study/Guide'))
+export type WorkProps = { a: Atlas; s: Model; preserveFocus?: () => boolean }
 export default function Workspace({ a, s, target }: WorkProps & { target: Target }) {
   const root = useRef<HTMLDialogElement>(null)
+  const pending = useRef<HTMLParagraphElement>(null)
+  const navigated = useRef<Target | undefined>(undefined)
+  const preserveFocus = useCallback(() => navigated.current === target, [target])
+  // Keep the user's choice through every mount effect, including StrictMode
+  // replay. The next deliberate action in the loaded view can move focus again.
+  const resumeFocus = () => {
+    if (!pending.current) navigated.current = undefined
+  }
   const close = () => a.workspace()
   useLayoutEffect(() => {
     const dialog = root.current
@@ -25,11 +34,29 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
   const guide = target.page === 'guide'
   const directory = target.page === 'directory'
   const label = guide ? 'Field guide' : directory ? 'Object directory' : 'Rankings'
+  const opening = (
+    <p ref={pending} className="work-loading" role="status">
+      Opening {label.toLowerCase()}…
+    </p>
+  )
   return (
     <dialog
       className="workspace"
       ref={root}
       aria-label={label}
+      onKeyDownCapture={resumeFocus}
+      onPointerDownCapture={resumeFocus}
+      onFocusCapture={(event) => {
+        // If someone has already moved focus within the workspace during a
+        // download, keep it there. The initial showModal focus comes from outside.
+        if (
+          pending.current &&
+          event.relatedTarget instanceof Node &&
+          event.currentTarget.contains(event.relatedTarget)
+        ) {
+          navigated.current = target
+        }
+      }}
       onCancel={(event) => {
         event.preventDefault()
         close()
@@ -81,26 +108,31 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
           <X size={19} />
         </button>
       </div>
-      <Suspense
-        fallback={
-          <p className="work-loading" role="status">
-            Opening {label.toLowerCase()}…
-          </p>
-        }
-      >
-        {target.page === 'guide' ? (
-          <Guide key={target.lesson} a={a} s={s} lesson={target.lesson} />
-        ) : target.page === 'directory' ? (
-          <Directory a={a} s={s} initialQuery={target.query} key={s.revision} />
-        ) : (
-          <Rankings
-            key={JSON.stringify([s.revision, target.association])}
-            a={a}
-            s={s}
-            initial={target.association}
-          />
-        )}
-      </Suspense>
+      {target.page === 'guide' ? (
+        <OnDemand
+          view={Guide}
+          key={target.lesson}
+          params={{ a, s, preserveFocus, lesson: target.lesson }}
+        >
+          {opening}
+        </OnDemand>
+      ) : target.page === 'directory' ? (
+        <OnDemand
+          view={Directory}
+          params={{ a, s, preserveFocus, initialQuery: target.query }}
+          key={s.revision}
+        >
+          {opening}
+        </OnDemand>
+      ) : (
+        <OnDemand
+          view={Rankings}
+          key={JSON.stringify([s.revision, target.association])}
+          params={{ a, s, preserveFocus, initial: target.association }}
+        >
+          {opening}
+        </OnDemand>
+      )}
     </dialog>
   )
 }

@@ -356,7 +356,7 @@ function LessonPage({
   )
 }
 
-export default function Guide({ a, s, lesson }: WorkProps & { lesson?: string }) {
+export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { lesson?: string }) {
   const [progress, setProgress] = useState<Progress>(() => {
     const saved = readProgress()
     return lesson && getLesson(lesson) ? { ...saved, current: lesson } : saved
@@ -399,8 +399,8 @@ export default function Guide({ a, s, lesson }: WorkProps & { lesson?: string })
     const page = view + item.id
     if (lastPage.current !== page) root.scrollTop = 0
     lastPage.current = page
-    root.focus({ preventScroll: true })
-  }, [view, item.id, nav])
+    if (!preserveFocus?.()) root.focus({ preventScroll: true })
+  }, [view, item.id, nav, preserveFocus])
   useEffect(() => {
     if (!nav) return
     const key = (e: KeyboardEvent) => {

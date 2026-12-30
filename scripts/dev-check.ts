@@ -1,6 +1,6 @@
 import './local'
 import { strict as assert } from 'node:assert'
-import { chromium } from '@playwright/test'
+import { chromium, expect, type Page } from '@playwright/test'
 import { server } from './local'
 import { sentinel } from './test-marker'
 
@@ -8,6 +8,62 @@ import { sentinel } from './test-marker'
 // relying on a cache or contacting an upstream provider.
 const app = await server(4193, false, true, true)
 const failures: string[] = []
+
+// StrictMode runs layout effects twice. On a slow first download neither
+// pass should pull focus back from a control reached with Tab.
+async function delayedFocus(page: Page, view: 'Guide' | 'Rankings') {
+  const guide = view === 'Guide'
+  const chunk = guide ? /\/src\/study\/Guide\.tsx/ : /\/src\/ui\/Rankings\.tsx/
+  await page.setViewportSize({ width: guide ? 900 : 390, height: 798 })
+  let resume!: () => void
+  const hold = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  await page.route(chunk, async (route) => {
+    await hold
+    await route.continue()
+  })
+  try {
+    await page.goto(`${app.url}/?lab=1&graphics=map`)
+    await page.waitForFunction(() => !!window.__leoToGeo?.atlas.pair)
+    const request = page.waitForRequest(chunk)
+    if (guide) {
+      await page.locator('.ap-sections').getByRole('button', { name: 'Field guide' }).click()
+    } else {
+      // Start in a narrow ranking detail, which normally focuses its Back button.
+      await page.evaluate(() => {
+        const a = window.__leoToGeo.atlas
+        const id = a.s.entries.find((entry) => entry.owner)?.owner ?? 'DEMO'
+        a.workspace({ page: 'rankings', association: { by: 'owner', id } })
+      })
+    }
+    await request
+    const dialog = page.locator('dialog.workspace')
+    await dialog.getByRole('status').waitFor()
+    await dialog.getByRole('button', { name: 'Rankings', exact: true }).focus()
+    await page.keyboard.press('Tab')
+    const tab = dialog.getByRole('button', { name: 'Field guide', exact: true })
+    await expect(tab).toBeFocused()
+    resume()
+    await dialog
+      .locator(guide ? '.guide-main' : '.rank-detail > button')
+      .first()
+      .waitFor()
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    )
+    await expect(tab).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+  } finally {
+    resume()
+    await page.unroute(chunk)
+  }
+}
+
 try {
   const browser = await chromium.launch({ channel: 'chromium' })
   try {
@@ -61,9 +117,11 @@ try {
       const r = await page.request.get(`${app.url}/${name}`, { headers: { accept: 'text/plain' } })
       assert.ok([403, 404].includes(r.status()), `Should not serve ${name} (HTTP ${r.status()})`)
     }
+    await delayedFocus(page, 'Guide')
+    await delayedFocus(page, 'Rankings')
     assert.deepEqual(failures, [])
     console.log(
-      'Verified offline development start, StrictMode remount, ISS, worker teardown and private routes.',
+      'Verified offline development start, StrictMode focus, ISS, worker teardown and private routes.',
       counts,
     )
   } finally {

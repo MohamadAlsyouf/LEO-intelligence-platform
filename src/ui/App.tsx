@@ -1,12 +1,4 @@
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ChartColumn,
   ChevronDown,
@@ -43,10 +35,11 @@ import { categoryKind } from '../scene/hardware'
 import './discovery.css'
 import { keyImage } from './key'
 import { categories, type Panel } from '../shared'
+import { OnDemand, onDemand } from './onDemand'
 
-const InspectorContent = lazy(() => import('./ObjectInspector'))
-const Workspace = lazy(() => import('./Workspace'))
-const Panels = lazy(() => import('./Panels'))
+const InspectorContent = onDemand(() => import('./ObjectInspector'))
+const Workspace = onDemand(() => import('./Workspace'))
+const Panels = onDemand(() => import('./Panels'))
 const titles: Record<Panel, string> = {
   inspect: 'Selected object',
   filters: 'Filters',
@@ -463,19 +456,27 @@ function PanelArea({ a, s }: Part) {
       onSize={a.size}
     >
       {panel === 'inspect' ? (
-        <Suspense fallback={<p>Opening {s.selected?.name}…</p>}>
-          <InspectorContent a={a} s={s} />
-        </Suspense>
+        <OnDemand view={InspectorContent} panel params={{ a, s }}>
+          <p>Opening {s.selected?.name}…</p>
+        </OnDemand>
       ) : panel === 'help' ? (
         <Shortcuts />
       ) : (
-        <Suspense fallback={<p>Opening {titles[panel]}…</p>}>
-          <Panels a={a} s={s} panel={panel} />
-        </Suspense>
+        <OnDemand view={Panels} panel params={{ a, s, panel }}>
+          <p>Opening {titles[panel]}…</p>
+        </OnDemand>
       )}
       {panel !== 'sources' && <Provenance a={a} s={s} embedded />}
     </PanelFrame>
   )
+}
+
+// Keep the atlas inert and Escape available even on the first, slow import.
+// Closing before the next dialog mounts restores focus to the original opener.
+function showLoading(dialog: HTMLDialogElement | null) {
+  if (!dialog) return
+  dialog.showModal()
+  return () => dialog.close()
 }
 
 export function App() {
@@ -560,15 +561,19 @@ export function App() {
       </main>
       <Deck a={atlas} s={s} />
       {s.workspace && (
-        <Suspense
-          fallback={
-            <div role="status" className="toast">
-              Opening {s.workspace.page === 'guide' ? 'field guide' : s.workspace.page}…
-            </div>
-          }
-        >
-          <Workspace a={atlas} s={s} target={s.workspace} />
-        </Suspense>
+        <OnDemand view={Workspace} params={{ a: atlas, s, target: s.workspace }}>
+          <dialog
+            ref={showLoading}
+            className="toast"
+            aria-label="Opening workspace"
+            onCancel={() => atlas.workspace()}
+          >
+            Opening {s.workspace.page === 'guide' ? 'field guide' : s.workspace.page}…
+            <button type="button" onClick={() => atlas.workspace()}>
+              Cancel
+            </button>
+          </dialog>
+        </OnDemand>
       )}
     </div>
   )
