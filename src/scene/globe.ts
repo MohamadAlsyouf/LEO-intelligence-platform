@@ -108,8 +108,9 @@ export class Globe {
     this.renderer.render(this.scene, rig.camera)
     if (this.earth.ready && this.quality !== 'battery') {
       if (!this.refinedAt) this.refinedAt = now + 260
-      // Keep the detail textures from competing with an in-flight snapshot.
-      if (now >= this.refinedAt && ((pair && !s.busy) || now >= this.refinedAt + 2200))
+      // Give an in-flight snapshot the full five-second entry budget. A slow
+      // or unavailable source must not prevent eventual texture refinement.
+      if (now >= this.refinedAt && ((pair && !s.busy) || now >= this.refinedAt + 5000))
         this.earth.refine()
     }
     this.adapt(now, dt)

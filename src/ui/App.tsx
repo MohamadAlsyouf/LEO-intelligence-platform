@@ -28,7 +28,7 @@ import { Atlas, type Model, type Signal } from '../core/atlas'
 import { activeFilters, clean, leo, palettes } from '../core/filters'
 import { ago, count, date, stale } from '../core/policy'
 import { Display } from '../scene/display'
-import { categoryKind, hardwareImage } from '../scene/hardware'
+import { keyImage } from './key'
 import { categories, type Category, type Panel } from '../shared'
 
 const Panels = lazy(() => import('./Panels'))
@@ -255,7 +255,7 @@ function Hud({ a, s }: Part) {
             >
               <img
                 className="type-mark"
-                src={hardwareImage(categoryKind(c))}
+                src={keyImage(c)}
                 alt=""
                 style={{
                   borderColor: s.layers.color === 'category' ? palettes[prefs.palette][i] : undefined,
