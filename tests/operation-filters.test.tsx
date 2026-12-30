@@ -8,6 +8,8 @@ import {
   type Filters,
   membership,
   operationChoices,
+  shownTypes,
+  toggleType,
   withOperation,
 } from '../src/core/filters'
 import { DEMO_UTC, generated } from '../src/core/generate'
@@ -74,6 +76,14 @@ describe('Payload status in the current view', () => {
     expect(view({ ...withOperation(active), categories: ['Debris'] }).matches).toEqual([5])
   })
 
+  it('makes a new object type visible when switching away from a payload status', () => {
+    const f = withOperation(all, 'inactive')
+    expect(shownTypes(f)).toEqual(['Payload'])
+    const next = toggleType(f, 'Debris')
+    expect(next.operation).toBeUndefined()
+    expect(shownTypes(next)).toEqual(['Payload', 'Debris'])
+    expect(view(next).matches).toContain(5)
+  })
   it('uses the same status restriction for altitude previews and committed filters', () => {
     const f = withOperation(all, 'active')
     const preview = membership(entries, heights, DEMO_UTC, f, 'category', false, [400, 400])

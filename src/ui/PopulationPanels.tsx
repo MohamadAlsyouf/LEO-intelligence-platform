@@ -13,6 +13,8 @@ import {
   palettes,
   type Range,
   withOperation,
+  shownTypes,
+  toggleType,
 } from '../core/filters'
 import { count } from '../core/policy'
 import { type OrbitCode, orbitCodes, orbitInfo, orbitTags } from '../physics/regimes'
@@ -103,7 +105,7 @@ export function Types({ a, s }: Omit<BodyProps, 'panel'>) {
           </label>
           <p id={note}>
             {hasStatus
-              ? 'Choosing a status shows only payloads. Missing status counts as Unknown.'
+              ? 'Choosing a status shows only payloads. Missing status counts as Unknown. Selecting another type clears the status.'
               : 'This catalog has no status data. All payloads count as Unknown.'}
           </p>
         </>
@@ -120,15 +122,8 @@ function ObjectChoices({ a, s }: Omit<BodyProps, 'panel'>) {
         <label key={category}>
           <input
             type="checkbox"
-            checked={f.categories.includes(category)}
-            onChange={(e) => {
-              a.filter({
-                ...f,
-                categories: e.target.checked
-                  ? [...f.categories, category]
-                  : f.categories.filter((c) => c !== category),
-              })
-            }}
+            checked={shownTypes(f).includes(category)}
+            onChange={() => a.filter(toggleType(f, category))}
           />
           <img
             className="type-mark"
@@ -140,7 +135,9 @@ function ObjectChoices({ a, s }: Omit<BodyProps, 'panel'>) {
             }}
           />
           {category}
-          <span className="trailing">{count(s.members.categoryCounts[i])}</span>
+          <span className="trailing">
+            {f.operation && category !== 'Payload' ? '—' : count(s.members.categoryCounts[i])}
+          </span>
         </label>
       ))}
     </fieldset>

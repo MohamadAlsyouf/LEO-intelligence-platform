@@ -43,6 +43,18 @@ export function withOperation(f: Filters, operation?: Operation): Filters {
       operation && !f.categories.includes('Payload') ? [...f.categories, 'Payload'] : f.categories,
   }
 }
+export const shownTypes = (f: Filters) =>
+  f.operation ? f.categories.filter((c) => c === 'Payload') : f.categories
+// Status is a payload-only restriction. Checking another class starts a
+// category selection, rather than silently excluding the newly checked type.
+export function toggleType(f: Filters, c: Category): Filters {
+  const visible: Category[] = shownTypes(f)
+  return {
+    ...f,
+    operation: undefined,
+    categories: visible.includes(c) ? visible.filter((x) => x !== c) : [...visible, c],
+  }
+}
 export const leo = isLeo
 export const between = (v: number, bounds?: Range) => !bounds || (v >= bounds[0] && v <= bounds[1])
 export const activeFilters = (f: Filters) =>

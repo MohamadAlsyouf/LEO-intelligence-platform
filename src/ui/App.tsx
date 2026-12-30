@@ -25,7 +25,15 @@ import {
 } from 'lucide-react'
 import { Header, Inspector, PanelFrame, Shortcuts, Transport } from '../controls'
 import { Atlas, type Model, type Signal } from '../core/atlas'
-import { activeFilters, clean, leo, palettes } from '../core/filters'
+import {
+  activeFilters,
+  clean,
+  leo,
+  operationLabels,
+  palettes,
+  shownTypes,
+  toggleType,
+} from '../core/filters'
 import { ago, count, date, stale } from '../core/policy'
 import { Display } from '../scene/display'
 import { Dossier } from './Dossier'
@@ -33,7 +41,7 @@ import { associationName } from '../core/entities'
 import { categoryKind } from '../scene/hardware'
 import './discovery.css'
 import { keyImage } from './key'
-import { categories, type Category, type Panel } from '../shared'
+import { categories, type Panel } from '../shared'
 
 const Workspace = lazy(() => import('./Workspace'))
 const Panels = lazy(() => import('./Panels'))
@@ -211,11 +219,7 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
 function Hud({ a, s }: Part) {
   const { filters: f, members: m, prefs, manifest } = s
   const filtered = activeFilters(f) || s.preview !== undefined
-  const toggle = (c: Category) =>
-    a.filter({
-      ...f,
-      categories: f.categories.includes(c) ? f.categories.filter((x) => x !== c) : [...f.categories, c],
-    })
+  const types = shownTypes(f)
   const canISS = a.population?.indices.get('25544')
   const mobileBusy = s.panel && s.panel !== 'inspect'
   const zero = Boolean(manifest && !s.computing && !m.matches.length)
@@ -250,10 +254,15 @@ function Hud({ a, s }: Part) {
                 : 'objects'}
           </span>
         </div>
-        {Boolean(f.associations?.length) && (
+        {Boolean(f.operation || f.associations?.length) && (
           <button type="button" className="icon group-focus" onClick={() => a.open('filters')}>
-            {f.associations
-              ?.map((group) => associationName(a.affiliations, group) ?? 'Missing group')
+            {[
+              f.operation && `${operationLabels[f.operation]} payloads`,
+              ...(f.associations ?? []).map(
+                (group) => associationName(a.affiliations, group) ?? 'Missing group',
+              ),
+            ]
+              .filter(Boolean)
               .join(' · ')}
             <ChevronDown size={12} />
           </button>
@@ -264,9 +273,13 @@ function Hud({ a, s }: Part) {
               type="button"
               className="icon"
               key={c}
-              aria-pressed={f.categories.includes(c)}
-              onClick={() => toggle(c)}
-              title={`${count(m.categoryCounts[i])} ${c.toLowerCase()} objects before type filter`}
+              aria-pressed={types.includes(c)}
+              onClick={() => a.filter(toggleType(f, c))}
+              title={
+                f.operation && c !== 'Payload'
+                  ? 'Include this type and clear the payload status filter'
+                  : `${count(m.categoryCounts[i])} ${c.toLowerCase()} objects before type filter`
+              }
             >
               <img
                 className="type-mark"
