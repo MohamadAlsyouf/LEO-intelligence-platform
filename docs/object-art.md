@@ -1,6 +1,6 @@
 # Object artwork
 
-APSE uses the same [hardware classification](../src/scene/hardware.ts) for markers and interface illustrations. The catalog supplies orbit data and object categories. The images illustrate recognizable types of hardware. Their size, surface materials and orientation are illustrative. The marker center remains the computed position.
+LEO to GEO uses the same [hardware classification](../src/scene/hardware.ts) for markers and interface illustrations. The catalog supplies orbit data and object categories. The images illustrate recognizable types of hardware. Their size, surface materials and orientation are illustrative. The marker center remains the computed position.
 
 | Catalog evidence | Symbol and artwork |
 | --- | --- |
@@ -16,7 +16,7 @@ Only payloads receive a more specific spacecraft illustration. A fragment named 
 
 ## Artwork source
 
-The six original spacecraft and fragment illustrations were made for APSE with the built-in OpenAI image generation tool. The transparent atlas was split into individual 320 × 320 WebP assets. The unknown marker is a custom SVG. All artwork is bundled locally.
+The six original spacecraft and fragment illustrations were made for LEO to GEO with the built-in OpenAI image generation tool. The transparent atlas was split into individual 320 × 320 WebP assets. The unknown marker is a custom SVG. All artwork is bundled locally.
 
 ## Generation prompt
 

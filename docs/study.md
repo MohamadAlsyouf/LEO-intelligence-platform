@@ -1,4 +1,4 @@
-# Study Space 101 in APSE
+# Study Space 101 in LEO to GEO
 
 Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the PDF to the current catalog, including the offline demo. The lesson bookmark, most recent lesson and quiz answers stay in this browser. Practice shows missed questions and 70 glossary flashcards.
 
@@ -10,7 +10,7 @@ Read **GSO and GEO**, then inspect a synchronous orbit. Check the period, inclin
 
 The lessons accompany Space Foundation’s *The Space Briefing Book* (2019). The supplied PDF puts two printed pages on each interior spread. The app uses the PDF reader’s page number. Pages 1 and 15 are the covers.
 
-| PDF page | Printed pages | Starting points in APSE |
+| PDF page | Printed pages | Starting points in LEO to GEO |
 | --- | --- | --- |
 | 2 | 1–2 | Space economy, civil missions, commercial providers, national security |
 | 3 | 3–4 | Agency roles, weather satellites, the history of Air Force Space Command |
@@ -67,7 +67,7 @@ These rounded observations use the [09:25 UTC edition](results/catalog.json). Fo
 ## How to interpret an example
 
 - The selected catalog determines which objects are available. An empty result can mean the source lacks that population. Simulated records illustrate geometry. Historical records illustrate conditions near their own epochs.
-- Tags describe properties that can overlap. An Earth imager can simultaneously be low, nearly polar and Sun-synchronous. APSE uses a narrower near-polar range than the 2019 booklet. See [the orbit criteria](orbit-regimes.md) for the thresholds and the distinction between ideal orbits and candidates.
+- Tags describe properties that can overlap. An Earth imager can simultaneously be low, nearly polar and Sun-synchronous. LEO to GEO uses a narrower near-polar range than the 2019 booklet. See [the orbit criteria](orbit-regimes.md) for the thresholds and the distinction between ideal orbits and candidates.
 - Historical examples carry dates. The guide predates the [first Artemis I flight in 2022](https://www.nasa.gov/reference/artemis-i-mission-timeline/) and [Ariane 6’s first launch in 2024](https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Europe_s_new_Ariane_6_rocket_powers_into_space). Catalog counts change with the source and filters. Economic estimates also depend on the activities included, as the [U.S. Bureau of Economic Analysis](https://www.bea.gov/data/special-topics/space-economy) explains.
 - Agency and treaty summaries are introductory. [U.S. launch licensing](https://www.faa.gov/space/licenses), [remote sensing](https://space.commerce.gov/regulations/commercial-remote-sensing-regulatory-affairs/licensing/) and [radio station authorization](https://www.law.cornell.edu/cfr/text/47/25.102) address different activities. An owner code alone cannot establish the state of registry, responsibility or liability.
 

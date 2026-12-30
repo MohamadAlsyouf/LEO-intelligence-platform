@@ -2,7 +2,7 @@
 
 During a [production run](environment.json) the [30k sweeps](camera-desktop.json) fell from 82 to 60 to 24 fps. Pooled p95 was 48.6 ms, above the 20 ms target. At 100k, [1×](stress-1.json) and [60×](stress-60.json) delivered about 10 and 11 fps. The simulation advanced at the requested rate and the [36 bursts](stress-seeks.json) returned matching selections, with the final seek at 294 ms p95. The renderer was visibly slow.
 
-[Windows counters](utilization.json) sampled during the 100k runs attributed 86–90% of the same 3D engine to processes outside the project's test browser group. A later sample without an APSE browser showed 97%. These samples cannot establish the cause of individual long frames.
+[Windows counters](utilization.json) sampled during the 100k runs attributed 86–90% of the same 3D engine to processes outside the project's test browser group. A later sample without a LEO to GEO browser showed 97%. These samples cannot establish the cause of individual long frames.
 
 ## Change one setting
 
