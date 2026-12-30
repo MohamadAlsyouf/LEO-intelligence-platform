@@ -1,0 +1,367 @@
+.ap-inspector {
+  display: flex;
+  flex-direction: column;
+  --ap-section: 15px;
+}
+.ap-object {
+  display: grid;
+  grid-template-columns: min(32%, 96px) minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 14px;
+}
+.ap-object img {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: contain;
+}
+.ap-identity {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ap-identity h3 {
+  margin: 0;
+  font-size: 1.63rem;
+  font-weight: 630;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.ap-identity h3:focus {
+  outline: none;
+}
+.ap-inspector button.ap-watch {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-right: -9px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.ap-inspector button.ap-watch[aria-pressed="true"] {
+  color: var(--orange);
+}
+.ap-identifiers {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font: 400 0.855rem / 1.5 var(--mono);
+  color: var(--muted);
+}
+.ap-identifiers strong {
+  color: var(--text);
+  font:
+    510 0.97rem / 1.3 Geist,
+    sans-serif;
+}
+.ap-stats {
+  padding-block: var(--ap-section);
+  margin: var(--ap-section) 0 0;
+  display: grid;
+  gap: 9px;
+  border-block: 1px solid #34404d;
+  font-size: 0.925rem;
+  line-height: 1.24;
+  color: #dce3eb;
+}
+.ap-stats > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ap-stats dt {
+  flex: none;
+  max-width: 52%;
+}
+.ap-stats dd {
+  font: 500 0.9rem / 1.24 var(--mono);
+  color: var(--text);
+  margin: 0;
+  text-align: right;
+}
+.ap-altitude,
+.ap-chart-missing {
+  margin: var(--ap-section) 0 0;
+}
+.ap-altitude figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+}
+.ap-altitude figcaption > :last-child {
+  font: 400 0.75rem var(--mono);
+  color: var(--muted);
+}
+.ap-plot {
+  position: relative;
+  height: 5.5rem;
+  margin: 0 2px 1.5rem 0;
+  font: 400 0.75rem / 1 var(--mono);
+  color: #c7d0db;
+  user-select: none;
+}
+.ap-plot > svg {
+  position: absolute;
+  overflow: visible;
+  inset: 0;
+}
+.ap-chart-grid {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.ap-chart-grid span {
+  position: absolute;
+  right: calc(100% + 1ch);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.ap-chart-tick {
+  position: absolute;
+  top: calc(100% + 9px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ap-chart-tick::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  height: 4px;
+  border-left: 1px solid #687788;
+}
+.ap-chart-cursor {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  bottom: 0;
+  margin-left: -0.75px;
+  background: var(--orange);
+}
+.ap-chart-cursor span {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 1px solid var(--panel);
+  transform: translate(-50%, -50%);
+}
+.ap-chart-missing {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.ap-warning,
+.ap-unavailable {
+  margin: 10px 0 0;
+  color: var(--orange);
+  font-size: 0.86rem;
+}
+.ap-unavailable button {
+  display: block;
+  margin-top: 8px;
+}
+.ap-follow {
+  margin-top: var(--ap-section);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.ap-follow button {
+  min-height: 38px;
+  font-size: 0.875rem;
+  font-weight: 560;
+  padding-inline: 4px;
+}
+.ap-follow button.primary {
+  color: #160c08;
+  background: var(--orange);
+}
+.ap-follow button.primary:hover {
+  background: #ff8756;
+}
+.ap-analysis {
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ap-analysis button.icon {
+  width: auto;
+  gap: 6px;
+  font-weight: 500;
+  padding-inline: 3px;
+  font-size: 0.81rem;
+  color: #e1e9f1;
+}
+.ap-analysis button.icon:hover {
+  color: var(--orange);
+}
+.ap-arc-key {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.ap-inspector .ap-arc-key span::before {
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  margin: 0 6px 2px 0;
+  content: "";
+  border-top: 2px dashed #d99562;
+}
+.ap-arc-key span:nth-child(2)::before {
+  border-top: 2px solid var(--orange);
+}
+.ap-arc-key span.surface-key::before {
+  border-top: 2px dotted #a5d6ff;
+}
+.ap-provenance {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding-top: 11px;
+}
+.ap-provenance time {
+  font: 400 0.75rem var(--mono);
+}
+.ap-more {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: -6px;
+}
+.ap-more summary {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  list-style: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.ap-more summary::-webkit-details-marker {
+  display: none;
+}
+.ap-more summary:hover {
+  color: var(--orange);
+}
+.ap-more[open] summary svg {
+  transform: rotate(180deg);
+}
+.ap-more .ap-stats {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.ap-more .ap-stats dd {
+  font-size: 0.825rem;
+}
+.ap-more p {
+  margin: 10px 0;
+}
+@media (max-height: 790px) {
+  .ap-inspector {
+    --ap-section: 9px;
+  }
+  .ap-object img {
+    height: 60px;
+  }
+  .ap-stats {
+    gap: 6px;
+  }
+  .ap-plot {
+    height: 4.7rem;
+  }
+  .ap-altitude figcaption {
+    margin-bottom: 0.7rem;
+  }
+  .ap-analysis {
+    margin-block: 0;
+  }
+  .ap-arc-key {
+    margin-top: 6px;
+  }
+  .ap-provenance {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .ap-inspector {
+    --ap-section: 10px;
+  }
+  .ap-inspector button.ap-watch {
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+  }
+  .ap-identity h3 {
+    font-size: 1.42rem;
+  }
+  .ap-object {
+    grid-template-columns: min(19%, 60px) minmax(0, 1fr);
+    gap: 0 12px;
+  }
+  .ap-object img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: 54px;
+  }
+  .ap-object .ap-identity {
+    grid-column: 2;
+  }
+  .ap-identifiers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    font-size: 0.8rem;
+  }
+  .ap-identifiers strong {
+    font-size: 0.85rem;
+  }
+  .ap-inspector > .ap-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ap-inspector > .ap-stats > div {
+    display: grid;
+    gap: 3px;
+  }
+  .ap-inspector > .ap-stats dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    max-width: none;
+  }
+  .ap-inspector > .ap-stats dd {
+    text-align: left;
+  }
+  .ap-follow button,
+  .ap-analysis button.icon,
+  .ap-inspector .ap-more summary {
+    min-height: 44px;
+  }
+  .ap-analysis {
+    margin-block: 2px;
+  }
+  .ap-provenance {
+    margin-top: 10px;
+  }
+}
