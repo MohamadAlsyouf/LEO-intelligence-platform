@@ -135,7 +135,6 @@ export class Atlas {
   invalidate = () => {}
   population?: Population
   private loading?: Population
-  private staged?: { pop: Population; manifest: Manifest; issues: string[]; plan: FetchPlan }
   private sat?: SatRec
   private lastUi = 0
   private lastHeights = 0
@@ -358,7 +357,6 @@ export class Atlas {
     this.sourceGeneration++
     this.loading?.dispose()
     this.loading = undefined
-    this.staged = undefined
   }
   private load(plan: FetchPlan) {
     this.cancelSource()
@@ -375,15 +373,23 @@ export class Atlas {
     const pop = new Population(
       plan.source,
       (manifest, issues) => {
-        if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
-        if (plan.auto && this.touched) {
-          pop.dispose()
-          this.loading = undefined
-          this.patch({ busy: '' })
-          return
+        const activate = () => {
+          if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
+          if (plan.auto && this.touched) {
+            this.cancelSource()
+            this.patch({ busy: '' })
+            return
+          }
+          // An automatic public update resumes at live UTC, 1×. Keep the
+          // current scene pickable while the next worker computes its first
+          // interval. Recheck user intent and time coverage when it arrives.
+          if (plan.auto && this.population && !pop.prepareLive(Date.now())) {
+            pop.onPair = activate
+            return
+          }
+          this.commit(pop, manifest, issues, plan)
         }
-        this.staged = { pop, manifest, issues, plan }
-        this.commit()
+        activate()
       },
       (message) => {
         if (this.stopped) return
@@ -476,13 +482,10 @@ export class Atlas {
     )
     this.loading = pop
   }
-  private commit() {
-    if (!this.staged) return
-    const { pop, manifest, issues, plan } = this.staged
+  private commit(pop: Population, manifest: Manifest, issues: string[], plan: FetchPlan) {
     const preserve = Boolean(
       plan.startup && this.touched && !this.s.manifest && manifest.kind === 'demo',
     )
-    this.staged = undefined
     this.population?.dispose()
     this.population = pop
     this.loading = undefined
@@ -550,7 +553,9 @@ export class Atlas {
     if (plan.auto && plan.source.kind === 'public' && plan.source.cached && this.failedPublic)
       this.notice('Public download unavailable. Using the last verified snapshot on this device.', 8500)
     if (manifest.kind === 'historical' && !plan.scene) this.select({ id: '25544' })
-    this.population.at(this.clock.at(), this.clock.rate)
+    // Publish the matching membership and time before the next paint.
+    if (plan.auto) this.tick(performance.now())
+    else this.population.at(this.clock.at(), this.clock.rate)
     if (this.pendingPublic) {
       const incoming = this.pendingPublic
       this.pendingPublic = undefined

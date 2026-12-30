@@ -128,6 +128,15 @@ export class Population {
       reverse: rate < 0,
     })
   }
+  // Only for an incoming, not-yet-displayed catalog. A pair arriving at
+  // its inclusive end is already too late for the next paint. Reserve one
+  // second of live playback and rebase late replies on the new wall time.
+  prepareLive(t: number) {
+    if (!this.ready) return false
+    if (inside(this.neighbor, t) && this.neighbor.end - t >= 1000) return true
+    if (this.request === null) this.advance(Math.floor(t), 1)
+    return false
+  }
   // Never extrapolate. Hold at most one current and one adjacent pair, with
   // a single request in flight. On reversal the previous pair is reusable.
   at(t: number, rate: number) {

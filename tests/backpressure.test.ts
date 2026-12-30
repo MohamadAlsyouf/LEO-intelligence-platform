@@ -53,6 +53,31 @@ afterEach(() => {
 })
 
 describe('worker backpressure', () => {
+  it.each([0, 1, 999])('replaces a live interval with just %i ms remaining', (remaining) => {
+    const { p, w } = open()
+    expect(p.prepareLive(DEMO_UTC)).toBe(false)
+    const first = w.take()
+    w.reply(first)
+    const now = first.end - remaining
+    expect(p.prepareLive(now)).toBe(false)
+    expect(p.prepareLive(now)).toBe(false)
+    const replacement = w.take()
+    expect(replacement.start).toBe(now)
+    w.reply(replacement)
+    expect(p.prepareLive(now + 100)).toBe(true)
+    expect(p.at(now + 116, 1)?.start).toBe(now)
+    p.dispose()
+  })
+  it('keeps the initial pair when it has a full second available for the handoff', () => {
+    const { p, w } = open()
+    expect(p.prepareLive(DEMO_UTC)).toBe(false)
+    const first = w.take()
+    w.reply(first)
+    expect(p.prepareLive(first.end - 1000)).toBe(true)
+    expect(p.depth).toBe(0)
+    expect(p.at(first.end - 975, 1)?.start).toBe(first.start)
+    p.dispose()
+  })
   it('rejects an incomplete name index before committing the active population', () => {
     vi.stubGlobal('Worker', SlowWorker)
     const commit = vi.fn()
@@ -242,27 +267,30 @@ describe('worker backpressure', () => {
     expect(p.dropped).toBe(0)
     p.dispose()
   })
-  it.each([1, -1])('retains the last interval when reversing direction %i before a prefetch arrives', (sign) => {
-    const { p, w } = open()
-    const t = (seconds: number) => DEMO_UTC + sign * seconds * 1000
-    const rate = 60 * sign
-    p.at(t(0), rate)
-    w.reply(w.take())
-    const prior = p.at(t(1), rate)
-    w.reply(w.take())
-    const current = p.at(t(21), rate)
-    const obsolete = w.take()
-    expect(current).not.toBeNull()
-    expect(p.at(t(21), 0)).toBe(current)
-    expect(p.at(t(20.5), -rate)).toBe(current)
-    w.reply(obsolete)
-    expect(p.dropped).toBe(1)
-    expect(p.at(t(19), -rate)).toBe(prior)
-    const next = w.take()
-    expect(next.reverse).toBe(sign > 0)
-    expect(next.seek).toBeGreaterThan(obsolete.seek)
-    p.dispose()
-  })
+  it.each([1, -1])(
+    'retains the last interval when reversing direction %i before a prefetch arrives',
+    (sign) => {
+      const { p, w } = open()
+      const t = (seconds: number) => DEMO_UTC + sign * seconds * 1000
+      const rate = 60 * sign
+      p.at(t(0), rate)
+      w.reply(w.take())
+      const prior = p.at(t(1), rate)
+      w.reply(w.take())
+      const current = p.at(t(21), rate)
+      const obsolete = w.take()
+      expect(current).not.toBeNull()
+      expect(p.at(t(21), 0)).toBe(current)
+      expect(p.at(t(20.5), -rate)).toBe(current)
+      w.reply(obsolete)
+      expect(p.dropped).toBe(1)
+      expect(p.at(t(19), -rate)).toBe(prior)
+      const next = w.take()
+      expect(next.reverse).toBe(sign > 0)
+      expect(next.seek).toBeGreaterThan(obsolete.seek)
+      p.dispose()
+    },
+  )
   it('discards old replies after reversing across the interval edge', () => {
     const { p, w } = open()
     p.at(DEMO_UTC, 60)
