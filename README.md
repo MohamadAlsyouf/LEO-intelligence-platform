@@ -1,49 +1,67 @@
-# APSE
+<h1 align="center"><img src="public/leo-to-geo.svg" width="36" height="36" align="absmiddle" alt=""> LEO to GEO</h1>
 
-Explore Earth orbit, compare fleets and learn how a satellite moves. Find the ISS, scrub through eclipse, isolate a band of altitudes or predict a geometric pass over an observer. APSE runs on your machine without an account, key or external tile service.
+<p align="center">
+  <strong>An interactive atlas of Earth orbit</strong><br>
+  Follow the ISS into Earth’s shadow, compare satellite fleets, and see what passes overhead.
+</p>
 
-![APSE displaying a modeled ISS orbit over Earth](docs/gallery/iss.webp)
+<p align="center">
+  <a href="#run-locally">Setup</a> ·
+  <a href="docs/gallery/README.md">Gallery</a> ·
+  <a href="#how-it-works">Engineering</a> ·
+  <a href="#data-sources">Sources</a>
+</p>
+
+[![LEO to GEO gallery. The ISS above the Indian Ocean, its orbit in orange, with an altitude chart and playback timeline.](docs/gallery/iss.webp)](docs/gallery/README.md)
+
+> **Thank you to the team at LeoLabs.** Your [Low Earth Orbit Visualization](https://platform.leolabs.space/visualization) inspired me to build LEO to GEO.
 
 ## Run locally
 
-Use [Node 22.24.0 LTS](https://nodejs.org/en/blog/release/v22.24.0) from `.nvmrc` and npm 10.9.0.
+Use [Node.js 22.24.0](.nvmrc) and [npm 10.9.0](package.json). In [GitHub Desktop](https://docs.github.com/en/desktop/overview/github-desktop-keyboard-shortcuts), press <kbd>Ctrl</kbd> + <kbd>&#96;</kbd> to open a terminal in the repository.
 
 ```sh
 npm ci
 npm start
 ```
 
-Open [localhost:5173](http://localhost:5173/). For production, run `npm run build` then `npm run preview` and open [127.0.0.1:4173](http://127.0.0.1:4173/).
+Open **[localhost:5173](http://localhost:5173/)**. Explore the synthetic demo while the public catalog loads. No account or API key needed.
 
-On startup the server automatically recovers locks left by stopped writers, checks CelesTrak when due and serves the last verified snapshot while updating. Fresh data stays cached. Explicit provider stops still need review. On a first run the clearly labeled synthetic demo is playable while public GP data loads. An untouched view can switch automatically. Once you interact, use **Current data ready** or **Data sources** to switch. The source badge identifies the active dataset. The display requires no internet after package installation.
+To run offline after installation, set `LEO_TO_GEO_CACHE_ONLY=1` in [`.env`](.env.example) before starting. The ISS replay works with an empty cache.
 
-For a strictly local run set `APSE_CACHE_ONLY=1` in `.env`. Set `APSE_OFFLINE=1` to turn off the server provider completely. The browser can still use a verified local copy. Open **Data sources** to force the synthetic demo, switch to the historical January 2014 ISS or import a private GP CSV or OMM JSON file. [Configuration and recovery](docs/providers.md) explain the update schedule, optional groups and when a manual resume is necessary. No LeoLabs access is configured.
+## Replay two ISS passes
 
-## A 30-second tour
+The International Space Station made two high passes over Bluffton, Ohio, on January 23, 2014. The first peaked **54.4°** above the horizon in Earth’s shadow. Six and a half hours later, the sunlit station passed nearly overhead at **85.7°**.
 
-1. Press **/**, type **ISS** and hit **Enter**. Choose **Follow** and **Ground track**.
-2. Drag the time ruler across a blue eclipse interval. Compare the clock, moving marker and altitude plot. Choose **Now** or **Reset demo**.
-3. Press **Esc**. Open **Altitude**, try **500–600 km**, then choose **Show…**. Open **Catalog** to see the same members. **Share** freezes a view for someone with access to the same app and snapshot.
+1. Click the source badge at the bottom left and choose **Historical ISS · 2014**.
+2. Open **Ground view** and select **Use Skyfield example site · 30°**.
+3. Click **Peak** for each pass. Watch **Modeled light** change from **Eclipse** to **Sunlit**.
 
-On a phone, tap the clock for the full ruler and expand the inspector to see more. A reproducible observer example is under **Historical ISS · 2014 → Ground view → Use Skyfield example site**. [Keyboard controls](docs/controls.md) cover search, camera, zoom, playback and chart actions.
+![Modeled ISS elevation above 30° in Bluffton. The first pass peaks at 06:26:57 UTC in eclipse, the second at 12:56:26 UTC in sunlight.](docs/iss-passes.svg)
 
-## Learn with the objects on screen
+*Ground view shows whole seconds in UTC.* At full precision, LEO to GEO’s six rise, peak and set times differ from [Skyfield’s reference](https://rhodesmill.org/skyfield/earth-satellites.html) by [at most 0.47 seconds](docs/accuracy.md#historical-iss). This measures agreement between models.
 
-- Select an object and expand its orbit tags. Compare the measurements with [APSE’s classification criteria](docs/orbit-regimes.md). **Study LEO** and the other study links take you straight to a related lesson. Try [seven real examples](docs/study.md#seven-objects-to-look-up), from Landsat 8 to an Iridium 33 fragment.
-- Open **Field guide** (the book on a phone) for [24 lessons and a Space 101 page index](docs/study.md), a 70-term glossary, interactive diagrams, flashcards and practice questions. Compare **GSO** and **GEO** in the orbit lab. Switch to **Ground track** and play each example to see which one stays over a single place.
-- Open **Rankings** (the bar chart) and choose **Debris → Parents**. Compare the original spacecraft, then switch to countries or companies. Select a row and choose **Browse objects**. Pick a red fragment, then open the source line to see the parent evidence. **Show on atlas** isolates a group. [How attribution works](docs/attribution.md) explains what can be inferred from the source.
+[Controls](docs/controls.md) · [Filter by altitude](docs/gallery/README.md#filter-a-shell-of-orbits) · [Trace debris](docs/attribution.md) · [Seven objects to find](docs/study.md#seven-objects-to-look-up) · [Field guide](docs/study.md)
 
-| [Compare countries and companies](docs/gallery/rankings.webp) | [Study an orbit](docs/gallery/study.webp) |
-| --- | --- |
-| ![Ranked groups with category counts and orbital distribution](docs/gallery/rankings.webp) | ![Orbit lab with a lesson and an example spacecraft from the catalog](docs/gallery/study.webp) |
+## How it works
 
-**Loaded catalog** counts all initialized entries, including those outside the modeling window. **Globe matches** counts the filtered set at the indicated time. The catalog is a sample. A mission, vehicle or parent match does not establish current ownership, fault or liability. Missing evidence stays unassigned.
+The Node.js service validates orbital data and caches snapshots locally. In the browser, a Web Worker runs SGP4 with [satellite.js](https://github.com/shashwatak/satellite-js). A [WebGL shader](src/scene/traffic.ts) uses the sampled positions and velocities to animate the fleet between updates. Select one satellite and LEO to GEO calculates its position directly at the time on the clock.
 
-## Verify
+In a [desktop benchmark](docs/performance.md#entry-and-transfer) with **30,000 synthetic objects**, the median time from a cold start to the first selectable object was **2.35 seconds**.
+
+[Architecture](docs/integration.md) · [Orbital model](docs/accuracy.md) · [Orbit types](docs/orbit-regimes.md) · [Catalog setup](docs/providers.md) · [Deployment](docs/deployment.md)
+
+### Verify
+
+`npm run check` runs the linter, TypeScript checks, unit and contract tests, production build and bundle scan.
+
+<details>
+<summary>Browser tests, benchmarks and production preview</summary>
+
+After `npm run check`, install Chromium, Firefox and WebKit. On Linux, use `npx playwright install --with-deps` for the system libraries.
 
 ```sh
-npm run check
-npx playwright install chromium firefox webkit
+npx playwright install
 npm run verify:dev
 npm run verify:restart
 npm run verify:catalog
@@ -52,20 +70,32 @@ npm run report:browser
 npm run verify:contrast
 npm run verify:orbit
 npm run verify:gpu
+```
+
+The tests use local fixtures, including the [ISS reference](leo-to-geo-brief/iss-check.json). The catalog check, gallery and benchmarks can use an existing public cache without refreshing it.
+
+```sh
 npm run capture
 npm run bench
 npm run report:bench
 ```
 
-The first command runs lint, strict typechecking, unit and contract tests, the production build and a distribution scan. Keep [the supplied ISS reference](apse-brief/iss-check.json) with the test fixtures. It stays outside the browser build. Browser checks use the installed Playwright engines. On Linux use `npx playwright install --with-deps chromium firefox webkit` for the system libraries.
+Capture replaces the [gallery](docs/gallery/README.md). The full benchmark takes about 20 minutes. Reports update [local results](docs/results/). See the [test record](docs/acceptance.md), [device test](docs/performance.md#on-another-device) and catalog audits for [public](docs/results/catalog.json) and [synthetic](docs/results/catalog-demo.json) data.
 
-The tests use local fixtures. The restart check exercises a real writer crash on a temporary cache with a simulated provider. The catalog check, gallery and benchmarks can also read an existing public cache without refreshing it. The full performance run takes about 20 minutes, including a ten-minute soak.
+For a production preview, run `npm run build` and `npm run preview`, then open [127.0.0.1:4173](http://127.0.0.1:4173/).
 
-The report commands update the local evidence under `docs/results/`. To measure another screen or a physical phone, use [the local device test](docs/performance.md#on-another-device) after building.
+</details>
 
-- [Acceptance ledger](docs/acceptance.md) · [screenshots](docs/gallery/README.md) · [production measurements](docs/performance.md)
-- [Architecture](docs/integration.md) · [accuracy and independent tests](docs/accuracy.md) · [source and asset credits](docs/credits.md)
-- [Provider setup](docs/providers.md) · [operating a single service](docs/deployment.md)
-- [Public ranking audit](docs/results/catalog.json) · [synthetic ranking audit](docs/results/catalog-demo.json) · [spacecraft artwork](docs/object-art.md)
+## Data sources
 
-APSE is educational. CelesTrak Active plus selected debris groups cover part of the population. Positions, eclipses and passes are modeled. A geometric pass may be invisible, and visual proximity says nothing about collision risk or maneuver safety.
+| Source | Contribution |
+| --- | --- |
+| [SatTrack](https://www.sattrackapp.com/data/objects) | Orbital data from USSPACECOM via [Space-Track.org](https://www.space-track.org/documentation) and [CelesTrak SupGP](https://celestrak.org/NORAD/elements/supplemental/) |
+| [CelesTrak](https://celestrak.org/NORAD/elements/) | [Orbital elements](https://celestrak.org/NORAD/documentation/gp-data-formats.php) and [SATCAT](https://celestrak.org/satcat/satcat-format.php) object types, owner codes and status |
+| [Skyfield](https://rhodesmill.org/skyfield/earth-satellites.html) | Brandon Rhodes’ historical ISS example and reference times |
+| [NASA Earth Observatory](docs/credits.md#earth) | [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/), [clouds](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/) and [Black Marble](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) city lights |
+| [Space Foundation](https://www.spacefoundation.org/wp-content/uploads/2019/10/SpaceFoundation_Space101.pdf) | *The Space Briefing Book* (2019), the basis for the field guide |
+
+[Full credits and licenses](docs/credits.md) · [Spacecraft artwork](docs/object-art.md) · [How to read the rankings](docs/attribution.md)
+
+LEO to GEO is an independent educational project and uses no LeoLabs data or services. Catalog coverage is incomplete. Modeled passes do not guarantee visibility. Never rely on LEO to GEO for collision assessment or maneuver planning.

@@ -1,6 +1,26 @@
 # Sources and credits
 
-APSE is an independent educational atlas. The identity, screens, shaders and interaction design were built for this repository. The reference PNGs are design inputs only. The app ships no external product branding, rendered map tiles or screen captures.
+The [LeoLabs Low Earth Orbit Visualization](https://platform.leolabs.space/visualization) inspired LEO to GEO. This independent educational atlas uses no LeoLabs data or services. Its interface, shaders and artwork were built for this repository.
+
+## Orbital data
+
+LEO to GEO matches records by NORAD catalog number. When two sets of orbital elements describe the same object, LEO to GEO [keeps the set with the later epoch](../src/catalog/gp.ts). The server caches public data locally. See [coverage, update policy and recovery](providers.md).
+
+| Source | How LEO to GEO uses it |
+| --- | --- |
+| USSPACECOM via [Space-Track.org](https://www.space-track.org/documentation) | Orbital elements delivered through [SatTrack’s *Objects in orbit now*](https://www.sattrackapp.com/data/objects) dataset. |
+| [CelesTrak GP](https://celestrak.org/NORAD/elements/) and [Supplemental GP](https://celestrak.org/NORAD/elements/supplemental/) | LEO to GEO requests general perturbations (GP) data by [group and object name](https://celestrak.org/NORAD/documentation/gp-data-formats.php). It identifies supplemental elements separately when SatTrack flags them. |
+| [CelesTrak SATCAT](https://celestrak.org/satcat/satcat-format.php) | The satellite catalog supplies object types, [owner codes](https://celestrak.org/satcat/sources.php) and payload status. Directory records without usable elements have no modeled position. |
+
+**Citing a snapshot.** Open the source badge and record the content ID, retrieval times and simulation time in UTC. For snapshots that include [Francis Nwobu’s SatTrack](https://www.sattrackapp.com/about), use the displayed release ID to find the matching [dated export](https://www.sattrackapp.com/data/api) and its `citation` field. The latest download can change.
+
+SatTrack also credits Jonathan McDowell’s [General Catalog of Artificial Space Objects](https://planet4589.org/space/gcat/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) for launch, owner and mission details, and Dr. T. S. Kelso’s CelesTrak for constellation groups. LEO to GEO’s [importer](../server/providers/expanded.ts) selects orbital and identity fields. The [ranking rules](attribution.md) explain how LEO to GEO associates objects with organizations and debris with parent spacecraft.
+
+## Examples and verification
+
+- **Historical ISS.** Brandon Rhodes’ [Skyfield Earth Satellites example](https://rhodesmill.org/skyfield/earth-satellites.html) supplies the January 2014 [orbital elements](../src/physics/historical.ts), observer site and reference times. The [README chart](iss-passes.svg) plots LEO to GEO’s [calculated elevations](../tests/physics/reference.ts) between the two 30° crossings of each pass. The [expected values](../leo-to-geo-brief/iss-check.json) are used only for comparison.
+- **SGP4.** The [verification cases from Vallado, Crawford, Hujsak and Kelso](https://celestrak.org/publications/AIAA/2006-6753/) come from [python-sgp4](https://github.com/brandon-rhodes/python-sgp4). See the [distribution notice](../tests/physics/python-sgp4.LICENSE) and [source revision and accuracy checks](accuracy.md#vallado-verification).
+- **Synthetic demo.** LEO to GEO [generates](../src/core/generate.ts) the population, owner labels and scale fixtures. The demo’s ISS is fictional. Choose **Historical ISS · 2014** to replay the Skyfield example.
 
 ## Tracked objects
 
@@ -10,26 +30,19 @@ See [Object artwork](object-art.md) for the original illustrations, classificati
 
 NASA Earth Observatory provides the three equirectangular inputs. See [NASA Earth Science's use and credit guidance](https://science.nasa.gov/earth/faq/). None of the following maps represents real-time weather or land use.
 
-| Layer | Original | APSE treatment |
+| Layer | Original | LEO to GEO treatment |
 | --- | --- | --- |
-| Day | [Blue Marble Next Generation, August 2004 with topography](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/), NASA Earth Observatory | Surface color with relief, deeper ocean, glint and solar shading |
+| Day | [Blue Marble Next Generation, August 2004 with topography](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/), NASA Earth Observatory, Reto Stöckli | Surface color with relief, deeper ocean, glint and solar shading |
 | Night | [Black Marble 2016 color, 3 km](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/), NASA Earth Observatory, Suomi NPP VIIRS | An illustrative warm emission map attenuated on the sunlit side |
 | Clouds | [The Blue Marble, 2002](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/), NASA Earth Observatory, Reto Stöckli and Robert Simmon | Static combined cloud mask, switchable in Layers |
 
 [The optional conversion script](../scripts/earth.mjs) names each source file. It reuses local originals under the ignored cache and downloads missing originals only when invoked manually. It resizes to 1,024 × 512 for entry, 4,096 × 2,048 for refined day and night, and 2,048 × 1,024 for refined clouds. Checked-in [WebP derivatives](../public/maps/) work offline. The oblate surface, blended atmosphere, terminator, colors and star field form a composite. Stars are generated decorative points.
 
-## Orbital data
-
-- [CelesTrak](https://celestrak.org/NORAD/elements/) GP mean elements and selected SATCAT fields are ingested into the user's private cache. See [coverage, terms and recovery](providers.md). No public catalog is embedded in the bundle or test fixtures.
-- The [Skyfield Earth satellites example](https://rhodesmill.org/skyfield/earth-satellites.html) supplies the historical ISS elements. The independent expected values in [iss-check.json](../apse-brief/iss-check.json) are read by tests. The software never reads expected vectors to construct a trajectory.
-- The [Vallado SGP4 verification data](https://celestrak.org/publications/AIAA/2006-6753/) are included for testing with the [source distribution notice](../tests/physics/python-sgp4.LICENSE). The [accuracy note](accuracy.md) explains provenance and tolerances.
-- All demonstration populations, owner labels in the demo and scale fixtures are generated. The ISS analogue in the synthetic demo is fictional. LeoLabs data and services are absent.
-
 ## Study material
 
-Space Foundation’s *The Space Briefing Book* (2019), supplied as the Space 101 study PDF, informs the six chapters of the [field guide](study.md). The lessons reference the PDF’s page numbers. The course, interactive diagrams, quiz questions and glossary are written for APSE. Neither the original PDF nor its page images are part of the app. The [lesson files](../src/study/content/) include individual links for further reading.
+Space Foundation’s [*The Space Briefing Book* (2019, PDF)](https://www.spacefoundation.org/wp-content/uploads/2019/10/SpaceFoundation_Space101.pdf) informs the six chapters of the [field guide](study.md). The lessons reference the PDF’s page numbers. The course, interactive diagrams, quiz questions and glossary are written for LEO to GEO. Neither the original PDF nor its page images are part of the app. The [lesson files](../src/study/content/) include individual links for further reading.
 
-The [orbit rules](orbit-regimes.md) and [attribution notes](attribution.md) list other sources and explain where APSE uses approximate criteria or incomplete evidence.
+The [orbit rules](orbit-regimes.md) and [attribution notes](attribution.md) list other sources and explain where LEO to GEO uses approximate criteria or incomplete evidence.
 
 ## Software and type
 
