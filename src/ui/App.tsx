@@ -23,7 +23,9 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react'
-import { Header, Inspector, PanelFrame, Shortcuts, Transport } from '../controls'
+import { Header } from '../controls/Header'
+import { PanelFrame, Shortcuts } from '../controls/PanelFrame'
+import { Transport } from '../controls/Transport'
 import { Atlas, type Model, type Signal } from '../core/atlas'
 import {
   activeFilters,
@@ -36,13 +38,13 @@ import {
 } from '../core/filters'
 import { ago, count, date, stale } from '../core/policy'
 import { Display } from '../scene/display'
-import { Dossier } from './Dossier'
 import { associationName } from '../core/entities'
 import { categoryKind } from '../scene/hardware'
 import './discovery.css'
 import { keyImage } from './key'
 import { categories, type Panel } from '../shared'
 
+const InspectorContent = lazy(() => import('./ObjectInspector'))
 const Workspace = lazy(() => import('./Workspace'))
 const Panels = lazy(() => import('./Panels'))
 const titles: Record<Panel, string> = {
@@ -93,40 +95,6 @@ function Surface({ a }: { a: Atlas }) {
   )
 }
 
-function InspectorContent({ a, s }: { a: Atlas; s: Model }) {
-  const r = useSignal(a.reading)
-  const { selected, manifest, prefs } = s
-  if (!selected || !manifest) return null
-  return (
-    <Inspector
-      onFrame={a.onFrame}
-      key={selected.id}
-      entry={selected}
-      sample={r.sample}
-      samples={r.samples}
-      t={r.t}
-      manifest={manifest}
-      units={prefs.units}
-      watched={a.persistable && prefs.watch.includes(selected.id)}
-      following={s.following}
-      groundTrack={s.layers.track}
-      showPath={s.context === 'globe' && s.layers.path}
-      onWatch={a.watch}
-      onFollow={a.follow}
-      onGroundTrack={() => a.layer({ track: !s.layers.track })}
-      onGround={() => a.open('ground')}
-      onSeek={a.seek}
-      onSeekStart={a.beginSeek}
-      onSeekEnd={a.endSeek}
-      onOrbit={leo(selected) ? a.orbit : undefined}
-      orbit={r.orbit}
-      warning={a.warning}
-      sourceAge={manifest.kind === 'public' ? ago(manifest.fetched) : undefined}
-      dossier={<Dossier a={a} entry={selected} manifest={manifest} units={prefs.units} />}
-      onSource={() => a.open('sources')}
-    />
-  )
-}
 function Deck({ a, s }: Part) {
   const r = useSignal(a.reading)
   const kind = s.manifest?.kind
@@ -493,7 +461,9 @@ function PanelArea({ a, s }: Part) {
       onSize={a.size}
     >
       {panel === 'inspect' ? (
-        <InspectorContent a={a} s={s} />
+        <Suspense fallback={<p>Opening {s.selected?.name}…</p>}>
+          <InspectorContent a={a} s={s} />
+        </Suspense>
       ) : panel === 'help' ? (
         <Shortcuts />
       ) : (

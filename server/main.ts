@@ -69,7 +69,11 @@ async function serve(
           ? `W/"${createHash('sha256').update(body).digest('base64url')}"`
           : undefined
       if (body.byteLength < 1024 || !/javascript|json|text|svg|wasm/.test(type)) return { body, etag }
-      return { body, etag, zipped: await compress(body, { level: 5 }) }
+      return {
+        body,
+        etag,
+        zipped: await compress(body, { level: /javascript|text\/css/.test(type) ? 9 : 5 }),
+      }
     })()
     if (cache.size >= 64) cache.clear()
     cache.set(name, file)
