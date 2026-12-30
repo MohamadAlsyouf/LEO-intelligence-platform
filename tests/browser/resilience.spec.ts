@@ -154,11 +154,15 @@ test('paused fast playback, exact model boundary, midnight and interrupted orbit
   })
   await page.waitForFunction(() => window.__apse.atlas.s.members.matches.length === 1)
   await page.getByLabel('Playback speed and direction').selectOption('600')
+  // Pause on the first qualifying frame. A separate input round trip at
+  // 600× can move past the altitude band again on a busy runner.
   await page.waitForFunction(() => {
     const a = window.__apse.atlas
-    return a.t - a.s.entries[0].epoch >= 500000
+    if (a.t - a.s.entries[0].epoch < 500000) return false
+    a.rate(0)
+    return true
   })
-  await pause(page)
+  await expect(button(page, 'Play')).toBeVisible()
   await settle(page)
   const state = await page.evaluate(() => {
     const a = window.__apse.atlas

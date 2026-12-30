@@ -137,7 +137,11 @@ test('both UTC cursors and the second readout match the direct marker at high ra
           mismatches.length < 3
         )
           mismatches.push({ chart, ruler, stamp, t, expected })
-        if (now - start < 1150) requestAnimationFrame(frame)
+        // Wait for the semantic boundary, including on software renderers
+        // where the atlas slows playback to avoid outrunning new positions.
+        const crossed = t >= Date.UTC(2014, 0, 24)
+        if (now - start < 1150 || (now - start < 12000 && (frames < 6 || !crossed)))
+          requestAnimationFrame(frame)
         else resolve()
       }
       requestAnimationFrame(frame)
