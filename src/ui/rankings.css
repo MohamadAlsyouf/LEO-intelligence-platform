@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
 }
-.rank-control label > svg,
+.rank-control :where(label) > svg,
 .rank-search svg {
   position: absolute;
   left: 12px;
@@ -92,23 +92,23 @@
   background: color-mix(in srgb, var(--ink) 7%, var(--card));
   color: var(--text);
 }
-.rank-types button > span {
+.rank-types :where(button) > span {
   font-size: 0.85rem;
   font-weight: 480;
   color: #b9c6d3;
 }
-.rank-types button > strong {
+.rank-types strong {
   font: 570 clamp(1.25rem, 1.84vw, 1.92rem) / 1.2 var(--mono);
   letter-spacing: -0.055em;
 }
-.rank-types button img,
-.rank-types button svg {
+.rank-types img,
+.rank-types svg {
   grid-area: 1 / 2 / 3 / 3;
   width: clamp(42px, 4.15vw, 66px);
   height: clamp(42px, 4.15vw, 66px);
   object-fit: contain;
 }
-.rank-types button svg {
+.rank-types svg {
   stroke: var(--orange);
   stroke-width: 1.05;
   width: clamp(34px, 3.45vw, 49px);
@@ -170,9 +170,6 @@
   height: 2px;
   background: var(--orange);
 }
-.rank-tabs button[aria-pressed="true"] svg {
-  color: var(--orange);
-}
 .rank-tools {
   padding: 14px 22px;
 }
@@ -219,7 +216,7 @@
   border-block: 1px solid var(--line);
   font-weight: 500;
 }
-.rank-labels span:nth-last-child(-n + 2) {
+.rank-labels span:where(:nth-last-child(-n + 2)) {
   text-align: right;
 }
 .rank-rows {
@@ -279,9 +276,6 @@ button.rank-result[aria-current="true"] {
   background: #89b9e6;
   border-radius: inherit;
 }
-.rank-result[aria-current] .rank-track i {
-  background: #abdafe;
-}
 .rank-foot {
   gap: 12px;
   padding: 8px 21px;
@@ -318,7 +312,7 @@ button.rank-result[aria-current="true"] {
 .detail-heading p {
   font-size: 0.86rem;
 }
-.detail-heading p span {
+.detail-heading :where(p) span {
   color: #637589;
   margin-inline: 3px;
 }
@@ -470,10 +464,13 @@ button.rank-result[aria-current="true"] {
 .roster-rows em {
   color: var(--blue);
 }
+.rank-tabs button[aria-pressed="true"] svg {
+  color: var(--orange);
+}
+.rank-result[aria-current] .rank-track i {
+  background: #abdafe;
+}
 @media (max-width: 1230px) {
-  .rank-types .narrow-title {
-    display: none;
-  }
   .ranking-root {
     --pad: 22px;
   }
@@ -499,7 +496,7 @@ button.rank-result[aria-current="true"] {
   .rank-types button {
     padding: 13px;
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     font-size: 0.82rem;
   }
   .rank-detail {
@@ -508,9 +505,6 @@ button.rank-result[aria-current="true"] {
   }
 }
 @media (max-width: 1010px) and (min-width: 901px) {
-  .rank-types .narrow-title {
-    display: none;
-  }
   .ranking-root {
     --pad: 17px;
   }
@@ -522,7 +516,7 @@ button.rank-result[aria-current="true"] {
     font-size: 0.8rem;
     padding-inline: 4px;
   }
-  .rank-types button img {
+  .rank-types img {
     width: 36px;
     height: 36px;
   }
@@ -534,9 +528,6 @@ button.rank-result[aria-current="true"] {
   }
 }
 @media (max-width: 900px) {
-  .rank-types .narrow-title {
-    display: none;
-  }
   .ranking-root {
     --pad: 18px;
     gap: 14px;
@@ -550,18 +541,8 @@ button.rank-result[aria-current="true"] {
   .ranking-root .rank-detail .detail-back {
     display: inline-flex;
   }
-  .ranking-root[data-detail="false"] .rank-detail,
-  .ranking-root[data-detail="true"] > .rank-top,
-  .ranking-root[data-detail="true"] > .rank-types,
-  .ranking-root[data-detail="true"] > .rank-advisory,
-  .ranking-root[data-detail="true"] .rank-main {
-    display: none;
-  }
   .rank-detail {
     padding: 18px;
-  }
-  .rank-detail .detail-actions button {
-    min-height: 44px;
   }
   .detail-breakdown {
     column-gap: 30px;
@@ -583,13 +564,23 @@ button.rank-result[aria-current="true"] {
     padding: 10px 12px;
     justify-content: space-between;
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     order: 1;
     font-size: 0.82rem;
   }
-  .rank-types button img,
-  .rank-types button svg {
+  .rank-types img,
+  .rank-types svg {
     display: none;
+  }
+  .ranking-root[data-detail="false"] .rank-detail,
+  .ranking-root[data-detail="true"] > .rank-top,
+  .ranking-root[data-detail="true"] > .rank-types,
+  .ranking-root[data-detail="true"] > .rank-advisory,
+  .ranking-root[data-detail="true"] .rank-main {
+    display: none;
+  }
+  .rank-detail .detail-actions button {
+    min-height: 44px;
   }
   .rank-result.rank-grid .rank-name {
     font-size: 0.89rem;
@@ -648,14 +639,11 @@ button.rank-result[aria-current="true"] {
   .rank-types .wide-title {
     display: none;
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     white-space: nowrap;
   }
   .rank-tabs .icon {
     white-space: normal;
-  }
-  .rank-types .narrow-title {
-    display: none;
   }
   .ranking-root {
     --pad: 14px;
@@ -673,7 +661,7 @@ button.rank-result[aria-current="true"] {
     min-width: 0;
     flex: 1;
   }
-  .rank-control label svg {
+  .rank-control :where(label) svg {
     left: 9px;
     width: 14px;
   }
@@ -716,24 +704,24 @@ button.rank-result[aria-current="true"] {
     height: 2px;
     background: var(--ink);
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     order: 0;
     text-align: center;
     font-size: clamp(0.7rem, 2.7vw, 0.78rem);
     line-height: 1.24;
   }
-  .rank-types button > strong {
+  .rank-types strong {
     font-size: clamp(0.91rem, 3.6vw, 1.2rem);
   }
-  .rank-types button img,
-  .rank-types button svg {
+  .rank-types img,
+  .rank-types svg {
     display: block;
     order: 2;
     width: 32px;
     height: 32px;
     margin: 0 0 3px;
   }
-  .rank-types button svg {
+  .rank-types svg {
     width: 23px;
   }
   .rank-main {
@@ -782,7 +770,7 @@ button.rank-result[aria-current="true"] {
   .rank-grid {
     grid-template-columns: 20px 1fr 67px 53px;
   }
-  .rank-grid > span:nth-child(3) {
+  .rank-grid > span:where(:nth-child(3)) {
     display: none;
   }
   .rank-labels,
@@ -862,12 +850,12 @@ button.rank-result[aria-current="true"] {
   .rank-columns {
     min-height: 432px;
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     overflow-wrap: anywhere;
   }
 }
 @media (max-width: 364px) {
-  .rank-control label svg {
+  .rank-control :where(label) svg {
     display: none;
   }
   .rank-control label select,
@@ -880,7 +868,7 @@ button.rank-result[aria-current="true"] {
   .rank-coverage > span {
     display: none;
   }
-  .rank-types button > span {
+  .rank-types :where(button) > span {
     font-size: 0.68rem;
   }
   .rank-tabs button.icon {

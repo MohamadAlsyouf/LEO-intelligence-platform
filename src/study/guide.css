@@ -104,16 +104,6 @@
 .chapter-head svg {
   color: #a0b4cc;
 }
-.chapter-head[aria-expanded="true"] svg:first-child {
-  color: var(--orange);
-}
-.chapter-head svg:last-child {
-  margin-left: auto;
-  width: 14px;
-}
-.chapter-head[aria-expanded="true"] svg:last-child {
-  transform: rotate(180deg);
-}
 .chapter-lessons {
   display: flex;
   flex-direction: column;
@@ -137,7 +127,7 @@
 .lesson-index .done {
   color: #95d9c2;
 }
-.lesson-index .revisit i {
+.revisit i {
   display: block;
   width: 6px;
   height: 6px;
@@ -158,12 +148,6 @@
   justify-content: start;
   font-size: 0.87rem;
   font-weight: 530;
-}
-.review-button svg:first-child {
-  color: var(--blue);
-}
-.review-button svg:last-child {
-  margin-left: auto;
 }
 .guide-practice > div {
   color: var(--muted);
@@ -209,10 +193,10 @@
 .article-top {
   margin-bottom: 10px;
 }
-.article-top .kicker span {
+.article-top span {
   color: var(--blue);
 }
-.article-top .kicker i {
+.article-top i {
   height: 1px;
   width: 19px;
   background: #405064;
@@ -291,11 +275,6 @@
   letter-spacing: -0.055em;
   color: var(--text);
 }
-.study-activity p,
-.guide-context .lesson-terms p {
-  font-size: 0.87rem;
-  line-height: 1.54;
-}
 .study-activity .small,
 .activity-note {
   font-size: 0.76rem;
@@ -372,9 +351,25 @@
 }
 .lesson-terms summary svg,
 .vocabulary summary svg,
-.guide-reading summary svg:last-child {
+.guide-reading :where(summary) svg:last-child {
   margin-left: auto;
   color: var(--muted);
+}
+.chapter-head svg:last-child {
+  margin-left: auto;
+  width: 14px;
+}
+.review-button svg:first-child {
+  color: var(--blue);
+}
+.review-button svg:last-child {
+  margin-left: auto;
+}
+.chapter-head[aria-expanded="true"] svg:first-child {
+  color: var(--orange);
+}
+.chapter-head[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
 }
 .guide-shell details[open] > summary svg:last-child {
   transform: rotate(180deg);
@@ -456,10 +451,6 @@
   border-color: #303d4e;
   background: #0b111a;
 }
-.quiz-choices button:disabled {
-  opacity: 1;
-  cursor: default;
-}
 .quiz-choices b {
   display: inline-grid;
   place-items: center;
@@ -468,15 +459,6 @@
   color: #bfd3e9;
   font: 500 0.83rem var(--mono);
   height: 25px;
-}
-.quiz-choices button[data-result="correct"] {
-  background: #122824;
-  color: #b6f2dc;
-  border-color: #488772;
-}
-.quiz-choices button[data-result="miss"] {
-  border-color: #be6240;
-  background: #2b1b18;
 }
 .quiz-result {
   color: #ced7e2;
@@ -672,6 +654,24 @@
   min-height: 44px;
   min-width: 44px;
 }
+.study-activity p,
+.guide-context .lesson-terms p {
+  font-size: 0.87rem;
+  line-height: 1.54;
+}
+.quiz-choices button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.quiz-choices button[data-result="correct"] {
+  background: #122824;
+  color: #b6f2dc;
+  border-color: #488772;
+}
+.quiz-choices button[data-result="miss"] {
+  border-color: #be6240;
+  background: #2b1b18;
+}
 @media (max-height: 760px) {
   .contents-inner {
     gap: 11px;
@@ -735,10 +735,6 @@
     font-weight: 500;
     min-height: 44px;
   }
-  .guide-shell[data-contents="true"] :is(.guide-bar, .guide-main),
-  .guide-shell[data-contents="false"] .guide-menu {
-    display: none;
-  }
   .guide-shell button.guide-hide {
     display: flex;
     width: 44px;
@@ -750,6 +746,10 @@
   }
   .guide-menu {
     overflow: auto;
+  }
+  .guide-shell[data-contents="true"] :is(.guide-bar, .guide-main),
+  .guide-shell[data-contents="false"] .guide-menu {
+    display: none;
   }
   .guide-scroll {
     min-height: 196px;
@@ -860,7 +860,7 @@
   .article-top .kicker {
     font-size: 0.64rem;
   }
-  .article-top .kicker i {
+  .article-top i {
     width: 10px;
     margin-inline: 1px;
   }

@@ -130,6 +130,9 @@
   .atlas .ap-identifiers strong {
     font-size: 0.84rem;
   }
+  .ap-frame .dossier .origin-facts summary {
+    min-height: 24px;
+  }
   .ap-frame .dossier .orbit-facts summary:not(:has(b + b)) {
     display: flex;
     align-items: center;
@@ -138,9 +141,6 @@
   .ap-frame .dossier .orbit-facts summary:not(:has(b + b)) svg {
     order: 3;
     margin-left: auto;
-  }
-  .ap-frame .dossier .origin-facts summary {
-    min-height: 24px;
   }
   .atlas .ap-inspector .ap-stats {
     padding-block: 6px;
@@ -344,6 +344,9 @@ image[data-kind="debris"] {
   .dossier a {
     min-height: 44px;
   }
+  .dossier .origin-facts summary {
+    line-height: 1.28;
+  }
   .dossier .orbit-facts summary {
     display: flex;
     align-items: center;
@@ -363,9 +366,6 @@ image[data-kind="debris"] {
   }
   .ap-frame .ap-object {
     gap: 0 10px;
-  }
-  .dossier .origin-facts summary {
-    line-height: 1.28;
   }
   .ap-frame .ap-inspector .ap-stats {
     padding-block: 8px;
