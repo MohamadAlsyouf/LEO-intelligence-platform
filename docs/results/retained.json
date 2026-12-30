@@ -1,0 +1,30 @@
+{
+  "observedUtc": "2026-12-26T22:39:09.917Z",
+  "published": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+  "datasets": {
+    "gp-active": {
+      "time": "2026-12-26T17:29:35.837Z",
+      "matchesPublishedDirectory": true,
+      "storedContentMatches": true
+    },
+    "gp-iridium-33-debris": {
+      "time": "2026-12-26T17:29:41.433Z",
+      "matchesPublishedDirectory": true,
+      "storedContentMatches": true
+    },
+    "satcat-active": {
+      "time": "2026-12-26T17:29:42.023Z",
+      "matchesPublishedDirectory": true,
+      "storedContentMatches": true
+    },
+    "satcat-iridium-33-debris": {
+      "time": "2026-12-26T17:29:43.850Z",
+      "matchesPublishedDirectory": true,
+      "storedContentMatches": true
+    }
+  },
+  "failedDirectoryAttemptUtc": "2026-12-26T20:24:02.384Z",
+  "message": "gp — Network or cache error",
+  "storedGpDirectory": false,
+  "comment": "The older snapshot did not embed directory timestamps. Converted the values recorded in the original offline audit to the provider timestamp format and compared the SHA-256 digests with the four stored download markers. The staged files still matched their recorded digests. No provider request."
+}

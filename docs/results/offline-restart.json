@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-26T23:47:42.019Z",
+  "method": "Production root URL without lab or benchmark flags. The service restarted on the same loopback origin with APSE_OFFLINE=1. Same Chromium profile followed by a fresh profile. No routed responses.",
+  "pages": [
+    {
+      "name": "live-home",
+      "snapshots": [
+        "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4"
+      ],
+      "manifest": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+      "status": "CelesTrak snapshot available",
+      "kind": "public",
+      "count": 16313,
+      "source": "CelesTrak · 7 min ago · Modeled",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "retained-home",
+      "snapshots": [],
+      "manifest": null,
+      "status": "Offline mode",
+      "kind": "public",
+      "count": 16313,
+      "source": "CelesTrak · 7 min ago · Modeled",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "station": "25544",
+      "restored": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4"
+    },
+    {
+      "name": "no-cache-home",
+      "snapshots": [],
+      "manifest": null,
+      "status": "Offline mode",
+      "kind": "demo",
+      "count": 4601,
+      "source": "Synthetic demo · 2026-07-12 · Modeled",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "switchedTo": "Historical ISS 2014"
+    }
+  ],
+  "errors": [],
+  "browser": "161.0.8219.4"
+}

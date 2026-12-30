@@ -1,0 +1,104 @@
+{
+  "observed": "2026-12-26T23:43:30.742Z",
+  "browser": "161.0.8219.4",
+  "build": "index-42_jzuG0.js",
+  "method": "One live public share from the UI. Replayed in two new contexts per edition with no mocks. For the previous edition only, changed the snapshot ID with the scene codec. Cache-only loopback server, no external provider calls.",
+  "latest": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+  "previous": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+  "errors": [],
+  "replays": [
+    {
+      "snapshot": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+      "latestOffered": false,
+      "id": "25544",
+      "utc": "2026-12-26T23:43:32.599Z",
+      "modelUtc": "2026-12-26T23:43:32.599Z",
+      "rate": 0,
+      "track": true,
+      "visible": true,
+      "context": "globe",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "responses": [
+        {
+          "id": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+          "status": 200,
+          "cache": "private, max-age=7200, immutable"
+        }
+      ]
+    },
+    {
+      "snapshot": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+      "latestOffered": false,
+      "id": "25544",
+      "utc": "2026-12-26T23:43:32.599Z",
+      "modelUtc": "2026-12-26T23:43:32.599Z",
+      "rate": 0,
+      "track": true,
+      "visible": true,
+      "context": "globe",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "responses": [
+        {
+          "id": "ct-fe0ec641d24c9b1f56ce1cd2f5c540f4",
+          "status": 200,
+          "cache": "private, max-age=7200, immutable"
+        }
+      ]
+    },
+    {
+      "snapshot": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+      "latestOffered": true,
+      "id": "25544",
+      "utc": "2026-12-26T23:43:32.599Z",
+      "modelUtc": "2026-12-26T23:43:32.599Z",
+      "rate": 0,
+      "track": true,
+      "visible": true,
+      "context": "globe",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "responses": [
+        {
+          "id": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+          "status": 200,
+          "cache": "private, max-age=7200, immutable"
+        }
+      ]
+    },
+    {
+      "snapshot": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+      "latestOffered": true,
+      "id": "25544",
+      "utc": "2026-12-26T23:43:32.599Z",
+      "modelUtc": "2026-12-26T23:43:32.599Z",
+      "rate": 0,
+      "track": true,
+      "visible": true,
+      "context": "globe",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "responses": [
+        {
+          "id": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+          "status": 200,
+          "cache": "private, max-age=7200, immutable"
+        }
+      ]
+    }
+  ],
+  "frozenUtc": "2026-12-26T23:43:32.599Z"
+}
