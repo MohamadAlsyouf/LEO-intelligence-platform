@@ -3,6 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { DiskCache } from '../server/providers/cache'
 import { validatePublicBytes } from '../src/catalog'
+import { historySource, missionHistory } from '../src/catalog/missionHistory'
+import { provisional } from '../src/catalog/origins'
 import { attributionIndex } from '../src/attribution'
 import { dimensions, entityFor } from '../src/core/entities'
 import { clean, membership, operationChoices } from '../src/core/filters'
@@ -178,6 +180,25 @@ const expanded =
       searchable: entries.length + directory.length,
       earthOrbit: entries.length + missing.length,
       withoutElements: byType(missing),
+      unavailableInSATCAT: missing.filter((e) => e.dataStatus === 'NEA').length,
+      provisional: entries.filter(provisional).length,
+      alternateNames: count((i) => !!entries[i].alternateName),
+      identifiedStages: count((i) => entries[i].category === 'Rocket body' && !!links[i].lineage),
+      spacecraftParents: count((i) => links[i].fragmentParent?.kind === 'spacecraft'),
+      rocketParents: count((i) => links[i].fragmentParent?.kind === 'stage'),
+      withheldDebrisLinks: count((i) => entries[i].evidence?.kind === 'uncertain'),
+      namedStagesGCAT: count((i) => entries[i].evidence?.kind === 'vehicle'),
+      stageOrganizations: count(
+        (i) => entries[i].category === 'Rocket body' && links[i].organizationRole === 'vehicle',
+      ),
+      missionHistory: {
+        source: 'J. McDowell, GCAT',
+        ...historySource,
+        withContactEnd: count((i) => !!missionHistory(entries[i], manifest)),
+        withoutActivityCode: count((i) => !entries[i].ops && !!missionHistory(entries[i], manifest)),
+        unplaced: missing.filter((e) => missionHistory(e, manifest)).length,
+        unplacedWithoutActivityCode: missing.filter((e) => !e.ops && missionHistory(e, manifest)).length,
+      },
       modeledByType: byType(current.matches.map((i) => entries[i])),
       outsideModelWindow: outside,
       otherModelFailures: entries.length - outside - current.matches.length,
@@ -211,7 +232,12 @@ const report = {
   study: { chapters: chapters.length, lessons: lessons.length, terms: glossary.length },
 }
 await mkdir('docs/results', { recursive: true })
-const path = manifest.kind === 'demo' ? 'docs/results/catalog-demo.json' : 'docs/results/catalog.json'
+const path =
+  manifest.kind === 'demo'
+    ? 'docs/results/catalog-demo.json'
+    : manifest.catalog
+      ? 'docs/results/world-catalog.json'
+      : 'docs/results/catalog.json'
 await writeFile(path, `${JSON.stringify(report, null, 2)}\n`)
 console.log(
   path,
