@@ -1,4 +1,4 @@
-import type { Association, Entity, ObjectIdentity, Organization } from './types'
+import type { Association, AttributionSource, Entity, ObjectIdentity, Organization } from './types'
 
 export const iridium: Organization = { id: 'iridium', name: 'Iridium', kind: 'company' }
 export const spacex: Organization = { id: 'spacex', name: 'SpaceX', kind: 'company' }
@@ -85,11 +85,292 @@ const fragments: Fragment[] = [
 ]
 
 interface Vehicle extends Association {
-  name: RegExp
+  name: RegExp | string
   code: string
+  years?: [number, number]
+}
+
+function vehicle(
+  name: RegExp | string,
+  code: string,
+  organization: Organization | null,
+  lineage: string,
+  note: string,
+  ...sources: AttributionSource[]
+): Vehicle {
+  return {
+    name,
+    code,
+    organization,
+    organizationRole: organization ? 'vehicle' : null,
+    evidence: 'lineage',
+    lineage,
+    note,
+    sources,
+  }
+}
+
+const isro: Organization = { id: 'isro', name: 'ISRO', kind: 'agency' }
+const ula: Organization = { id: 'ula', name: 'United Launch Alliance', kind: 'company' }
+const rocketLab: Organization = { id: 'rocket-lab', name: 'Rocket Lab', kind: 'company' }
+const electron = { label: 'Rocket Lab · Electron', url: 'https://rocketlabcorp.com/launch/electron/' }
+const eelv = {
+  label: 'ULA · Atlas V and Delta IV development',
+  url: 'https://www.ulalaunch.com/about/news-detail/2012/06/21/united-launch-alliance-launches-50th-successful-commercially-developed-atlas-v-and-delta-iv-rocket',
+}
+const transition = {
+  label: 'ULA · Start of operations',
+  url: 'https://www.ulalaunch.com/about/news-detail/2006/12/01/united-launch-alliance-begins-operations',
+}
+
+// The Soviet designations describe families and can span several designs
+// and manufacturers. A suffix in parentheses is part of the catalog name.
+const slCodes = {
+  label: 'NASA History · Launch vehicle designations, table V',
+  url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=418',
+}
+function sovietFamily(name: string, family: string, note: string) {
+  return vehicle(name, 'CIS', null, `${family} · rocket stage`, note, slCodes)
+}
+
+const calt: Organization = {
+  id: 'calt',
+  name: 'China Academy of Launch Vehicle Technology',
+  kind: 'organization',
+}
+const sast: Organization = {
+  id: 'sast',
+  name: 'Shanghai Academy of Spaceflight Technology',
+  kind: 'organization',
+}
+function longMarch(models: string[], developer: Organization, source: AttributionSource) {
+  return models.map((model) =>
+    vehicle(
+      `CZ-${model} R/B`,
+      'PRC',
+      developer,
+      `Long March ${model} · rocket stage`,
+      'CZ stands for Chang Zheng, or Long March. This association identifies the design organization for this rocket family.',
+      source,
+    ),
+  )
+}
+
+// The launch designator supplies only a year. Never assign a 2006 launch to
+// either side of the December transition on the basis of its year alone.
+function usLaunchProgram(
+  name: RegExp,
+  lineage: string,
+  developer: Organization,
+  source: AttributionSource,
+  lastYear = Infinity,
+): Vehicle[] {
+  const family = vehicle(
+    name,
+    'US',
+    null,
+    lineage,
+    'The vehicle family is known. The launch year does not establish which company handled this flight.',
+    source,
+    eelv,
+    transition,
+  )
+  return [
+    {
+      ...family,
+      years: [2002, 2005],
+      organization: developer,
+      organizationRole: 'vehicle',
+      note: `${developer.name} developed this rocket family. Its launch predates the formation of United Launch Alliance.`,
+    },
+    {
+      ...family,
+      years: [2007, lastYear],
+      organization: ula,
+      organizationRole: 'vehicle',
+      note: 'This launch followed the transfer of the Atlas and Delta programs to United Launch Alliance in December 2006. The link is to the launch program.',
+    },
+    family,
+  ]
 }
 
 const stages: Vehicle[] = [
+  sovietFamily(
+    'SL-3 R/B',
+    'R-7 family',
+    'SL-3 covers several R-7 derivatives, including Vostok and Vostok-M. The catalog name alone leaves the exact version open.',
+  ),
+  sovietFamily(
+    'SL-6 R/B(2)',
+    'Molniya family',
+    'The SL-6 designation covers Molniya and Molniya-M launchers. The stage name alone does not distinguish the two.',
+  ),
+  sovietFamily(
+    'SL-8 R/B',
+    'Kosmos family',
+    'SL-8 is a launch vehicle designation that includes Kosmos-1, Kosmos-3 and Kosmos-3M. Many unrelated spacecraft also carry the Kosmos name.',
+  ),
+  sovietFamily(
+    'SL-12 R/B(2)',
+    'Proton family',
+    'NASA lists SL-12 as a Proton launch configuration. The catalog name alone cannot establish the exact upper stage version.',
+  ),
+  vehicle(
+    'SL-12 R/B(AUX MOTOR)',
+    'CIS',
+    null,
+    'Proton · auxiliary motor',
+    'Proton upper stages used small motors to settle propellant before engine restarts. These motors could separate and remain in orbit.',
+    {
+      label: 'NASA · Proton auxiliary motors',
+      url: 'https://orbitaldebris.jsc.nasa.gov/Quarterly-News/pdfs/ODQNv20i3.pdf#page=1',
+    },
+  ),
+  sovietFamily(
+    'SL-14 R/B',
+    'Tsiklon-3',
+    'SL-14 identifies the Tsiklon-3 launch vehicle. The designation alone gives no information about payload ownership.',
+  ),
+  sovietFamily(
+    'SL-16 R/B',
+    'Zenit family',
+    'NASA lists SL-16 as a Zenit launch vehicle. The historical catalog code spans more than one modern state.',
+  ),
+  ...longMarch(['2C', '2F', '3', '3A', '3B', '3C'], calt, {
+    label: 'China Great Wall Industry Corporation · CALT vehicle families',
+    url: 'https://www.cgwic.com/Partner/index.html',
+  }),
+  ...longMarch(['2D'], sast, {
+    label: 'CNSA · Long March 2D',
+    url: 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6841752/content.html',
+  }),
+  ...longMarch(['4B'], sast, {
+    label: 'CNSA · Long March 4B',
+    url: 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6478753/content.html',
+  }),
+  ...longMarch(['4C'], sast, {
+    label: 'CNSA · Long March 4C',
+    url: 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6649456/content.html',
+  }),
+  ...longMarch(['6', '6A'], sast, {
+    label: 'CASC · Long March 6 and 6A (Chinese)',
+    url: 'https://m.spacechina.com/n2014789/n2014809/c1963583/content.html',
+  }),
+  vehicle(
+    /^H-2A R\/B(?:\(2\))?$/,
+    'JPN',
+    null,
+    'H-IIA · rocket stage',
+    'Launch services transferred to Mitsubishi Heavy Industries in 2007. JAXA retained launch safety responsibilities. The family name alone cannot distinguish those roles.',
+    { label: 'JAXA · H-IIA launch program', url: 'https://global.jaxa.jp/projects/rockets/h2a/' },
+  ),
+  vehicle(
+    /^ARIANE (?:40|42[LP]|44L?P|44L)(?:\+3?)? R\/B$/,
+    'FR',
+    null,
+    'Ariane 4 · rocket stage',
+    'Ariane 4 flew in six configurations. The digits and letters in the launcher name describe the number and type of strap-on boosters.',
+    {
+      label: 'ESA · Ariane 4 configurations',
+      url: 'https://www.esa.int/articles/about-us/directorates/space-transportation/ariane-4',
+    },
+  ),
+  vehicle(
+    /^ARIANE 5 R\/B$/,
+    'FR',
+    { id: 'arianespace', name: 'Arianespace', kind: 'company' },
+    'Ariane 5 · rocket stage',
+    'Arianespace provided launch services for the European Ariane 5 program. A launch provider can carry many different operators’ spacecraft.',
+    {
+      label: 'Arianespace · Final Ariane 5 flight',
+      url: 'https://newsroom.arianespace.com/a-franco-german-success-for-the-final-ariane-5-mission/?lang=eng',
+    },
+    {
+      label: 'ESA · Ariane 5 program',
+      url: 'https://www.esa.int/articles/about-us/directorates/space-transportation/launch-vehicles/ariane-5',
+    },
+  ),
+  ...usLaunchProgram(
+    /^ATLAS 5 CENTAUR R\/B$/,
+    'Atlas V Centaur · upper stage',
+    { id: 'lockheed-martin', name: 'Lockheed Martin', kind: 'company' },
+    { label: 'ULA · Atlas V and Centaur', url: 'https://www.ulalaunch.com/rockets/atlas-v' },
+  ),
+  ...usLaunchProgram(
+    /^DELTA 4H? R\/B$/,
+    'Delta IV · rocket stage',
+    { id: 'boeing', name: 'Boeing', kind: 'company' },
+    {
+      label: 'ULA · Final Delta IV launch',
+      url: 'https://blog.ulalaunch.com/blog/marking-the-end-of-an-era-united-launch-alliance-successfully-launches-final-delta-iv-heavy-rocket',
+    },
+    2024,
+  ),
+  vehicle(
+    /^ELECTRON KICK STAGE R\/B$/,
+    'US',
+    rocketLab,
+    'Electron Kick Stage · orbital delivery stage',
+    'Rocket Lab’s Kick Stage places small satellites into their target orbits after separating from Electron’s second stage.',
+    electron,
+  ),
+  vehicle(
+    /^ELECTRON R\/B$/,
+    'US',
+    rocketLab,
+    'Electron · rocket stage',
+    'Rocket Lab provides the Electron launcher. This entry does not specify a Kick Stage.',
+    electron,
+  ),
+  vehicle(
+    /^PSLV R\/B$/,
+    'IND',
+    isro,
+    'PSLV · rocket stage',
+    'ISRO’s Polar Satellite Launch Vehicle has four stages. The final stage, PS4, places payloads in their intended orbits.',
+    { label: 'ISRO · PSLV', url: 'https://www.isro.gov.in/ISRO_EN/PSLV_CON.html' },
+  ),
+  vehicle(
+    /^GSLV R\/B$/,
+    'IND',
+    isro,
+    'GSLV · rocket stage',
+    'The catalog name identifies ISRO’s Geosynchronous Satellite Launch Vehicle family. The stage supplier varies across versions.',
+    { label: 'ISRO · GSLV', url: 'https://www.isro.gov.in/GSLV_CON.html' },
+  ),
+  vehicle(
+    /^BREEZE[ -]M R\/B$/,
+    'CIS',
+    { id: 'khrunichev', name: 'Khrunichev Space Center', kind: 'organization' },
+    'Breeze-M · upper stage',
+    'Khrunichev built the Breeze-M upper stage. This identifies the stage independently of any spacecraft it delivered.',
+    {
+      label: 'International Launch Services · Breeze-M history',
+      url: 'https://www.ilslaunch.com/ils-and-khrunichev-mark-the-15-year-anniversary-of-successful-flight-of-proton-m-breeze-m/',
+    },
+  ),
+  vehicle(
+    /^BREEZE-KM R\/B$/,
+    'CIS',
+    null,
+    'Breeze-KM · upper stage',
+    'The Rockot launch system paired the Breeze-KM upper stage with two stages adapted from an SS-19 missile.',
+    {
+      label: 'ESA · Rockot and Breeze-KM',
+      url: 'https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/cryosat/cryosat-launch-will-be-blast-from-the-cold-war-past',
+    },
+  ),
+  vehicle(
+    /^FALCON HEAVY R\/B$/,
+    'US',
+    spacex,
+    'Falcon Heavy · rocket stage',
+    'SpaceX provides Falcon Heavy launch services. This identifies the rocket independently of its payload.',
+    {
+      label: 'SpaceX · Falcon launch vehicles',
+      url: 'https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=17',
+    },
+  ),
   {
     name: /^MINOTAUR (?:IV|4) R\/B$/,
     code: 'US',
@@ -138,7 +419,15 @@ const stages: Vehicle[] = [
 
 export function lineage(entry: ObjectIdentity, name: string, code: string): Association | undefined {
   if (entry.category === 'Rocket body') {
-    return stages.find((stage) => stage.code === code && stage.name.test(name))
+    if (!code) return
+    const launch = entry.designator?.trim().toUpperCase()
+    const year = launch && /^\d{4}-\d{3}[A-Z]{1,3}$/.test(launch) ? Number(launch.slice(0, 4)) : 0
+    return stages.find(
+      (stage) =>
+        stage.code === code &&
+        (typeof stage.name === 'string' ? stage.name === name : stage.name.test(name)) &&
+        (!stage.years || (year >= stage.years[0] && year <= stage.years[1])),
+    )
   }
   if (entry.category !== 'Debris') return
   const piece = entry.designator?.trim().toUpperCase()
