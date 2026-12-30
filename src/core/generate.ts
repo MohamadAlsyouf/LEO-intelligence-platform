@@ -65,6 +65,8 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark, origi
   const records: GPRecord[] = []
   const owners = ['NORTH', 'EAST', 'WEST', null, 'SOUTH']
   const shells = [330, 378, 460, 530, 550, 570, 625, 720, 830, 985, 1210, 1500]
+  const currentDemo = !benchmark && !original
+  const deepGroups = ['GSO', 'GEO', 'MEO']
   for (let i = 0; i < n; i++) {
     const station = i === 0
     const id = station ? '25544' : String((benchmark ? 800000000 : 900000000) + i)
@@ -74,7 +76,7 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark, origi
     const train = !deep && i % 5 < 2
     // Preserve v1 shared links and both benchmark distributions. The old
     // every-24th-object branch always had i % 3 === 0.
-    const teaching = deep && !benchmark && !original
+    const teaching = deep && currentDemo
     const band = teaching ? (i / 24) % 3 : i % 3
     const stationary = teaching && !transfer && band === 1
     const high = transfer ? 20500 : band === 0 || stationary ? 35786 : 20200
@@ -109,15 +111,14 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark, origi
           : typeRoll < 0.95
             ? 'Debris'
             : 'Unknown'
-    const group = station
-      ? 'Crewed analogue'
-      : deep
-        ? 'High orbits'
-        : train
-          ? 'Inclined shells'
-          : inc > 80
-            ? 'Polar'
-            : 'Other LEO'
+    // Keep legacy names for shared v1 links and benchmark comparisons.
+    const polar = currentDemo ? Math.abs(inc - 90) <= 10 : inc > 80
+    let group = 'Other LEO'
+    if (station) group = 'Crewed analogue'
+    else if (teaching) group = transfer ? 'GTO' : deepGroups[band]
+    else if (deep) group = 'High orbits'
+    else if (train) group = 'Inclined shells'
+    else if (polar) group = 'Polar'
     const name = station ? 'ISS (demo)' : `${(benchmark ? 'TEST ' : 'SIM ') + group.toUpperCase()} ${i}`
     const designator = station ? '1998-067A' : null
     const motion = station ? 15.493 : (86400 / (2 * Math.PI)) * Math.sqrt(398600.8 / (6378.135 + h) ** 3)

@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 import type { Atlas } from '../core/atlas'
+import type { Entry } from '../shared'
 import { fixed, gmst, surface } from '../physics'
 import { Globe } from './globe'
 import { orbitTags } from '../physics/regimes'
@@ -32,6 +33,7 @@ export class Display {
   private hoverImage: HTMLImageElement
   private hoverName: HTMLElement
   private hoverType: HTMLElement
+  private hoverEntry?: Entry
   private hoverRing: HTMLDivElement
   private hover?: Pointer
   private lastHover = 0
@@ -449,8 +451,8 @@ export class Display {
       this.hoverImage.dataset.kind = kind
       this.hoverImage.src = hardwareImage(kind)
     }
-    if (this.hoverType.dataset.for !== entry.id) {
-      this.hoverType.dataset.for = entry.id
+    if (this.hoverEntry !== entry) {
+      this.hoverEntry = entry
       this.hoverType.textContent = [hardwareLabel(kind), ...orbitTags(entry).slice(0, 2)].join(' · ')
     }
     if (this.hoverName.textContent !== entry.name) this.hoverName.textContent = entry.name

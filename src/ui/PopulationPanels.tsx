@@ -496,7 +496,7 @@ export function Catalog({ a, s }: BodyProps) {
                       {s.prefs.watch.includes(e.id) && <Bookmark size={12} />}
                     </strong>
                     <small>
-                      {e.id} · {e.category} · {orbitTags(e)[0]}
+                      {e.id} · {e.category} · {s.filters.orbit ?? orbitTags(e)[0]}
                     </small>
                   </span>
                   <small>{secondary}</small>

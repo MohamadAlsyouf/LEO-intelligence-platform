@@ -41,7 +41,12 @@ export function idealState(code: Band, phase: number) {
   const y = along * Math.sin(node * rad) + across * Math.cos(node * rad) * Math.cos(inclination * rad)
   const z = across * Math.sin(inclination * rad)
   const spin = (elapsed * turn) / sidereal
-  const lon = Math.atan2(y, x) - spin
+  const horizontal = Math.hypot(x, y)
+  const atPole = horizontal < 1e-12 * r
+  // At a pole both horizontal components vanish. For plotting only, take
+  // the incoming meridian (ascending node in the north, descending in the south).
+  const lon = (atPole ? node * rad + (z < 0 ? Math.PI : 0) : Math.atan2(y, x)) - spin
+  const mapLongitude = Math.atan2(Math.sin(lon), Math.cos(lon)) / rad
   return {
     x,
     y,
@@ -52,8 +57,9 @@ export function idealState(code: Band, phase: number) {
     elapsed,
     speed: Math.sqrt(mu * (2 / r - 1 / a)),
     height: r - radius,
-    latitude: Math.atan2(z, Math.hypot(x, y)) / rad,
-    longitude: Math.atan2(Math.sin(lon), Math.cos(lon)) / rad,
+    latitude: atPole ? Math.sign(z) * 90 : Math.atan2(z, horizontal) / rad,
+    longitude: atPole ? null : mapLongitude,
+    mapLongitude,
   }
 }
 export type ModelState = ReturnType<typeof idealState>
@@ -92,18 +98,24 @@ export function modelProjection(code: Band) {
       .join('')
   return { cx, cy, r: radius * scale, place, tilt, azimuth, front: line(true), back: line(false) }
 }
-export const mapPoint = ({ longitude, latitude }: ModelState) => ({
-  x: ((longitude + 180) * 620) / 360,
+export const mapPoint = ({ mapLongitude, latitude }: ModelState) => ({
+  x: ((mapLongitude + 180) * 620) / 360,
   y: ((90 - latitude) * 310) / 180,
 })
 export function modelTrack(band: Band) {
   let path = ''
   let previous: { x: number; y: number } | undefined
   for (let i = 0; i <= 720; i++) {
-    const current = mapPoint(idealState(band, i / 720))
-    // Split wraps and pole crossings. Never connect opposite map edges.
+    const state = idealState(band, i / 720)
+    const current = mapPoint(state)
+    // Split wraps. Never connect opposite map edges.
     const cmd = !previous || Math.abs(current.x - previous.x) > 200 ? 'M' : 'L'
     path += `${cmd + current.x.toFixed(2)} ${current.y.toFixed(2)}`
+    if (state.longitude === null) {
+      // Resume on the opposite meridian at exactly the same physical pole.
+      current.x += current.x < 310 ? 310 : -310
+      path += `M${current.x.toFixed(2)} ${current.y.toFixed(2)}`
+    }
     previous = current
   }
   return path

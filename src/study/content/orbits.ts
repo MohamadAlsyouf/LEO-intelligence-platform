@@ -32,8 +32,12 @@ export const orbits: Lesson[] = [
         text: 'In a simple orbital model, Earth’s center sits at one focus of an ellipse. The satellite moves fastest at perigee, its closest point, and slowest at apogee, its farthest point.',
       },
       {
+        title: 'Cross a boundary',
+        text: 'A point on a map shows where the object is now. APSE uses the whole orbit to name its altitude range. Crossing means that perigee and apogee straddle a boundary. High means even the low point is above geostationary altitude. Unknown means the available elements do not support a classification.',
+      },
+      {
         title: 'Combine the labels',
-        text: 'One satellite can fly low, pass near the poles and keep a consistent local solar time. It can carry three tags at once. LEO describes height, Polar describes tilt and SSO describes timing.',
+        text: 'One satellite can fly low, pass near the poles and keep a consistent local solar time. It can carry several tags at once. LEO describes height, Polar describes tilt and SSO describes timing.',
       },
     ],
     activity: {

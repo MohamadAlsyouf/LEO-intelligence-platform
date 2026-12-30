@@ -1,4 +1,9 @@
+import { createHash } from 'node:crypto'
 import { expect, it } from 'vitest'
+import { generated } from '../src/core/generate'
+import { meanOrbit } from '../src/physics/orbit'
+import { orbitTags } from '../src/physics/regimes'
+import { restoreProgress, startStudy } from '../src/study/progress'
 import {
   bands,
   examples,
@@ -10,7 +15,41 @@ import {
   radius,
   sidereal,
 } from '../src/study/two-body'
-import { restoreProgress, startStudy } from '../src/study/progress'
+
+it('preserves the original demo and both benchmark distributions byte for byte', () => {
+  // A prefix that includes the first synthetic transfer and both low and deep shells.
+  const samples = [generated(240, false, true, true), generated(240, true), generated(240, true, true)]
+  const fingerprints = samples.map((sample) =>
+    createHash('sha256').update(JSON.stringify(sample)).digest('hex'),
+  )
+  expect(fingerprints).toEqual([
+    'e83d61d0a90b1892220a8f78f33f650277063369cce2197f345b0d78b902f917',
+    '3f49afd5ff58affcab5c5655560120e0cda1749258691cf1c773e2c1f7d2761b',
+    '6a59a9ee13dc71de86e333127c7123be8a63d091d4e3ace5dcf48092f8c6f31a',
+  ])
+})
+
+it('names v2 demo objects consistently with their orbit tags', () => {
+  const seen = new Set<string>()
+  const mismatched: string[] = []
+  const lowerGroups = ['Crewed analogue', 'Inclined shells', 'Other LEO']
+  for (const record of generated().records) {
+    const entry = { ...record, ...meanOrbit(record) }
+    const tags = orbitTags(entry)
+    const [group] = record.groups
+    seen.add(group)
+    const expected = lowerGroups.includes(group) ? 'LEO' : group
+    if (
+      record.omm.OBJECT_NAME !== record.name ||
+      (entry.id !== '25544' && !record.name.startsWith(`SIM ${group.toUpperCase()} `)) ||
+      (group === 'Polar') !== tags.includes('Polar') ||
+      !tags.some((tag) => tag === expected)
+    )
+      mismatched.push(record.name)
+  }
+  expect(mismatched).toEqual([])
+  for (const name of ['MEO', 'GSO', 'GEO', 'GTO', 'Polar']) expect(seen.has(name)).toBe(true)
+})
 it.each(bands)('keeps %s on a closed two-body ellipse and inside its diagram', (code) => {
   const start = idealState(code, 0)
   const { a, e } = examples[code]
@@ -60,12 +99,37 @@ it('distinguishes a fixed GEO subpoint from a tilted, repeating GSO and a polar 
     expect(s.longitude).toBeCloseTo(36, 6)
     expect(s.latitude).toBeCloseTo(0, 6)
   }
-  expect(idealState('GSO', 0).longitude).toBeCloseTo(idealState('GSO', 1).longitude, 6)
+  expect(idealState('GSO', 0).longitude).toBeCloseTo(idealState('GSO', 1).mapLongitude, 6)
   expect(idealState('GSO', 0).latitude).toBeGreaterThan(10)
   expect(idealState('GSO', 0.5).latitude).toBeLessThan(-10)
   expect(idealState('Polar', 0.25).latitude).toBeCloseTo(90, 6)
   expect(idealState('Polar', 0.75).latitude).toBeCloseTo(-90, 6)
   expect(modelTrack('Polar').split('M').length).toBeGreaterThan(3)
+})
+it('splits polar tracks at both poles without drawing a lateral line or inventing a longitude', () => {
+  for (const phase of [0.25, 0.75]) {
+    const pole = idealState('Polar', phase)
+    const incoming = idealState('Polar', phase - 1e-6)
+    const outgoing = idealState('Polar', phase + 1e-6)
+    expect(pole.longitude).toBeNull()
+    expect(incoming.longitude).not.toBeNull()
+    expect(outgoing.longitude).not.toBeNull()
+    expect(mapPoint(pole).x).toBeCloseTo(mapPoint(incoming).x, 3)
+    expect(Math.abs(mapPoint(pole).x - mapPoint(outgoing).x)).toBeCloseTo(310, 3)
+  }
+  const points = [...modelTrack('Polar').matchAll(/([ML])([\d.]+) ([\d.]+)/g)]
+  const splits: number[] = []
+  for (let i = 1; i < points.length; i++) {
+    const [, command, x, y] = points[i]
+    const delta = Math.abs(Number(x) - Number(points[i - 1][2]))
+    if (command === 'L') expect(delta).toBeLessThan(1)
+    else {
+      expect(delta).toBeCloseTo(310, 2)
+      expect(y).toBe(points[i - 1][3])
+      splits.push(Number(y))
+    }
+  }
+  expect(splits).toEqual([0, 310])
 })
 it('persists only known lessons and valid answer indices', () => {
   const progress = restoreProgress(

@@ -1,16 +1,16 @@
-import { useState, useMemo, useEffect } from 'react'
-import { Globe2, Map as WorldMap, Play, Pause, RotateCcw } from 'lucide-react'
+import { Globe2, Pause, Play, RotateCcw, Map as WorldMap } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { count } from '../core/policy'
 import { orbitInfo, orbitRule } from '../physics/regimes'
 import type { Units } from '../shared'
 import { GlobeIllustration } from './GlobeIllustration'
 import {
-  bands,
   type Band,
+  bands,
   examples,
   idealState,
-  modelProjection,
   mapPoint,
+  modelProjection,
   modelTrack,
 } from './two-body'
 import './orbit-lab.css'
@@ -217,7 +217,7 @@ export function OrbitLab({
             </div>
             <div>
               <dt>Longitude</dt>
-              <dd>{coordinate(state.longitude, 'E', 'W')}</dd>
+              <dd>{state.longitude === null ? 'Undefined' : coordinate(state.longitude, 'E', 'W')}</dd>
             </div>
           </>
         ) : (
@@ -251,6 +251,12 @@ export function OrbitLab({
           <strong>{orbitInfo[band].name}</strong> · {orbitInfo[band].summary}
         </p>
         <p>{orbitRule(band, units)}</p>
+        {band === 'Polar' && (
+          <p>
+            Every meridian meets at each pole, so longitude is undefined there. The ground track
+            continues on the opposite meridian.
+          </p>
+        )}
         <p>
           One example orbit plays in 24 seconds. Earth is spherical and rotates once per sidereal day.
           Scale and viewing angle adjust to each example. The dashed arc is on the far side. A hollow
