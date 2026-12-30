@@ -64,6 +64,14 @@ These rounded observations use the [09:25 UTC edition](results/catalog.json). Fo
 
 </details>
 
+## Try three catalog investigations
+
+Open **Rankings → Directory** in the public catalog. Search by the NORAD number and check the exact number in the first row. Each case below uses the [30 December 2026 snapshot](results/world-catalog.json). Newer data can change the result.
+
+1. **Can a satellite be tracked after contact ends?** Search for **573**, Telstar 2. Expand the row. [Compare the dates](gallery/catalog-phone-history.webp) for the orbital elements and the end of contact. GCAT dates the latter to 7 May 1965. The December 2026 elements still support a position. SATCAT supplied no operating status for this payload. That is why it appeared under **Unknown**. Find a second example with the **End of contact** filter. See PDF pages 10–11.
+2. **Which stage is linked to this fragment?** Search for **54262**. Check the parent record, then find **54236**. One is a piece of debris and the other is a rocket stage. Open **Rankings → Debris → Parents** and find [CZ-6A Y2 Stage 2](gallery/catalog-fragment.webp). The 605 pieces in this group each count once. The parent stage belongs to a different object type. The count cannot tell you how many smaller fragments escaped detection. See PDF pages 11–13.
+3. **Why can a rocket be listed without a dot on the globe?** Look up **2260**, a Delta stage. The [directory](gallery/catalog-unplaced.webp) has its launch and identity but lacks elements for its orbit. Compare **100608**, a GSLV stage. Its elements were too old for a position at publication. **Go to element epoch** could still show its earlier orbit. Which of these cases would changing the date fix? Only the second. See PDF pages 9 and 11.
+
 ## How to interpret an example
 
 - The selected catalog determines which objects are available. An empty result can mean the source lacks that population. Simulated records illustrate geometry. Historical records illustrate conditions near their own epochs.
