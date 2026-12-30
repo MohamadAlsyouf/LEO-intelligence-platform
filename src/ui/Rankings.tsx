@@ -29,7 +29,14 @@ import {
 } from '../core/entities'
 import { operationChoices, operationLabels, palettes } from '../core/filters'
 import { count, utc } from '../core/policy'
-import { aggregate, type Bucket, filtersForGroup, filtersForView, type Query } from '../core/rank'
+import {
+  aggregate,
+  type Bucket,
+  filtersForGroup,
+  filtersForView,
+  orbitCoverage,
+  type Query,
+} from '../core/rank'
 import { type OrbitCode, orbitCodes, orbitInfo, orbitTags } from '../physics/regimes'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
 import { type Category, categories } from '../shared'
@@ -455,6 +462,13 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
     [by, category, operation, orbit, fixedOrbit, matches],
   )
   const result = useMemo(() => aggregate(s.entries, a.affiliations, query), [s.entries, a, query])
+  const coverage = useMemo(
+    () =>
+      s.manifest?.catalog && !s.computing && (query.category || query.orbit)
+        ? orbitCoverage(result, query, s.entries, s.directory, s.members)
+        : undefined,
+    [s.manifest, s.computing, result, query, s.entries, s.directory, s.members],
+  )
   const { rows, counts, activity, total, assigned, other } = result
 
   const colors = palettes[s.prefs.palette]
@@ -650,6 +664,25 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                 </button>
               ))}
             </fieldset>
+          )}
+          {coverage && (
+            <section className="rank-availability" aria-label="Orbit availability">
+              <span title={`Modeled at ${utc(s.members.instant)}`}>
+                <strong>{count(coverage.modeled)}</strong> modeled
+              </span>
+              {coverage.outside > 0 && <span>{count(coverage.outside)} outside ±14 d</span>}
+              {coverage.failed > 0 && <span>{count(coverage.failed)} unavailable</span>}
+              {category && coverage.unplaced > 0 && (
+                <button
+                  type="button"
+                  className="flat-link"
+                  title="See additional Earth-orbit records without usable elements"
+                  onClick={() => a.workspace({ page: 'directory', unplaced: { category, operation } })}
+                >
+                  +{count(coverage.unplaced)} unplaced <ArrowUpRight size={14} />
+                </button>
+              )}
+            </section>
           )}
           <button
             type="button"

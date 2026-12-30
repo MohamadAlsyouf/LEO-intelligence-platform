@@ -1,4 +1,5 @@
 import { elementFetch, provisional } from '../catalog/origins'
+import type { Operation } from '../catalog/operations'
 import { attributionIndex } from '../attribution'
 import { associationName, type Association } from './entities'
 import { validateManifest } from '../catalog'
@@ -6,6 +7,7 @@ import { type SatRec, createOrbit, sampleAt } from '../physics'
 import { Rig } from '../scene/rig'
 import type {
   CatalogListing,
+  Category,
   Entry,
   Manifest,
   Observer,
@@ -62,7 +64,7 @@ export class Signal<T> {
   }
 }
 export type Workspace =
-  | { page: 'directory'; query?: string }
+  | { page: 'directory'; query?: string; unplaced?: { category: Category; operation?: Operation } }
   | { page: 'guide'; lesson?: string; comparison?: 'GSO' | 'GEO'; fragmentId?: string }
   | { page: 'rankings'; association?: Association }
 export type Model = {

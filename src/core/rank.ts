@@ -1,9 +1,10 @@
 import { type Operation, operationOf } from '../catalog/operations'
 import type { Attribution, Entity } from '../attribution'
 import { hasOrbitTag, type OrbitCode } from '../physics/regimes'
-import { categories, type Category, type Entry } from '../shared'
+import { categories, type Category, type Entry, type CatalogListing } from '../shared'
 import { entityFor, type Dimension, type Association } from './entities'
-import { clean, type Filters } from './filters'
+import { clean, type Filters, type Membership } from './filters'
+import { inSpan } from './policy'
 
 export type Bucket = {
   entity: Entity | null
@@ -66,6 +67,35 @@ export function aggregate(entries: readonly Entry[], index: readonly Attribution
   for (let i = 0; i < rows.length; i++)
     rows[i].rank = i > 0 && rows[i - 1].total === rows[i].total ? rows[i - 1].rank : i + 1
   return { rows, other, total, counts, activity, assigned: total - other.total }
+}
+
+// Use the same height sample and clock as the atlas. Summing complete
+// ranking buckets also includes the unmatched row, even during a text search.
+export function orbitCoverage(
+  result: ReturnType<typeof aggregate>,
+  query: Query,
+  entries: readonly Entry[],
+  directory: readonly CatalogListing[],
+  { heights, instant }: Pick<Membership, 'heights' | 'instant'>,
+) {
+  if (query.matches || heights.length !== entries.length) return
+  let outside = 0,
+    failed = 0,
+    unplaced = 0
+  for (const bucket of [...result.rows, result.other]) {
+    for (const i of bucket.indices) {
+      if (!inSpan(entries[i].epoch, instant)) outside++
+      else if (!(heights[i] > 0) || !Number.isFinite(heights[i])) failed++
+    }
+  }
+  // A catalog-only object cannot be assigned the requested orbit tag.
+  if (query.category && !query.orbit) {
+    for (const row of directory) {
+      if (row.state !== 'unplaced' || row.category !== query.category) continue
+      if (!query.operation || operationOf(row) === query.operation) unplaced++
+    }
+  }
+  return { modeled: result.total - outside - failed, outside, failed, unplaced }
 }
 
 export function filtersForView(query: Query, current: Filters): Filters {

@@ -1008,6 +1008,23 @@ button.rank-result[aria-current="true"] {
   margin-left: auto;
   min-height: 36px;
 }
+.rank-availability {
+  display: flex;
+  align-items: center;
+  gap: 0 12px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.rank-availability strong {
+  color: var(--text);
+}
+.rank-availability .flat-link {
+  font-size: inherit;
+  min-height: 36px;
+}
 @container work (width <= 47rem) {
   .rank-refine {
     margin-block: -4px;
@@ -1028,6 +1045,13 @@ button.rank-result[aria-current="true"] {
   .rank-refine .rank-show {
     min-height: 44px;
     margin-bottom: -5px;
+  }
+  .rank-availability {
+    gap: 0 7px;
+    font-size: 0.76rem;
+  }
+  .rank-availability .flat-link {
+    min-height: 44px;
   }
 }
 @container work (width <= 56.25rem) {

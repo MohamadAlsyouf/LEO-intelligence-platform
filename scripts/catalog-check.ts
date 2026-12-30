@@ -10,7 +10,7 @@ import { dimensions, entityFor } from '../src/core/entities'
 import { clean, membership, operationChoices } from '../src/core/filters'
 import { DEMO_UTC, generated } from '../src/core/generate'
 import { inSpan } from '../src/core/policy'
-import { aggregate, filtersForGroup } from '../src/core/rank'
+import { aggregate, filtersForGroup, orbitCoverage } from '../src/core/rank'
 import { createOrbit, meanOrbit, sampleAt } from '../src/physics'
 import { hasOrbitTag, orbitCodes, orbitTags } from '../src/physics/regimes'
 import { categories, type Entry } from '../src/shared'
@@ -175,7 +175,32 @@ const expanded =
       new Set([...entries, ...directory].map((e) => e.id)).size,
     )
     const outside = count((i) => !inSpan(entries[i].epoch, instant))
+    const availability = Object.fromEntries(
+      categories.map((category) => {
+        const query = { by: 'country' as const, category }
+        const sample = orbitCoverage(
+          aggregate(entries, links, query),
+          query,
+          entries,
+          directory,
+          current,
+        )
+        assert(sample)
+        const modeled = current.matches.filter((i) => entries[i].category === category).length
+        const expired = count(
+          (i) => entries[i].category === category && !inSpan(entries[i].epoch, instant),
+        )
+        assert.deepEqual(sample, {
+          modeled,
+          outside: expired,
+          failed: coverage[category] - modeled - expired,
+          unplaced: missing.filter((e) => e.category === category).length,
+        })
+        return [category, sample]
+      }),
+    )
     return {
+      availability,
       publicCatalog: manifest.catalog,
       searchable: entries.length + directory.length,
       earthOrbit: entries.length + missing.length,

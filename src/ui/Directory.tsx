@@ -202,9 +202,10 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
   const search = useRef<HTMLInputElement>(null)
   const detail = useRef<HTMLLIElement>(null)
   const [input, setInput] = useState(initialQuery)
-  const [chosen, setScope] = useState<Scope>()
-  const [category, setType] = useState<Category | ''>('')
-  const [activity, setActivity] = useState<Activity>('')
+  const initial = s.workspace?.page === 'directory' ? s.workspace.unplaced : undefined
+  const [chosen, setScope] = useState<Scope | undefined>(initial ? 'unplaced' : undefined)
+  const [category, setType] = useState<Category | ''>(initial?.category ?? '')
+  const [activity, setActivity] = useState<Activity>(initial?.operation ?? '')
   const [owner, setOwner] = useState('')
   const [sort, setSort] = useState<keyof typeof orders | ''>('')
   const [expanded, expand] = useState<string>()

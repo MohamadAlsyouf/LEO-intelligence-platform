@@ -270,6 +270,34 @@ test('directory filters by SATCAT activity independently of GP, source and objec
   await expect.poll(() => page.evaluate(() => Boolean(window.__leoToGeo.atlas.sample))).toBe(true)
 })
 
+test('phone rankings distinguish the expired track from the catalog-only payload and open the matching directory', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await loadExpanded(page)
+  await page.locator('.ap-sections').getByRole('button', { name: 'Rankings', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: /^Payloads/ }).click()
+  const available = dialog.getByRole('region', { name: 'Orbit availability' })
+  await expect(available).toContainText('3 modeled')
+  await expect(available).toContainText('1 outside ±14 d')
+  await dialog
+    .getByRole('group', { name: 'Rank by payload status' })
+    .getByRole('button', { name: /^Inactive/ })
+    .click()
+  await expect(available).toContainText('1 modeled')
+  await expect(available).not.toContainText('outside')
+  await available.getByRole('button', { name: '+1 unplaced' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Object directory' })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: /^Unplaced/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(dialog.getByLabel('Object type')).toHaveValue('Payload')
+  await expect(dialog.getByLabel('Payload activity')).toHaveValue('inactive')
+  await expect(dialog.locator('.dir-object strong')).toHaveText(['UNPLACED DEMO'])
+  await expect(dialog.locator('.dir-inspect')).toHaveCount(0)
+  await dialog.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect(dialog.locator('.dir-object strong')).toHaveCount(8)
+})
+
 test('tracked archive stays inspectable when its epoch falls outside the globe window', async ({
   page,
 }) => {

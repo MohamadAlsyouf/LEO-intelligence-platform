@@ -13,9 +13,9 @@ import {
   preferencesFrom,
   type SceneSpec,
 } from '../src/core/preferences'
-import { aggregate, filtersForGroup, type Query } from '../src/core/rank'
+import { aggregate, filtersForGroup, orbitCoverage, type Query } from '../src/core/rank'
 import { orbitCodes } from '../src/physics/regimes'
-import { categories, type Category, type Entry } from '../src/shared'
+import { categories, type Category, type CatalogListing, type Entry } from '../src/shared'
 
 // Controlled catalog, with four different object types and several kinds of evidence.
 // The last two columns describe the mean orbit and (optionally) the launch piece.
@@ -85,6 +85,54 @@ const globe = (filters: Filters) =>
   membership(entries, heights, DEMO_UTC, filters, 'category', false, undefined, undefined, index)
 
 describe('Catalog rankings and coverage', () => {
+  it('accounts for missing, stale and invalid positions separately, even in the unmatched group', () => {
+    const listing: CatalogListing = {
+      id: '90000',
+      category: 'Debris',
+      owner: null,
+      designator: null,
+      name: 'Fragment',
+      state: 'unplaced',
+    }
+    const directory: CatalogListing[] = [
+      listing,
+      { ...listing, id: '90001', state: 'decayed' },
+      { ...listing, id: '90002', category: 'Payload', ops: '-' },
+      { ...listing, id: '90003', category: 'Payload', ops: '+' },
+      { ...listing, id: '90004', category: 'Payload', state: 'other', ops: '-' },
+    ]
+    const check = (query: Query, sample = heights, instant = DEMO_UTC) =>
+      orbitCoverage(rank(query), query, entries, directory, { heights: sample, instant })
+    const debris: Query = { by: 'parent', category: 'Debris' }
+    expect(check(debris)).toEqual({ modeled: 2, outside: 1, failed: 0, unplaced: 1 })
+    expect(check(debris, heights, DEMO_UTC - 1)).toEqual({
+      modeled: 3,
+      outside: 0,
+      failed: 0,
+      unplaced: 1,
+    })
+    expect(check({ ...debris, orbit: 'LEO' })).toEqual({
+      modeled: 2,
+      outside: 1,
+      failed: 0,
+      unplaced: 0,
+    })
+    expect(check({ by: 'country', category: 'Unknown' })).toEqual({
+      modeled: 1,
+      outside: 0,
+      failed: 1,
+      unplaced: 0,
+    })
+    expect(check({ by: 'country', category: 'Payload', operation: 'inactive' })).toEqual({
+      modeled: 0,
+      outside: 0,
+      failed: 0,
+      unplaced: 1,
+    })
+    expect(check({ ...debris, matches: [] })).toBeUndefined()
+    expect(check(debris, new Float64Array())).toBeUndefined()
+  })
+
   it('ranks spacecraft independently of operator codes, preserves ties and separates both sides of a collision', () => {
     const fragment = (id: string, name: string, designator: string, owner: string) => ({
       ...entries[2],
