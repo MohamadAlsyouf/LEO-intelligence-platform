@@ -385,3 +385,23 @@ image[data-kind="debris"] {
     padding-block: 8px;
   }
 }
+.dossier .status-mark {
+  display: inline-block;
+  font: 550 0.75rem / 1.5 var(--mono);
+  border: 1px solid #414d5f;
+  background: #263041;
+  color: #ccd8eb;
+  padding: 0 6px;
+  border-radius: 5px;
+  margin-right: 7px;
+}
+.dossier .status-mark[data-op="active"] {
+  color: #99e4c6;
+  background: #12312c;
+  border-color: #295449;
+}
+.dossier .status-mark[data-op="inactive"] {
+  color: #ffca93;
+  background: #362519;
+  border-color: #68442d;
+}

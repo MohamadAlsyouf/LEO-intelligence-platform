@@ -26,8 +26,9 @@ import {
   type Dimension,
 } from '../core/entities'
 import { count, utc } from '../core/policy'
-import { aggregate, filtersForGroup, type Bucket, type Query } from '../core/rank'
-import { palettes } from '../core/filters'
+import { aggregate, filtersForView, filtersForGroup, type Bucket, type Query } from '../core/rank'
+import type { Operation } from '../catalog/operations'
+import { operationChoices, operationLabels, palettes } from '../core/filters'
 import { categories, type Category } from '../shared'
 import { orbitCodes, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
@@ -85,7 +86,7 @@ function Roster({
     if (!term) return group.indices
     return group.indices.filter((i) => {
       const e = s.entries[i]
-      return nameMatch(`${e.name} ${e.id} ${e.designator ?? ''}`).includes(term)
+      return nameMatch(`${e.name} ${e.id} ${e.designator ?? ''} ${e.alternateName ?? ''}`).includes(term)
     })
   }, [q, group, s.entries])
   const pages = Math.ceil(ids.length / size)
@@ -228,8 +229,9 @@ function GroupDetail({
         <div className="kicker">{summary}</div>
         <h2>{title}</h2>
         <p>
-          {count(group.total)} {query.category ? objectLabels[query.category].toLowerCase() : 'objects'}{' '}
-          <span>·</span> {percent(group.total, total)} of this view
+          {count(group.total)} {query.operation && `${operationLabels[query.operation].toLowerCase()} `}
+          {query.category ? objectLabels[query.category].toLowerCase() : 'objects'} <span>·</span>{' '}
+          {percent(group.total, total)} of this view
         </p>
       </div>
       {roster ? (
@@ -261,7 +263,7 @@ function GroupDetail({
           {query.category && by !== 'parent' && (
             <p className="small">
               Breakdown covers all {count(objectCount)} objects in the group. The plot and actions use
-              the selected type.
+              the selected type{query.operation ? ' and payload status' : ''}.
             </p>
           )}
           <div className="detail-actions">
@@ -346,8 +348,16 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
           {m.kind === 'public' && (
             <>
               GP fetched {utc(m.fetched)}.{' '}
-              {m.metadataTime && <>SATCAT fetched {utc(m.metadataTime)}. </>}This sample covers only the
-              listed groups.
+              {m.metadataTime && <>SATCAT fetched {utc(m.metadataTime)}. </>}
+              {m.catalog ? (
+                <>
+                  Only objects with usable orbital elements appear here. The directory also lists objects
+                  without a path. Payload status comes from SATCAT, independent of whether a position is
+                  available. Active includes standby, spare, partial and extended missions.
+                </>
+              ) : (
+                'This sample covers only the listed groups.'
+              )}
             </>
           )}
         </p>
@@ -401,6 +411,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
     initial?.by === 'parent' ? 'Debris' : undefined,
   )
   const [orbit, setOrbit] = useState<OrbitCode>()
+  const [operation, setOperation] = useState<Operation>()
   const [inView, setView] = useState(false)
   const [term, search] = useState('')
   const [selected, select] = useState<string | null | undefined>(initial?.id)
@@ -411,11 +422,11 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
   const fixedOrbit = inView ? s.filters.orbit : undefined
   const matches = inView ? s.members.matches : undefined
   const query = useMemo<Query>(
-    () => ({ by, category, orbit: fixedOrbit ?? orbit, matches }),
-    [by, category, orbit, fixedOrbit, matches],
+    () => ({ by, category, operation, orbit: fixedOrbit ?? orbit, matches }),
+    [by, category, operation, orbit, fixedOrbit, matches],
   )
   const result = useMemo(() => aggregate(s.entries, a.affiliations, query), [s.entries, a, query])
-  const { rows, counts, total, assigned, other } = result
+  const { rows, counts, activity, total, assigned, other } = result
 
   const colors = palettes[s.prefs.palette]
   const q = nameMatch(term.trim())
@@ -430,10 +441,15 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
         filtered[0] ??
         (!q && other.total ? other : undefined))
   const amount = counts.reduce((sum, n) => sum + n, 0)
-  const selectedName = category ? objectLabels[category] : 'All objects'
+  const selectedName = operation
+    ? operationLabels[operation]
+    : category
+      ? objectLabels[category]
+      : 'All objects'
   const base = matches?.length ?? s.entries.length
   function changeType(type?: Category) {
     if (by === 'parent' && type !== 'Debris') setBy(simulated ? 'owner' : 'country')
+    setOperation(undefined)
     setType(type)
   }
   function reset() {
@@ -465,8 +481,14 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
             Object rankings
           </h1>
           <p className="small">
-            {source?.kind === 'public' ? 'CelesTrak' : (source?.source ?? 'Loading catalog')}
-            {source ? ` · ${source.coverage}` : ''}
+            {source?.catalog ? (
+              `${source.source} · ${count(s.entries.length)} orbits`
+            ) : (
+              <>
+                {source?.kind === 'public' ? 'CelesTrak' : (source?.source ?? 'Loading catalog')}
+                {source ? ` · ${source.coverage}` : ''}
+              </>
+            )}
           </p>
         </div>
         <div className="rank-control">
@@ -477,6 +499,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
               value={inView ? 'globe' : 'catalog'}
               onChange={(e) => {
                 reset()
+                setOperation(undefined)
                 setView(e.target.value === 'globe')
                 setOrbit(undefined)
               }}
@@ -551,6 +574,52 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           )
         })}
       </fieldset>
+      {source?.catalog && (category || query.orbit) && (
+        <div className="rank-refine">
+          {category === 'Payload' && (
+            <fieldset aria-label="Rank by payload status">
+              {[undefined, ...operationChoices].map((op) => (
+                <button
+                  type="button"
+                  key={op ?? 'all'}
+                  aria-pressed={op === operation}
+                  onClick={() => {
+                    reset()
+                    setOperation(op)
+                  }}
+                >
+                  {op ? operationLabels[op] : 'All'}
+                  <b>{count(op ? activity[op] : counts[0])}</b>
+                </button>
+              ))}
+            </fieldset>
+          )}
+          <button
+            type="button"
+            className="flat-link rank-show"
+            disabled={!total}
+            onClick={() =>
+              a.showPopulation(
+                filtersForView(
+                  query,
+                  s.preview === undefined
+                    ? s.filters
+                    : { ...s.filters, altitude: s.preview ?? undefined },
+                ),
+              )
+            }
+          >
+            <Globe2 size={16} />
+            View{' '}
+            {operation
+              ? `${operationLabels[operation].toLowerCase()} payloads`
+              : category
+                ? objectLabels[category].toLowerCase()
+                : query.orbit}{' '}
+            on atlas
+          </button>
+        </div>
+      )}
       {simulated && (
         <p className="rank-advisory">
           Synthetic demo · Only simulated source codes are available.{' '}
@@ -721,7 +790,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           <Method a={a} s={s} close={goBack} />
         ) : current ? (
           <GroupDetail
-            key={JSON.stringify([by, category, query.orbit, keyOf(current), inView])}
+            key={JSON.stringify([by, category, operation, query.orbit, keyOf(current), inView])}
             a={a}
             s={s}
             query={query}

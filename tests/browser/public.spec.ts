@@ -196,6 +196,36 @@ test('tracked archive stays inspectable when its epoch falls outside the globe w
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
 })
 
+test('ranking a payload status filters the atlas, keeps unknowns separate and exposes element origin', async ({
+  page,
+}) => {
+  await loadExpanded(page)
+  await page.locator('.ap-sections').getByRole('button', { name: 'Rankings', exact: true }).click()
+  const dialog = page.locator('dialog.workspace')
+  await dialog.getByRole('button', { name: /^Payloads\s*4$/ }).click()
+  const status = dialog.getByRole('group', { name: 'Rank by payload status' })
+  await expect(status.getByRole('button', { name: /^Active\s*2$/ })).toBeVisible()
+  await expect(status.getByRole('button', { name: /^Unknown\s*1$/ })).toBeVisible()
+  await status.getByRole('button', { name: /^Inactive\s*1$/ }).click()
+  await expect(dialog.locator('.detail-heading')).toContainText('1 inactive payload')
+  await dialog.getByRole('button', { name: 'View inactive payloads on atlas' }).click()
+  await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
+  const foreground = () =>
+    page.evaluate(() => {
+      const { members, entries } = window.__apse.atlas.s
+      return members.matches.map((i) => entries[i].id)
+    })
+  expect(await foreground()).toEqual(['950001'])
+  await expect(page.locator('.group-focus')).toContainText('Inactive payloads')
+  await page.getByRole('combobox', { name: 'Search name or NORAD ID' }).fill('950001')
+  await page.getByRole('option', { name: /DORMANT DEMO/ }).click()
+  await expect(page.locator('.status-mark')).toHaveText('Inactive')
+  await page.locator('.origin-facts > summary').click()
+  await expect(page.locator('.origin-facts')).toContainText('Nonoperational')
+  await page.locator('.ap-more > summary').click()
+  await expect(page.locator('.ap-more')).toContainText('Space-Track via SatTrack')
+})
+
 test('the search box hands off a missing orbit to the full catalog and history', async ({ page }) => {
   await loadExpanded(page)
   const field = page.getByRole('combobox', { name: 'Search name or NORAD ID' })

@@ -979,3 +979,59 @@ button.rank-result[aria-current="true"] {
     flex-wrap: wrap;
   }
 }
+.rank-refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-block: -9px;
+}
+.rank-refine fieldset {
+  display: flex;
+  gap: 4px;
+}
+.rank-refine fieldset button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: #c2cfdd;
+  padding: 6px 12px;
+}
+.rank-refine fieldset b {
+  font: 540 0.81rem / 1.3 var(--mono);
+}
+.rank-refine .rank-show {
+  margin-left: auto;
+  min-height: 36px;
+}
+@container work (width <= 47rem) {
+  .rank-refine {
+    margin-block: -4px;
+    gap: 0 8px;
+  }
+  .rank-refine fieldset {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rank-refine fieldset button {
+    flex-direction: column;
+    padding: 4px 0;
+    gap: 1px;
+    font-size: 0.75rem;
+    min-height: 44px;
+  }
+  .rank-refine .rank-show {
+    min-height: 44px;
+    margin-bottom: -5px;
+  }
+}
+@container work (width <= 56.25rem) {
+  .ranking-root[data-detail="true"] .rank-refine {
+    display: none;
+  }
+}

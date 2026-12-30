@@ -1,3 +1,5 @@
+import { operationInfo } from '../catalog/operations'
+import { operationLabels } from '../core/filters'
 import { ArrowUpRight, BookOpen, ChartNoAxesColumn, ChevronDown } from 'lucide-react'
 import { useMemo } from 'react'
 import { attribution, type Entity } from '../attribution'
@@ -59,11 +61,15 @@ export function Dossier({
     catalog: 'Catalog source code',
     family: 'Spacecraft family and catalog code',
     identity: 'Matched mission record',
-    lineage: role === 'vehicle' ? 'Launch vehicle evidence' : 'Parent spacecraft evidence',
+    lineage: entry.category === 'Rocket body' ? 'Launch vehicle evidence' : 'Parent spacecraft evidence',
     synthetic: 'Simulated record',
     unverified: manifest.kind === 'import' ? 'Unverified file' : 'Unverified association',
   }[data.evidence]
   const imported = manifest.kind === 'import'
+  const status =
+    entry.category === 'Payload' && (manifest.catalog || entry.ops)
+      ? operationInfo(entry.ops)
+      : undefined
   const debris = entry.category === 'Debris'
   const synthetic = data.evidence === 'synthetic'
   const association = [org?.name, country?.name ?? (org ? undefined : owner?.name)]
@@ -132,14 +138,36 @@ export function Dossier({
           <span className="sr-only">Source and attribution </span>
           <span>
             {debris && <i />}
+            {status && (
+              <b className="status-mark" data-op={status.operation}>
+                {status.operation === 'unknown' ? 'Status unknown' : operationLabels[status.operation]}
+              </b>
+            )}
             {imported ? 'File · ' : synthetic ? 'Demo · ' : ''}
             {origin}
           </span>
           <ChevronDown size={15} />
         </summary>
+        {status && (
+          <section>
+            <h4>
+              {status.label}
+              {entry.ops && ` · SATCAT ${entry.ops}`}
+            </h4>
+            <p>{status.description}</p>
+            <a href="https://celestrak.org/satcat/status.php" target="_blank" rel="noreferrer">
+              Payload status codes <ArrowUpRight size={13} />
+            </a>
+          </section>
+        )}
         {lineage && <h4>{lineage}</h4>}
         <span className="evidence">{basis}</span>
         <p>{data.note}</p>
+        {entry.alternateName && (
+          <p>
+            Also listed as <strong>{entry.alternateName}</strong>.
+          </p>
+        )}
         {fragmentParent && row('parent', 'Parent spacecraft', fragmentParent)}
         {owner && row('owner', synthetic ? 'Simulated code' : `Code ${entry.owner}`, owner)}
         {country &&
