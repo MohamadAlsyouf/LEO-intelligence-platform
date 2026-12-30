@@ -1,9 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { startupScripts } from './entry'
 
 // The same sentinel is injected into the server-only environment in verification.
 const sentinel = 'APSE_DONT_EXPORT_ZZ7462'
+const startup = await startupScripts('dist', await readdir('dist/assets'))
 let bytes = 0,
   js = 0
 for (const entry of await readdir('dist', { recursive: true, withFileTypes: true })) {
@@ -25,7 +27,7 @@ for (const entry of await readdir('dist', { recursive: true, withFileTypes: true
     )
       throw Error(`Server-only code reached ${local}`)
     const size = gzipSync(contents, { level: 5 }).length
-    if (!/Panels-|analysis\.worker/.test(local)) bytes += size
+    if (startup.has(entry.name)) bytes += size
     js += size
   }
 }

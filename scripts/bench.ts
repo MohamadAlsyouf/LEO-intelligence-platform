@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { chromium, type Browser, type Page } from '@playwright/test'
 import { presentationTrace } from './trace'
+import { startupScripts } from './entry'
 import { measuredLink } from './network'
 import { populationHeap } from './worker-heap'
 import type { WorkerReply } from '../src/core/buffers'
@@ -406,12 +407,18 @@ async function main() {
   try {
     await save('run', { completed, workloads: [] })
     const files = await readdir(`${html}/assets`)
+    const startup = await startupScripts(html, files)
     const js = await Promise.all(
       files
         .filter((x) => x.endsWith('.js'))
         .map(async (file) => {
           const data = await readFile(`${html}/assets/${file}`)
-          return { file, bytes: data.length, gzip: gzipSync(data, { level: 5 }).byteLength }
+          return {
+            file,
+            initial: startup.has(file),
+            bytes: data.length,
+            gzip: gzipSync(data, { level: 5 }).byteLength,
+          }
         }),
     )
     await save('environment', {

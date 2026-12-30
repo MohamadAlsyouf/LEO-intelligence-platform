@@ -160,7 +160,10 @@ async function phaseSummary(phase) {
   const errors = await load(phase, 'errors')
   check(!errors.length, `${phase} browser errors`)
   const initialJs = sum(
-    environment.js.filter((j) => /^(index|three|population\.worker)-/.test(j.file)).map((j) => j.gzip),
+    // The original baseline predates explicit startup dependency accounting.
+    environment.js
+      .filter((j) => j.initial ?? /^(index|three|population\.worker)-/.test(j.file))
+      .map((j) => j.gzip),
   )
   const { raw, ...interactions } = await load(phase, 'interactions')
   check(

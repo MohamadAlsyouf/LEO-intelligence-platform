@@ -8,7 +8,7 @@
   "scripts": {
     "start": "tsx server/main.ts --dev",
     "dev": "npm start",
-    "build": "node scripts/notices.mjs && vite build && node scripts/check-build.mjs",
+    "build": "node scripts/notices.mjs && vite build && tsx scripts/check-build.ts",
     "preview": "tsx server/main.ts",
     "ingest": "tsx server/main.ts --ingest",
     "resume": "tsx server/main.ts --resume",
