@@ -1,4 +1,4 @@
-import { test, expect, open, station, button, settle, pause } from './model'
+import { test, expect, open, ready, station, button, settle, pause } from './model'
 import type { Page } from '@playwright/test'
 import sharp from 'sharp'
 
@@ -243,13 +243,21 @@ test('lost WebGL context falls back, recovers and preserves the selected ID and 
   expect(state.stats.draws).toBeGreaterThanOrEqual(4)
 })
 
+// The demo already starts at a fixed UTC. In these high-DPR interactions
+// let the app and Playwright's stability checks use the same native frame
+// clock. Installing a mock clock would submit draws on an independent timer.
+async function openGraphicsDemo(page: Page) {
+  await page.goto('/?lab=1')
+  await ready(page, 'demo')
+}
+
 for (const dpr of [1, 2]) {
   test.describe(`DPR ${dpr}`, () => {
     test.use({ deviceScaleFactor: dpr })
     test('on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize', async ({
       page,
     }) => {
-      await open(page)
+      await openGraphicsDemo(page)
       await pause(page)
       await settle(page)
       const target = await page.evaluate(() => {
@@ -299,7 +307,7 @@ for (const [width, height] of [
     test('mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape', async ({
       page,
     }) => {
-      await open(page)
+      await openGraphicsDemo(page)
       await button(page, 'Search objects').tap()
       await page.getByRole('combobox', { name: /Search name/ }).fill('ISS')
       await page.getByRole('option').first().tap()

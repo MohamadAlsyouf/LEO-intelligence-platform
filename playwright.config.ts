@@ -28,7 +28,20 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', channel: 'chromium' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
-    { name: 'webkit', use: { browserName: 'webkit' } },
+    {
+      name: 'webkit',
+      // Hosted WebKit can take several seconds to present consecutive
+      // high-DPR frames. Keep native actionability and the test deadline.
+      use: {
+        browserName: 'webkit',
+        actionTimeout: process.env.CI ? 24_000 : 8_000,
+        // Avoid a second, continuous JPEG capture on shared runners.
+        // Keep the DOM trace and the separate screenshot on any failure.
+        trace: process.env.CI
+          ? { mode: 'retain-on-failure', screenshots: false, snapshots: true }
+          : 'retain-on-failure',
+      },
+    },
   ],
   webServer: {
     command: 'node --import tsx server/main.ts',
