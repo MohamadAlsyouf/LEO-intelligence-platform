@@ -1,0 +1,120 @@
+{
+  "time": "2026-12-30T09:48:44.072Z",
+  "os": "win32 10.0.26300",
+  "version": "v22.12.0",
+  "oldFilter": {
+    "count": 25,
+    "gzipJS": 226954
+  },
+  "lstatFilter": {
+    "count": 40,
+    "gzipJS": 374421
+  },
+  "changed": [
+    {
+      "name": "assets/analysis.worker-DWoqBBL9.js",
+      "gzipJS": 13177,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/constellation-DSVFMbPZ.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/debris-B9I51_cj.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/debris-jnC2ypEg.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/geist-latin-wght-normal-BQdwXu15.woff2",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/Panels-rRQh3AZl.css",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/rocket-BHMYUhOn.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/rocket-CM15pLqH.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/satellite-BJSPMtpL.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/satellite-B_X-FlOd.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/station-DxCuDa4d.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/telescope-DjJlSwEF.webp",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "assets/three-Dc0qKAvt.js",
+      "gzipJS": 134290,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    },
+    {
+      "name": "licenses/third-party.txt",
+      "gzipJS": 0,
+      "direntFile": false,
+      "direntSymbolicLink": true,
+      "lstatFile": true
+    }
+  ]
+}

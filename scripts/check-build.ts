@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises'
+import { lstat, readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { startupScripts } from './entry'
@@ -11,7 +11,11 @@ let bytes = 0,
 for (const entry of await readdir('dist', { recursive: true, withFileTypes: true })) {
   const path = join(entry.parentPath, entry.name)
   const local = relative('dist', path).replaceAll('\\', '/')
-  if (!entry.isFile()) continue
+  // Dirent can mark a synced file as a link on Windows. Verify the actual
+  // node so no local asset can silently escape the scan or the byte count.
+  const info = await lstat(path)
+  if (info.isDirectory()) continue
+  if (!info.isFile()) throw Error(`Unexpected public file type ${local}`)
   const contents = await readFile(path)
   if (
     !/^(?:index\.html|apse\.svg|assets\/[\w.-]+|maps\/[\w.-]+|licenses\/[\w.-]+)$/.test(local) ||

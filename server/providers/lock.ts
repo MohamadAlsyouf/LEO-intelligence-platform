@@ -15,12 +15,16 @@ async function inspect(path: string): Promise<Owner> {
   try {
     const info = await lstat(path)
     if (info.isDirectory()) {
-      const entries = await readdir(path, { withFileTypes: true })
+      const entries = await readdir(path)
       // A lock is installed nonempty. Only release exposes an empty directory.
       if (!entries.length) return { state: 'released' }
-      if (entries.length !== 1 || !entries[0].isFile()) return { state: 'unverified' }
-      token = entries[0].name
+      if (entries.length !== 1) return { state: 'unverified' }
+      token = entries[0]
       pid = Number(ownerName.exec(token)?.[1])
+      // Windows directory listings can label a synced regular file as a
+      // link. Check the token itself without following a real symlink.
+      if (!Number.isInteger(pid) || !(await lstat(join(path, token))).isFile())
+        return { state: 'unverified' }
     } else if (info.isFile() && info.size <= 10) {
       // Earlier APSE versions wrote only a decimal PID to ingest.lock.
       const owner = await readFile(path, 'utf8')

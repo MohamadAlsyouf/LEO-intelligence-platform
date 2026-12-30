@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { open, readFile, readdir, rename, stat, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
 import { PUBLIC_ID, PUBLIC_PREFIX, validateManifest } from '../../src/catalog/snapshot'
 import type { Manifest } from '../../src/shared'
 import { ProviderError } from './contracts'
@@ -43,6 +44,23 @@ function hasCode(error: unknown, code: string): boolean {
   return (error as NodeJS.ErrnoException)?.code === code
 }
 
+function busy(error: unknown) {
+  return hasCode(error, 'EPERM') || hasCode(error, 'EACCES') || hasCode(error, 'EBUSY')
+}
+
+// A Windows reader or sync client can briefly keep an open file from being
+// replaced. Retry only an idempotent filesystem operation, never a download.
+async function retryBusy<T>(operation: () => Promise<T>): Promise<T> {
+  for (let delay = 20; ; delay *= 2) {
+    try {
+      return await operation()
+    } catch (error) {
+      if (!busy(error) || delay > 1280) throw error
+      await wait(delay)
+    }
+  }
+}
+
 export class DiskCache {
   private verified = new Map<string, { stamp: string; valid: boolean }>()
 
@@ -50,7 +68,9 @@ export class DiskCache {
 
   async load(): Promise<Ledger> {
     try {
-      const value: Ledger = JSON.parse(await readFile(join(this.dir, 'updates.json'), 'utf8'))
+      const value: Ledger = JSON.parse(
+        await retryBusy(() => readFile(join(this.dir, 'updates.json'), 'utf8')),
+      )
       if (
         value.version !== 1 ||
         !value.counts ||
@@ -106,14 +126,26 @@ export class DiskCache {
 
   private async write(file: string, value: string | Uint8Array) {
     const tmp = join(this.dir, `${randomUUID()}.tmp`)
-    const handle = await open(tmp, 'wx', 0o600)
+    let created = false
     try {
-      await handle.writeFile(value)
-      await handle.sync()
-    } finally {
-      await handle.close()
+      const handle = await retryBusy(() => open(tmp, 'wx', 0o600))
+      created = true
+      try {
+        await handle.writeFile(value)
+        await retryBusy(() => handle.sync())
+      } finally {
+        await handle.close()
+      }
+      // Keep the verified destination intact between attempts. Readers
+      // can still use the old ledger until this exact staged file wins.
+      await retryBusy(() => rename(tmp, join(this.dir, file)))
+    } catch (error) {
+      if (created) await unlink(tmp).catch(() => {})
+      throw new ProviderError(
+        'transport',
+        busy(error) ? 'The local cache file is still busy' : 'Could not write the local cache file',
+      )
     }
-    await rename(tmp, join(this.dir, file))
   }
 
   save(ledger: Ledger) {
@@ -128,7 +160,7 @@ export class DiskCache {
 
   async raw(hash: string) {
     if (!hashPattern.test(hash)) throw new ProviderError('invalid', 'Invalid staging key')
-    const body = await readFile(join(this.dir, `${hash}.data`))
+    const body = await retryBusy(() => readFile(join(this.dir, `${hash}.data`)))
     if (digest(body) !== hash) throw new ProviderError('invalid', 'Staged data changed')
     return body
   }
@@ -157,7 +189,7 @@ export class DiskCache {
   private async readVerified(item: Manifest): Promise<Uint8Array | null> {
     const { id } = item
     try {
-      const data = await readFile(join(this.dir, `${id}.json`))
+      const data = await retryBusy(() => readFile(join(this.dir, `${id}.json`)))
       const start = PUBLIC_PREFIX.length + 32
       const prefix = Buffer.from(`{"manifest":${JSON.stringify(item)},"records":[`)
       if (
@@ -181,7 +213,7 @@ export class DiskCache {
       if (!published.some((m) => m.id === id)) this.verified.delete(id)
     }
     for (const item of published) {
-      const file = await stat(join(this.dir, `${item.id}.json`)).catch((error) => {
+      const file = await retryBusy(() => stat(join(this.dir, `${item.id}.json`))).catch((error) => {
         if (!hasCode(error, 'ENOENT')) throw error
       })
       if (!file || file.size !== item.bytes) continue

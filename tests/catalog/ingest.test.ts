@@ -788,6 +788,21 @@ describe('durable public ingestion with an injected transport', () => {
     expect(calls).toEqual([])
   })
 
+  it('does not take over a token-shaped directory even for a stopped owner', async () => {
+    const { cacheDir, calls, restart } = await setup()
+    const probe = await abandon(cacheDir, 'directory')
+    const dir = join(cacheDir, 'ingest.lock')
+    const [name] = await readdir(dir)
+    const path = join(dir, name)
+    await unlink(path)
+    await mkdir(path)
+    await restart().check()
+    expect(await readdir(dir)).toEqual([name])
+    expect(await readdir(path)).toEqual([])
+    expect(probe).not.toHaveBeenCalled()
+    expect(calls).toEqual([])
+  })
+
   it('cannot remove a live, inaccessible or malformed lock even on manual resume', async () => {
     const { provider, restart, calls, cacheDir } = await setup()
     const path = join(cacheDir, 'ingest.lock')

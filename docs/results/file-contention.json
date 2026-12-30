@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-30T09:35:59.181Z",
+  "node": "v22.12.0",
+  "os": "win32 10.0.26300",
+  "scope": "Two disposable DiskCache instances. A second process opened updates.json with read and write sharing but without delete sharing. No provider or network.",
+  "checks": [
+    {
+      "mode": "temporary",
+      "elapsedMs": 673,
+      "committed": true,
+      "error": null,
+      "tempFiles": 0
+    },
+    {
+      "mode": "continuous",
+      "elapsedMs": 2625,
+      "committed": false,
+      "error": "The local cache file is still busy",
+      "tempFiles": 0
+    }
+  ],
+  "temporaryHold": {
+    "ledgerIntact": true,
+    "stagedCopies": 1,
+    "msFromStageObservedToRelease": 401
+  }
+}
