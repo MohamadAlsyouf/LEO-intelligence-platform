@@ -524,12 +524,14 @@ describe('durable public ingestion with an injected transport', () => {
     try {
       await restart().check()
       expect(await provider.status()).toContain('in progress')
+      expect(await provider.refreshing()).toBe(true)
       await expect(restart().resume()).rejects.toThrow('lock owner')
       probe.mockImplementation(() => {
         throw Object.assign(new Error('Permission denied'), { code: 'EPERM' })
       })
       await restart().check()
       expect(await provider.status()).toContain('Cannot verify')
+      expect(await provider.refreshing()).toBe(false)
       await expect(restart().resume()).rejects.toThrow('lock owner')
       expect(await readFile(path, 'utf8')).toBe(String(fakePid))
       await writeFile(path, '')

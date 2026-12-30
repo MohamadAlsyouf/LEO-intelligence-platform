@@ -37,6 +37,8 @@ export interface CatalogProvider {
   readonly access: Access
   /** Earliest next scheduled check in UTC milliseconds, when known. */
   check(): Promise<number | undefined>
+  /** Includes an active writer in a separate local process sharing the same cache. */
+  refreshing(): Promise<boolean>
   manifest(): Promise<Manifest | null>
   retains(id: string): Promise<boolean>
   read(id: string): Promise<Uint8Array | null>
@@ -227,6 +229,9 @@ export function createProvider(options: Options): CatalogProvider {
           active = undefined
         })
       return active
+    },
+    async refreshing() {
+      return Boolean(active) || (await cache.lockState()) === 'running'
     },
     async manifest() {
       try {

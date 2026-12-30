@@ -155,10 +155,13 @@ async function start() {
     }
     const path = new URL(req.url || '/', 'http://localhost').pathname
     if (path === '/api/manifest') {
-      const manifest = (await provider?.manifest()) ?? null
+      // Read the publication last. If a writer finishes between the reads,
+      // the browser gets either its new edition or another short poll.
+      const busy = updating || Boolean(await provider?.refreshing())
       const status = (await provider?.status()) ?? 'Offline mode'
+      const manifest = (await provider?.manifest()) ?? null
       res.writeHead(200, { 'Content-Type': mime['.json'], 'Cache-Control': 'private, no-store' })
-      res.end(JSON.stringify({ manifest, status, refreshing: updating }))
+      res.end(JSON.stringify({ manifest, status, refreshing: busy || updating }))
       return
     }
     const id = /^\/api\/snapshots\/(ct-[0-9a-f]{32})$/.exec(path)?.[1]

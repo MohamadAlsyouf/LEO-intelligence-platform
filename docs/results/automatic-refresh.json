@@ -1,0 +1,93 @@
+{
+  "before": {
+    "id": "ct-0f2817a92985c66f8f24a256597c5352",
+    "generated": "2026-12-30T06:58:16.376Z",
+    "gpUpdated": "2026-12-30T06:05:25.000Z",
+    "metadataUpdated": "2026-12-29T20:33:09.000Z",
+    "loaded": 17125,
+    "rejected": 0,
+    "attempts": {
+      "gp": "2026-12-30T06:58:14.452Z",
+      "gp-active": "2026-12-30T06:58:14.891Z",
+      "gp-iridium-33-debris": "2026-12-30T06:58:15.677Z",
+      "satcat": "2026-12-30T06:58:15.789Z",
+      "satcat-active": "2026-12-30T06:58:15.850Z",
+      "satcat-iridium-33-debris": "2026-12-30T06:58:16.201Z"
+    },
+    "nextCheck": "2026-12-30T08:58:15.677Z"
+  },
+  "after": {
+    "id": "ct-e76f4bc08410b8aa2f26a418ac0baf3c",
+    "generated": "2026-12-30T08:58:18.984Z",
+    "gpUpdated": "2026-12-30T08:05:26.000Z",
+    "metadataUpdated": "2026-12-29T20:33:09.000Z",
+    "loaded": 17125,
+    "rejected": 0,
+    "attempts": {
+      "gp": "2026-12-30T08:58:15.750Z",
+      "gp-active": "2026-12-30T08:58:16.346Z",
+      "gp-iridium-33-debris": "2026-12-30T08:58:18.504Z",
+      "satcat": "2026-12-30T06:58:15.789Z",
+      "satcat-active": "2026-12-30T06:58:15.850Z",
+      "satcat-iridium-33-debris": "2026-12-30T06:58:16.201Z"
+    },
+    "nextCheck": "2026-12-30T10:58:18.504Z"
+  },
+  "sourcesChecked": [
+    "gp",
+    "gp-active",
+    "gp-iridium-33-debris"
+  ],
+  "previousEditionRetained": true,
+  "lockReleased": true,
+  "browser": {
+    "start": "2026-12-30T08:54:08.416Z",
+    "mode": "Untouched phone-size Chromium tab, live local app, real wall time and default refresh, 2D view",
+    "events": [
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T08:54:09.264Z"
+      },
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T08:54:09.280Z"
+      },
+      {
+        "url": "/api/snapshots/ct-0f2817a92985c66f8f24a256597c5352",
+        "status": 200,
+        "at": "2026-12-30T08:54:09.601Z"
+      },
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T08:59:09.489Z"
+      },
+      {
+        "url": "/api/snapshots/ct-e76f4bc08410b8aa2f26a418ac0baf3c",
+        "status": 200,
+        "at": "2026-12-30T08:59:10.002Z"
+      }
+    ],
+    "issues": [],
+    "before": {
+      "at": "2026-12-30T08:54:11.290Z",
+      "id": "ct-0f2817a92985c66f8f24a256597c5352",
+      "latest": "ct-0f2817a92985c66f8f24a256597c5352",
+      "loaded": 17125,
+      "leo": 16323,
+      "status": "CelesTrak snapshot available",
+      "auto": true
+    },
+    "after": {
+      "at": "2026-12-30T08:59:17.263Z",
+      "id": "ct-e76f4bc08410b8aa2f26a418ac0baf3c",
+      "latest": "ct-e76f4bc08410b8aa2f26a418ac0baf3c",
+      "loaded": 17125,
+      "leo": 16323,
+      "status": "CelesTrak snapshot available",
+      "auto": true
+    }
+  }
+}
