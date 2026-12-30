@@ -1,4 +1,12 @@
-import { categories, type GPRecord, type Manifest, type Snapshot } from '../shared'
+import {
+  categories,
+  type CatalogListing,
+  type GPRecord,
+  type Manifest,
+  type PublicCoverage,
+  type Snapshot,
+} from '../shared'
+import { operationCode } from './operations'
 import { epochMs, MAX_RECORDS, normalizeOmm, ownerCode } from './gp'
 
 export const PUBLIC_ID = /^ct-[0-9a-f]{32}$/
@@ -22,6 +30,33 @@ function count(value: unknown, min: number, max: number): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max
 }
 
+function coverage(c: PublicCoverage) {
+  if (
+    !c ||
+    (c.gpFetched !== undefined && !instant(c.gpFetched)) ||
+    !count(c.satcatRows, 0, MAX_RECORDS) ||
+    !count(c.merged, 0, 8 * MAX_RECORDS) ||
+    !count(c.retired, 0, MAX_RECORDS) ||
+    !count(c.unplaced, 0, MAX_RECORDS) ||
+    !count(c.decayed, 0, MAX_RECORDS) ||
+    !count(c.other, 0, MAX_RECORDS) ||
+    c.unplaced + c.decayed + c.other > c.satcatRows
+  )
+    return false
+  const f = c.satTrack
+  return (
+    f === undefined ||
+    Boolean(
+      f &&
+        instant(f.published) &&
+        instant(f.fetched) &&
+        count(f.rows, 1, MAX_RECORDS) &&
+        label(f.run, 32) &&
+        /^\d{4}-\d\d-\d\dT\d{4}Z$/.test(f.run),
+    )
+  )
+}
+
 export function validateManifest(value: unknown): Manifest {
   const m = value as Partial<Manifest> | null
   if (
@@ -38,6 +73,7 @@ export function validateManifest(value: unknown): Manifest {
     (m.gpUpdated !== undefined && !instant(m.gpUpdated)) ||
     (m.metadataUpdated !== undefined && !instant(m.metadataUpdated)) ||
     (m.metadataTime !== undefined && !instant(m.metadataTime)) ||
+    (m.catalog !== undefined && (m.kind !== 'public' || !coverage(m.catalog))) ||
     !Array.isArray(m.epochs) ||
     m.epochs.length !== 2 ||
     !instant(m.epochs[0]) ||
@@ -67,6 +103,10 @@ function validateRecord(value: unknown): GPRecord {
     !row.category ||
     !categories.includes(row.category) ||
     row.owner !== ownerCode(row.owner) ||
+    (row.ops !== undefined &&
+      (row.category !== 'Payload' || !row.ops || operationCode(row.ops) !== row.ops)) ||
+    (row.elementSource !== undefined &&
+      !['celestrak', 'spacetrack', 'supgp'].includes(row.elementSource)) ||
     !Array.isArray(row.groups) ||
     row.groups.length === 0 ||
     row.groups.length > 64 ||
@@ -81,9 +121,39 @@ function validateRecord(value: unknown): GPRecord {
     category: row.category,
     epoch: row.epoch,
     owner: row.owner,
+    ...(row.ops && { ops: row.ops }),
+    ...(row.elementSource && { elementSource: row.elementSource }),
     groups: row.groups,
     omm,
   }
+}
+
+function listing(value: CatalogListing, seen: Set<string>): CatalogListing {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    'epoch' in value ||
+    'omm' in value ||
+    typeof value.id !== 'string' ||
+    !/^[1-9]\d{0,8}$/.test(value.id) ||
+    seen.has(value.id) ||
+    !label(value.name, 160) ||
+    (value.designator !== null && !label(value.designator, 40)) ||
+    !categories.includes(value.category) ||
+    value.owner !== ownerCode(value.owner) ||
+    (value.ops !== undefined &&
+      (value.category !== 'Payload' || !value.ops || operationCode(value.ops) !== value.ops)) ||
+    !['unplaced', 'decayed', 'other'].includes(value.state) ||
+    [value.launch, value.decay, value.center, value.orbitType].some(
+      (v) => v !== undefined && !label(v, 36),
+    ) ||
+    (value.state === 'unplaced' &&
+      (value.decay || value.ops === 'D' || value.center !== 'EA' || value.orbitType !== 'ORB'))
+  ) {
+    throw Error('Invalid catalog listing')
+  }
+  seen.add(value.id)
+  return value
 }
 
 export function validateSnapshot(value: unknown): Snapshot {
@@ -97,6 +167,7 @@ export function validateSnapshot(value: unknown): Snapshot {
   let latest = Number.NEGATIVE_INFINITY
   const records = snapshot.records.map((input) => {
     const record = validateRecord(input)
+    if (manifest.catalog?.satcatRows && record.ops === 'D') throw Error('Decayed object in orbit set')
     if (seen.has(record.id)) throw new Error('Duplicate snapshot identity')
     seen.add(record.id)
     earliest = Math.min(earliest, record.epoch)
@@ -105,6 +176,21 @@ export function validateSnapshot(value: unknown): Snapshot {
   })
   if (manifest.epochs[0] !== earliest || manifest.epochs[1] !== latest) {
     throw new Error('Inconsistent epoch span')
+  }
+  if (snapshot.directory !== undefined || manifest.catalog) {
+    const c = manifest.catalog
+    if (
+      !c ||
+      !Array.isArray(snapshot.directory) ||
+      snapshot.directory.length !== c.unplaced + c.decayed + c.other ||
+      c.satcatRows > snapshot.directory.length + records.length
+    )
+      throw Error('Inconsistent catalog coverage')
+    const totals = { unplaced: 0, decayed: 0, other: 0 }
+    for (const row of snapshot.directory) totals[listing(row, seen).state]++
+    if (totals.decayed !== c.decayed || totals.other !== c.other || totals.unplaced !== c.unplaced)
+      throw Error('Inconsistent catalog listing counts')
+    return { manifest, records, directory: snapshot.directory }
   }
   return { manifest, records }
 }

@@ -1,6 +1,7 @@
 import type { Category, GPRecord, Omm } from '../shared'
 import { csvObjects } from './csv'
 import { validateTLE } from './tle'
+import { operationCode } from './operations'
 
 export const MAX_IMPORT_BYTES = 32 * 1024 * 1024
 export const MAX_RECORDS = 125_000
@@ -54,7 +55,7 @@ function field(row: Fields, key: string, low: number, high: number, integer = fa
   return n
 }
 
-function label(value: unknown, limit: number): string {
+export function cleanLabel(value: unknown, limit: number): string {
   if (value == null) return ''
   if (typeof value !== 'string' || value.length > limit) throw new Error('Invalid text field')
   const clean = value.replace(/[\r\n\t]+/g, ' ').trim()
@@ -63,12 +64,12 @@ function label(value: unknown, limit: number): string {
 }
 
 export function ownerCode(value: unknown): string | null {
-  const code = label(value, 24).toUpperCase()
+  const code = cleanLabel(value, 24).toUpperCase()
   return /^(?:UNK|UNKNOWN|TBD|NONE|N\/A|\?|-)$/i.test(code) || !code ? null : code
 }
 
 export function categoryOf(value: unknown): Category {
-  const code = label(value, 32).toUpperCase()
+  const code = cleanLabel(value, 32).toUpperCase()
   if (code === 'PAY' || code === 'PAYLOAD') return 'Payload'
   if (code === 'R/B' || code === 'ROCKET BODY') return 'Rocket body'
   if (code === 'DEB' || code === 'DEBRIS') return 'Debris'
@@ -93,14 +94,14 @@ export function normalizeOmm(row: Fields, compact: boolean): Omm {
     validateTLE(line1, line2)
     if (norad(line1.slice(2, 7)) !== id) throw new Error('Mismatched OMM and TLE identities')
   }
-  const classification = label(row.CLASSIFICATION_TYPE, 1)
+  const classification = cleanLabel(row.CLASSIFICATION_TYPE, 1)
   if (!/^[UCS]$/.test(classification)) throw new Error('Invalid CLASSIFICATION_TYPE')
   const omm: Omm = {
     ...celesTrakDefaults,
-    OBJECT_NAME: label(row.OBJECT_NAME, 160),
-    OBJECT_ID: label(row.OBJECT_ID, 40),
+    OBJECT_NAME: cleanLabel(row.OBJECT_NAME, 160),
+    OBJECT_ID: cleanLabel(row.OBJECT_ID, 40),
     NORAD_CAT_ID: id,
-    EPOCH: label(row.EPOCH, 36).replace(/\+00:00$/, 'Z'),
+    EPOCH: cleanLabel(row.EPOCH, 36).replace(/\+00:00$/, 'Z'),
     INCLINATION: field(row, 'INCLINATION', 0, 180),
     RA_OF_ASC_NODE: field(row, 'RA_OF_ASC_NODE', 0, 360),
     ECCENTRICITY: field(row, 'ECCENTRICITY', 0, 1),
@@ -119,15 +120,18 @@ export function normalizeOmm(row: Fields, compact: boolean): Omm {
   return omm
 }
 
-function convert(value: unknown, group: string): GPRecord {
+export function gpRecord(value: unknown, group: string): GPRecord {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid GP row')
   const row = value as Fields
   const omm = normalizeOmm(row, true)
+  const category = categoryOf(row.OBJECT_TYPE)
+  const ops = category === 'Payload' && operationCode(row.OPS_STATUS_CODE)
   return {
     id: omm.NORAD_CAT_ID,
     name: omm.OBJECT_NAME || `NORAD ${omm.NORAD_CAT_ID}`,
     designator: omm.OBJECT_ID || null,
-    category: categoryOf(row.OBJECT_TYPE),
+    category,
+    ...(ops ? { ops } : {}),
     epoch: epochMs(omm.EPOCH),
     owner: ownerCode(row.OWNER),
     groups: [group],
@@ -155,7 +159,7 @@ export function parseGP(text: string, group: string): ParsedGP {
   }
   const input = text.trimStart()
   if (!input) throw new Error('Empty GP file')
-  if (!label(group, 64)) throw new Error('Missing group')
+  if (!cleanLabel(group, 64)) throw new Error('Missing group')
   let items: Iterable<unknown>
   if (input.startsWith('[') || input.startsWith('{')) {
     let parsed: unknown
@@ -177,7 +181,7 @@ export function parseGP(text: string, group: string): ParsedGP {
   for (const item of items) {
     if (++count > MAX_RECORDS) throw new Error('GP file exceeds 125,000 rows')
     try {
-      if (!insertGP(index, convert(item, group))) {
+      if (!insertGP(index, gpRecord(item, group))) {
         reasons['Duplicate NORAD ID'] = (reasons['Duplicate NORAD ID'] ?? 0) + 1
       }
     } catch (error) {

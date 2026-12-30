@@ -1,3 +1,5 @@
+import type { OperationCode } from './catalog/operations'
+
 // All instants in memory are UTC Unix milliseconds. NORAD numbers stay decimal strings.
 export type Id = string
 export type Category = 'Payload' | 'Rocket body' | 'Debris' | 'Unknown'
@@ -27,15 +29,40 @@ export interface Omm {
   ELEMENT_SET_NO: number
   REV_AT_EPOCH: number
 }
-export interface GPRecord {
+export interface CatalogIdentity {
   id: Id
   name: string
   designator: string | null
-  epoch: number
   category: Category
   owner: string | null
+  ops?: OperationCode
+}
+
+export interface CatalogListing extends CatalogIdentity {
+  state: 'unplaced' | 'decayed' | 'other'
+  launch?: string
+  decay?: string
+  center?: string
+  orbitType?: string
+}
+
+export interface GPRecord extends CatalogIdentity {
+  epoch: number
   groups: string[]
+  elementSource?: 'celestrak' | 'spacetrack' | 'supgp'
   omm: Omm
+}
+
+export interface PublicCoverage {
+  gpFetched?: number
+  /** Space-Track via SatTrack. Publisher generation and local retrieval are separate. */
+  satTrack?: { published: number; fetched: number; run: string; rows: number }
+  satcatRows: number
+  unplaced: number
+  decayed: number
+  other: number
+  merged: number
+  retired: number
 }
 export interface Manifest {
   version: 1
@@ -53,10 +80,12 @@ export interface Manifest {
   metadataTime?: number
   gpUpdated?: number
   metadataUpdated?: number
+  catalog?: PublicCoverage
 }
 export interface Snapshot {
   manifest: Manifest
   records: GPRecord[]
+  directory?: CatalogListing[]
 }
 export interface MeanOrbit {
   inclination: number
