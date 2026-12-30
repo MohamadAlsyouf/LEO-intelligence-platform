@@ -97,6 +97,8 @@ function validateRecord(value: unknown): GPRecord {
   if (
     !row.id ||
     row.id !== omm.NORAD_CAT_ID ||
+    (row.alternateName !== undefined &&
+      (!label(row.alternateName, 160) || !row.designator || row.name === row.alternateName)) ||
     row.name !== (omm.OBJECT_NAME || `NORAD ${row.id}`) ||
     row.designator !== (omm.OBJECT_ID || null) ||
     row.epoch !== epochMs(omm.EPOCH) ||
@@ -121,6 +123,7 @@ function validateRecord(value: unknown): GPRecord {
     category: row.category,
     epoch: row.epoch,
     owner: row.owner,
+    ...(row.alternateName && { alternateName: row.alternateName }),
     ...(row.ops && { ops: row.ops }),
     ...(row.elementSource && { elementSource: row.elementSource }),
     groups: row.groups,
@@ -133,6 +136,7 @@ function listing(value: CatalogListing, seen: Set<string>): CatalogListing {
     !value ||
     typeof value !== 'object' ||
     'epoch' in value ||
+    'alternateName' in value ||
     'omm' in value ||
     typeof value.id !== 'string' ||
     !/^[1-9]\d{0,8}$/.test(value.id) ||
@@ -144,6 +148,7 @@ function listing(value: CatalogListing, seen: Set<string>): CatalogListing {
     (value.ops !== undefined &&
       (value.category !== 'Payload' || !value.ops || operationCode(value.ops) !== value.ops)) ||
     !['unplaced', 'decayed', 'other'].includes(value.state) ||
+    (value.dataStatus !== undefined && !['NEA', 'NIE', 'NCE'].includes(value.dataStatus)) ||
     [value.launch, value.decay, value.center, value.orbitType].some(
       (v) => v !== undefined && !label(v, 36),
     ) ||

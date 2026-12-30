@@ -35,6 +35,8 @@ export interface CatalogIdentity {
   designator: string | null
   category: Category
   owner: string | null
+  /** A second published name confirmed by both NORAD number and designator. */
+  alternateName?: string
   ops?: OperationCode
 }
 
@@ -44,6 +46,7 @@ export interface CatalogListing extends CatalogIdentity {
   decay?: string
   center?: string
   orbitType?: string
+  dataStatus?: 'NEA' | 'NIE' | 'NCE'
 }
 
 export interface GPRecord extends CatalogIdentity {

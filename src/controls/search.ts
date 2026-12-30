@@ -1,6 +1,6 @@
 import type { Entry } from '../shared'
 
-type SearchEntry = Pick<Entry, 'id' | 'name' | 'designator'>
+type SearchEntry = Pick<Entry, 'id' | 'name' | 'designator' | 'alternateName'>
 
 const aliases = new Map([
   ['ISS', '25544'],
@@ -26,6 +26,7 @@ interface SearchRow {
   index: number
   name: string
   designator: string
+  alternate?: string
 }
 
 // Snapshots are immutable. Closing and reopening search must not normalize
@@ -39,6 +40,7 @@ export function searchIndex(entries: readonly SearchEntry[]) {
     entry,
     index,
     name: normalize(entry.name),
+    alternate: entry.alternateName && normalize(entry.alternateName),
     designator: entry.designator?.toUpperCase() ?? '',
   }))
   cache.set(entries, rows)
@@ -74,6 +76,9 @@ export function searchMatches(index: readonly SearchRow[], query: string, limit 
     } else if (name === text) {
       rank = 3
       context = 'Name'
+    } else if (item.alternate?.includes(text)) {
+      rank = item.alternate === text ? 3 : item.alternate.startsWith(text) ? 4 : 5
+      context = `Also listed as ${entry.alternateName}`
     } else if (name.startsWith(text)) {
       rank = 4
       context = 'Name prefix'
