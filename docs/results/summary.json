@@ -10,66 +10,66 @@
     "dpr": true,
     "quality": true,
     "hz": true,
-    "publicId": true
+    "publicId": false
   },
   "measured": {
     "coldTexturedMs": {
-      "value": 572.9,
+      "value": 633.9,
       "limit": 2000,
       "withinLimit": true
     },
     "coldPickMs": {
-      "value": 2129.3,
+      "value": 2354.3,
       "limit": 2500,
       "withinLimit": true
     },
     "cold30kMs": {
-      "value": 2129.3,
+      "value": 2354.3,
       "limit": 5000,
       "withinLimit": true
     },
     "initialJsBytes": {
-      "value": 278710,
+      "value": 298914,
       "limit": 512000,
       "withinLimit": true
     },
     "bodyToPickBytes": {
-      "value": 2069069,
+      "value": 2090472,
       "limit": 2097152,
       "withinLimit": true
     },
     "estimatedResponseBytesTo30k": {
-      "value": 2073492,
+      "value": 2095495,
       "limit": 2097152,
       "withinLimit": true
     },
     "desktopP95Ms": {
-      "value": 6.2,
+      "value": 12.2,
       "limit": 20,
       "withinLimit": true
     },
     "desktopP99Ms": {
-      "value": 6.5,
+      "value": 18.2,
       "limit": 34,
       "withinLimit": true
     },
     "selectionP95Ms": {
-      "value": 53.7,
+      "value": 37.7,
       "limit": 100,
       "withinLimit": true
     },
     "filterP95Ms": {
-      "value": 26.7,
+      "value": 38.7,
       "limit": 150,
       "withinLimit": true
     },
     "seekP95Ms": {
-      "value": 93.7,
+      "value": 99.1,
       "limit": 500,
       "withinLimit": true
     },
     "emulatedPhoneP95Ms": {
-      "value": 6.2,
+      "value": 12.2,
       "limit": 40,
       "withinLimit": true
     }
@@ -1314,7 +1314,7 @@
   },
   "final": {
     "environment": {
-      "timestamp": "2026-12-26T23:18:45.966Z",
+      "timestamp": "2026-12-30T10:16:00.494Z",
       "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
       "threads": 16,
       "ram": 16869351424,
@@ -1341,42 +1341,95 @@
       "js": [
         {
           "file": "analysis.worker-DWoqBBL9.js",
+          "initial": false,
           "bytes": 27819,
           "gzip": 13177
         },
         {
-          "file": "index-42_jzuG0.js",
-          "bytes": 376624,
-          "gzip": 127165
+          "file": "check-BX8ZHqlD.js",
+          "initial": false,
+          "bytes": 154,
+          "gzip": 159
         },
         {
-          "file": "Panels-CkzmKOsP.js",
-          "bytes": 38946,
-          "gzip": 12936
+          "file": "chevron-left-DiuUbksR.js",
+          "initial": false,
+          "bytes": 160,
+          "gzip": 161
         },
         {
-          "file": "population.worker-5LX5irEl.js",
-          "bytes": 37603,
-          "gzip": 17255
+          "file": "filters-BK2aFnHF.js",
+          "initial": true,
+          "bytes": 38837,
+          "gzip": 18015
+        },
+        {
+          "file": "Guide-CMDp7fHj.js",
+          "initial": false,
+          "bytes": 112057,
+          "gzip": 39207
+        },
+        {
+          "file": "index-Dn6DQksD.js",
+          "initial": true,
+          "bytes": 375486,
+          "gzip": 124465
+        },
+        {
+          "file": "jsx-runtime-C7vCqlvo.js",
+          "initial": true,
+          "bytes": 11648,
+          "gzip": 4584
+        },
+        {
+          "file": "Panels-BeW_u68H.js",
+          "initial": false,
+          "bytes": 40139,
+          "gzip": 13253
+        },
+        {
+          "file": "population.worker-CE_NYPq6.js",
+          "initial": true,
+          "bytes": 38284,
+          "gzip": 17560
+        },
+        {
+          "file": "Rankings-YAMYdwPO.js",
+          "initial": false,
+          "bytes": 20719,
+          "gzip": 7976
+        },
+        {
+          "file": "satellite-B_kVTVS7.js",
+          "initial": false,
+          "bytes": 780,
+          "gzip": 368
         },
         {
           "file": "three-Dc0qKAvt.js",
+          "initial": true,
           "bytes": 545575,
           "gzip": 134290
+        },
+        {
+          "file": "Workspace-BXa6BbJy.js",
+          "initial": false,
+          "bytes": 2664,
+          "gzip": 1252
         }
       ]
     },
     "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "hz": 165,
-    "initialJs": 278710,
+    "initialJs": 298914,
     "entry": [
       {
         "warm": false,
-        "medianGlobe": 585.3,
-        "medianPick": 1179,
-        "medianCatalog": 1179,
-        "medianTransfer": 580593,
-        "lcpP75": 1168,
+        "medianGlobe": 766.3,
+        "medianPick": 1603.9,
+        "medianCatalog": 1603.9,
+        "medianTransfer": 602596,
+        "lcpP75": 1488,
         "clsP75": 0.003,
         "n": 3,
         "estimatedColdTransferToCatalog": null,
@@ -1388,29 +1441,35 @@
         ],
         "longTasks": [
           [
-            107,
-            125,
-            127,
-            58,
-            74
+            136,
+            151,
+            200,
+            86,
+            71
           ],
           [
-            76,
-            87
+            92,
+            113,
+            52,
+            70
           ],
           [
+            136,
+            139,
+            75,
+            53,
             64,
-            87
+            54
           ]
         ]
       },
       {
         "warm": true,
-        "medianGlobe": 252.1,
-        "medianPick": 800,
-        "medianCatalog": 799.9,
+        "medianGlobe": 310.1,
+        "medianPick": 989.5,
+        "medianCatalog": 989.5,
         "medianTransfer": 1500,
-        "lcpP75": 680,
+        "lcpP75": 868,
         "clsP75": 0.002,
         "n": 3,
         "estimatedColdTransferToCatalog": null,
@@ -1421,10 +1480,20 @@
           0.002
         ],
         "longTasks": [
-          [],
-          [],
           [
-            50
+            62,
+            60,
+            58
+          ],
+          [
+            54,
+            54,
+            57
+          ],
+          [
+            66,
+            70,
+            56
           ]
         ]
       }
@@ -1447,22 +1516,24 @@
         1
       ],
       "runs": 3,
-      "seconds": 90.001,
+      "seconds": 90.007,
       "frame": {
-        "n": 14803,
+        "n": 12969,
         "p50": 6.1,
-        "p95": 6.2,
-        "p99": 6.5,
-        "max": 78.9
+        "p95": 12.2,
+        "p99": 18.2,
+        "max": 121.1
       },
-      "fps": 164.477,
+      "fps": 144.09,
       "estimateAtHz": 165,
-      "estimatedMisses": 52,
-      "missedPercent": 0.35,
+      "estimatedMisses": 1886,
+      "missedPercent": 12.696,
       "gapsOver25": [
-        48.4,
+        60.5,
+        30.5,
         30.3,
-        78.9
+        121.1,
+        30.3
       ],
       "longTasks": [],
       "missing": 0,
@@ -1479,44 +1550,44 @@
         30000
       ],
       "visible": [
-        17061,
-        19226
+        17063,
+        19237
       ],
       "workerElapsed": {
         "n": 4,
-        "p50": 38.8,
-        "p95": 43.6,
-        "p99": 43.6,
-        "max": 43.6
+        "p50": 42.4,
+        "p95": 52.4,
+        "p99": 52.4,
+        "max": 52.4
       },
       "requestToReceipt": {
         "n": 4,
-        "p50": 39.2,
-        "p95": 44.9,
-        "p99": 44.9,
-        "max": 44.9
+        "p50": 43.1,
+        "p95": 53.2,
+        "p99": 53.2,
+        "max": 53.2
       },
       "trials": [
         {
-          "n": 4933,
+          "n": 4316,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.6,
-          "max": 48.4
+          "p95": 12.2,
+          "p99": 18.2,
+          "max": 60.5
         },
         {
-          "n": 4923,
+          "n": 4575,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.7,
-          "max": 78.9
+          "p95": 12.1,
+          "p99": 12.3,
+          "max": 121.1
         },
         {
-          "n": 4947,
+          "n": 4078,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 12.2
+          "p95": 12.2,
+          "p99": 18.2,
+          "max": 30.3
         }
       ]
     },
@@ -1538,19 +1609,23 @@
         1
       ],
       "runs": 3,
-      "seconds": 90.001,
+      "seconds": 90.006,
       "frame": {
-        "n": 14848,
+        "n": 12750,
         "p50": 6.1,
-        "p95": 6.2,
-        "p99": 6.4,
-        "max": 12.1
+        "p95": 12.2,
+        "p99": 18.2,
+        "max": 30.3
       },
-      "fps": 164.977,
+      "fps": 141.657,
       "estimateAtHz": 165,
-      "estimatedMisses": 6,
-      "missedPercent": 0.04,
-      "gapsOver25": [],
+      "estimatedMisses": 2102,
+      "missedPercent": 14.153,
+      "gapsOver25": [
+        30.2,
+        30.2,
+        30.3
+      ],
       "longTasks": [],
       "missing": 0,
       "draws": [
@@ -1566,49 +1641,49 @@
         30000
       ],
       "visible": [
-        14295,
-        20127
+        14285,
+        20130
       ],
       "workerElapsed": {
         "n": 4,
-        "p50": 37.7,
-        "p95": 43.1,
-        "p99": 43.1,
-        "max": 43.1
+        "p50": 38.9,
+        "p95": 50.3,
+        "p99": 50.3,
+        "max": 50.3
       },
       "requestToReceipt": {
         "n": 4,
-        "p50": 38.4,
-        "p95": 43.8,
-        "p99": 43.8,
-        "max": 43.8
+        "p50": 39.4,
+        "p95": 50.8,
+        "p99": 50.8,
+        "max": 50.8
       },
       "trials": [
         {
-          "n": 4950,
+          "n": 4544,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 10.5
+          "p95": 12.1,
+          "p99": 17.9,
+          "max": 24.5
         },
         {
-          "n": 4949,
+          "n": 4471,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 12.1
+          "p95": 12.1,
+          "p99": 18.1,
+          "max": 30.2
         },
         {
-          "n": 4949,
+          "n": 3735,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 12.1
+          "p95": 18,
+          "p99": 18.3,
+          "max": 30.3
         }
       ]
     },
     "public": {
-      "id": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+      "id": "ct-b4343cd365137819668a0d06405eeabf",
       "rate": 1,
       "viewport": [
         1440,
@@ -1617,27 +1692,34 @@
       "dpr": 1,
       "quality": "auto",
       "displayDpr": [
-        1,
+        0.85,
         1
       ],
       "auto": [
-        1,
+        0.85,
         1
       ],
       "runs": 3,
-      "seconds": 90,
+      "seconds": 90.007,
       "frame": {
-        "n": 14836,
+        "n": 12668,
         "p50": 6.1,
-        "p95": 6.2,
-        "p99": 6.6,
-        "max": 12.2
+        "p95": 12.2,
+        "p99": 18.2,
+        "max": 36.5
       },
-      "fps": 164.844,
+      "fps": 140.745,
       "estimateAtHz": 165,
-      "estimatedMisses": 17,
-      "missedPercent": 0.114,
-      "gapsOver25": [],
+      "estimatedMisses": 2183,
+      "missedPercent": 14.699,
+      "gapsOver25": [
+        30.4,
+        36.5,
+        30.2,
+        30.3,
+        30.4,
+        30.3
+      ],
       "longTasks": [],
       "missing": 0,
       "draws": [
@@ -1645,52 +1727,52 @@
         4
       ],
       "submitted": [
-        17110,
-        17110
+        19701,
+        19701
       ],
       "matched": [
-        16313,
-        16313
+        18845,
+        18845
       ],
       "visible": [
-        9121,
-        10377
+        10433,
+        12178
       ],
       "workerElapsed": {
         "n": 4,
-        "p50": 25.2,
-        "p95": 29.9,
-        "p99": 29.9,
-        "max": 29.9
+        "p50": 29.7,
+        "p95": 39.4,
+        "p99": 39.4,
+        "max": 39.4
       },
       "requestToReceipt": {
         "n": 4,
-        "p50": 26,
-        "p95": 31.5,
-        "p99": 31.5,
-        "max": 31.5
+        "p50": 30.9,
+        "p95": 40.1,
+        "p99": 40.1,
+        "max": 40.1
       },
       "trials": [
         {
-          "n": 4943,
+          "n": 4097,
           "p50": 6.1,
-          "p95": 6.3,
-          "p99": 6.9,
-          "max": 12.2
+          "p95": 12.2,
+          "p99": 18.2,
+          "max": 36.5
         },
         {
-          "n": 4945,
+          "n": 4150,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 12.2
+          "p95": 12.2,
+          "p99": 18.2,
+          "max": 24.4
         },
         {
-          "n": 4948,
+          "n": 4421,
           "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.4,
-          "max": 12.1
+          "p95": 12.1,
+          "p99": 18.1,
+          "max": 30.4
         }
       ]
     },
@@ -1698,31 +1780,31 @@
       "method": "Keyboard Enter on focused exact match to visible point + RAF. Filter and seek start at controller commit, include matching frame plus next RAF.",
       "selection": {
         "n": 30,
-        "p50": 24.1,
-        "p95": 53.7,
-        "p99": 56.5,
-        "max": 56.5
+        "p50": 31.1,
+        "p95": 37.7,
+        "p99": 101.3,
+        "max": 101.3
       },
       "settling": {
         "n": 30,
-        "p50": 513.8,
-        "p95": 516.8,
-        "p99": 518.3,
-        "max": 518.3
+        "p50": 514.2,
+        "p95": 522.7,
+        "p99": 560.1,
+        "max": 560.1
       },
       "filter": {
         "n": 30,
-        "p50": 20.6,
-        "p95": 26.7,
-        "p99": 27.5,
-        "max": 27.5
+        "p50": 28.1,
+        "p95": 38.7,
+        "p99": 47.3,
+        "max": 47.3
       },
       "seek": {
         "n": 30,
-        "p50": 79.6,
-        "p95": 93.7,
-        "p99": 100.8,
-        "max": 100.8
+        "p50": 84.7,
+        "p95": 99.1,
+        "p99": 112.3,
+        "max": 112.3
       }
     },
     "errors": []
@@ -1730,15 +1812,15 @@
   "wire": [
     {
       "warm": false,
-      "medianGlobe": 572.9,
-      "medianPick": 2129.3,
-      "medianCatalog": 2129.3,
-      "medianTransfer": 2069069,
-      "lcpP75": 2044,
+      "medianGlobe": 633.9,
+      "medianPick": 2354.3,
+      "medianCatalog": 2354.3,
+      "medianTransfer": 2090472,
+      "lcpP75": 2224,
       "clsP75": 0.003,
       "n": 3,
-      "estimatedColdTransferToCatalog": 2073492,
-      "medianToCatalog": 2069069,
+      "estimatedColdTransferToCatalog": 2095495,
+      "medianToCatalog": 2090472,
       "layoutShifts": [
         0.003,
         0.003,
@@ -1746,27 +1828,31 @@
       ],
       "longTasks": [
         [
-          73,
-          81
+          89,
+          99,
+          52,
+          61
         ],
         [
-          77,
-          89
+          93,
+          114,
+          58
         ],
         [
-          75,
-          87,
-          52
+          97,
+          107,
+          50,
+          60
         ]
       ]
     },
     {
       "warm": true,
-      "medianGlobe": 268.2,
-      "medianPick": 1394.9,
-      "medianCatalog": 1394.9,
+      "medianGlobe": 308.6,
+      "medianPick": 1499.4,
+      "medianCatalog": 1499.4,
       "medianTransfer": 0,
-      "lcpP75": 1348,
+      "lcpP75": 1356,
       "clsP75": 0.002,
       "n": 3,
       "estimatedColdTransferToCatalog": null,
@@ -1777,14 +1863,20 @@
         0.002
       ],
       "longTasks": [
-        [],
         [
           55,
+          55
+        ],
+        [
+          62,
+          63,
           52
         ],
         [
-          53,
-          54
+          63,
+          60,
+          54,
+          52
         ]
       ]
     }
@@ -1792,15 +1884,15 @@
   "real": [
     {
       "warm": false,
-      "medianGlobe": 567.7,
-      "medianPick": 733.4,
-      "medianCatalog": 2102.5,
-      "medianTransfer": 576857,
-      "lcpP75": 788,
+      "medianGlobe": 689.2,
+      "medianPick": 928.3,
+      "medianCatalog": 2624.2,
+      "medianTransfer": 598281,
+      "lcpP75": 896,
       "clsP75": 0.003,
       "n": 3,
-      "estimatedColdTransferToCatalog": 2016435,
-      "medianToCatalog": 2011262,
+      "estimatedColdTransferToCatalog": 2228123,
+      "medianToCatalog": 2222350,
       "layoutShifts": [
         0.003,
         0.003,
@@ -1808,45 +1900,60 @@
       ],
       "longTasks": [
         [
-          69,
-          89
+          126,
+          131,
+          58,
+          62
         ],
         [
-          66,
-          88,
-          54
+          109,
+          122,
+          57,
+          63
         ],
         [
-          91,
-          93,
-          51
+          123,
+          131,
+          56,
+          58
         ]
       ]
     },
     {
       "warm": true,
-      "medianGlobe": 261.1,
-      "medianPick": 445,
-      "medianCatalog": 1138.6,
-      "medianTransfer": 464,
-      "lcpP75": 412,
+      "medianGlobe": 297.1,
+      "medianPick": 526.8,
+      "medianCatalog": 1576.7,
+      "medianTransfer": 485,
+      "lcpP75": 564,
       "clsP75": 0.003,
       "n": 3,
       "estimatedColdTransferToCatalog": null,
-      "medianToCatalog": 464,
+      "medianToCatalog": 485,
       "layoutShifts": [
         0.003,
         0.003,
         0.003
       ],
       "longTasks": [
-        [],
         [
-          53
+          73,
+          62,
+          66,
+          52
         ],
         [
-          54,
-          50
+          63,
+          60,
+          67,
+          58,
+          56
+        ],
+        [
+          57,
+          59,
+          60,
+          51
         ]
       ]
     }
@@ -1862,27 +1969,36 @@
       "dpr": 1,
       "quality": "auto",
       "displayDpr": [
-        1,
+        0.85,
         1
       ],
       "auto": [
-        1,
+        0.85,
         1
       ],
       "runs": 3,
-      "seconds": 90.006,
+      "seconds": 90.001,
       "frame": {
-        "n": 14648,
+        "n": 10456,
         "p50": 6.1,
-        "p95": 6.3,
-        "p99": 12,
-        "max": 24.4
+        "p95": 18.1,
+        "p99": 18.4,
+        "max": 42.6
       },
-      "fps": 162.744,
+      "fps": 116.176,
       "estimateAtHz": 165,
-      "estimatedMisses": 207,
-      "missedPercent": 1.393,
-      "gapsOver25": [],
+      "estimatedMisses": 4395,
+      "missedPercent": 29.594,
+      "gapsOver25": [
+        42.6,
+        30.1,
+        30.3,
+        25.2,
+        25.1,
+        30,
+        30.3,
+        30.3
+      ],
       "longTasks": [],
       "missing": 0,
       "draws": [
@@ -1899,43 +2015,43 @@
       ],
       "visible": [
         46448,
-        75484
+        75483
       ],
       "workerElapsed": {
         "n": 3,
-        "p50": 169.4,
-        "p95": 179.8,
-        "p99": 179.8,
-        "max": 179.8
+        "p50": 204.9,
+        "p95": 325.1,
+        "p99": 325.1,
+        "max": 325.1
       },
       "requestToReceipt": {
         "n": 3,
-        "p50": 171.7,
-        "p95": 180.4,
-        "p99": 180.4,
-        "max": 180.4
+        "p50": 205.6,
+        "p95": 326.6,
+        "p99": 326.6,
+        "max": 326.6
       },
       "trials": [
         {
-          "n": 4796,
+          "n": 3148,
+          "p50": 6.2,
+          "p95": 18.2,
+          "p99": 24.2,
+          "max": 42.6
+        },
+        {
+          "n": 3437,
           "p50": 6.1,
-          "p95": 6.3,
-          "p99": 12.2,
+          "p95": 18.1,
+          "p99": 19,
+          "max": 30.3
+        },
+        {
+          "n": 3871,
+          "p50": 6.1,
+          "p95": 12.2,
+          "p99": 18.2,
           "max": 24.4
-        },
-        {
-          "n": 4922,
-          "p50": 6.1,
-          "p95": 6.2,
-          "p99": 6.7,
-          "max": 18.2
-        },
-        {
-          "n": 4930,
-          "p50": 6.1,
-          "p95": 6.3,
-          "p99": 6.8,
-          "max": 18.2
         }
       ]
     },
@@ -1949,27 +2065,33 @@
       "dpr": 1,
       "quality": "auto",
       "displayDpr": [
-        1,
+        0.85,
         1
       ],
       "auto": [
-        1,
+        0.85,
         1
       ],
       "runs": 3,
-      "seconds": 90.005,
+      "seconds": 90.013,
       "frame": {
-        "n": 14370,
+        "n": 10320,
         "p50": 6.1,
-        "p95": 6.3,
-        "p99": 12.2,
-        "max": 24.2
+        "p95": 18.1,
+        "p99": 18.3,
+        "max": 36.4
       },
-      "fps": 159.657,
+      "fps": 114.65,
       "estimateAtHz": 165,
-      "estimatedMisses": 481,
-      "missedPercent": 3.239,
-      "gapsOver25": [],
+      "estimatedMisses": 4533,
+      "missedPercent": 30.519,
+      "gapsOver25": [
+        30.5,
+        29.4,
+        36.4,
+        30.1,
+        30.2
+      ],
       "longTasks": [],
       "missing": 0,
       "draws": [
@@ -1985,117 +2107,121 @@
         100000
       ],
       "visible": [
-        46511,
-        75401
+        46510,
+        75402
       ],
       "workerElapsed": {
         "n": 180,
-        "p50": 159.5,
-        "p95": 186.1,
-        "p99": 212.7,
-        "max": 226
+        "p50": 171.9,
+        "p95": 190.5,
+        "p99": 233.1,
+        "max": 242.5
       },
       "requestToReceipt": {
         "n": 180,
-        "p50": 160.3,
-        "p95": 188.8,
-        "p99": 214.2,
-        "max": 229
+        "p50": 173.2,
+        "p95": 191.3,
+        "p99": 233.6,
+        "max": 243
       },
       "trials": [
         {
-          "n": 4698,
+          "n": 3565,
           "p50": 6.1,
-          "p95": 7.1,
-          "p99": 12.2,
-          "max": 24.2
+          "p95": 18.1,
+          "p99": 18.3,
+          "max": 30.5
         },
         {
-          "n": 4797,
-          "p50": 6.1,
-          "p95": 6.3,
-          "p99": 12.1,
-          "max": 18.7
+          "n": 3266,
+          "p50": 6.2,
+          "p95": 18.1,
+          "p99": 18.3,
+          "max": 24.5
         },
         {
-          "n": 4875,
+          "n": 3489,
           "p50": 6.1,
-          "p95": 6.3,
-          "p99": 12.1,
-          "max": 18.2
+          "p95": 18,
+          "p99": 18.3,
+          "max": 36.4
         }
       ]
     }
   ],
   "resources": {
-    "durationMs": 600603.811,
+    "durationMs": 600504.385,
     "coverage": {
-      "frames": 96564,
-      "warmupMs": 4731.7,
+      "frames": 69589,
+      "warmupMs": 4892.5,
       "warmupReceipts": 9,
       "reductions": 0,
-      "missing": 1402,
+      "missing": 1255,
       "stale": 0,
       "wrongRate": 0,
       "peakDepth": 1,
       "peakAnalysis": 3,
       "afterSeekMs": {
         "n": 30,
-        "p50": 290.9,
-        "p95": 321.2,
-        "p99": 339.4,
-        "max": 339.4
+        "p50": 315.1,
+        "p95": 351.5,
+        "p99": 442.2,
+        "max": 442.2
       },
       "playbackMs": {
-        "n": 1,
-        "p50": 24.3,
-        "p95": 24.3,
-        "p99": 24.3,
-        "max": 24.3
+        "n": 12,
+        "p50": 30.4,
+        "p95": 181.8,
+        "p99": 181.8,
+        "max": 181.8
       }
     },
     "n": 120,
-    "longTasks": [],
+    "longTasks": [
+      63,
+      52,
+      50
+    ],
     "before": {
-      "main": 73351932,
-      "mainBacking": 15199269,
-      "population": 155441948,
-      "populationBacking": 7237844,
+      "main": 73308040,
+      "mainBacking": 15287020,
+      "population": 155113500,
+      "populationBacking": 7238525,
       "workers": 1,
       "geometries": 5,
       "textures": 4,
       "documents": 2,
-      "nodes": 451,
-      "jsEventListeners": 252
+      "nodes": 481,
+      "jsEventListeners": 262
     },
     "after": {
-      "main": 73315904,
-      "mainBacking": 16480425,
-      "population": 155762200,
-      "populationBacking": 7237844,
+      "main": 73498984,
+      "mainBacking": 16571446,
+      "population": 155624100,
+      "populationBacking": 7238525,
       "workers": 1,
       "geometries": 5,
       "textures": 4,
       "documents": 2,
-      "nodes": 458,
-      "jsEventListeners": 259
+      "nodes": 481,
+      "jsEventListeners": 253
     },
     "during": {
       "main": [
-        73478504,
-        99746404
+        73883764,
+        87359328
       ],
       "mainBacking": [
-        16009323,
-        22912242
+        16096817,
+        23008699
       ],
       "population": [
-        155000848,
-        161043384
+        154902972,
+        163110664
       ],
       "populationBacking": [
-        7237844,
-        7237844
+        7238525,
+        7238525
       ],
       "workers": [
         1,
@@ -2114,12 +2240,12 @@
         2
       ],
       "nodes": [
-        457,
-        4033
+        500,
+        3899
       ],
       "jsEventListeners": [
-        253,
-        1943
+        271,
+        2207
       ]
     },
     "maxPopulationDepth": 0,
@@ -2130,36 +2256,36 @@
   "repeatedSeek": {
     "final": {
       "n": 36,
-      "p50": 286.4,
-      "p95": 303.8,
-      "p99": 308.6,
-      "max": 308.6
+      "p50": 313,
+      "p95": 352.4,
+      "p99": 413,
+      "max": 413
     },
     "worstMarkerInBurst": {
       "n": 36,
-      "p50": 13.6,
-      "p95": 19.6,
-      "p99": 73,
-      "max": 73
+      "p50": 17.6,
+      "p95": 25.4,
+      "p99": 94.2,
+      "max": 94.2
     },
     "long": [
-      69
+      90
     ]
   },
   "compositor": {
-    "events": 242407,
+    "events": 208167,
     "presentationObserved": true,
     "displayed": {
       "key": "Display::FrameDisplayed [I]",
-      "n": 825,
-      "elapsed": 5025.331,
-      "fps": 163.969,
-      "p50": 6.062,
-      "p95": 6.208,
-      "p99": 6.383
+      "n": 620,
+      "elapsed": 5024.262,
+      "fps": 123.202,
+      "p50": 6.093,
+      "p95": 12.237,
+      "p99": 18.279
     },
     "dropped": {
-      "{}": 2
+      "{}": 153
     }
   }
 }

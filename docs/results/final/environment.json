@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T23:18:45.966Z",
+  "timestamp": "2026-12-30T10:16:00.494Z",
   "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
   "threads": 16,
   "ram": 16869351424,
@@ -26,28 +26,81 @@
   "js": [
     {
       "file": "analysis.worker-DWoqBBL9.js",
+      "initial": false,
       "bytes": 27819,
       "gzip": 13177
     },
     {
-      "file": "index-42_jzuG0.js",
-      "bytes": 376624,
-      "gzip": 127165
+      "file": "check-BX8ZHqlD.js",
+      "initial": false,
+      "bytes": 154,
+      "gzip": 159
     },
     {
-      "file": "Panels-CkzmKOsP.js",
-      "bytes": 38946,
-      "gzip": 12936
+      "file": "chevron-left-DiuUbksR.js",
+      "initial": false,
+      "bytes": 160,
+      "gzip": 161
     },
     {
-      "file": "population.worker-5LX5irEl.js",
-      "bytes": 37603,
-      "gzip": 17255
+      "file": "filters-BK2aFnHF.js",
+      "initial": true,
+      "bytes": 38837,
+      "gzip": 18015
+    },
+    {
+      "file": "Guide-CMDp7fHj.js",
+      "initial": false,
+      "bytes": 112057,
+      "gzip": 39207
+    },
+    {
+      "file": "index-Dn6DQksD.js",
+      "initial": true,
+      "bytes": 375486,
+      "gzip": 124465
+    },
+    {
+      "file": "jsx-runtime-C7vCqlvo.js",
+      "initial": true,
+      "bytes": 11648,
+      "gzip": 4584
+    },
+    {
+      "file": "Panels-BeW_u68H.js",
+      "initial": false,
+      "bytes": 40139,
+      "gzip": 13253
+    },
+    {
+      "file": "population.worker-CE_NYPq6.js",
+      "initial": true,
+      "bytes": 38284,
+      "gzip": 17560
+    },
+    {
+      "file": "Rankings-YAMYdwPO.js",
+      "initial": false,
+      "bytes": 20719,
+      "gzip": 7976
+    },
+    {
+      "file": "satellite-B_kVTVS7.js",
+      "initial": false,
+      "bytes": 780,
+      "gzip": 368
     },
     {
       "file": "three-Dc0qKAvt.js",
+      "initial": true,
       "bytes": 545575,
       "gzip": 134290
+    },
+    {
+      "file": "Workspace-BXa6BbJy.js",
+      "initial": false,
+      "bytes": 2664,
+      "gzip": 1252
     }
   ]
 }

@@ -1,75 +1,88 @@
 # Production measurements
 
-**All 12 lab checks passed on this machine.** The cold 30,000-object snapshot became pickable in 2.13 s. Desktop p95 was 6.2 ms. The phone result uses desktop emulation. A physical phone, a native 60 Hz desktop run and field web vitals remain unverified.
+**12 of 12 lab thresholds passed.** The cold 30,000-object snapshot became pickable in 2.35 s. Desktop frame intervals measured 12.2 ms p95. No missing workload or integrity checks. The phone result uses desktop emulation. A physical phone, a native 60 Hz desktop run and field web vitals remain unverified.
 
-[Machine-readable summary](results/summary.json) · [full run](results/final/run.json) · [first build](results/baseline/) · [experiments](results/experiments/)
+[Summary and thresholds](results/summary.json) · [workloads](results/final/run.json) · [first build](results/baseline/) · [earlier investigations](performance-notes.md)
 
-Measured locally on 2026-12-26 with an Intel Core i7-13620H, 16 logical CPUs, 15.7 GiB RAM, Intel UHD Graphics via ANGLE D3D11, Windows 11 Home 10.0.26300, Node 22.12.0 and Playwright Chromium 161.0.8219.4 headless. The first and final builds used the same [hardware and launch options](results/final/environment.json). [Windows](results/display.json) reported 1920 × 1080 at **144 Hz** on Intel. The 60 Hz override had no effect. Both headless desktop timing distributions centered on **165 Hz**. These are lab measurements. Timings are in milliseconds unless specified.
+Measured locally on 2026-12-30 with an Intel Core i7-13620H, 16 logical CPUs, 15.7 GiB RAM, Intel UHD Graphics via ANGLE D3D11, Windows 11 Home 10.0.26300, Node v22.12.0 and Playwright Chromium 161.0.8219.4 headless. [Windows display metadata](results/display.json) recorded 1920 × 1080 at 144 Hz during the original lab session. The [60 Hz launch option](results/final/environment.json) had no effect. The headless desktop callback cadence was about 165 Hz in both builds. Timings below use milliseconds.
 
 ## Entry and transfer
 
-[Three cold contexts and three warm reloads](results/final/entry-wire-br.json) per dataset. The local test proxy shared a 20 Mbps response budget across the document and workers, in 8 KiB blocks with a 40 ms request delay. Medians start at navigation. The first pick on the public path is in the **synthetic demo**. On that path the catalog column measures when the CelesTrak positions became usable.
+[Three cold contexts and three warm reloads](results/final/entry-wire-br.json) per dataset. A local proxy shared 20 Mbps across the page and workers, in 8 KiB blocks with a 40 ms request delay. Medians start at navigation. On the [public path](results/final/entry-public.json), the first pick uses the labeled synthetic demo. The catalog time measures usable public positions.
 
-| Path | Globe | First pick | Catalog | Body bytes to pick | Body bytes to catalog |
+| Path | Textured globe | First pick | Catalog | Body bytes to pick | Body bytes to catalog |
 |---|---:|---:|---:|---:|---:|
-| 30k CSV · cold | 572.9 | 2,129.3 | 2,129.3 | 2,069,069 | 2,069,069 |
-| 30k CSV · warm | 268.2 | 1,394.9 | 1,394.9 | 0 | 0 |
-| [17,110 public](results/final/entry-public.json) · cold | 567.7 | 733.4 | 2,102.5 | 576,857 | 2,011,262 |
-| 17,110 public · warm | 261.1 | 445.0 | 1,138.6 | 464 | 464 |
+| 30k CSV · cold | 633.9 | 2,354.3 | 2,354.3 | 2,090,472 | 2,090,472 |
+| 30k CSV · warm | 308.6 | 1,499.4 | 1,499.4 | 0 | 0 |
+| 19,701 public · cold | 689.2 | 928.3 | 2,624.2 | 598,281 | 2,222,350 |
+| 19,701 public · warm | 297.1 | 526.8 | 1,576.7 | 485 | 485 |
 
-- **Cold 30k budget.** Targets were 2,000 / 2,500 / 5,000 ms and 2 MiB to first pick. Two checks apply the same 2 MiB ceiling to the body and to the estimated transfer including response headers. The latter reached 2,073,492 B to 30k. These estimates use Resource Timing and worker response sizes. Uploads, TLS and upstream ingestion are excluded. A warm request may still revalidate even with zero body bytes.
-- **Critical path.** 278,710 B gzip JS including Three and the catalog worker (500 KiB budget), 50,536 B fonts, 8,925 B CSS, 808 B document and icon, 223,944 B small maps, 13,470 B legend artwork, plus 1,492,676 B CSV. Later detail maps add 1,869,236 B. Optional panels and analysis worker add 26,113 B gzip JS plus panel CSS.
-- **Lab web vitals.** Cold 30k LCP p75 2044 ms, CLS 0.003. Public p75 788 ms and 0.003. Three starts per profile. No field data or INP claim.
+- The 30k targets for globe, pick and full data are 2,000 / 2,500 / 5,000 ms, 500 KiB of compressed startup JS and 2 MiB through first pick. Including estimated response headers, the cold median was **2,095,495 B** (1,657 B below 2 MiB). This is a tight transfer budget. Resource Timing and worker response sizes exclude requests, TLS and provider ingestion. Warm requests can revalidate with zero body bytes.
+- The first cold transfer included 298,914 B gzip JS including Three, static dependencies and population worker, 50,536 B fonts, 10,092 B CSS, 840 B document and icon, 223,944 B base maps, 13,470 B artwork and 1,492,676 B Brotli benchmark CSV. Detail maps add 1,869,236 B after startup. Modules for the field guide, rankings, tools and analysis add up to 75,553 B gzip JS plus styles on demand.
+- CelesTrak edition `ct-b4343cd365137819668a0d06405eeabf` used 1,624,069 B of gzip JSON. The full public catalog took 2,222,350 B including the initial demo, exceeding 2 MiB. The first pick in that path came earlier. The earlier public run used a different edition. For a controlled comparison, the first and current builds below use identical seeded 30k objects.
+- Lab p75 LCP / CLS was 2,224 ms / 0.003 for the cold 30k fixture and 896 ms / 0.003 for public entry. Three cold starts per profile. No INP or field claim.
 
-## First build and final build
+## First build and current build
 
-The first compiled files were preserved locally and measured again on this hardware. The [original recording](results/experiments/first-measurement/) at 17:42 UTC measured 494.0 ms for the cold globe, 839.6 ms for first pick and 6.6 / 7.0 ms for desktop p95 / p99. The third desktop sweep and early phone-sized sweeps slowed sharply during the replay. The cause was not established. Neither comparison isolates the effect of the code changes.
-
-For comparison, the [first production build](results/baseline/entry.json) and [current build](results/final/entry.json) generated the same 30k LEO fixture inside the worker. CDP throttled the page at 20 Mbps and 40 ms. This case excludes the CSV download. Cold globe / pick changed from 632.8 / 1,213.4 to 585.3 / 1,179.0 ms. Warm values were 265.7 / 745.2 and 252.1 / 800.0. Initial JS changed from 269,283 to 278,710 B. Across six starts, this case logged 10 long tasks up to 127 ms. Small changes in time can reflect run noise.
+The [first production build](results/baseline/entry.json) and [current build](results/final/entry.json) generated the same 30k LEO fixture in the worker. CDP throttled the page at 20 Mbps and 40 ms. This comparison excludes the CSV download. Cold globe / pick went from 632.8 / 1,213.4 to 766.3 / 1,603.9 ms. Warm values went from 265.7 / 745.2 to 310.1 / 989.5. Initial JS went from 269,283 to 298,914 B. Across six starts, the current case logged 24 long tasks up to 200 ms.
 
 | 30k · p95 | Selection | Camera settled | Filter | Seek |
 |---|---:|---:|---:|---:|
 | First · original | 17.1 | 519.1 | 15.3 | 60.7 |
 | First · replay | 59.1 | 534.2 | 47.9 | 119.3 |
-| [Final](results/final/interactions.json) | 53.7 | 516.8 | 26.7 | 93.7 |
+| [Current](results/final/interactions.json) | 37.7 | 522.7 | 38.7 | 99.1 |
 | Target | ≤100 | Separate | ≤150 | ≤500 |
 
-Each run used 30 visible targets. Selection starts at the Enter key event on an exact search result. Filters and seeks start at controller commit. The harness waits for the updated marker, membership or matching position buffers and an additional animation callback. Camera settling is timed from the original input.
+Each run used 30 visible targets. Selection starts at Enter on an exact search result. Filters and seeks start at controller commit. The harness waits for the updated marker, membership or matching position buffers plus one animation callback. Camera settling starts at the original input. The [original first run](results/experiments/first-measurement/) and its replay varied sharply under load. These figures alone cannot isolate the effect of a particular change.
 
 ## Camera, graphics and stress
 
-Three 30 s camera sweeps after warmup per row, Auto quality. Desktop used 1440 × 900 at DPR 1. Phone emulation used 390 × 844 at DPR 2 with drawing DPR capped at 1.8 on the **same desktop GPU**. Seed 11095699 produces distinct shells and IDs. The public row uses the [locally cached edition](../tests/catalog/cache-audit.json). At 100k the benchmark includes high and eccentric orbits.
+Three 30 s sweeps after warmup per row, Auto quality. Desktop used 1440 × 900 at DPR 1. Phone emulation used 390 × 844 at DPR 2 with drawing DPR capped at 1.8 on the same desktop GPU. Seed 11095699 produces distinct shells and IDs. The 100k stress set includes high and eccentric orbits.
 
 | Population · rate | Submitted | Visible range | Draws | p50 / p95 / p99 / max | FPS | Est. missed | >25 ms / long tasks | Buffer p95 (n) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [First · original](results/experiments/first-measurement/camera-desktop.json) | 30,000 | 17,060–19,227 | 4 | 6.1 / 6.6 / 7.0 / 12.6 | 165.0 | 1 (0.01%) | 0 / 0 | — |
-| [First · replay](results/baseline/camera-desktop.json) | 30,000 | 17,036–19,228 | 4 | 6.1 / 18.2 / 30.4 / 127.0 | 132.9 | 2895 (19.49%) | 218 / 2 | — |
-| [30k · 1×](results/final/camera-desktop.json) | 30,000 | 17,061–19,226 | 4 | 6.1 / 6.2 / 6.5 / 78.9 | 164.5 | 52 (0.35%) | 3 / 0 | 44.9 (4) |
-| [Emulated · 1×](results/final/camera-mobile.json) | 30,000 | 14,295–20,127 | 4 | 6.1 / 6.2 / 6.4 / 12.1 | 165.0 | 6 (0.04%) | 0 / 0 | 43.8 (4) |
-| [Public · 1×](results/final/camera-public.json) | 17,110 | 9,121–10,377 | 4 | 6.1 / 6.2 / 6.6 / 12.2 | 164.8 | 17 (0.11%) | 0 / 0 | 31.5 (4) |
-| [100k · 1×](results/final/stress-1.json) | 100,000 | 46,448–75,484 | 4 | 6.1 / 6.3 / 12.0 / 24.4 | 162.7 | 207 (1.39%) | 0 / 0 | 180.4 (3) |
-| [100k · 60×](results/final/stress-60.json) | 100,000 | 46,511–75,401 | 4 | 6.1 / 6.3 / 12.2 / 24.2 | 159.7 | 481 (3.24%) | 0 / 0 | 188.8 (180) |
+| [First · replay](results/baseline/camera-desktop.json) | 30,000 | 17,036–19,228 | 4 | 6.1 / 18.2 / 30.4 / 127.0 | 132.9 | 2,895 (19.49%) | 218 / 2 | — |
+| [30k · 1×](results/final/camera-desktop.json) | 30,000 | 17,063–19,237 | 4 | 6.1 / 12.2 / 18.2 / 121.1 | 144.1 | 1,886 (12.70%) | 5 / 0 | 53.2 (4) |
+| [Emulated · 1×](results/final/camera-mobile.json) | 30,000 | 14,285–20,130 | 4 | 6.1 / 12.2 / 18.2 / 30.3 | 141.7 | 2,102 (14.15%) | 3 / 0 | 50.8 (4) |
+| [Public · 1×](results/final/camera-public.json) | 19,701 | 10,433–12,178 | 4 | 6.1 / 12.2 / 18.2 / 36.5 | 140.7 | 2,183 (14.70%) | 6 / 0 | 40.1 (4) |
+| [100k · 1×](results/final/stress-1.json) | 100,000 | 46,448–75,483 | 4 | 6.1 / 18.1 / 18.4 / 42.6 | 116.2 | 4,395 (29.59%) | 8 / 0 | 326.6 (3) |
+| [100k · 60×](results/final/stress-60.json) | 100,000 | 46,510–75,402 | 4 | 6.1 / 18.1 / 18.3 / 36.4 | 114.7 | 4,533 (30.52%) | 5 / 0 | 191.3 (180) |
 
-Each sweep lasted 30 s. Auto scales the drawing buffer relative to its initial DPR cap. All objects stay submitted.
-
-| 30k | Sweep 1 | Sweep 2 | Sweep 3 | Auto scale |
+| p95 by sweep | Sweep 1 | Sweep 2 | Sweep 3 | Auto scale |
 |---|---:|---:|---:|---:|
-| First desktop · original | 6.7 | 6.7 | 6.5 | 1.00–1.00 |
 | First desktop · replay | 6.3 | 6.3 | 30.5 | 0.70–1.00 |
-| Final desktop | 6.2 | 6.2 | 6.2 | 1.00–1.00 |
-| First phone-sized · original | 6.7 | 6.7 | 6.7 | 1.00–1.00 |
-| [First phone-sized · replay](results/baseline/camera-mobile.json) | 48.2 | 24.2 | 6.3 | 0.70–1.00 |
-| Final phone-sized | 6.2 | 6.2 | 6.2 | 1.00–1.00 |
+| Current desktop | 12.2 | 12.1 | 12.2 | 1.00–1.00 |
+| First emulated · replay | 48.2 | 24.2 | 6.3 | 0.70–1.00 |
+| Current emulated | 12.1 | 12.1 | 18.0 | 1.00–1.00 |
+| Current public | 12.2 | 12.2 | 12.1 | 0.85–1.00 |
+| 100k · 1× | 18.2 | 18.1 | 12.2 | 0.85–1.00 |
+| 100k · 60× | 18.1 | 18.1 | 18.0 | 0.85–1.00 |
 
-The first table pools animation callback intervals. Misses estimate skipped refreshes from rounded multiples of the observed headless cadence (1,000 / 165 ms), recalculated for both builds. The next column separates gaps over 25 ms from Long Tasks API observations of at least 50 ms. [A separate five-second trace](results/final/trace.json) recorded 825 headless compositor FrameDisplayed events, 6.208 ms p95, 6.383 ms p99, 2 dropped-frame flags. The longest desktop callback interval was 78.9 ms. The sweeps recorded no main-thread long tasks. The cause of this gap is unknown. A headless trace cannot measure physical scanout. Desktop targets are p95 ≤20 and p99 ≤34 ms. The physical phone goal is p95 ≤40 ms with at least 30 fps.
+- The camera table pools animation callback intervals. Misses estimate skipped refreshes from rounded multiples of the observed desktop cadence. Gaps over 25 ms are distinct from Long Tasks API observations of at least 50 ms. A separate [five-second trace](results/final/trace.json) recorded 620 headless compositor FrameDisplayed events, p95 12.237 ms, p99 18.279 ms and 153 dropped-frame flags. The desktop sweeps had 2 callback gaps over 50 ms (60.5 and 121.1 ms) and 0 reported main-thread long tasks. The cause of the two gaps is unresolved. Physical scanout remains unmeasured. Desktop targets are p95 ≤20 and p99 ≤34 ms. The physical phone goal is p95 ≤40 ms at 30 fps or better.
+- Visibility is sampled at about 1 Hz after masking, clipping and occlusion. One point draw submits every object. Auto scale adjusts drawing resolution relative to the initial DPR cap. Camera sweeps recorded 0 callbacks without bulk positions.
+- Buffer times measure worker request to main-thread receipt. At 1× few 20 or 30 s intervals fit each sweep. Desktop worker computation p95 was 52.4 ms, compared with 41.9 ms at baseline. At 100k and 60×, 180 accepted pairs took 191.3 ms p95 and 243.0 ms maximum against a 500 ms interval.
+- [Rapid seeks](results/final/stress-seeks.json) covered 36 bursts of nine. Worst direct marker delay within a burst was 94.2 ms. Final bulk update p95 was 352.4 ms and maximum 413.0 ms. The harness checks final timestamps, selected IDs and masks.
 
-Visible counts are sampled at about 1 Hz after masking, clipping and occlusion. A single point draw submits the entire catalog. Final camera runs held their initial quality. The camera workloads had positions at every callback. Buffer times cover worker request to main-thread receipt for newly accepted pairs. At 1×, a 30 s sweep covers very few 20 or 30 s intervals. At 100k and 60×, 180 pairs arrived in 188.8 ms p95 and 229.0 ms maximum against a 500 ms interval. The first build exposed worker computation time only. The final desktop p95 for worker computation was 43.6 ms, compared with 41.9 ms during the first-build replay. In the first build replay, phone-sized p95 / p99 was 30.3 / 42.6 ms and public was 6.3 / 6.4 ms.
+## Ten-minute run
 
-- [Rapid seeks](results/final/stress-seeks.json) covered 36 bursts of nine seeks. Worst direct marker delay within a burst was 73.0 ms. The last bulk update took 303.8 ms p95 and 308.6 ms maximum. All final timestamps, selected IDs and masks matched.
-- [Soak](results/final/soak.json) ran 600.6 s at 100k and 60×, with 120 samples and ten cycles of follow, jumps, altitude, catalog, layers and home. The 30 distinct selections used at most 2 workers. Per-frame queue depths peaked at 1 for population work and 3 for analysis. After GC the page heap was 69.95 → 69.92 MiB and population worker heap 148.24 → 148.55 MiB. Backing storage was 14.50 → 15.72 and 6.90 → 6.90 MiB respectively. DOM nodes 451 → 458, listeners 252 → 259, geometries 5 → 5, textures 4 → 4. The page reported 0 long tasks. These samples exclude driver memory and transient analysis worker heaps. A ten-minute trial can bound growth during that window only.
-- The per-frame probe recorded 96,564 animation callbacks and 0 stale or missing selected times, with 0 callbacks at the wrong rate. Bulk buffers were unavailable for 1,402 callbacks. 30 waits followed explicit seeks, p95 321.2 ms. One additional wait during playback lasted 24.3 ms. APSE displays a recomputation notice while waiting for valid buffers.
+The [soak](results/final/soak.json) ran 600.5 s at 100k and 60×, with 120 samples, 30 selections and ten cycles of follow, jumps, altitude, catalog, layers and home. There were at most 2 workers. Per-frame queue depths peaked at 1 for population and 3 for analysis.
 
-[Diagnostics and fixes](performance-notes.md) cover slower runs, the earlier transfer misses, GPU stalls, the 10× slowdown and the JS versus WebAssembly experiment. The [graphics load comparison](results/experiments/graphics-load/README.md) includes a 48.6 ms desktop p95 miss and the effect of hardware multisampling under contention.
+- The probe recorded 69,589 callbacks, 0 stale or missing selected times, 0 callbacks at the wrong rate and 0 rate reductions. Bulk buffers were unavailable for 1,255 callbacks. 30 waits followed seeks, p95 351.5 ms. An additional 12 playback waits occurred, maximum 181.8 ms. APSE displays a recomputation notice while waiting.
+- After collection the page heap was 69.91 → 70.09 MiB and population heap 147.93 → 148.41 MiB. Backing storage was 14.58 → 15.80 and 6.90 → 6.90 MiB respectively. DOM nodes 481 → 481, listeners 262 → 253, geometries 5 → 5, textures 4 → 4. The page reported 3 long tasks (63, 52, 50 ms). This window excludes driver memory and transient analysis worker heaps and cannot establish long-term stability.
+
+## Rankings and Field guide
+
+[144 local panel openings](results/study-timing.json) measured the new views in a separate Chromium run without network throttling. Each row uses three fresh browser contexts. After the globe and population were ready, each context opened each panel once, then five more times, returning to the atlas between openings. The two views share a dialog module and their opening order alternated. The probe timed a click to one animation callback after the first visible rank count or orbit readout. It does not measure completed image decoding or physical presentation.
+
+| Profile · loaded objects | Rankings · first median / repeat median / repeat p95 | Field guide · first median / repeat median / repeat p95 |
+| --- | ---: | ---: |
+| Desktop · 19,701 | 393.4 / 61.6 / 67.9 | 371.2 / 86.4 / 91.2 |
+| Desktop · 100,000 | 386.4 / 70.4 / 89.9 | 370.1 / 108.7 / 118.6 |
+| Emulated phone · 19,701 | 367.5 / 42.0 / 69.0 | 359.0 / 84.6 / 119.9 |
+| Emulated phone · 100,000 | 348.6 / 34.6 / 37.8 | 353.6 / 84.2 / 96.1 |
+
+The public catalog ranks countries first. The synthetic stress test uses fictional source codes. The phone test found a 44 × 44 px help target extending 8 px into the header padding. Its right edge remained 8 px inside the screen. The probe checked the dialog and scrolling containers for horizontal overflow and checked control bounds against the viewport.
 
 ## Reproduce
 

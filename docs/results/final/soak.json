@@ -1,5 +1,5 @@
 {
-  "durationMs": 600603.811,
+  "durationMs": 600504.385,
   "machine": {
     "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
@@ -34,8 +34,8 @@
       "dpr": 1,
       "auto": 1,
       "textured": true,
-      "frames": 337,
-      "visible": 75484,
+      "frames": 361,
+      "visible": 75481,
       "moving": true,
       "center": [
         720,
@@ -46,22 +46,22 @@
   },
   "before": {
     "heap": {
-      "usedSize": 73351932,
-      "totalSize": 76951552,
-      "embedderHeapUsedSize": 3267952,
-      "backingStorageSize": 15199269
+      "usedSize": 73308040,
+      "totalSize": 77213696,
+      "embedderHeapUsedSize": 3278000,
+      "backingStorageSize": 15287020
     },
     "dom": {
       "documents": 2,
-      "nodes": 451,
-      "jsEventListeners": 252
+      "nodes": 481,
+      "jsEventListeners": 262
     },
     "workers": 1,
     "populationHeap": {
-      "usedSize": 155441948,
+      "usedSize": 155113500,
       "totalSize": 187498496,
-      "embedderHeapUsedSize": 457856,
-      "backingStorageSize": 7237844
+      "embedderHeapUsedSize": 459152,
+      "backingStorageSize": 7238525
     },
     "stats": {
       "draws": 4,
@@ -71,8 +71,8 @@
       "dpr": 1,
       "auto": 1,
       "textured": true,
-      "frames": 1052,
-      "visible": 75330,
+      "frames": 873,
+      "visible": 75353,
       "moving": false,
       "center": [
         720,
@@ -85,31 +85,31 @@
     "analysisDepth": 0,
     "panel": null,
     "rate": 60,
-    "t": 1783867241845.8,
-    "lastLatency": 141.9,
-    "lastCompute": 141.4,
+    "t": 1783867251257.7,
+    "lastLatency": 149.6,
+    "lastCompute": 148.9,
     "marks": 8
   },
   "samples": [
     {
-      "ms": 5031.083,
+      "ms": 5035.903,
       "heap": {
-        "usedSize": 75335204,
-        "totalSize": 79310848,
-        "embedderHeapUsedSize": 29974448,
-        "backingStorageSize": 16009323
+        "usedSize": 74808328,
+        "totalSize": 79835136,
+        "embedderHeapUsedSize": 21139792,
+        "backingStorageSize": 16096817
       },
       "dom": {
         "documents": 2,
-        "nodes": 986,
-        "jsEventListeners": 873
+        "nodes": 1070,
+        "jsEventListeners": 1054
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155000848,
+        "usedSize": 154979784,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 586272,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 587568,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -119,8 +119,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 1864,
-        "visible": 51734,
+        "frames": 1355,
+        "visible": 51684,
         "point": {
           "x": 633.6,
           "y": 443
@@ -130,7 +130,7 @@
           633.6,
           443
         ],
-        "radius": 337.973
+        "radius": 337.974
       },
       "matched": 100000,
       "depth": 0,
@@ -138,30 +138,30 @@
       "panel": "inspect",
       "selection": "800000001",
       "rate": 60,
-      "t": 1783867545115.8,
-      "lastLatency": 166.8,
-      "lastCompute": 163.2,
+      "t": 1783867554899.7,
+      "lastLatency": 178.2,
+      "lastCompute": 177.6,
       "marks": 8
     },
     {
-      "ms": 10034.338,
+      "ms": 10033.72,
       "heap": {
-        "usedSize": 77454628,
-        "totalSize": 81932288,
-        "embedderHeapUsedSize": 16167232,
-        "backingStorageSize": 16812306
+        "usedSize": 73983320,
+        "totalSize": 84291584,
+        "embedderHeapUsedSize": 17979560,
+        "backingStorageSize": 16102183
       },
       "dom": {
         "documents": 2,
-        "nodes": 791,
-        "jsEventListeners": 540
+        "nodes": 978,
+        "jsEventListeners": 842
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155042956,
+        "usedSize": 155023088,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 731184,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 731456,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -171,8 +171,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 2636,
-        "visible": 51122,
+        "frames": 1846,
+        "visible": 51121,
         "point": {
           "x": 633.6,
           "y": 443
@@ -182,7 +182,7 @@
           633.6,
           443
         ],
-        "radius": 337.973
+        "radius": 337.974
       },
       "matched": 100000,
       "depth": 0,
@@ -190,30 +190,30 @@
       "panel": "inspect",
       "selection": "800000001",
       "rate": 60,
-      "t": 1783862458332,
-      "lastLatency": 162.7,
-      "lastCompute": 160.7,
+      "t": 1783862458158,
+      "lastLatency": 177.4,
+      "lastCompute": 176.8,
       "marks": 10
     },
     {
-      "ms": 15039.233,
+      "ms": 15034.511,
       "heap": {
-        "usedSize": 77677764,
-        "totalSize": 85340160,
-        "embedderHeapUsedSize": 36884136,
-        "backingStorageSize": 21702586
+        "usedSize": 77923548,
+        "totalSize": 86126592,
+        "embedderHeapUsedSize": 32730688,
+        "backingStorageSize": 20995275
       },
       "dom": {
         "documents": 2,
-        "nodes": 3692,
-        "jsEventListeners": 1188
+        "nodes": 3559,
+        "jsEventListeners": 1495
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155080516,
+        "usedSize": 155060516,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 759496,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 760544,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -223,7 +223,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 3434,
+        "frames": 2359,
         "visible": 51468,
         "point": {
           "x": 633.6,
@@ -234,7 +234,7 @@
           633.6,
           443
         ],
-        "radius": 337.973
+        "radius": 337.974
       },
       "matched": 100000,
       "depth": 0,
@@ -242,30 +242,30 @@
       "panel": "altitude",
       "selection": "800000001",
       "rate": 60,
-      "t": 1783862758338,
-      "lastLatency": 174.1,
-      "lastCompute": 173.5,
+      "t": 1783862758158,
+      "lastLatency": 176,
+      "lastCompute": 175.4,
       "marks": 10
     },
     {
-      "ms": 20035.497,
+      "ms": 20029.904,
       "heap": {
-        "usedSize": 77118816,
-        "totalSize": 85864448,
-        "embedderHeapUsedSize": 56666936,
-        "backingStorageSize": 22910629
+        "usedSize": 78193500,
+        "totalSize": 86388736,
+        "embedderHeapUsedSize": 48923664,
+        "backingStorageSize": 22203159
       },
       "dom": {
         "documents": 2,
-        "nodes": 4033,
-        "jsEventListeners": 1643
+        "nodes": 3899,
+        "jsEventListeners": 1946
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155118076,
+        "usedSize": 155097932,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1158968,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1159104,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -275,8 +275,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 4236,
-        "visible": 75373,
+        "frames": 2981,
+        "visible": 75369,
         "moving": false,
         "center": [
           720,
@@ -289,30 +289,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783863058698,
-      "lastLatency": 147.8,
-      "lastCompute": 146.7,
+      "t": 1783863058158,
+      "lastLatency": 173.5,
+      "lastCompute": 173.1,
       "marks": 10
     },
     {
-      "ms": 25027.375,
+      "ms": 25033.965,
       "heap": {
-        "usedSize": 74242248,
-        "totalSize": 85340160,
-        "embedderHeapUsedSize": 25923440,
-        "backingStorageSize": 16101699
+        "usedSize": 74919704,
+        "totalSize": 86913024,
+        "embedderHeapUsedSize": 5708896,
+        "backingStorageSize": 16186600
       },
       "dom": {
         "documents": 2,
-        "nodes": 898,
-        "jsEventListeners": 754
+        "nodes": 763,
+        "jsEventListeners": 328
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155155636,
+        "usedSize": 155135360,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1158968,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1159104,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -322,7 +322,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 5044,
+        "frames": 3488,
         "visible": 52956,
         "point": {
           "x": 633.6,
@@ -341,30 +341,30 @@
       "panel": "inspect",
       "selection": "800030149",
       "rate": 60,
-      "t": 1783863357972,
-      "lastLatency": 167.4,
-      "lastCompute": 165,
+      "t": 1783863357816,
+      "lastLatency": 172.3,
+      "lastCompute": 171.9,
       "marks": 10
     },
     {
-      "ms": 30034.954,
+      "ms": 30031.059,
       "heap": {
-        "usedSize": 75256972,
-        "totalSize": 85340160,
-        "embedderHeapUsedSize": 52403144,
-        "backingStorageSize": 16910962
+        "usedSize": 75540040,
+        "totalSize": 86913024,
+        "embedderHeapUsedSize": 24532760,
+        "backingStorageSize": 16995810
       },
       "dom": {
         "documents": 2,
-        "nodes": 1225,
-        "jsEventListeners": 1374
+        "nodes": 1088,
+        "jsEventListeners": 1030
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155197564,
+        "usedSize": 155177288,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1287328,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1287464,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -374,8 +374,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 5858,
-        "visible": 53529,
+        "frames": 4023,
+        "visible": 53527,
         "point": {
           "x": 633.6,
           "y": 443
@@ -393,30 +393,30 @@
       "panel": "inspect",
       "selection": "800030149",
       "rate": 60,
-      "t": 1783872059004,
-      "lastLatency": 167.3,
-      "lastCompute": 166.7,
+      "t": 1783872057768,
+      "lastLatency": 187.8,
+      "lastCompute": 187.3,
       "marks": 10
     },
     {
-      "ms": 35028.232,
+      "ms": 35031.465,
       "heap": {
-        "usedSize": 75998820,
-        "totalSize": 89010176,
-        "embedderHeapUsedSize": 16513744,
-        "backingStorageSize": 20094676
+        "usedSize": 79698404,
+        "totalSize": 87961600,
+        "embedderHeapUsedSize": 40182456,
+        "backingStorageSize": 21806310
       },
       "dom": {
         "documents": 2,
-        "nodes": 992,
-        "jsEventListeners": 799
+        "nodes": 1826,
+        "jsEventListeners": 1870
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155235112,
+        "usedSize": 155214848,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1544592,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1544728,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -426,8 +426,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 6632,
-        "visible": 52984,
+        "frames": 4557,
+        "visible": 52982,
         "point": {
           "x": 633.6,
           "y": 443
@@ -445,30 +445,30 @@
       "panel": "catalog",
       "selection": "800030149",
       "rate": 60,
-      "t": 1783872358284,
-      "lastLatency": 179.3,
-      "lastCompute": 178.9,
+      "t": 1783872357774,
+      "lastLatency": 183.2,
+      "lastCompute": 180.9,
       "marks": 10
     },
     {
-      "ms": 40027.078,
+      "ms": 40036.005,
       "heap": {
-        "usedSize": 77550016,
+        "usedSize": 74615580,
         "totalSize": 91631616,
-        "embedderHeapUsedSize": 36522424,
-        "backingStorageSize": 19703391
+        "embedderHeapUsedSize": 8796568,
+        "backingStorageSize": 16586475
       },
       "dom": {
         "documents": 2,
-        "nodes": 1327,
-        "jsEventListeners": 1254
+        "nodes": 578,
+        "jsEventListeners": 375
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155272672,
+        "usedSize": 155252396,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1673552,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1673600,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -478,8 +478,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 7446,
-        "visible": 75480,
+        "frames": 5215,
+        "visible": 75477,
         "moving": false,
         "center": [
           720,
@@ -492,41 +492,41 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783872658644,
-      "lastLatency": 149.3,
-      "lastCompute": 149,
+      "t": 1783872657042,
+      "lastLatency": 188.1,
+      "lastCompute": 187.4,
       "marks": 10
     },
     {
-      "ms": 45034.663,
+      "ms": 45046.207,
       "heap": {
-        "usedSize": 75440276,
-        "totalSize": 91893760,
-        "embedderHeapUsedSize": 62319528,
-        "backingStorageSize": 20512564
+        "usedSize": 78380124,
+        "totalSize": 91631616,
+        "embedderHeapUsedSize": 25297216,
+        "backingStorageSize": 17395850
       },
       "dom": {
         "documents": 2,
-        "nodes": 1861,
-        "jsEventListeners": 1877
+        "nodes": 1158,
+        "jsEventListeners": 1088
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155310232,
+        "usedSize": 155289956,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1801984,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 8224,
-        "visible": 51994,
+        "frames": 5662,
+        "visible": 51996,
         "point": {
           "x": 633.6,
           "y": 443
@@ -544,30 +544,30 @@
       "panel": "inspect",
       "selection": "800060297",
       "rate": 60,
-      "t": 1783872958650,
-      "lastLatency": 143.7,
-      "lastCompute": 140.6,
+      "t": 1783872958140,
+      "lastLatency": 196.5,
+      "lastCompute": 193.7,
       "marks": 10
     },
     {
-      "ms": 50031.801,
+      "ms": 50028.198,
       "heap": {
-        "usedSize": 78732092,
-        "totalSize": 91107328,
-        "embedderHeapUsedSize": 27696032,
-        "backingStorageSize": 16900183
+        "usedSize": 75575324,
+        "totalSize": 92418048,
+        "embedderHeapUsedSize": 42043424,
+        "backingStorageSize": 18206227
       },
       "dom": {
         "documents": 2,
-        "nodes": 958,
-        "jsEventListeners": 853
+        "nodes": 1478,
+        "jsEventListeners": 1868
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155352368,
+        "usedSize": 155331884,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1801984,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -577,8 +577,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 8966,
-        "visible": 52096,
+        "frames": 6132,
+        "visible": 52093,
         "point": {
           "x": 633.6,
           "y": 443
@@ -596,30 +596,30 @@
       "panel": "inspect",
       "selection": "800060297",
       "rate": 60,
-      "t": 1783864857840,
-      "lastLatency": 168.7,
-      "lastCompute": 168.2,
+      "t": 1783864856832,
+      "lastLatency": 188,
+      "lastCompute": 187.5,
       "marks": 10
     },
     {
-      "ms": 55025.583,
+      "ms": 55025.582,
       "heap": {
-        "usedSize": 79650812,
-        "totalSize": 91107328,
-        "embedderHeapUsedSize": 47445664,
-        "backingStorageSize": 17710556
+        "usedSize": 76745196,
+        "totalSize": 92418048,
+        "embedderHeapUsedSize": 11207720,
+        "backingStorageSize": 16189133
       },
       "dom": {
         "documents": 2,
-        "nodes": 1385,
-        "jsEventListeners": 1331
+        "nodes": 1025,
+        "jsEventListeners": 529
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155389796,
+        "usedSize": 155369408,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2188104,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -629,7 +629,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 9752,
+        "frames": 6602,
         "visible": 51798,
         "point": {
           "x": 633.6,
@@ -648,30 +648,30 @@
       "panel": "layers",
       "selection": "800060297",
       "rate": 60,
-      "t": 1783865157840,
-      "lastLatency": 156.7,
-      "lastCompute": 156.2,
+      "t": 1783865157198,
+      "lastLatency": 201.3,
+      "lastCompute": 200.9,
       "marks": 10
     },
     {
-      "ms": 60028.726,
+      "ms": 60038.646,
       "heap": {
-        "usedSize": 75939804,
-        "totalSize": 91631616,
-        "embedderHeapUsedSize": 15159496,
-        "backingStorageSize": 16498843
+        "usedSize": 79170056,
+        "totalSize": 92418048,
+        "embedderHeapUsedSize": 26284536,
+        "backingStorageSize": 17397398
       },
       "dom": {
         "documents": 2,
-        "nodes": 744,
-        "jsEventListeners": 479
+        "nodes": 1360,
+        "jsEventListeners": 978
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155427236,
+        "usedSize": 155406956,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2188104,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -681,8 +681,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 10567,
-        "visible": 75609,
+        "frames": 7183,
+        "visible": 75610,
         "moving": false,
         "center": [
           720,
@@ -695,30 +695,134 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783865457846,
-      "lastLatency": 143.9,
-      "lastCompute": 143.4,
+      "t": 1783865457918,
+      "lastLatency": 194.9,
+      "lastCompute": 194.3,
       "marks": 10
     },
     {
-      "ms": 65035.191,
+      "ms": 65036.536,
       "heap": {
-        "usedSize": 77892516,
+        "usedSize": 75053800,
+        "totalSize": 93990912,
+        "embedderHeapUsedSize": 6920576,
+        "backingStorageSize": 16181886
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 759,
+        "jsEventListeners": 365
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155444504,
+        "totalSize": 187498496,
+        "embedderHeapUsedSize": 2316488,
+        "backingStorageSize": 7238525
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 7763,
+        "visible": 73090,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.149
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090445",
+      "rate": 60,
+      "t": 1783865757192,
+      "lastLatency": 172.8,
+      "lastCompute": 172.4,
+      "marks": 10
+    },
+    {
+      "ms": 70030.041,
+      "heap": {
+        "usedSize": 78982616,
+        "totalSize": 93990912,
+        "embedderHeapUsedSize": 28148952,
+        "backingStorageSize": 16990782
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1078,
+        "jsEventListeners": 1154
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155486372,
+        "totalSize": 187498496,
+        "embedderHeapUsedSize": 2445128,
+        "backingStorageSize": 7238525
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 8390,
+        "visible": 73416,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.149
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090445",
+      "rate": 60,
+      "t": 1783874457762,
+      "lastLatency": 172.9,
+      "lastCompute": 169.8,
+      "marks": 10
+    },
+    {
+      "ms": 75024.568,
+      "heap": {
+        "usedSize": 78501616,
         "totalSize": 94515200,
-        "embedderHeapUsedSize": 41409696,
-        "backingStorageSize": 17307493
+        "embedderHeapUsedSize": 43558832,
+        "backingStorageSize": 20998538
       },
       "dom": {
         "documents": 2,
-        "nodes": 1262,
-        "jsEventListeners": 1110
+        "nodes": 2041,
+        "jsEventListeners": 1796
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155464676,
+        "usedSize": 155523776,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 2316432,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2702632,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -728,112 +832,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 11385,
-        "visible": 73092,
-        "point": {
-          "x": 633.6,
-          "y": 443
-        },
-        "moving": false,
-        "center": [
-          633.6,
-          443
-        ],
-        "radius": 88.149
-      },
-      "matched": 100000,
-      "depth": 0,
-      "analysisDepth": 0,
-      "panel": "inspect",
-      "selection": "800090445",
-      "rate": 60,
-      "t": 1783865758212,
-      "lastLatency": 161.5,
-      "lastCompute": 161.1,
-      "marks": 10
-    },
-    {
-      "ms": 70033.244,
-      "heap": {
-        "usedSize": 78576744,
-        "totalSize": 93990912,
-        "embedderHeapUsedSize": 18031128,
-        "backingStorageSize": 16892032
-      },
-      "dom": {
-        "documents": 2,
-        "nodes": 789,
-        "jsEventListeners": 561
-      },
-      "workers": 2,
-      "populationHeap": {
-        "usedSize": 155506604,
-        "totalSize": 187498496,
-        "embedderHeapUsedSize": 2445072,
-        "backingStorageSize": 7237844
-      },
-      "stats": {
-        "draws": 6,
-        "submitted": 100000,
-        "geometries": 5,
-        "textures": 4,
-        "dpr": 1,
-        "auto": 1,
-        "textured": true,
-        "frames": 12208,
-        "visible": 73414,
-        "point": {
-          "x": 633.6,
-          "y": 443
-        },
-        "moving": false,
-        "center": [
-          633.6,
-          443
-        ],
-        "radius": 88.149
-      },
-      "matched": 100000,
-      "depth": 0,
-      "analysisDepth": 0,
-      "panel": "inspect",
-      "selection": "800090445",
-      "rate": 60,
-      "t": 1783874458212,
-      "lastLatency": 160.4,
-      "lastCompute": 157.3,
-      "marks": 10
-    },
-    {
-      "ms": 75035.416,
-      "heap": {
-        "usedSize": 79166716,
-        "totalSize": 93990912,
-        "embedderHeapUsedSize": 38807736,
-        "backingStorageSize": 20899903
-      },
-      "dom": {
-        "documents": 2,
-        "nodes": 1757,
-        "jsEventListeners": 1189
-      },
-      "workers": 2,
-      "populationHeap": {
-        "usedSize": 155544152,
-        "totalSize": 187498496,
-        "embedderHeapUsedSize": 2702552,
-        "backingStorageSize": 7237844
-      },
-      "stats": {
-        "draws": 6,
-        "submitted": 100000,
-        "geometries": 5,
-        "textures": 4,
-        "dpr": 1,
-        "auto": 1,
-        "textured": true,
-        "frames": 13022,
-        "visible": 73532,
+        "frames": 8963,
+        "visible": 73528,
         "point": {
           "x": 633.6,
           "y": 443
@@ -851,30 +851,30 @@
       "panel": "altitude",
       "selection": "800090445",
       "rate": 60,
-      "t": 1783874758578,
-      "lastLatency": 155.3,
-      "lastCompute": 154.9,
+      "t": 1783874757396,
+      "lastLatency": 185.2,
+      "lastCompute": 184.7,
       "marks": 10
     },
     {
-      "ms": 80033.438,
+      "ms": 80026.248,
       "heap": {
-        "usedSize": 78032432,
-        "totalSize": 93990912,
-        "embedderHeapUsedSize": 58985976,
-        "backingStorageSize": 18908296
+        "usedSize": 75569424,
+        "totalSize": 94777344,
+        "embedderHeapUsedSize": 12222392,
+        "backingStorageSize": 16585577
       },
       "dom": {
         "documents": 2,
-        "nodes": 2104,
-        "jsEventListeners": 1644
+        "nodes": 626,
+        "jsEventListeners": 439
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155581712,
+        "usedSize": 155561192,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 2830936,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2830992,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -884,8 +884,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 13840,
-        "visible": 75180,
+        "frames": 9643,
+        "visible": 75186,
         "moving": false,
         "center": [
           720,
@@ -898,30 +898,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783875058578,
-      "lastLatency": 156.7,
-      "lastCompute": 156.5,
+      "t": 1783875057762,
+      "lastLatency": 162.6,
+      "lastCompute": 162.1,
       "marks": 10
     },
     {
-      "ms": 85034.425,
+      "ms": 85039.443,
       "heap": {
-        "usedSize": 75846916,
-        "totalSize": 94253056,
-        "embedderHeapUsedSize": 23249680,
-        "backingStorageSize": 16098434
+        "usedSize": 79251060,
+        "totalSize": 94777344,
+        "embedderHeapUsedSize": 30351616,
+        "backingStorageSize": 17394539
       },
       "dom": {
         "documents": 2,
-        "nodes": 858,
-        "jsEventListeners": 677
+        "nodes": 1229,
+        "jsEventListeners": 1159
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155619272,
+        "usedSize": 155598608,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 2959624,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2959680,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -931,8 +931,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 14636,
-        "visible": 50744,
+        "frames": 10130,
+        "visible": 50743,
         "point": {
           "x": 633.6,
           "y": 443
@@ -950,30 +950,30 @@
       "panel": "inspect",
       "selection": "800021593",
       "rate": 60,
-      "t": 1783875358218,
-      "lastLatency": 161.9,
-      "lastCompute": 161.4,
+      "t": 1783875358128,
+      "lastLatency": 177.5,
+      "lastCompute": 176.9,
       "marks": 10
     },
     {
-      "ms": 90032.732,
+      "ms": 90020.922,
       "heap": {
-        "usedSize": 79595900,
-        "totalSize": 94253056,
-        "embedderHeapUsedSize": 49781464,
-        "backingStorageSize": 16907462
+        "usedSize": 76542404,
+        "totalSize": 94777344,
+        "embedderHeapUsedSize": 48065152,
+        "backingStorageSize": 18203015
       },
       "dom": {
         "documents": 2,
-        "nodes": 1187,
-        "jsEventListeners": 1308
+        "nodes": 1553,
+        "jsEventListeners": 1913
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155668872,
+        "usedSize": 155648144,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 3217080,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 3217136,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -983,8 +983,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 15457,
-        "visible": 51136,
+        "frames": 10631,
+        "visible": 51140,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1002,30 +1002,30 @@
       "panel": "inspect",
       "selection": "800021593",
       "rate": 60,
-      "t": 1783867258224,
-      "lastLatency": 144.5,
-      "lastCompute": 144.2,
+      "t": 1783867256772,
+      "lastLatency": 169.8,
+      "lastCompute": 169.4,
       "marks": 10
     },
     {
-      "ms": 95028.411,
+      "ms": 95031.087,
       "heap": {
-        "usedSize": 74403220,
-        "totalSize": 93728768,
-        "embedderHeapUsedSize": 16479560,
-        "backingStorageSize": 18493245
+        "usedSize": 80317432,
+        "totalSize": 93990912,
+        "embedderHeapUsedSize": 18129432,
+        "backingStorageSize": 20188266
       },
       "dom": {
         "documents": 2,
-        "nodes": 984,
-        "jsEventListeners": 733
+        "nodes": 1168,
+        "jsEventListeners": 997
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155706384,
+        "usedSize": 155685692,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 3217080,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 3217136,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1035,8 +1035,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 16270,
-        "visible": 51256,
+        "frames": 11164,
+        "visible": 51254,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1054,30 +1054,30 @@
       "panel": "catalog",
       "selection": "800021593",
       "rate": 60,
-      "t": 1783867558230,
-      "lastLatency": 156.6,
-      "lastCompute": 156,
+      "t": 1783867557870,
+      "lastLatency": 162.9,
+      "lastCompute": 162.4,
       "marks": 10
     },
     {
-      "ms": 100024.053,
+      "ms": 100029.374,
       "heap": {
-        "usedSize": 79549640,
-        "totalSize": 94253056,
-        "embedderHeapUsedSize": 36711328,
-        "backingStorageSize": 19701295
+        "usedSize": 78527216,
+        "totalSize": 93990912,
+        "embedderHeapUsedSize": 37450112,
+        "backingStorageSize": 18196029
       },
       "dom": {
         "documents": 2,
-        "nodes": 1322,
-        "jsEventListeners": 1188
+        "nodes": 1503,
+        "jsEventListeners": 1456
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155746980,
+        "usedSize": 155726048,
         "totalSize": 187498496,
-        "embedderHeapUsedSize": 3474544,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 3474600,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -1087,8 +1087,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 17091,
-        "visible": 75394,
+        "frames": 11922,
+        "visible": 75399,
         "moving": false,
         "center": [
           720,
@@ -1101,30 +1101,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783867858230,
-      "lastLatency": 159.1,
-      "lastCompute": 157.5,
+      "t": 1783867857864,
+      "lastLatency": 155.3,
+      "lastCompute": 154.8,
       "marks": 10
     },
     {
-      "ms": 105023.001,
+      "ms": 105029.378,
       "heap": {
-        "usedSize": 76565372,
-        "totalSize": 94777344,
-        "embedderHeapUsedSize": 13249920,
-        "backingStorageSize": 16092750
+        "usedSize": 74954076,
+        "totalSize": 94515200,
+        "embedderHeapUsedSize": 6569304,
+        "backingStorageSize": 16184302
       },
       "dom": {
         "documents": 2,
-        "nodes": 743,
-        "jsEventListeners": 453
+        "nodes": 771,
+        "jsEventListeners": 354
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156645440,
+        "usedSize": 155004432,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 615184,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 617240,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1134,8 +1134,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 17906,
-        "visible": 51083,
+        "frames": 12457,
+        "visible": 51082,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1153,30 +1153,30 @@
       "panel": "inspect",
       "selection": "800051741",
       "rate": 60,
-      "t": 1783868157870,
-      "lastLatency": 161.8,
-      "lastCompute": 161.3,
+      "t": 1783868157504,
+      "lastLatency": 155.1,
+      "lastCompute": 154.3,
       "marks": 10
     },
     {
-      "ms": 110021.574,
+      "ms": 110020.469,
       "heap": {
-        "usedSize": 75210452,
-        "totalSize": 94777344,
-        "embedderHeapUsedSize": 39814320,
-        "backingStorageSize": 16903186
+        "usedSize": 78214968,
+        "totalSize": 94515200,
+        "embedderHeapUsedSize": 24859984,
+        "backingStorageSize": 16994924
       },
       "dom": {
         "documents": 2,
-        "nodes": 1074,
-        "jsEventListeners": 1073
+        "nodes": 1095,
+        "jsEventListeners": 1069
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155062988,
+        "usedSize": 155049528,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 615184,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 617240,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1186,8 +1186,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 18730,
-        "visible": 51275,
+        "frames": 12979,
+        "visible": 51272,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1205,30 +1205,30 @@
       "panel": "inspect",
       "selection": "800051741",
       "rate": 60,
-      "t": 1783860058668,
-      "lastLatency": 149.9,
-      "lastCompute": 148.8,
+      "t": 1783860057546,
+      "lastLatency": 166.4,
+      "lastCompute": 163,
       "marks": 10
     },
     {
-      "ms": 115024.566,
+      "ms": 115018.482,
       "heap": {
-        "usedSize": 74323916,
-        "totalSize": 94253056,
-        "embedderHeapUsedSize": 6597784,
-        "backingStorageSize": 16093046
+        "usedSize": 77815876,
+        "totalSize": 94515200,
+        "embedderHeapUsedSize": 39994232,
+        "backingStorageSize": 17804435
       },
       "dom": {
         "documents": 2,
-        "nodes": 583,
-        "jsEventListeners": 306
+        "nodes": 1521,
+        "jsEventListeners": 1524
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155103524,
+        "usedSize": 155086680,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 760096,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 761128,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1238,8 +1238,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 19555,
-        "visible": 51317,
+        "frames": 13553,
+        "visible": 51330,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1257,30 +1257,30 @@
       "panel": "layers",
       "selection": "800051741",
       "rate": 60,
-      "t": 1783860359028,
-      "lastLatency": 168,
-      "lastCompute": 167.6,
+      "t": 1783860357186,
+      "lastLatency": 163.7,
+      "lastCompute": 163.1,
       "marks": 10
     },
     {
-      "ms": 120021.911,
+      "ms": 120033.045,
       "heap": {
-        "usedSize": 84653452,
-        "totalSize": 97398784,
-        "embedderHeapUsedSize": 26638128,
-        "backingStorageSize": 17301289
+        "usedSize": 76282576,
+        "totalSize": 94515200,
+        "embedderHeapUsedSize": 15392776,
+        "backingStorageSize": 16589663
       },
       "dom": {
         "documents": 2,
-        "nodes": 922,
-        "jsEventListeners": 759
+        "nodes": 780,
+        "jsEventListeners": 497
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155141648,
+        "usedSize": 155123856,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 760096,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 766720,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -1290,8 +1290,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 20376,
-        "visible": 75445,
+        "frames": 14293,
+        "visible": 75440,
         "moving": false,
         "center": [
           720,
@@ -1304,30 +1304,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783860659034,
-      "lastLatency": 137.5,
-      "lastCompute": 137,
+      "t": 1783860658638,
+      "lastLatency": 162.2,
+      "lastCompute": 160.8,
       "marks": 10
     },
     {
-      "ms": 125031.195,
+      "ms": 125026.339,
       "heap": {
-        "usedSize": 80982964,
-        "totalSize": 100020224,
-        "embedderHeapUsedSize": 52771120,
-        "backingStorageSize": 18111797
+        "usedSize": 79109764,
+        "totalSize": 93466624,
+        "embedderHeapUsedSize": 14074952,
+        "backingStorageSize": 16182085
       },
       "dom": {
         "documents": 2,
-        "nodes": 1450,
-        "jsEventListeners": 1380
+        "nodes": 914,
+        "jsEventListeners": 703
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155178824,
+        "usedSize": 155161980,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 1126776,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1123296,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1337,8 +1337,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 21170,
-        "visible": 51814,
+        "frames": 14775,
+        "visible": 51812,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1356,41 +1356,41 @@
       "panel": "inspect",
       "selection": "800081889",
       "rate": 60,
-      "t": 1783860959034,
-      "lastLatency": 155.4,
-      "lastCompute": 154.9,
+      "t": 1783860958272,
+      "lastLatency": 174.3,
+      "lastCompute": 174,
       "marks": 10
     },
     {
-      "ms": 130049.143,
+      "ms": 130025.421,
       "heap": {
-        "usedSize": 85216248,
-        "totalSize": 99233792,
-        "embedderHeapUsedSize": 29167144,
-        "backingStorageSize": 16900230
+        "usedSize": 74832844,
+        "totalSize": 98709504,
+        "embedderHeapUsedSize": 29615360,
+        "backingStorageSize": 16992752
       },
       "dom": {
         "documents": 2,
-        "nodes": 952,
-        "jsEventListeners": 861
+        "nodes": 1225,
+        "jsEventListeners": 1403
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155274780,
+        "usedSize": 155203536,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 1126776,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1251632,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 21964,
-        "visible": 50903,
+        "frames": 15205,
+        "visible": 50901,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1408,30 +1408,30 @@
       "panel": "inspect",
       "selection": "800081889",
       "rate": 60,
-      "t": 1783869658578,
-      "lastLatency": 186,
-      "lastCompute": 184.7,
+      "t": 1783869658458,
+      "lastLatency": 186.8,
+      "lastCompute": 186.2,
       "marks": 10
     },
     {
-      "ms": 135033.915,
+      "ms": 135026.813,
       "heap": {
-        "usedSize": 81339588,
-        "totalSize": 102379520,
-        "embedderHeapUsedSize": 49968280,
-        "backingStorageSize": 21711232
+        "usedSize": 77646552,
+        "totalSize": 100806656,
+        "embedderHeapUsedSize": 6442008,
+        "backingStorageSize": 17787431
       },
       "dom": {
         "documents": 2,
-        "nodes": 1920,
-        "jsEventListeners": 1489
+        "nodes": 1177,
+        "jsEventListeners": 372
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155257304,
+        "usedSize": 155240724,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 1255088,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1281016,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1441,7 +1441,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 22776,
+        "frames": 15663,
         "visible": 50797,
         "point": {
           "x": 633.6,
@@ -1460,30 +1460,30 @@
       "panel": "altitude",
       "selection": "800081889",
       "rate": 60,
-      "t": 1783869958578,
-      "lastLatency": 166.8,
-      "lastCompute": 166.4,
+      "t": 1783869958464,
+      "lastLatency": 186.2,
+      "lastCompute": 185.8,
       "marks": 10
     },
     {
-      "ms": 140028.123,
+      "ms": 140043.839,
       "heap": {
-        "usedSize": 75774752,
-        "totalSize": 110768128,
-        "embedderHeapUsedSize": 14621368,
-        "backingStorageSize": 16498543
+        "usedSize": 78046620,
+        "totalSize": 101068800,
+        "embedderHeapUsedSize": 21606144,
+        "backingStorageSize": 18995508
       },
       "dom": {
         "documents": 2,
-        "nodes": 620,
-        "jsEventListeners": 461
+        "nodes": 1514,
+        "jsEventListeners": 823
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155294360,
+        "usedSize": 155382276,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 1543808,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1673552,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -1493,8 +1493,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 23592,
-        "visible": 75359,
+        "frames": 16255,
+        "visible": 75355,
         "moving": false,
         "center": [
           720,
@@ -1507,30 +1507,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783870258218,
-      "lastLatency": 161,
-      "lastCompute": 160.6,
+      "t": 1783870259190,
+      "lastLatency": 198.6,
+      "lastCompute": 195.7,
       "marks": 10
     },
     {
-      "ms": 145029.091,
+      "ms": 145025.894,
       "heap": {
-        "usedSize": 74540792,
-        "totalSize": 110768128,
-        "embedderHeapUsedSize": 41037120,
-        "backingStorageSize": 17309785
+        "usedSize": 87359328,
+        "totalSize": 103952384,
+        "embedderHeapUsedSize": 39024656,
+        "backingStorageSize": 19805792
       },
       "dom": {
         "documents": 2,
-        "nodes": 1155,
-        "jsEventListeners": 1086
+        "nodes": 2111,
+        "jsEventListeners": 1565
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155331428,
+        "usedSize": 155315064,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 1673552,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1540,8 +1540,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 24389,
-        "visible": 52123,
+        "frames": 16727,
+        "visible": 52127,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1559,30 +1559,30 @@
       "panel": "inspect",
       "selection": "800013037",
       "rate": 60,
-      "t": 1783870558218,
-      "lastLatency": 155,
-      "lastCompute": 153.7,
+      "t": 1783870558464,
+      "lastLatency": 179.1,
+      "lastCompute": 178.1,
       "marks": 10
     },
     {
-      "ms": 150022.171,
+      "ms": 150041.154,
       "heap": {
-        "usedSize": 76495492,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 12547968,
-        "backingStorageSize": 16892623
+        "usedSize": 75718740,
+        "totalSize": 105525248,
+        "embedderHeapUsedSize": 7285496,
+        "backingStorageSize": 16985659
       },
       "dom": {
         "documents": 2,
-        "nodes": 739,
-        "jsEventListeners": 442
+        "nodes": 801,
+        "jsEventListeners": 419
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155372912,
+        "usedSize": 155356584,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1592,8 +1592,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 25186,
-        "visible": 51618,
+        "frames": 17211,
+        "visible": 51613,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1611,30 +1611,30 @@
       "panel": "inspect",
       "selection": "800013037",
       "rate": 60,
-      "t": 1783862458254,
-      "lastLatency": 184.8,
-      "lastCompute": 182.8,
+      "t": 1783862459148,
+      "lastLatency": 181,
+      "lastCompute": 180.7,
       "marks": 10
     },
     {
-      "ms": 155020.244,
+      "ms": 155034.66,
       "heap": {
-        "usedSize": 74122872,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 34419448,
-        "backingStorageSize": 18501894
+        "usedSize": 82429432,
+        "totalSize": 105525248,
+        "embedderHeapUsedSize": 22919848,
+        "backingStorageSize": 21795706
       },
       "dom": {
         "documents": 2,
-        "nodes": 1430,
-        "jsEventListeners": 1292
+        "nodes": 1533,
+        "jsEventListeners": 1267
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155410088,
+        "usedSize": 155393772,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 1930504,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1644,8 +1644,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 26001,
-        "visible": 51681,
+        "frames": 17746,
+        "visible": 51683,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1663,30 +1663,30 @@
       "panel": "catalog",
       "selection": "800013037",
       "rate": 60,
-      "t": 1783862757906,
-      "lastLatency": 172.1,
-      "lastCompute": 171.8,
+      "t": 1783862758782,
+      "lastLatency": 185.4,
+      "lastCompute": 185,
       "marks": 10
     },
     {
-      "ms": 160015.228,
+      "ms": 160038.074,
       "heap": {
-        "usedSize": 80883336,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 54655112,
-        "backingStorageSize": 19710021
+        "usedSize": 75642940,
+        "totalSize": 105525248,
+        "embedderHeapUsedSize": 39586040,
+        "backingStorageSize": 19002747
       },
       "dom": {
         "documents": 2,
-        "nodes": 1766,
-        "jsEventListeners": 1747
+        "nodes": 1868,
+        "jsEventListeners": 1718
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155447240,
+        "usedSize": 155430960,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -1696,8 +1696,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 26822,
-        "visible": 75370,
+        "frames": 18399,
+        "visible": 75374,
         "moving": false,
         "center": [
           720,
@@ -1710,30 +1710,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783863057900,
-      "lastLatency": 154.5,
-      "lastCompute": 154.3,
+      "t": 1783863058782,
+      "lastLatency": 183.8,
+      "lastCompute": 183.4,
       "marks": 10
     },
     {
-      "ms": 165021.991,
+      "ms": 165034.196,
       "heap": {
-        "usedSize": 82440504,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 22783376,
-        "backingStorageSize": 16098419
+        "usedSize": 77095812,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 11387144,
+        "backingStorageSize": 16185920
       },
       "dom": {
         "documents": 2,
-        "nodes": 839,
-        "jsEventListeners": 684
+        "nodes": 820,
+        "jsEventListeners": 496
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155484404,
+        "usedSize": 155468148,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1743,8 +1743,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 27644,
-        "visible": 74478,
+        "frames": 19003,
+        "visible": 74477,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1762,30 +1762,30 @@
       "panel": "inspect",
       "selection": "800043185",
       "rate": 60,
-      "t": 1783863358260,
-      "lastLatency": 166.3,
-      "lastCompute": 165.5,
+      "t": 1783863358794,
+      "lastLatency": 180.6,
+      "lastCompute": 180.1,
       "marks": 10
     },
     {
-      "ms": 170026.96,
+      "ms": 170032.114,
       "heap": {
-        "usedSize": 78191796,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 47903768,
-        "backingStorageSize": 16906532
+        "usedSize": 86467520,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 31709808,
+        "backingStorageSize": 16994097
       },
       "dom": {
         "documents": 2,
-        "nodes": 1157,
-        "jsEventListeners": 1293
+        "nodes": 1135,
+        "jsEventListeners": 1276
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155525876,
+        "usedSize": 155509680,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 2316432,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1795,7 +1795,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 28469,
+        "frames": 19610,
         "visible": 74440,
         "point": {
           "x": 633.6,
@@ -1814,30 +1814,30 @@
       "panel": "inspect",
       "selection": "800043185",
       "rate": 60,
-      "t": 1783872059088,
-      "lastLatency": 155.3,
-      "lastCompute": 155.1,
+      "t": 1783872058254,
+      "lastLatency": 180.5,
+      "lastCompute": 176.9,
       "marks": 10
     },
     {
-      "ms": 175028.121,
+      "ms": 175033.104,
       "heap": {
-        "usedSize": 74465204,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 6223032,
-        "backingStorageSize": 16090355
+        "usedSize": 79566476,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 48596656,
+        "backingStorageSize": 17802343
       },
       "dom": {
         "documents": 2,
-        "nodes": 577,
-        "jsEventListeners": 298
+        "nodes": 1564,
+        "jsEventListeners": 1747
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155563064,
+        "usedSize": 155546880,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 2445072,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1847,8 +1847,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 29293,
-        "visible": 74464,
+        "frames": 20248,
+        "visible": 74462,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1866,30 +1866,30 @@
       "panel": "layers",
       "selection": "800043185",
       "rate": 60,
-      "t": 1783872359094,
-      "lastLatency": 175.5,
-      "lastCompute": 175.2,
+      "t": 1783872358248,
+      "lastLatency": 176.8,
+      "lastCompute": 176.4,
       "marks": 10
     },
     {
-      "ms": 180023.592,
+      "ms": 180027.976,
       "heap": {
-        "usedSize": 81942392,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 26367072,
-        "backingStorageSize": 17299048
+        "usedSize": 76479376,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 16317120,
+        "backingStorageSize": 16588207
       },
       "dom": {
         "documents": 2,
-        "nodes": 913,
-        "jsEventListeners": 759
+        "nodes": 810,
+        "jsEventListeners": 529
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155600204,
+        "usedSize": 155584068,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 2702552,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2702600,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -1899,8 +1899,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 30114,
-        "visible": 75479,
+        "frames": 20943,
+        "visible": 75478,
         "moving": false,
         "center": [
           720,
@@ -1913,30 +1913,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783872659094,
-      "lastLatency": 138.5,
-      "lastCompute": 138.2,
+      "t": 1783872657516,
+      "lastLatency": 164.6,
+      "lastCompute": 164.1,
       "marks": 10
     },
     {
-      "ms": 185040.954,
+      "ms": 185033.633,
       "heap": {
-        "usedSize": 79712220,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 52903704,
-        "backingStorageSize": 18109602
+        "usedSize": 86966100,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 34649712,
+        "backingStorageSize": 17399205
       },
       "dom": {
         "documents": 2,
-        "nodes": 1446,
-        "jsEventListeners": 1369
+        "nodes": 1392,
+        "jsEventListeners": 1203
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155845756,
+        "usedSize": 155621268,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 2830936,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2830984,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1946,8 +1946,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 30925,
-        "visible": 50948,
+        "frames": 21441,
+        "visible": 50953,
         "point": {
           "x": 633.6,
           "y": 443
@@ -1957,7 +1957,7 @@
           633.6,
           443
         ],
-        "radius": 341.405
+        "radius": 341.406
       },
       "matched": 100000,
       "depth": 0,
@@ -1965,30 +1965,30 @@
       "panel": "inspect",
       "selection": "800073333",
       "rate": 60,
-      "t": 1783872959100,
-      "lastLatency": 160.8,
-      "lastCompute": 160.4,
+      "t": 1783872957882,
+      "lastLatency": 174.4,
+      "lastCompute": 173.8,
       "marks": 10
     },
     {
-      "ms": 190028.931,
+      "ms": 190032.375,
       "heap": {
-        "usedSize": 83709364,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 28223488,
-        "backingStorageSize": 16897874
+        "usedSize": 74676040,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 5306200,
+        "backingStorageSize": 16983235
       },
       "dom": {
         "documents": 2,
-        "nodes": 914,
-        "jsEventListeners": 794
+        "nodes": 748,
+        "jsEventListeners": 332
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155679620,
+        "usedSize": 155662776,
         "totalSize": 166526976,
-        "embedderHeapUsedSize": 2959624,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 2959672,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -1998,8 +1998,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 31734,
-        "visible": 51527,
+        "frames": 21925,
+        "visible": 51523,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2009,7 +2009,7 @@
           633.6,
           443
         ],
-        "radius": 341.405
+        "radius": 341.406
       },
       "matched": 100000,
       "depth": 0,
@@ -2017,41 +2017,41 @@
       "panel": "inspect",
       "selection": "800073333",
       "rate": 60,
-      "t": 1783864857828,
-      "lastLatency": 150.1,
-      "lastCompute": 149.7,
+      "t": 1783864857564,
+      "lastLatency": 208.2,
+      "lastCompute": 206.9,
       "marks": 10
     },
     {
-      "ms": 195025.352,
+      "ms": 195036.359,
       "heap": {
-        "usedSize": 81323748,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 49208800,
-        "backingStorageSize": 21707032
+        "usedSize": 85881844,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 19296440,
+        "backingStorageSize": 21792042
       },
       "dom": {
         "documents": 2,
-        "nodes": 1884,
-        "jsEventListeners": 1422
+        "nodes": 1709,
+        "jsEventListeners": 966
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155716796,
+        "usedSize": 155699964,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 3217080,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 32550,
-        "visible": 51580,
+        "frames": 22432,
+        "visible": 51584,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2061,7 +2061,7 @@
           633.6,
           443
         ],
-        "radius": 341.405
+        "radius": 341.406
       },
       "matched": 100000,
       "depth": 0,
@@ -2069,30 +2069,30 @@
       "panel": "altitude",
       "selection": "800073333",
       "rate": 60,
-      "t": 1783865157834,
-      "lastLatency": 160.8,
-      "lastCompute": 159.5,
+      "t": 1783865158290,
+      "lastLatency": 178.7,
+      "lastCompute": 178.1,
       "marks": 10
     },
     {
-      "ms": 200028.984,
+      "ms": 200032.128,
       "heap": {
-        "usedSize": 74398712,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 8812288,
-        "backingStorageSize": 16495188
+        "usedSize": 77147744,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 37345664,
+        "backingStorageSize": 19000514
       },
       "dom": {
         "documents": 2,
-        "nodes": 531,
-        "jsEventListeners": 341
+        "nodes": 2050,
+        "jsEventListeners": 1417
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155753972,
+        "usedSize": 155737152,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 3217080,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -2102,8 +2102,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 33373,
-        "visible": 75606,
+        "frames": 23132,
+        "visible": 75604,
         "moving": false,
         "center": [
           720,
@@ -2116,30 +2116,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783865458194,
-      "lastLatency": 133,
-      "lastCompute": 132.7,
+      "t": 1783865458290,
+      "lastLatency": 173.2,
+      "lastCompute": 172.5,
       "marks": 10
     },
     {
-      "ms": 205027.067,
+      "ms": 205025.162,
       "heap": {
-        "usedSize": 74541672,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 35259040,
-        "backingStorageSize": 17305604
+        "usedSize": 76677740,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 10657616,
+        "backingStorageSize": 16186666
       },
       "dom": {
         "documents": 2,
-        "nodes": 1065,
-        "jsEventListeners": 966
+        "nodes": 840,
+        "jsEventListeners": 497
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155791172,
+        "usedSize": 155774340,
         "totalSize": 166526976,
         "embedderHeapUsedSize": 3474544,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2149,8 +2149,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 34185,
-        "visible": 51063,
+        "frames": 23687,
+        "visible": 51062,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2168,30 +2168,30 @@
       "panel": "inspect",
       "selection": "800004481",
       "rate": 60,
-      "t": 1783865757474,
-      "lastLatency": 167.8,
-      "lastCompute": 167.3,
+      "t": 1783865757564,
+      "lastLatency": 164.2,
+      "lastCompute": 163.4,
       "marks": 10
     },
     {
-      "ms": 210031.678,
+      "ms": 210032.777,
       "heap": {
-        "usedSize": 75275600,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 9209184,
-        "backingStorageSize": 16891593
+        "usedSize": 85797120,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 30644256,
+        "backingStorageSize": 16997170
       },
       "dom": {
         "documents": 2,
-        "nodes": 703,
-        "jsEventListeners": 365
+        "nodes": 1169,
+        "jsEventListeners": 1212
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155835008,
-        "totalSize": 166526976,
-        "embedderHeapUsedSize": 3603304,
-        "backingStorageSize": 7237844
+        "usedSize": 154902972,
+        "totalSize": 159973376,
+        "embedderHeapUsedSize": 22768,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2201,7 +2201,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 34991,
+        "frames": 24257,
         "visible": 51073,
         "point": {
           "x": 633.6,
@@ -2220,30 +2220,30 @@
       "panel": "inspect",
       "selection": "800004481",
       "rate": 60,
-      "t": 1783874458608,
-      "lastLatency": 169,
-      "lastCompute": 168.5,
+      "t": 1783874458878,
+      "lastLatency": 157,
+      "lastCompute": 156.4,
       "marks": 10
     },
     {
-      "ms": 215022.755,
+      "ms": 215035.865,
       "heap": {
-        "usedSize": 85542400,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 31061176,
-        "backingStorageSize": 21702604
+        "usedSize": 79601948,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 47435872,
+        "backingStorageSize": 21808210
       },
       "dom": {
         "documents": 2,
-        "nodes": 1393,
-        "jsEventListeners": 1223
+        "nodes": 1908,
+        "jsEventListeners": 2060
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155506632,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 615184,
-        "backingStorageSize": 7237844
+        "usedSize": 155058696,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 617240,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2253,8 +2253,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 35806,
-        "visible": 51406,
+        "frames": 24842,
+        "visible": 51410,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2272,30 +2272,30 @@
       "panel": "catalog",
       "selection": "800004481",
       "rate": 60,
-      "t": 1783874758260,
-      "lastLatency": 161.1,
-      "lastCompute": 160.6,
+      "t": 1783874759244,
+      "lastLatency": 168.2,
+      "lastCompute": 166.2,
       "marks": 10
     },
     {
-      "ms": 220031.729,
+      "ms": 220024.21,
       "heap": {
-        "usedSize": 77216264,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 51271488,
-        "backingStorageSize": 18910226
+        "usedSize": 77315020,
+        "totalSize": 106835968,
+        "embedderHeapUsedSize": 20161856,
+        "backingStorageSize": 16592245
       },
       "dom": {
         "documents": 2,
-        "nodes": 1732,
-        "jsEventListeners": 1678
+        "nodes": 758,
+        "jsEventListeners": 607
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155086840,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 760096,
-        "backingStorageSize": 7237844
+        "usedSize": 155099088,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 761128,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -2305,8 +2305,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 36628,
-        "visible": 75179,
+        "frames": 25529,
+        "visible": 75181,
         "moving": false,
         "center": [
           720,
@@ -2319,30 +2319,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783875058614,
-      "lastLatency": 132.8,
-      "lastCompute": 132.4,
+      "t": 1783875058518,
+      "lastLatency": 172.4,
+      "lastCompute": 170.4,
       "marks": 10
     },
     {
-      "ms": 225024.13,
+      "ms": 225032.877,
       "heap": {
-        "usedSize": 80719808,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 18087888,
-        "backingStorageSize": 16097931
+        "usedSize": 87073428,
+        "totalSize": 106835968,
+        "embedderHeapUsedSize": 39714536,
+        "backingStorageSize": 17401955
       },
       "dom": {
         "documents": 2,
-        "nodes": 797,
-        "jsEventListeners": 576
+        "nodes": 1366,
+        "jsEventListeners": 1375
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155124040,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 760096,
-        "backingStorageSize": 7237844
+        "usedSize": 155136288,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 761128,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2352,8 +2352,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 37423,
-        "visible": 50947,
+        "frames": 26062,
+        "visible": 50951,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2371,30 +2371,30 @@
       "panel": "inspect",
       "selection": "800034629",
       "rate": 60,
-      "t": 1783875358248,
-      "lastLatency": 175.1,
-      "lastCompute": 174.7,
+      "t": 1783875358890,
+      "lastLatency": 174.6,
+      "lastCompute": 174.3,
       "marks": 10
     },
     {
-      "ms": 230030.337,
+      "ms": 230035.687,
       "heap": {
-        "usedSize": 76883584,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 44624640,
-        "backingStorageSize": 16909631
+        "usedSize": 76980560,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 10751984,
+        "backingStorageSize": 16986227
       },
       "dom": {
         "documents": 2,
-        "nodes": 1130,
-        "jsEventListeners": 1196
+        "nodes": 859,
+        "jsEventListeners": 530
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155165764,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 1137464,
-        "backingStorageSize": 7237844
+        "usedSize": 155177952,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 1137512,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2404,8 +2404,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 38242,
-        "visible": 50859,
+        "frames": 26593,
+        "visible": 50864,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2423,30 +2423,30 @@
       "panel": "inspect",
       "selection": "800034629",
       "rate": 60,
-      "t": 1783867258932,
-      "lastLatency": 178.4,
-      "lastCompute": 175.2,
+      "t": 1783867258428,
+      "lastLatency": 167,
+      "lastCompute": 163.3,
       "marks": 10
     },
     {
-      "ms": 235038.667,
+      "ms": 235023.129,
       "heap": {
-        "usedSize": 75377044,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 9805888,
-        "backingStorageSize": 16095940
+        "usedSize": 82149344,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 24640112,
+        "backingStorageSize": 17796144
       },
       "dom": {
         "documents": 2,
-        "nodes": 632,
-        "jsEventListeners": 370
+        "nodes": 1282,
+        "jsEventListeners": 993
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155307352,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 1137464,
-        "backingStorageSize": 7237844
+        "usedSize": 155215008,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 1137512,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2456,8 +2456,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 39064,
-        "visible": 50889,
+        "frames": 27115,
+        "visible": 50885,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2475,30 +2475,30 @@
       "panel": "layers",
       "selection": "800034629",
       "rate": 60,
-      "t": 1783867559298,
-      "lastLatency": 154.2,
-      "lastCompute": 153.8,
+      "t": 1783867558062,
+      "lastLatency": 164.1,
+      "lastCompute": 163.6,
       "marks": 10
     },
     {
-      "ms": 240038.017,
+      "ms": 240021.879,
       "heap": {
-        "usedSize": 82915664,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 29991744,
-        "backingStorageSize": 17304405
+        "usedSize": 86195272,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 42734784,
+        "backingStorageSize": 19004079
       },
       "dom": {
         "documents": 2,
-        "nodes": 970,
-        "jsEventListeners": 831
+        "nodes": 1619,
+        "jsEventListeners": 1442
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155344540,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 1265776,
-        "backingStorageSize": 7237844
+        "usedSize": 155252088,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 1265848,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -2508,7 +2508,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 39884,
+        "frames": 27818,
         "visible": 75397,
         "moving": false,
         "center": [
@@ -2522,40 +2522,40 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783867858926,
-      "lastLatency": 157.1,
-      "lastCompute": 156.8,
+      "t": 1783867858068,
+      "lastLatency": 179.1,
+      "lastCompute": 177.7,
       "marks": 10
     },
     {
-      "ms": 245026.291,
+      "ms": 245032.667,
       "heap": {
-        "usedSize": 74009780,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 5450272,
-        "backingStorageSize": 16089998
+        "usedSize": 79623024,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 16280376,
+        "backingStorageSize": 16192618
       },
       "dom": {
         "documents": 2,
-        "nodes": 652,
-        "jsEventListeners": 287
+        "nodes": 1075,
+        "jsEventListeners": 805
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155277352,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 1409280,
-        "backingStorageSize": 7237844
+        "usedSize": 155289144,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 1409792,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 40672,
+        "frames": 28265,
         "visible": 51199,
         "point": {
           "x": 633.6,
@@ -2566,7 +2566,7 @@
           633.6,
           443
         ],
-        "radius": 341.646
+        "radius": 341.647
       },
       "matched": 100000,
       "depth": 0,
@@ -2574,30 +2574,30 @@
       "panel": "inspect",
       "selection": "800064777",
       "rate": 60,
-      "t": 1783868158578,
-      "lastLatency": 173.9,
-      "lastCompute": 173.4,
+      "t": 1783868158434,
+      "lastLatency": 192.5,
+      "lastCompute": 189.4,
       "marks": 10
     },
     {
-      "ms": 250033.15,
+      "ms": 250035.699,
       "heap": {
-        "usedSize": 86249112,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 31275448,
-        "backingStorageSize": 16901004
+        "usedSize": 75273840,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 33545176,
+        "backingStorageSize": 17003229
       },
       "dom": {
         "documents": 2,
-        "nodes": 984,
-        "jsEventListeners": 905
+        "nodes": 1396,
+        "jsEventListeners": 1594
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155319140,
-        "totalSize": 160759808,
+        "usedSize": 155330664,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 1673552,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2607,8 +2607,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 41481,
-        "visible": 50895,
+        "frames": 28744,
+        "visible": 50892,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2618,7 +2618,7 @@
           633.6,
           443
         ],
-        "radius": 341.646
+        "radius": 341.647
       },
       "matched": 100000,
       "depth": 0,
@@ -2626,30 +2626,30 @@
       "panel": "inspect",
       "selection": "800064777",
       "rate": 60,
-      "t": 1783860058932,
-      "lastLatency": 169.6,
-      "lastCompute": 169.1,
+      "t": 1783860057558,
+      "lastLatency": 174.3,
+      "lastCompute": 173.9,
       "marks": 10
     },
     {
-      "ms": 255028.882,
+      "ms": 255032.969,
       "heap": {
-        "usedSize": 82512992,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 52141952,
-        "backingStorageSize": 21710365
+        "usedSize": 77795688,
+        "totalSize": 105525248,
+        "embedderHeapUsedSize": 6457016,
+        "backingStorageSize": 17786228
       },
       "dom": {
         "documents": 2,
-        "nodes": 1952,
-        "jsEventListeners": 1533
+        "nodes": 1167,
+        "jsEventListeners": 372
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155356340,
-        "totalSize": 160759808,
+        "usedSize": 155367864,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2659,8 +2659,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 42297,
-        "visible": 50963,
+        "frames": 29240,
+        "visible": 50960,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2670,7 +2670,7 @@
           633.6,
           443
         ],
-        "radius": 341.646
+        "radius": 341.647
       },
       "matched": 100000,
       "depth": 0,
@@ -2678,30 +2678,30 @@
       "panel": "altitude",
       "selection": "800064777",
       "rate": 60,
-      "t": 1783860358560,
-      "lastLatency": 172.6,
-      "lastCompute": 172.2,
+      "t": 1783860358284,
+      "lastLatency": 177.5,
+      "lastCompute": 177,
       "marks": 10
     },
     {
-      "ms": 260025.338,
+      "ms": 260040.151,
       "heap": {
-        "usedSize": 76886888,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 19944976,
-        "backingStorageSize": 16498692
+        "usedSize": 81792736,
+        "totalSize": 105525248,
+        "embedderHeapUsedSize": 22940592,
+        "backingStorageSize": 18994237
       },
       "dom": {
         "documents": 2,
-        "nodes": 700,
-        "jsEventListeners": 557
+        "nodes": 1510,
+        "jsEventListeners": 831
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155393528,
-        "totalSize": 160759808,
+        "usedSize": 155405064,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 1801912,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -2711,8 +2711,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 43117,
-        "visible": 75441,
+        "frames": 29883,
+        "visible": 75438,
         "moving": false,
         "center": [
           720,
@@ -2725,30 +2725,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783860658560,
-      "lastLatency": 163.5,
-      "lastCompute": 163,
+      "t": 1783860658284,
+      "lastLatency": 172.7,
+      "lastCompute": 171.4,
       "marks": 10
     },
     {
-      "ms": 265042.607,
+      "ms": 265034.063,
       "heap": {
-        "usedSize": 77734232,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 46066288,
-        "backingStorageSize": 17307330
+        "usedSize": 79712792,
+        "totalSize": 105787392,
+        "embedderHeapUsedSize": 43934632,
+        "backingStorageSize": 19802956
       },
       "dom": {
         "documents": 2,
-        "nodes": 1215,
-        "jsEventListeners": 1181
+        "nodes": 2097,
+        "jsEventListeners": 1586
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155535104,
-        "totalSize": 160759808,
+        "usedSize": 155442252,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2758,8 +2758,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 43938,
-        "visible": 74530,
+        "frames": 30483,
+        "visible": 74525,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2777,30 +2777,30 @@
       "panel": "inspect",
       "selection": "800094925",
       "rate": 60,
-      "t": 1783860958920,
-      "lastLatency": 155.9,
-      "lastCompute": 155.4,
+      "t": 1783860957924,
+      "lastLatency": 190.8,
+      "lastCompute": 190.3,
       "marks": 10
     },
     {
-      "ms": 270025.61,
+      "ms": 270025.792,
       "heap": {
-        "usedSize": 79724000,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 21688848,
-        "backingStorageSize": 16893222
+        "usedSize": 81093104,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 21212560,
+        "backingStorageSize": 16187002
       },
       "dom": {
         "documents": 2,
-        "nodes": 837,
-        "jsEventListeners": 638
+        "nodes": 985,
+        "jsEventListeners": 892
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155472840,
-        "totalSize": 160759808,
+        "usedSize": 155483772,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 2188048,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2810,7 +2810,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 44761,
+        "frames": 31087,
         "visible": 73862,
         "point": {
           "x": 633.6,
@@ -2829,30 +2829,30 @@
       "panel": "inspect",
       "selection": "800094925",
       "rate": 60,
-      "t": 1783869657516,
-      "lastLatency": 173.6,
-      "lastCompute": 173.2,
+      "t": 1783869657486,
+      "lastLatency": 187.4,
+      "lastCompute": 186.7,
       "marks": 10
     },
     {
-      "ms": 275016.158,
+      "ms": 275033.681,
       "heap": {
-        "usedSize": 77525748,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 43514424,
-        "backingStorageSize": 20101789
+        "usedSize": 74916092,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 38556280,
+        "backingStorageSize": 17795503
       },
       "dom": {
         "documents": 2,
-        "nodes": 1527,
-        "jsEventListeners": 1488
+        "nodes": 1722,
+        "jsEventListeners": 1756
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155510040,
-        "totalSize": 160759808,
+        "usedSize": 155520960,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 2316432,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2862,8 +2862,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 45578,
-        "visible": 73781,
+        "frames": 31695,
+        "visible": 73780,
         "point": {
           "x": 633.6,
           "y": 443
@@ -2881,30 +2881,30 @@
       "panel": "catalog",
       "selection": "800094925",
       "rate": 60,
-      "t": 1783869957150,
-      "lastLatency": 160,
-      "lastCompute": 158.7,
+      "t": 1783869958218,
+      "lastLatency": 186.3,
+      "lastCompute": 185.4,
       "marks": 10
     },
     {
-      "ms": 280026,
+      "ms": 280022.433,
       "heap": {
-        "usedSize": 82250604,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 63888704,
-        "backingStorageSize": 21309781
+        "usedSize": 78862028,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 55425544,
+        "backingStorageSize": 19003232
       },
       "dom": {
         "documents": 2,
-        "nodes": 1864,
-        "jsEventListeners": 1943
+        "nodes": 2056,
+        "jsEventListeners": 2207
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155547240,
-        "totalSize": 160759808,
+        "usedSize": 155558136,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 2445072,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -2914,8 +2914,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 46401,
-        "visible": 75358,
+        "frames": 32358,
+        "visible": 75362,
         "moving": false,
         "center": [
           720,
@@ -2928,30 +2928,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783870257876,
-      "lastLatency": 145,
-      "lastCompute": 144.6,
+      "t": 1783870257486,
+      "lastLatency": 174.8,
+      "lastCompute": 173.9,
       "marks": 10
     },
     {
-      "ms": 285025.642,
+      "ms": 285026.55,
       "heap": {
-        "usedSize": 83736848,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 29275624,
-        "backingStorageSize": 16102751
+        "usedSize": 81118548,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 21869360,
+        "backingStorageSize": 16194796
       },
       "dom": {
         "documents": 2,
-        "nodes": 914,
-        "jsEventListeners": 785
+        "nodes": 1017,
+        "jsEventListeners": 926
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155584440,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 2702552,
-        "backingStorageSize": 7237844
+        "usedSize": 155595336,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 2702600,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -2961,7 +2961,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 47223,
+        "frames": 32878,
         "visible": 51727,
         "point": {
           "x": 633.6,
@@ -2972,7 +2972,7 @@
           633.6,
           443
         ],
-        "radius": 330.744
+        "radius": 330.743
       },
       "matched": 100000,
       "depth": 0,
@@ -2980,30 +2980,30 @@
       "panel": "inspect",
       "selection": "800026073",
       "rate": 60,
-      "t": 1783870557522,
-      "lastLatency": 149.6,
-      "lastCompute": 149.3,
+      "t": 1783870557486,
+      "lastLatency": 173.1,
+      "lastCompute": 172.8,
       "marks": 10
     },
     {
-      "ms": 290027.932,
+      "ms": 290032.557,
       "heap": {
-        "usedSize": 80000624,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 55817040,
-        "backingStorageSize": 16912135
+        "usedSize": 76284820,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 40618744,
+        "backingStorageSize": 17004006
       },
       "dom": {
         "documents": 2,
-        "nodes": 1247,
-        "jsEventListeners": 1405
+        "nodes": 1341,
+        "jsEventListeners": 1628
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155625912,
-        "totalSize": 160759808,
-        "embedderHeapUsedSize": 2702552,
-        "backingStorageSize": 7237844
+        "usedSize": 155636820,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 2702600,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3013,8 +3013,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 48048,
-        "visible": 51284,
+        "frames": 33408,
+        "visible": 51281,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3024,7 +3024,7 @@
           633.6,
           443
         ],
-        "radius": 330.744
+        "radius": 330.743
       },
       "matched": 100000,
       "depth": 0,
@@ -3032,30 +3032,30 @@
       "panel": "inspect",
       "selection": "800026073",
       "rate": 60,
-      "t": 1783862458878,
-      "lastLatency": 154.7,
-      "lastCompute": 153,
+      "t": 1783862458440,
+      "lastLatency": 170.1,
+      "lastCompute": 169.7,
       "marks": 10
     },
     {
-      "ms": 295023.522,
+      "ms": 295024.224,
       "heap": {
-        "usedSize": 81593060,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 18984136,
-        "backingStorageSize": 16096860
+        "usedSize": 75130016,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 7761960,
+        "backingStorageSize": 16186930
       },
       "dom": {
         "documents": 2,
-        "nodes": 778,
-        "jsEventListeners": 596
+        "nodes": 652,
+        "jsEventListeners": 364
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155662992,
-        "totalSize": 161284096,
-        "embedderHeapUsedSize": 2830936,
-        "backingStorageSize": 7237844
+        "usedSize": 155673888,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 2830984,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3065,8 +3065,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 48838,
-        "visible": 51181,
+        "frames": 33965,
+        "visible": 51178,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3076,7 +3076,7 @@
           633.6,
           443
         ],
-        "radius": 330.744
+        "radius": 330.743
       },
       "matched": 100000,
       "depth": 0,
@@ -3084,30 +3084,30 @@
       "panel": "layers",
       "selection": "800026073",
       "rate": 60,
-      "t": 1783862758158,
-      "lastLatency": 169.1,
-      "lastCompute": 168.8,
+      "t": 1783862758446,
+      "lastLatency": 166.2,
+      "lastCompute": 165.6,
       "marks": 10
     },
     {
-      "ms": 300019.571,
+      "ms": 300029.915,
       "heap": {
-        "usedSize": 86293760,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 39028200,
-        "backingStorageSize": 17304998
+        "usedSize": 79273636,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 26630144,
+        "backingStorageSize": 17395271
       },
       "dom": {
         "documents": 2,
-        "nodes": 1115,
-        "jsEventListeners": 1049
+        "nodes": 987,
+        "jsEventListeners": 821
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155700072,
-        "totalSize": 161546240,
-        "embedderHeapUsedSize": 2959624,
-        "backingStorageSize": 7237844
+        "usedSize": 155710956,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 3088224,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -3117,7 +3117,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 49648,
+        "frames": 34712,
         "visible": 75369,
         "moving": false,
         "center": [
@@ -3131,30 +3131,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783863058170,
-      "lastLatency": 125.5,
-      "lastCompute": 124.9,
+      "t": 1783863058446,
+      "lastLatency": 160.7,
+      "lastCompute": 159.4,
       "marks": 10
     },
     {
-      "ms": 305030.21,
+      "ms": 305030.75,
       "heap": {
-        "usedSize": 80157740,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 14687368,
-        "backingStorageSize": 16096047
+        "usedSize": 73883764,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 4154720,
+        "backingStorageSize": 16182220
       },
       "dom": {
         "documents": 2,
-        "nodes": 769,
-        "jsEventListeners": 519
+        "nodes": 730,
+        "jsEventListeners": 275
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155737140,
-        "totalSize": 161546240,
+        "usedSize": 155748036,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 3217080,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3164,8 +3164,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 50418,
-        "visible": 51228,
+        "frames": 35216,
+        "visible": 51232,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3183,30 +3183,30 @@
       "panel": "inspect",
       "selection": "800056221",
       "rate": 60,
-      "t": 1783863358890,
-      "lastLatency": 159.6,
-      "lastCompute": 157.3,
+      "t": 1783863358440,
+      "lastLatency": 168.6,
+      "lastCompute": 168.1,
       "marks": 10
     },
     {
-      "ms": 310029.485,
+      "ms": 310029.066,
       "heap": {
-        "usedSize": 76470040,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 40835632,
-        "backingStorageSize": 16905527
+        "usedSize": 82632748,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 20477368,
+        "backingStorageSize": 16991515
       },
       "dom": {
         "documents": 2,
-        "nodes": 1099,
-        "jsEventListeners": 1137
+        "nodes": 1052,
+        "jsEventListeners": 1064
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155781000,
-        "totalSize": 161546240,
+        "usedSize": 155791800,
+        "totalSize": 163381248,
         "embedderHeapUsedSize": 3474544,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3216,8 +3216,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 51223,
-        "visible": 50994,
+        "frames": 35678,
+        "visible": 50983,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3235,30 +3235,30 @@
       "panel": "inspect",
       "selection": "800056221",
       "rate": 60,
-      "t": 1783872058632,
-      "lastLatency": 156.6,
-      "lastCompute": 156.2,
+      "t": 1783872057864,
+      "lastLatency": 171.9,
+      "lastCompute": 171.4,
       "marks": 10
     },
     {
-      "ms": 315020.095,
+      "ms": 315020.63,
       "heap": {
-        "usedSize": 80300300,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 7953248,
-        "backingStorageSize": 17692157
+        "usedSize": 80362528,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 35245528,
+        "backingStorageSize": 21800222
       },
       "dom": {
         "documents": 2,
-        "nodes": 1144,
-        "jsEventListeners": 368
+        "nodes": 2016,
+        "jsEventListeners": 1698
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155818176,
-        "totalSize": 161546240,
-        "embedderHeapUsedSize": 3603304,
-        "backingStorageSize": 7237844
+        "usedSize": 155829000,
+        "totalSize": 163381248,
+        "embedderHeapUsedSize": 3603280,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3268,8 +3268,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 52027,
-        "visible": 51141,
+        "frames": 36228,
+        "visible": 51140,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3287,30 +3287,30 @@
       "panel": "altitude",
       "selection": "800056221",
       "rate": 60,
-      "t": 1783872358272,
-      "lastLatency": 138.7,
-      "lastCompute": 138.3,
+      "t": 1783872357510,
+      "lastLatency": 178.5,
+      "lastCompute": 177.9,
       "marks": 10
     },
     {
-      "ms": 320027.134,
+      "ms": 320030.611,
       "heap": {
-        "usedSize": 85162756,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 28073888,
-        "backingStorageSize": 18901175
+        "usedSize": 84487864,
+        "totalSize": 106049536,
+        "embedderHeapUsedSize": 54285408,
+        "backingStorageSize": 23008699
       },
       "dom": {
         "documents": 2,
-        "nodes": 1489,
-        "jsEventListeners": 823
+        "nodes": 2360,
+        "jsEventListeners": 2157
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 155855376,
-        "totalSize": 161546240,
-        "embedderHeapUsedSize": 3860688,
-        "backingStorageSize": 7237844
+        "usedSize": 155866084,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 3860736,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -3320,7 +3320,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 52846,
+        "frames": 36970,
         "visible": 75480,
         "moving": false,
         "center": [
@@ -3334,30 +3334,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783872658272,
-      "lastLatency": 126.8,
-      "lastCompute": 126.4,
+      "t": 1783872658236,
+      "lastLatency": 166.3,
+      "lastCompute": 166.1,
       "marks": 10
     },
     {
-      "ms": 325021.357,
+      "ms": 325036.598,
       "heap": {
-        "usedSize": 81682280,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 54526760,
-        "backingStorageSize": 19710541
+        "usedSize": 80968648,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 19246864,
+        "backingStorageSize": 16193539
       },
       "dom": {
         "documents": 2,
-        "nodes": 2016,
-        "jsEventListeners": 1459
+        "nodes": 1019,
+        "jsEventListeners": 925
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155892292,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 3860688,
-        "backingStorageSize": 7237844
+        "usedSize": 155903008,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 3860736,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3367,8 +3367,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 53658,
-        "visible": 53116,
+        "frames": 37482,
+        "visible": 53118,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3386,30 +3386,30 @@
       "panel": "inspect",
       "selection": "800086369",
       "rate": 60,
-      "t": 1783872958278,
-      "lastLatency": 143.2,
-      "lastCompute": 142.8,
+      "t": 1783872958596,
+      "lastLatency": 162.4,
+      "lastCompute": 161.9,
       "marks": 10
     },
     {
-      "ms": 330027.314,
+      "ms": 330029.711,
       "heap": {
-        "usedSize": 80348008,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 25088464,
-        "backingStorageSize": 16898179
+        "usedSize": 76930340,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 37111280,
+        "backingStorageSize": 17004119
       },
       "dom": {
         "documents": 2,
-        "nodes": 888,
-        "jsEventListeners": 706
+        "nodes": 1343,
+        "jsEventListeners": 1742
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157534092,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 4117856,
-        "backingStorageSize": 7237844
+        "usedSize": 155944188,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 4117880,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3419,8 +3419,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 54447,
-        "visible": 51569,
+        "frames": 37982,
+        "visible": 51577,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3438,30 +3438,30 @@
       "panel": "inspect",
       "selection": "800086369",
       "rate": 60,
-      "t": 1783864858716,
-      "lastLatency": 148.5,
-      "lastCompute": 147.6,
+      "t": 1783864857876,
+      "lastLatency": 166.4,
+      "lastCompute": 165.8,
       "marks": 10
     },
     {
-      "ms": 335043.128,
+      "ms": 335026.478,
       "heap": {
-        "usedSize": 77998908,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 46219264,
-        "backingStorageSize": 20908732
+        "usedSize": 75958188,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 8787680,
+        "backingStorageSize": 18587905
       },
       "dom": {
         "documents": 2,
-        "nodes": 1583,
-        "jsEventListeners": 1548
+        "nodes": 993,
+        "jsEventListeners": 585
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 155970664,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 4117856,
-        "backingStorageSize": 7237844
+        "usedSize": 157581744,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 4117880,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3471,8 +3471,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 55220,
-        "visible": 51674,
+        "frames": 38459,
+        "visible": 51668,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3490,30 +3490,30 @@
       "panel": "catalog",
       "selection": "800086369",
       "rate": 60,
-      "t": 1783865159442,
-      "lastLatency": 149.3,
-      "lastCompute": 148.9,
+      "t": 1783865157510,
+      "lastLatency": 166.9,
+      "lastCompute": 166.3,
       "marks": 10
     },
     {
-      "ms": 340018.618,
+      "ms": 340027.27,
       "heap": {
-        "usedSize": 75172740,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 11906584,
-        "backingStorageSize": 16497192
+        "usedSize": 79933576,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 25894664,
+        "backingStorageSize": 19796401
       },
       "dom": {
         "documents": 2,
-        "nodes": 575,
-        "jsEventListeners": 405
+        "nodes": 1328,
+        "jsEventListeners": 1036
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 157608000,
-        "totalSize": 165740544,
+        "usedSize": 156018084,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 4375216,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -3523,8 +3523,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 56028,
-        "visible": 75607,
+        "frames": 39133,
+        "visible": 75609,
         "moving": false,
         "center": [
           720,
@@ -3537,30 +3537,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783865458350,
-      "lastLatency": 138.7,
-      "lastCompute": 138.3,
+      "t": 1783865457882,
+      "lastLatency": 174.9,
+      "lastCompute": 173.7,
       "marks": 10
     },
     {
-      "ms": 345031.078,
+      "ms": 345026.309,
       "heap": {
-        "usedSize": 74674100,
-        "totalSize": 111030272,
-        "embedderHeapUsedSize": 38699136,
-        "backingStorageSize": 17306708
+        "usedSize": 75381768,
+        "totalSize": 106311680,
+        "embedderHeapUsedSize": 45140376,
+        "backingStorageSize": 19805483
       },
       "dom": {
         "documents": 2,
-        "nodes": 1102,
-        "jsEventListeners": 1039
+        "nodes": 1923,
+        "jsEventListeners": 1754
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157644936,
-        "totalSize": 165740544,
+        "usedSize": 157655640,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 4375216,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3570,8 +3570,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 56839,
-        "visible": 52156,
+        "frames": 39653,
+        "visible": 52146,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3589,30 +3589,30 @@
       "panel": "inspect",
       "selection": "800017517",
       "rate": 60,
-      "t": 1783865759082,
-      "lastLatency": 137.8,
-      "lastCompute": 137.4,
+      "t": 1783865757876,
+      "lastLatency": 168.3,
+      "lastCompute": 168,
       "marks": 10
     },
     {
-      "ms": 350019.849,
+      "ms": 350026.793,
       "heap": {
-        "usedSize": 76322268,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 12443944,
-        "backingStorageSize": 16890808
+        "usedSize": 79557652,
+        "totalSize": 106573824,
+        "embedderHeapUsedSize": 17889936,
+        "backingStorageSize": 16989609
       },
       "dom": {
         "documents": 2,
-        "nodes": 727,
-        "jsEventListeners": 431
+        "nodes": 957,
+        "jsEventListeners": 744
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156085032,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 4632432,
-        "backingStorageSize": 7237844
+        "usedSize": 156095760,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 4632408,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3622,8 +3622,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 57646,
-        "visible": 52172,
+        "frames": 40193,
+        "visible": 52171,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3641,30 +3641,30 @@
       "panel": "inspect",
       "selection": "800017517",
       "rate": 60,
-      "t": 1783874457882,
-      "lastLatency": 142.5,
-      "lastCompute": 142.2,
+      "t": 1783874457786,
+      "lastLatency": 170.2,
+      "lastCompute": 169.7,
       "marks": 10
     },
     {
-      "ms": 355031.979,
+      "ms": 355022.579,
       "heap": {
-        "usedSize": 85758556,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 32847800,
-        "backingStorageSize": 17699562
+        "usedSize": 84475172,
+        "totalSize": 106573824,
+        "embedderHeapUsedSize": 32509832,
+        "backingStorageSize": 17798547
       },
       "dom": {
         "documents": 2,
-        "nodes": 1155,
-        "jsEventListeners": 898
+        "nodes": 1381,
+        "jsEventListeners": 1207
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156121968,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 4760816,
-        "backingStorageSize": 7237844
+        "usedSize": 156132720,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 4889768,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3674,8 +3674,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 58462,
-        "visible": 52001,
+        "frames": 40735,
+        "visible": 52004,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3693,30 +3693,30 @@
       "panel": "layers",
       "selection": "800017517",
       "rate": 60,
-      "t": 1783874758602,
-      "lastLatency": 142.6,
-      "lastCompute": 141.9,
+      "t": 1783874757792,
+      "lastLatency": 166.5,
+      "lastCompute": 164.5,
       "marks": 10
     },
     {
-      "ms": 360030.554,
+      "ms": 360025.702,
       "heap": {
-        "usedSize": 77255636,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 52895352,
-        "backingStorageSize": 18907544
+        "usedSize": 74735688,
+        "totalSize": 79835136,
+        "embedderHeapUsedSize": 48945440,
+        "backingStorageSize": 19006905
       },
       "dom": {
         "documents": 2,
-        "nodes": 1494,
-        "jsEventListeners": 1351
+        "nodes": 1718,
+        "jsEventListeners": 1664
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 156158916,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 4889720,
-        "backingStorageSize": 7237844
+        "usedSize": 156169644,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 4889768,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -3726,8 +3726,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 59279,
-        "visible": 75180,
+        "frames": 41381,
+        "visible": 75184,
         "moving": false,
         "center": [
           720,
@@ -3740,41 +3740,41 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783875058608,
-      "lastLatency": 122,
-      "lastCompute": 121.2,
+      "t": 1783875058152,
+      "lastLatency": 166.3,
+      "lastCompute": 165.9,
       "marks": 10
     },
     {
-      "ms": 365031.385,
+      "ms": 365037.015,
       "heap": {
-        "usedSize": 84273776,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 27214784,
-        "backingStorageSize": 16098771
+        "usedSize": 75328996,
+        "totalSize": 83767296,
+        "embedderHeapUsedSize": 19189856,
+        "backingStorageSize": 17393674
       },
       "dom": {
         "documents": 2,
-        "nodes": 1016,
-        "jsEventListeners": 782
+        "nodes": 1423,
+        "jsEventListeners": 962
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156195864,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 5146960,
-        "backingStorageSize": 7237844
+        "usedSize": 156206592,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 5147008,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 60099,
-        "visible": 73582,
+        "frames": 41829,
+        "visible": 73583,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3792,30 +3792,30 @@
       "panel": "inspect",
       "selection": "800047665",
       "rate": 60,
-      "t": 1783875358608,
-      "lastLatency": 153.8,
-      "lastCompute": 153.5,
+      "t": 1783875358518,
+      "lastLatency": 196.7,
+      "lastCompute": 195.5,
       "marks": 10
     },
     {
-      "ms": 370029.92,
+      "ms": 370037.806,
       "heap": {
-        "usedSize": 80527640,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 52955320,
-        "backingStorageSize": 16908061
+        "usedSize": 76366868,
+        "totalSize": 83767296,
+        "embedderHeapUsedSize": 37726192,
+        "backingStorageSize": 18202398
       },
       "dom": {
         "documents": 2,
-        "nodes": 1336,
-        "jsEventListeners": 1400
+        "nodes": 1739,
+        "jsEventListeners": 1751
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157837212,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 5146960,
-        "backingStorageSize": 7237844
+        "usedSize": 157848184,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 5147008,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3825,7 +3825,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 60919,
+        "frames": 42368,
         "visible": 73153,
         "point": {
           "x": 633.6,
@@ -3844,30 +3844,30 @@
       "panel": "inspect",
       "selection": "800047665",
       "rate": 60,
-      "t": 1783867258554,
-      "lastLatency": 132.9,
-      "lastCompute": 132.4,
+      "t": 1783867257306,
+      "lastLatency": 180.2,
+      "lastCompute": 177.4,
       "marks": 10
     },
     {
-      "ms": 375037.21,
+      "ms": 375027.65,
       "heap": {
-        "usedSize": 74509988,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 21269224,
-        "backingStorageSize": 17694105
+        "usedSize": 74262204,
+        "totalSize": 83243008,
+        "embedderHeapUsedSize": 4702120,
+        "backingStorageSize": 16983057
       },
       "dom": {
         "documents": 2,
-        "nodes": 1345,
-        "jsEventListeners": 756
+        "nodes": 1243,
+        "jsEventListeners": 284
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157874160,
-        "totalSize": 165740544,
+        "usedSize": 157885132,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 5404248,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3877,8 +3877,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 61711,
-        "visible": 73218,
+        "frames": 42969,
+        "visible": 73213,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3896,30 +3896,30 @@
       "panel": "altitude",
       "selection": "800047665",
       "rate": 60,
-      "t": 1783867558566,
-      "lastLatency": 143.8,
-      "lastCompute": 143.3,
+      "t": 1783867557666,
+      "lastLatency": 197.6,
+      "lastCompute": 197,
       "marks": 10
     },
     {
-      "ms": 380028.945,
+      "ms": 380032.065,
       "heap": {
-        "usedSize": 79217872,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 40779112,
-        "backingStorageSize": 18902382
+        "usedSize": 74343996,
+        "totalSize": 79572992,
+        "embedderHeapUsedSize": 19152328,
+        "backingStorageSize": 18191339
       },
       "dom": {
         "documents": 2,
-        "nodes": 1689,
-        "jsEventListeners": 1211
+        "nodes": 1581,
+        "jsEventListeners": 735
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 157911072,
-        "totalSize": 165740544,
+        "usedSize": 157922092,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 5404248,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -3929,8 +3929,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 62502,
-        "visible": 75399,
+        "frames": 43532,
+        "visible": 75397,
         "moving": false,
         "center": [
           720,
@@ -3943,30 +3943,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783867858566,
-      "lastLatency": 127.8,
-      "lastCompute": 126.1,
+      "t": 1783867858032,
+      "lastLatency": 184.2,
+      "lastCompute": 183.7,
       "marks": 10
     },
     {
-      "ms": 385033.684,
+      "ms": 385032.785,
       "heap": {
-        "usedSize": 73977752,
-        "totalSize": 111816704,
-        "embedderHeapUsedSize": 5122952,
-        "backingStorageSize": 16091727
+        "usedSize": 75515040,
+        "totalSize": 82980864,
+        "embedderHeapUsedSize": 34726280,
+        "backingStorageSize": 19001037
       },
       "dom": {
         "documents": 2,
-        "nodes": 656,
-        "jsEventListeners": 288
+        "nodes": 2156,
+        "jsEventListeners": 1417
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157948020,
-        "totalSize": 165740544,
-        "embedderHeapUsedSize": 5661536,
-        "backingStorageSize": 7237844
+        "usedSize": 157959052,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 5661512,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -3976,8 +3976,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 63155,
-        "visible": 51430,
+        "frames": 43953,
+        "visible": 51427,
         "point": {
           "x": 633.6,
           "y": 443
@@ -3995,30 +3995,30 @@
       "panel": "inspect",
       "selection": "800077813",
       "rate": 60,
-      "t": 1783868158566,
-      "lastLatency": 187.4,
-      "lastCompute": 184.6,
+      "t": 1783868157306,
+      "lastLatency": 192.2,
+      "lastCompute": 191.7,
       "marks": 10
     },
     {
-      "ms": 390025.732,
+      "ms": 390023.949,
       "heap": {
-        "usedSize": 85060688,
-        "totalSize": 111816704,
-        "embedderHeapUsedSize": 26832784,
-        "backingStorageSize": 16901983
+        "usedSize": 74562344,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 13301504,
+        "backingStorageSize": 16188251
       },
       "dom": {
         "documents": 2,
-        "nodes": 988,
-        "jsEventListeners": 897
+        "nodes": 886,
+        "jsEventListeners": 573
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156388116,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 5661536,
-        "backingStorageSize": 7237844
+        "usedSize": 156399160,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 5661512,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4028,8 +4028,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 63820,
-        "visible": 51876,
+        "frames": 44431,
+        "visible": 51878,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4047,30 +4047,30 @@
       "panel": "inspect",
       "selection": "800077813",
       "rate": 60,
-      "t": 1783860057912,
-      "lastLatency": 167.1,
-      "lastCompute": 166.8,
+      "t": 1783860057402,
+      "lastLatency": 174.8,
+      "lastCompute": 174.3,
       "marks": 10
     },
     {
-      "ms": 395030.435,
+      "ms": 395028.959,
       "heap": {
-        "usedSize": 79508120,
-        "totalSize": 111816704,
-        "embedderHeapUsedSize": 46287208,
-        "backingStorageSize": 21711870
+        "usedSize": 74448712,
+        "totalSize": 82718720,
+        "embedderHeapUsedSize": 27560584,
+        "backingStorageSize": 18597732
       },
       "dom": {
         "documents": 2,
-        "nodes": 1679,
-        "jsEventListeners": 1747
+        "nodes": 1619,
+        "jsEventListeners": 1421
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156425040,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 5918752,
-        "backingStorageSize": 7237844
+        "usedSize": 156436096,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 5918792,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4080,7 +4080,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 64531,
+        "frames": 44923,
         "visible": 51395,
         "point": {
           "x": 633.6,
@@ -4099,30 +4099,30 @@
       "panel": "catalog",
       "selection": "800077813",
       "rate": 60,
-      "t": 1783860358278,
-      "lastLatency": 173.2,
-      "lastCompute": 170.4,
+      "t": 1783860357774,
+      "lastLatency": 243.8,
+      "lastCompute": 242.9,
       "marks": 10
     },
     {
-      "ms": 400023.63,
+      "ms": 400024.701,
       "heap": {
-        "usedSize": 76462688,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 17582704,
-        "backingStorageSize": 16499074
+        "usedSize": 75428488,
+        "totalSize": 82718720,
+        "embedderHeapUsedSize": 44416984,
+        "backingStorageSize": 19006086
       },
       "dom": {
         "documents": 2,
-        "nodes": 661,
-        "jsEventListeners": 525
+        "nodes": 1953,
+        "jsEventListeners": 1880
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 156461964,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 6047320,
-        "backingStorageSize": 7237844
+        "usedSize": 156473032,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6176056,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -4132,8 +4132,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 65326,
-        "visible": 75437,
+        "frames": 45572,
+        "visible": 75438,
         "moving": false,
         "center": [
           720,
@@ -4146,30 +4146,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783860657912,
-      "lastLatency": 156.9,
-      "lastCompute": 156.3,
+      "t": 1783860658146,
+      "lastLatency": 165.8,
+      "lastCompute": 165.4,
       "marks": 10
     },
     {
-      "ms": 405030.807,
+      "ms": 405033.433,
       "heap": {
-        "usedSize": 76435836,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 44485472,
-        "backingStorageSize": 17310055
+        "usedSize": 75313548,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 18225336,
+        "backingStorageSize": 16194141
       },
       "dom": {
         "documents": 2,
-        "nodes": 1195,
-        "jsEventListeners": 1159
+        "nodes": 967,
+        "jsEventListeners": 809
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156498900,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 6304776,
-        "backingStorageSize": 7237844
+        "usedSize": 156509980,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6304816,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4179,8 +4179,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 66142,
-        "visible": 51125,
+        "frames": 46080,
+        "visible": 51123,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4198,30 +4198,30 @@
       "panel": "inspect",
       "selection": "800008961",
       "rate": 60,
-      "t": 1783860958278,
-      "lastLatency": 160.9,
-      "lastCompute": 160.2,
+      "t": 1783860958500,
+      "lastLatency": 184.9,
+      "lastCompute": 184.5,
       "marks": 10
     },
     {
-      "ms": 410030.549,
+      "ms": 410024.019,
       "heap": {
-        "usedSize": 76978392,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 14375696,
-        "backingStorageSize": 16894606
+        "usedSize": 75560688,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 36526184,
+        "backingStorageSize": 17004669
       },
       "dom": {
         "documents": 2,
-        "nodes": 755,
-        "jsEventListeners": 475
+        "nodes": 1293,
+        "jsEventListeners": 1511
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158140248,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 6562200,
-        "backingStorageSize": 7237844
+        "usedSize": 158151340,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6562248,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4231,8 +4231,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 66960,
-        "visible": 51100,
+        "frames": 46599,
+        "visible": 51109,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4250,30 +4250,30 @@
       "panel": "inspect",
       "selection": "800008961",
       "rate": 60,
-      "t": 1783869658650,
-      "lastLatency": 149.1,
-      "lastCompute": 148.8,
+      "t": 1783869658008,
+      "lastLatency": 180.6,
+      "lastCompute": 179.8,
       "marks": 10
     },
     {
-      "ms": 415026.029,
+      "ms": 415028.379,
       "heap": {
-        "usedSize": 86326312,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 35033048,
-        "backingStorageSize": 17705458
+        "usedSize": 73971876,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 8279976,
+        "backingStorageSize": 16189039
       },
       "dom": {
         "documents": 2,
-        "nodes": 1182,
-        "jsEventListeners": 942
+        "nodes": 677,
+        "jsEventListeners": 422
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158177172,
-        "totalSize": 166002688,
-        "embedderHeapUsedSize": 6562200,
-        "backingStorageSize": 7237844
+        "usedSize": 158188288,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6562248,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4283,8 +4283,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 67777,
-        "visible": 51480,
+        "frames": 47076,
+        "visible": 51484,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4302,30 +4302,30 @@
       "panel": "layers",
       "selection": "800008961",
       "rate": 60,
-      "t": 1783869958290,
-      "lastLatency": 160,
-      "lastCompute": 158.3,
+      "t": 1783869958008,
+      "lastLatency": 172,
+      "lastCompute": 171.6,
       "marks": 10
     },
     {
-      "ms": 420034.296,
+      "ms": 420033.326,
       "heap": {
-        "usedSize": 77843188,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 54959120,
-        "backingStorageSize": 18913360
+        "usedSize": 73995640,
+        "totalSize": 78524416,
+        "embedderHeapUsedSize": 23955128,
+        "backingStorageSize": 17396912
       },
       "dom": {
         "documents": 2,
-        "nodes": 1518,
-        "jsEventListeners": 1395
+        "nodes": 1012,
+        "jsEventListeners": 871
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 158214120,
-        "totalSize": 166264832,
-        "embedderHeapUsedSize": 6819488,
-        "backingStorageSize": 7237844
+        "usedSize": 158225224,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6819536,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -4335,8 +4335,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 68597,
-        "visible": 75352,
+        "frames": 47695,
+        "visible": 75358,
         "moving": false,
         "center": [
           720,
@@ -4349,30 +4349,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783870259010,
-      "lastLatency": 131.7,
-      "lastCompute": 131.4,
+      "t": 1783870258008,
+      "lastLatency": 178.9,
+      "lastCompute": 178.5,
       "marks": 10
     },
     {
-      "ms": 425024.452,
+      "ms": 425031.183,
       "heap": {
-        "usedSize": 84440024,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 28054816,
-        "backingStorageSize": 16103907
+        "usedSize": 75480584,
+        "totalSize": 81408000,
+        "embedderHeapUsedSize": 40868232,
+        "backingStorageSize": 18207663
       },
       "dom": {
         "documents": 2,
-        "nodes": 1028,
-        "jsEventListeners": 794
+        "nodes": 1602,
+        "jsEventListeners": 1574
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158251068,
-        "totalSize": 166264832,
-        "embedderHeapUsedSize": 6819488,
-        "backingStorageSize": 7237844
+        "usedSize": 158262160,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 6819536,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4382,8 +4382,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 69405,
-        "visible": 50990,
+        "frames": 48156,
+        "visible": 50986,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4401,41 +4401,41 @@
       "panel": "inspect",
       "selection": "800039109",
       "rate": 60,
-      "t": 1783870558284,
-      "lastLatency": 161,
-      "lastCompute": 159.9,
+      "t": 1783870558014,
+      "lastLatency": 180.3,
+      "lastCompute": 178.9,
       "marks": 10
     },
     {
-      "ms": 430027.176,
+      "ms": 430030.105,
       "heap": {
-        "usedSize": 80659424,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 54343568,
-        "backingStorageSize": 16913463
+        "usedSize": 74899504,
+        "totalSize": 81670144,
+        "embedderHeapUsedSize": 19254776,
+        "backingStorageSize": 16991221
       },
       "dom": {
         "documents": 2,
-        "nodes": 1358,
-        "jsEventListeners": 1412
+        "nodes": 992,
+        "jsEventListeners": 947
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156691188,
-        "totalSize": 166264832,
+        "usedSize": 158302924,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 7076728,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
         "submitted": 100000,
         "geometries": 5,
         "textures": 4,
-        "dpr": 1,
-        "auto": 1,
+        "dpr": 0.85,
+        "auto": 0.85,
         "textured": true,
-        "frames": 70222,
-        "visible": 50882,
+        "frames": 48628,
+        "visible": 50889,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4453,30 +4453,30 @@
       "panel": "inspect",
       "selection": "800039109",
       "rate": 60,
-      "t": 1783862458656,
-      "lastLatency": 163,
-      "lastCompute": 162.6,
+      "t": 1783862457726,
+      "lastLatency": 173.4,
+      "lastCompute": 172.9,
       "marks": 10
     },
     {
-      "ms": 435032.368,
+      "ms": 435028.24,
       "heap": {
-        "usedSize": 85966248,
-        "totalSize": 111292416,
-        "embedderHeapUsedSize": 19832264,
-        "backingStorageSize": 20097039
+        "usedSize": 77161104,
+        "totalSize": 82718720,
+        "embedderHeapUsedSize": 34357000,
+        "backingStorageSize": 21000178
       },
       "dom": {
         "documents": 2,
-        "nodes": 1316,
-        "jsEventListeners": 675
+        "nodes": 1959,
+        "jsEventListeners": 1573
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156728136,
-        "totalSize": 166264832,
+        "usedSize": 156739264,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 7205416,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4486,8 +4486,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 71037,
-        "visible": 50995,
+        "frames": 49176,
+        "visible": 50990,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4505,30 +4505,30 @@
       "panel": "altitude",
       "selection": "800039109",
       "rate": 60,
-      "t": 1783862759022,
-      "lastLatency": 148.9,
-      "lastCompute": 148.7,
+      "t": 1783862757726,
+      "lastLatency": 174.7,
+      "lastCompute": 173.2,
       "marks": 10
     },
     {
-      "ms": 440021.289,
+      "ms": 440033.736,
       "heap": {
-        "usedSize": 90725460,
-        "totalSize": 111554560,
-        "embedderHeapUsedSize": 40000504,
-        "backingStorageSize": 21305062
+        "usedSize": 78026212,
+        "totalSize": 84815872,
+        "embedderHeapUsedSize": 52000416,
+        "backingStorageSize": 19808049
       },
       "dom": {
         "documents": 2,
-        "nodes": 1660,
-        "jsEventListeners": 1130
+        "nodes": 2302,
+        "jsEventListeners": 2024
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 156765072,
-        "totalSize": 166264832,
+        "usedSize": 158376844,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 7334016,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -4538,8 +4538,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 71855,
-        "visible": 75373,
+        "frames": 49864,
+        "visible": 75368,
         "moving": false,
         "center": [
           720,
@@ -4552,30 +4552,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783863058650,
-      "lastLatency": 143.4,
-      "lastCompute": 141.2,
+      "t": 1783863058452,
+      "lastLatency": 162.9,
+      "lastCompute": 162.4,
       "marks": 10
     },
     {
-      "ms": 445037.27,
+      "ms": 445024.35,
       "heap": {
-        "usedSize": 99746404,
-        "totalSize": 120467456,
-        "embedderHeapUsedSize": 64368840,
-        "backingStorageSize": 22116161
+        "usedSize": 75030236,
+        "totalSize": 81670144,
+        "embedderHeapUsedSize": 20879416,
+        "backingStorageSize": 16195752
       },
       "dom": {
         "documents": 2,
-        "nodes": 2192,
-        "jsEventListeners": 1755
+        "nodes": 1039,
+        "jsEventListeners": 965
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158970084,
-        "totalSize": 166264832,
+        "usedSize": 156813136,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 7334016,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4585,8 +4585,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 72592,
-        "visible": 50599,
+        "frames": 50361,
+        "visible": 50586,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4604,30 +4604,30 @@
       "panel": "inspect",
       "selection": "800069257",
       "rate": 60,
-      "t": 1783863359016,
-      "lastLatency": 150.9,
-      "lastCompute": 149,
+      "t": 1783863357372,
+      "lastLatency": 168.9,
+      "lastCompute": 168.3,
       "marks": 10
     },
     {
-      "ms": 450029.805,
+      "ms": 450038.477,
       "heap": {
-        "usedSize": 81099232,
-        "totalSize": 121778176,
-        "embedderHeapUsedSize": 26351056,
-        "backingStorageSize": 16900181
+        "usedSize": 75742380,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 38540904,
+        "backingStorageSize": 17005081
       },
       "dom": {
         "documents": 2,
-        "nodes": 907,
-        "jsEventListeners": 798
+        "nodes": 1367,
+        "jsEventListeners": 1731
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156843144,
-        "totalSize": 166264832,
-        "embedderHeapUsedSize": 7719968,
-        "backingStorageSize": 7237844
+        "usedSize": 158454508,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 7720016,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4637,8 +4637,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 73360,
-        "visible": 50629,
+        "frames": 50856,
+        "visible": 50631,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4656,30 +4656,30 @@
       "panel": "inspect",
       "selection": "800069257",
       "rate": 60,
-      "t": 1783872057858,
-      "lastLatency": 162.3,
-      "lastCompute": 161.9,
+      "t": 1783872059286,
+      "lastLatency": 173.9,
+      "lastCompute": 173.2,
       "marks": 10
     },
     {
-      "ms": 455023.476,
+      "ms": 455029.622,
       "heap": {
-        "usedSize": 92074340,
-        "totalSize": 121778176,
-        "embedderHeapUsedSize": 47237384,
-        "backingStorageSize": 21710266
+        "usedSize": 73925696,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 4457560,
+        "backingStorageSize": 16985532
       },
       "dom": {
         "documents": 2,
-        "nodes": 1600,
-        "jsEventListeners": 1648
+        "nodes": 885,
+        "jsEventListeners": 329
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156880104,
-        "totalSize": 166526976,
-        "embedderHeapUsedSize": 7848520,
-        "backingStorageSize": 7237844
+        "usedSize": 158491456,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 7848568,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4689,8 +4689,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 74137,
-        "visible": 51092,
+        "frames": 51376,
+        "visible": 51091,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4708,30 +4708,30 @@
       "panel": "catalog",
       "selection": "800069257",
       "rate": 60,
-      "t": 1783872357510,
-      "lastLatency": 168,
-      "lastCompute": 167.6,
+      "t": 1783872358560,
+      "lastLatency": 173.9,
+      "lastCompute": 171.4,
       "marks": 10
     },
     {
-      "ms": 460026.523,
+      "ms": 460025.542,
       "heap": {
-        "usedSize": 73478504,
-        "totalSize": 121253888,
-        "embedderHeapUsedSize": 4427056,
-        "backingStorageSize": 16494216
+        "usedSize": 74239532,
+        "totalSize": 78262272,
+        "embedderHeapUsedSize": 23740848,
+        "backingStorageSize": 18194250
       },
       "dom": {
         "documents": 2,
-        "nodes": 457,
-        "jsEventListeners": 253
+        "nodes": 1221,
+        "jsEventListeners": 788
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 156917064,
-        "totalSize": 166526976,
-        "embedderHeapUsedSize": 7848520,
-        "backingStorageSize": 7237844
+        "usedSize": 158528416,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 7848568,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -4741,8 +4741,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 74955,
-        "visible": 75477,
+        "frames": 52150,
+        "visible": 75480,
         "moving": false,
         "center": [
           720,
@@ -4755,30 +4755,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783872657864,
-      "lastLatency": 148.3,
-      "lastCompute": 148,
+      "t": 1783872658578,
+      "lastLatency": 163.2,
+      "lastCompute": 162.7,
       "marks": 10
     },
     {
-      "ms": 465024.799,
+      "ms": 465042.994,
       "heap": {
-        "usedSize": 88240672,
-        "totalSize": 121253888,
-        "embedderHeapUsedSize": 30017640,
-        "backingStorageSize": 17302945
+        "usedSize": 75353336,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 49240344,
+        "backingStorageSize": 19002781
       },
       "dom": {
         "documents": 2,
-        "nodes": 974,
-        "jsEventListeners": 886
+        "nodes": 1803,
+        "jsEventListeners": 1518
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 156954024,
-        "totalSize": 166526976,
+        "usedSize": 160734544,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 8105760,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4788,8 +4788,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 75775,
-        "visible": 74326,
+        "frames": 52899,
+        "visible": 74328,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4807,30 +4807,30 @@
       "panel": "inspect",
       "selection": "800000405",
       "rate": 60,
-      "t": 1783872957864,
-      "lastLatency": 151,
-      "lastCompute": 150.7,
+      "t": 1783872959286,
+      "lastLatency": 173.3,
+      "lastCompute": 172.1,
       "marks": 10
     },
     {
-      "ms": 470036.061,
+      "ms": 470033.43,
       "heap": {
-        "usedSize": 97172200,
-        "totalSize": 127807488,
-        "embedderHeapUsedSize": 55602880,
-        "backingStorageSize": 18110805
+        "usedSize": 74632908,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 28201312,
+        "backingStorageSize": 16986402
       },
       "dom": {
         "documents": 2,
-        "nodes": 1291,
-        "jsEventListeners": 1495
+        "nodes": 1001,
+        "jsEventListeners": 912
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160764576,
-        "totalSize": 166789120,
+        "usedSize": 158606512,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 8234544,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4840,8 +4840,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 76600,
-        "visible": 74367,
+        "frames": 53665,
+        "visible": 74374,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4859,30 +4859,30 @@
       "panel": "inspect",
       "selection": "800000405",
       "rate": 60,
-      "t": 1783864859040,
-      "lastLatency": 143.5,
-      "lastCompute": 143.1,
+      "t": 1783864857894,
+      "lastLatency": 172.6,
+      "lastCompute": 172.1,
       "marks": 10
     },
     {
-      "ms": 475034.532,
+      "ms": 475022.826,
       "heap": {
-        "usedSize": 81953068,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 18868616,
-        "backingStorageSize": 16094085
+        "usedSize": 74853712,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 47920704,
+        "backingStorageSize": 17794442
       },
       "dom": {
         "documents": 2,
-        "nodes": 964,
-        "jsEventListeners": 592
+        "nodes": 1428,
+        "jsEventListeners": 1383
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158632356,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 8363048,
-        "backingStorageSize": 7237844
+        "usedSize": 158643472,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 8363024,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4892,8 +4892,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 77421,
-        "visible": 74278,
+        "frames": 54422,
+        "visible": 74279,
         "point": {
           "x": 633.6,
           "y": 443
@@ -4911,30 +4911,30 @@
       "panel": "layers",
       "selection": "800000405",
       "rate": 60,
-      "t": 1783865159022,
-      "lastLatency": 151.5,
-      "lastCompute": 150.9,
+      "t": 1783865157528,
+      "lastLatency": 144.5,
+      "lastCompute": 143.9,
       "marks": 10
     },
     {
-      "ms": 480026.739,
+      "ms": 480030.217,
       "heap": {
-        "usedSize": 86772340,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 38609552,
-        "backingStorageSize": 17303037
+        "usedSize": 75056308,
+        "totalSize": 80883712,
+        "embedderHeapUsedSize": 10685936,
+        "backingStorageSize": 16585930
       },
       "dom": {
         "documents": 2,
-        "nodes": 1299,
-        "jsEventListeners": 1045
+        "nodes": 699,
+        "jsEventListeners": 393
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 158669316,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 8363048,
-        "backingStorageSize": 7237844
+        "usedSize": 158680420,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 8363024,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -4944,8 +4944,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 78233,
-        "visible": 75607,
+        "frames": 55215,
+        "visible": 75609,
         "moving": false,
         "center": [
           720,
@@ -4958,30 +4958,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783865458674,
-      "lastLatency": 161,
-      "lastCompute": 160.6,
+      "t": 1783865457900,
+      "lastLatency": 147.4,
+      "lastCompute": 146.2,
       "marks": 10
     },
     {
-      "ms": 485043.388,
+      "ms": 485034.248,
       "heap": {
-        "usedSize": 74952812,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 8186856,
-        "backingStorageSize": 16091916
+        "usedSize": 74560076,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 30850880,
+        "backingStorageSize": 17395292
       },
       "dom": {
         "documents": 2,
-        "nodes": 677,
-        "jsEventListeners": 342
+        "nodes": 1287,
+        "jsEventListeners": 1071
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160875444,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 8749096,
-        "backingStorageSize": 7237844
+        "usedSize": 158717380,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 8749144,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -4991,8 +4991,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 79033,
-        "visible": 52309,
+        "frames": 55774,
+        "visible": 52282,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5002,7 +5002,7 @@
           633.6,
           443
         ],
-        "radius": 324.963
+        "radius": 324.962
       },
       "matched": 100000,
       "depth": 0,
@@ -5010,30 +5010,30 @@
       "panel": "inspect",
       "selection": "800030553",
       "rate": 60,
-      "t": 1783865759388,
-      "lastLatency": 159.9,
-      "lastCompute": 159.6,
+      "t": 1783865757540,
+      "lastLatency": 176.9,
+      "lastCompute": 176.4,
       "marks": 10
     },
     {
-      "ms": 490034.428,
+      "ms": 490033.75,
       "heap": {
-        "usedSize": 86462992,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 33656160,
-        "backingStorageSize": 16903281
+        "usedSize": 75001956,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 49514632,
+        "backingStorageSize": 18206447
       },
       "dom": {
         "documents": 2,
-        "nodes": 1010,
-        "jsEventListeners": 960
+        "nodes": 1614,
+        "jsEventListeners": 1721
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158747412,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 8749096,
-        "backingStorageSize": 7237844
+        "usedSize": 157157524,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 8749144,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5043,8 +5043,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 79819,
-        "visible": 51567,
+        "frames": 56297,
+        "visible": 51565,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5054,7 +5054,7 @@
           633.6,
           443
         ],
-        "radius": 324.963
+        "radius": 324.962
       },
       "matched": 100000,
       "depth": 0,
@@ -5062,30 +5062,30 @@
       "panel": "inspect",
       "selection": "800030553",
       "rate": 60,
-      "t": 1783874457894,
-      "lastLatency": 162.4,
-      "lastCompute": 162.1,
+      "t": 1783874458290,
+      "lastLatency": 175.3,
+      "lastCompute": 174.8,
       "marks": 10
     },
     {
-      "ms": 495030.684,
+      "ms": 495031.556,
       "heap": {
-        "usedSize": 98510356,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 54518544,
-        "backingStorageSize": 21713641
+        "usedSize": 74440676,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 9878048,
+        "backingStorageSize": 18589529
       },
       "dom": {
         "documents": 2,
-        "nodes": 1978,
-        "jsEventListeners": 1580
+        "nodes": 1501,
+        "jsEventListeners": 503
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158784372,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 8877528,
-        "backingStorageSize": 7237844
+        "usedSize": 157194472,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 8877576,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5095,7 +5095,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 80633,
+        "frames": 56849,
         "visible": 51751,
         "point": {
           "x": 633.6,
@@ -5106,7 +5106,7 @@
           633.6,
           443
         ],
-        "radius": 324.963
+        "radius": 324.962
       },
       "matched": 100000,
       "depth": 0,
@@ -5114,30 +5114,30 @@
       "panel": "altitude",
       "selection": "800030553",
       "rate": 60,
-      "t": 1783874757900,
-      "lastLatency": 166,
-      "lastCompute": 165.1,
+      "t": 1783874757930,
+      "lastLatency": 165.1,
+      "lastCompute": 164.5,
       "marks": 10
     },
     {
-      "ms": 500032.857,
+      "ms": 500035.462,
       "heap": {
-        "usedSize": 77570756,
-        "totalSize": 129642496,
-        "embedderHeapUsedSize": 22643328,
-        "backingStorageSize": 16500863
+        "usedSize": 75562824,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 28994976,
+        "backingStorageSize": 19798050
       },
       "dom": {
         "documents": 2,
-        "nodes": 741,
-        "jsEventListeners": 613
+        "nodes": 1846,
+        "jsEventListeners": 962
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 158821332,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 9005864,
-        "backingStorageSize": 7237844
+        "usedSize": 157231432,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 9134792,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -5147,8 +5147,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 81448,
-        "visible": 75186,
+        "frames": 57609,
+        "visible": 75183,
         "moving": false,
         "center": [
           720,
@@ -5161,30 +5161,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783875057906,
-      "lastLatency": 143.7,
-      "lastCompute": 143.5,
+      "t": 1783875058302,
+      "lastLatency": 160.1,
+      "lastCompute": 158.6,
       "marks": 10
     },
     {
-      "ms": 505025.633,
+      "ms": 505024.267,
       "heap": {
-        "usedSize": 89602492,
-        "totalSize": 129642496,
-        "embedderHeapUsedSize": 48250448,
-        "backingStorageSize": 17310873
+        "usedSize": 75131956,
+        "totalSize": 85864448,
+        "embedderHeapUsedSize": 49223080,
+        "backingStorageSize": 20608088
       },
       "dom": {
         "documents": 2,
-        "nodes": 1272,
-        "jsEventListeners": 1249
+        "nodes": 2440,
+        "jsEventListeners": 1695
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 158858292,
-        "totalSize": 166789120,
+        "usedSize": 157268344,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 9392624,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5194,7 +5194,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 82224,
+        "frames": 58173,
         "visible": 51076,
         "point": {
           "x": 633.6,
@@ -5213,30 +5213,30 @@
       "panel": "inspect",
       "selection": "800060701",
       "rate": 60,
-      "t": 1783875357534,
-      "lastLatency": 160.3,
-      "lastCompute": 158.2,
+      "t": 1783875357564,
+      "lastLatency": 179.5,
+      "lastCompute": 178.8,
       "marks": 10
     },
     {
-      "ms": 510028.736,
+      "ms": 510040.089,
       "heap": {
-        "usedSize": 76877104,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 14063224,
-        "backingStorageSize": 16893933
+        "usedSize": 74870044,
+        "totalSize": 86126592,
+        "embedderHeapUsedSize": 23195464,
+        "backingStorageSize": 16992296
       },
       "dom": {
         "documents": 2,
-        "nodes": 758,
-        "jsEventListeners": 464
+        "nodes": 1018,
+        "jsEventListeners": 895
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157298436,
-        "totalSize": 166789120,
+        "usedSize": 161078896,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 9521008,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5246,8 +5246,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 83013,
-        "visible": 51277,
+        "frames": 58756,
+        "visible": 51278,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5265,30 +5265,30 @@
       "panel": "inspect",
       "selection": "800060701",
       "rate": 60,
-      "t": 1783867258578,
-      "lastLatency": 164.7,
-      "lastCompute": 160.9,
+      "t": 1783867259040,
+      "lastLatency": 166.4,
+      "lastCompute": 165.9,
       "marks": 10
     },
     {
-      "ms": 515028.207,
+      "ms": 515023.379,
       "heap": {
-        "usedSize": 87966760,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 34622304,
-        "backingStorageSize": 21704070
+        "usedSize": 74951688,
+        "totalSize": 86126592,
+        "embedderHeapUsedSize": 39838800,
+        "backingStorageSize": 18601411
       },
       "dom": {
         "documents": 2,
-        "nodes": 1448,
-        "jsEventListeners": 1306
+        "nodes": 1755,
+        "jsEventListeners": 1759
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157335396,
-        "totalSize": 166789120,
+        "usedSize": 158946664,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 9521008,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5298,8 +5298,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 83774,
-        "visible": 51195,
+        "frames": 59329,
+        "visible": 51206,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5317,30 +5317,30 @@
       "panel": "catalog",
       "selection": "800060701",
       "rate": 60,
-      "t": 1783867558590,
-      "lastLatency": 145.5,
-      "lastCompute": 144.9,
+      "t": 1783867557600,
+      "lastLatency": 173.6,
+      "lastCompute": 171.6,
       "marks": 10
     },
     {
-      "ms": 520021.396,
+      "ms": 520040.761,
       "heap": {
-        "usedSize": 92687436,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 54674648,
-        "backingStorageSize": 22912242
+        "usedSize": 73935836,
+        "totalSize": 79572992,
+        "embedderHeapUsedSize": 9392464,
+        "backingStorageSize": 16587717
       },
       "dom": {
         "documents": 2,
-        "nodes": 1786,
-        "jsEventListeners": 1761
+        "nodes": 559,
+        "jsEventListeners": 351
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 157372356,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 9907176,
-        "backingStorageSize": 7237844
+        "usedSize": 161152804,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 9907224,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -5350,8 +5350,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 84591,
-        "visible": 75394,
+        "frames": 60107,
+        "visible": 75395,
         "moving": false,
         "center": [
           720,
@@ -5364,30 +5364,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783867858212,
-      "lastLatency": 153.7,
-      "lastCompute": 151.5,
+      "t": 1783867859040,
+      "lastLatency": 165.7,
+      "lastCompute": 165.4,
       "marks": 10
     },
     {
-      "ms": 525040.348,
+      "ms": 525035.344,
       "heap": {
-        "usedSize": 82489384,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 25544112,
-        "backingStorageSize": 16102498
+        "usedSize": 75315488,
+        "totalSize": 81670144,
+        "embedderHeapUsedSize": 30046400,
+        "backingStorageSize": 17399079
       },
       "dom": {
         "documents": 2,
-        "nodes": 882,
-        "jsEventListeners": 741
+        "nodes": 1156,
+        "jsEventListeners": 1069
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 159577368,
-        "totalSize": 166789120,
-        "embedderHeapUsedSize": 9907176,
-        "backingStorageSize": 7237844
+        "usedSize": 159020584,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 9907224,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5397,8 +5397,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 85412,
-        "visible": 51364,
+        "frames": 60684,
+        "visible": 51366,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5416,30 +5416,30 @@
       "panel": "inspect",
       "selection": "800090849",
       "rate": 60,
-      "t": 1783868158956,
-      "lastLatency": 148.8,
-      "lastCompute": 148.4,
+      "t": 1783868159046,
+      "lastLatency": 180.3,
+      "lastCompute": 179.9,
       "marks": 10
     },
     {
-      "ms": 530018.973,
+      "ms": 530024.508,
       "heap": {
-        "usedSize": 91790548,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 52004808,
-        "backingStorageSize": 16912604
+        "usedSize": 75852892,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 49442200,
+        "backingStorageSize": 18208775
       },
       "dom": {
         "documents": 2,
-        "nodes": 1211,
-        "jsEventListeners": 1361
+        "nodes": 1483,
+        "jsEventListeners": 1784
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157450416,
-        "totalSize": 167051264,
-        "embedderHeapUsedSize": 10035512,
-        "backingStorageSize": 7237844
+        "usedSize": 159061580,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 10035560,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5449,8 +5449,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 86232,
-        "visible": 51381,
+        "frames": 61233,
+        "visible": 51379,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5468,30 +5468,30 @@
       "panel": "inspect",
       "selection": "800090849",
       "rate": 60,
-      "t": 1783860057222,
-      "lastLatency": 143.4,
-      "lastCompute": 143.2,
+      "t": 1783860057528,
+      "lastLatency": 172.7,
+      "lastCompute": 171.5,
       "marks": 10
     },
     {
-      "ms": 535017.742,
+      "ms": 535037.78,
       "heap": {
-        "usedSize": 80089788,
-        "totalSize": 129642496,
-        "embedderHeapUsedSize": 16525792,
-        "backingStorageSize": 16096193
+        "usedSize": 73915608,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 13030696,
+        "backingStorageSize": 16190063
       },
       "dom": {
         "documents": 2,
-        "nodes": 729,
-        "jsEventListeners": 540
+        "nodes": 1032,
+        "jsEventListeners": 553
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157487376,
-        "totalSize": 167051264,
-        "embedderHeapUsedSize": 10035512,
-        "backingStorageSize": 7237844
+        "usedSize": 159098528,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 10164080,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5501,8 +5501,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 87055,
-        "visible": 51635,
+        "frames": 61788,
+        "visible": 51641,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5520,30 +5520,30 @@
       "panel": "layers",
       "selection": "800090849",
       "rate": 60,
-      "t": 1783860357222,
-      "lastLatency": 156.9,
-      "lastCompute": 156.5,
+      "t": 1783860358260,
+      "lastLatency": 160.6,
+      "lastCompute": 159.9,
       "marks": 10
     },
     {
-      "ms": 540030.609,
+      "ms": 540022.522,
       "heap": {
-        "usedSize": 84809528,
-        "totalSize": 129642496,
-        "embedderHeapUsedSize": 36599608,
-        "backingStorageSize": 17304363
+        "usedSize": 74150148,
+        "totalSize": 79310848,
+        "embedderHeapUsedSize": 32705888,
+        "backingStorageSize": 17398295
       },
       "dom": {
         "documents": 2,
-        "nodes": 1068,
-        "jsEventListeners": 993
+        "nodes": 1368,
+        "jsEventListeners": 1002
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 157524312,
-        "totalSize": 167313408,
+        "usedSize": 159135488,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 10421704,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -5553,8 +5553,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 87874,
-        "visible": 75437,
+        "frames": 62567,
+        "visible": 75441,
         "moving": false,
         "center": [
           720,
@@ -5567,82 +5567,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783860657954,
-      "lastLatency": 150.5,
-      "lastCompute": 150,
+      "t": 1783860657528,
+      "lastLatency": 173.2,
+      "lastCompute": 171.4,
       "marks": 10
     },
     {
-      "ms": 545027.852,
+      "ms": 545031.335,
       "heap": {
-        "usedSize": 74030288,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 5331352,
-        "backingStorageSize": 16091898
+        "usedSize": 75009656,
+        "totalSize": 80621568,
+        "embedderHeapUsedSize": 6500344,
+        "backingStorageSize": 16185364
       },
       "dom": {
         "documents": 2,
-        "nodes": 647,
-        "jsEventListeners": 287
+        "nodes": 770,
+        "jsEventListeners": 366
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157561248,
-        "totalSize": 167313408,
-        "embedderHeapUsedSize": 10421704,
-        "backingStorageSize": 7237844
-      },
-      "stats": {
-        "draws": 6,
-        "submitted": 100000,
-        "geometries": 5,
-        "textures": 4,
-        "dpr": 1,
-        "auto": 1,
-        "textured": true,
-        "frames": 88671,
-        "visible": 51310,
-        "point": {
-          "x": 633.6,
-          "y": 443
-        },
-        "moving": false,
-        "center": [
-          633.6,
-          443
-        ],
-        "radius": 339.202
-      },
-      "matched": 100000,
-      "depth": 0,
-      "analysisDepth": 0,
-      "panel": "inspect",
-      "selection": "800021997",
-      "rate": 60,
-      "t": 1783860957948,
-      "lastLatency": 170.6,
-      "lastCompute": 166.1,
-      "marks": 10
-    },
-    {
-      "ms": 550027.935,
-      "heap": {
-        "usedSize": 85797580,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 30384112,
-        "backingStorageSize": 16901400
-      },
-      "dom": {
-        "documents": 2,
-        "nodes": 978,
-        "jsEventListeners": 905
-      },
-      "workers": 2,
-      "populationHeap": {
-        "usedSize": 159202620,
-        "totalSize": 167313408,
+        "usedSize": 159172436,
+        "totalSize": 167575552,
         "embedderHeapUsedSize": 10550040,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5652,8 +5600,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 89456,
-        "visible": 52158,
+        "frames": 63061,
+        "visible": 51315,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5671,30 +5619,30 @@
       "panel": "inspect",
       "selection": "800021997",
       "rate": 60,
-      "t": 1783869658272,
-      "lastLatency": 149,
-      "lastCompute": 148.4,
+      "t": 1783860958260,
+      "lastLatency": 161.2,
+      "lastCompute": 160.6,
       "marks": 10
     },
     {
-      "ms": 555028.953,
+      "ms": 550036.124,
       "heap": {
-        "usedSize": 98469652,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 51444872,
-        "backingStorageSize": 21710818
+        "usedSize": 75521596,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 23358952,
+        "backingStorageSize": 16994265
       },
       "dom": {
         "documents": 2,
-        "nodes": 1947,
-        "jsEventListeners": 1533
+        "nodes": 1096,
+        "jsEventListeners": 1066
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 159239580,
-        "totalSize": 167313408,
-        "embedderHeapUsedSize": 10936208,
-        "backingStorageSize": 7237844
+        "usedSize": 157612568,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 10550040,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5704,7 +5652,59 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 90272,
+        "frames": 63547,
+        "visible": 52162,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 339.202
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800021997",
+      "rate": 60,
+      "t": 1783869658632,
+      "lastLatency": 161.1,
+      "lastCompute": 159.7,
+      "marks": 10
+    },
+    {
+      "ms": 555027.831,
+      "heap": {
+        "usedSize": 76181924,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 38708200,
+        "backingStorageSize": 21003429
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2062,
+        "jsEventListeners": 1692
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157649504,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 10936200,
+        "backingStorageSize": 7238525
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 64101,
         "visible": 51207,
         "point": {
           "x": 633.6,
@@ -5723,30 +5723,30 @@
       "panel": "altitude",
       "selection": "800021997",
       "rate": 60,
-      "t": 1783869958272,
-      "lastLatency": 141.7,
-      "lastCompute": 138.6,
+      "t": 1783869958266,
+      "lastLatency": 166.5,
+      "lastCompute": 165.2,
       "marks": 10
     },
     {
-      "ms": 560028.331,
+      "ms": 560035.524,
       "heap": {
-        "usedSize": 76073312,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 15856816,
-        "backingStorageSize": 16497032
+        "usedSize": 73922940,
+        "totalSize": 79835136,
+        "embedderHeapUsedSize": 5077864,
+        "backingStorageSize": 16587163
       },
       "dom": {
         "documents": 2,
-        "nodes": 637,
-        "jsEventListeners": 485
+        "nodes": 500,
+        "jsEventListeners": 271
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 159276516,
-        "totalSize": 167313408,
-        "embedderHeapUsedSize": 10936208,
-        "backingStorageSize": 7237844
+        "usedSize": 157686464,
+        "totalSize": 167575552,
+        "embedderHeapUsedSize": 10936200,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -5756,8 +5756,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 91092,
-        "visible": 75355,
+        "frames": 64786,
+        "visible": 75353,
         "moving": false,
         "center": [
           720,
@@ -5770,30 +5770,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783870258644,
-      "lastLatency": 136.5,
-      "lastCompute": 135.4,
+      "t": 1783870259004,
+      "lastLatency": 177.3,
+      "lastCompute": 177.1,
       "marks": 10
     },
     {
-      "ms": 565024.417,
+      "ms": 565033.016,
       "heap": {
-        "usedSize": 90058488,
-        "totalSize": 130166784,
-        "embedderHeapUsedSize": 41947472,
-        "backingStorageSize": 17305661
+        "usedSize": 76255820,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 27700112,
+        "backingStorageSize": 17395318
       },
       "dom": {
         "documents": 2,
-        "nodes": 1153,
-        "jsEventListeners": 1109
+        "nodes": 1081,
+        "jsEventListeners": 990
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 159313464,
-        "totalSize": 167313408,
-        "embedderHeapUsedSize": 11064544,
-        "backingStorageSize": 7237844
+        "usedSize": 157723352,
+        "totalSize": 175964160,
+        "embedderHeapUsedSize": 11064536,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5803,8 +5803,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 91910,
-        "visible": 73033,
+        "frames": 65449,
+        "visible": 73034,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5822,30 +5822,30 @@
       "panel": "inspect",
       "selection": "800052145",
       "rate": 60,
-      "t": 1783870558284,
-      "lastLatency": 163.2,
-      "lastCompute": 162.6,
+      "t": 1783870558638,
+      "lastLatency": 155.6,
+      "lastCompute": 155.1,
       "marks": 10
     },
     {
-      "ms": 570026.93,
+      "ms": 570032.902,
       "heap": {
-        "usedSize": 75947144,
-        "totalSize": 130428928,
-        "embedderHeapUsedSize": 10265712,
-        "backingStorageSize": 16889803
+        "usedSize": 76636788,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 53605328,
+        "backingStorageSize": 18204023
       },
       "dom": {
         "documents": 2,
-        "nodes": 701,
-        "jsEventListeners": 397
+        "nodes": 1401,
+        "jsEventListeners": 1718
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160817976,
+        "usedSize": 158661232,
         "totalSize": 175964160,
-        "embedderHeapUsedSize": 11193160,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 11193176,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5855,8 +5855,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 92734,
-        "visible": 74439,
+        "frames": 66228,
+        "visible": 74438,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5874,30 +5874,30 @@
       "panel": "inspect",
       "selection": "800052145",
       "rate": 60,
-      "t": 1783862458704,
-      "lastLatency": 144.2,
-      "lastCompute": 143.7,
+      "t": 1783862458500,
+      "lastLatency": 155.2,
+      "lastCompute": 154.9,
       "marks": 10
     },
     {
-      "ms": 575027.903,
+      "ms": 575029.987,
       "heap": {
-        "usedSize": 86481388,
-        "totalSize": 130428928,
-        "embedderHeapUsedSize": 32251280,
-        "backingStorageSize": 21699120
+        "usedSize": 74683616,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 18961664,
+        "backingStorageSize": 19386106
       },
       "dom": {
         "documents": 2,
-        "nodes": 1392,
-        "jsEventListeners": 1239
+        "nodes": 1101,
+        "jsEventListeners": 849
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160854912,
+        "usedSize": 163036780,
         "totalSize": 175964160,
-        "embedderHeapUsedSize": 11450704,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 11450752,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -5907,8 +5907,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 93552,
-        "visible": 74312,
+        "frames": 66964,
+        "visible": 74308,
         "point": {
           "x": 633.6,
           "y": 443
@@ -5926,30 +5926,30 @@
       "panel": "catalog",
       "selection": "800052145",
       "rate": 60,
-      "t": 1783862759058,
-      "lastLatency": 141.3,
-      "lastCompute": 139.5,
+      "t": 1783862758494,
+      "lastLatency": 164.1,
+      "lastCompute": 163.6,
       "marks": 10
     },
     {
-      "ms": 580028.169,
+      "ms": 580025.663,
       "heap": {
-        "usedSize": 91202984,
-        "totalSize": 130428928,
-        "embedderHeapUsedSize": 52449144,
-        "backingStorageSize": 22907121
+        "usedSize": 74274280,
+        "totalSize": 78524416,
+        "embedderHeapUsedSize": 39490568,
+        "backingStorageSize": 19793798
       },
       "dom": {
         "documents": 2,
-        "nodes": 1728,
-        "jsEventListeners": 1694
+        "nodes": 1435,
+        "jsEventListeners": 1308
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 160891824,
+        "usedSize": 158735104,
         "totalSize": 175964160,
-        "embedderHeapUsedSize": 11450704,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 11450752,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -5959,7 +5959,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 94371,
+        "frames": 67777,
         "visible": 75369,
         "moving": false,
         "center": [
@@ -5973,30 +5973,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783863059052,
-      "lastLatency": 128.2,
-      "lastCompute": 127.2,
+      "t": 1783863058140,
+      "lastLatency": 142.8,
+      "lastCompute": 142.1,
       "marks": 10
     },
     {
-      "ms": 585031.292,
+      "ms": 585033.463,
       "heap": {
-        "usedSize": 81813144,
-        "totalSize": 130691072,
-        "embedderHeapUsedSize": 23037832,
-        "backingStorageSize": 16099120
+        "usedSize": 74262536,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 12178488,
+        "backingStorageSize": 16186049
       },
       "dom": {
         "documents": 2,
-        "nodes": 851,
-        "jsEventListeners": 675
+        "nodes": 835,
+        "jsEventListeners": 527
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160928748,
+        "usedSize": 163110664,
         "totalSize": 175964160,
-        "embedderHeapUsedSize": 11579040,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 11579088,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -6006,8 +6006,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 95182,
-        "visible": 51092,
+        "frames": 68386,
+        "visible": 51095,
         "point": {
           "x": 633.6,
           "y": 443
@@ -6017,7 +6017,7 @@
           633.6,
           443
         ],
-        "radius": 343.245
+        "radius": 343.244
       },
       "matched": 100000,
       "depth": 0,
@@ -6025,30 +6025,30 @@
       "panel": "inspect",
       "selection": "800082293",
       "rate": 60,
-      "t": 1783863359058,
-      "lastLatency": 130.1,
-      "lastCompute": 129.7,
+      "t": 1783863358500,
+      "lastLatency": 169,
+      "lastCompute": 165.8,
       "marks": 10
     },
     {
-      "ms": 590028.425,
+      "ms": 590031.937,
       "heap": {
-        "usedSize": 91065168,
-        "totalSize": 130691072,
-        "embedderHeapUsedSize": 49393352,
-        "backingStorageSize": 16909739
+        "usedSize": 75717384,
+        "totalSize": 82194432,
+        "embedderHeapUsedSize": 33136912,
+        "backingStorageSize": 16995896
       },
       "dom": {
         "documents": 2,
-        "nodes": 1183,
-        "jsEventListeners": 1306
+        "nodes": 1166,
+        "jsEventListeners": 1191
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 160969476,
+        "usedSize": 157915652,
         "totalSize": 175964160,
-        "embedderHeapUsedSize": 11709704,
-        "backingStorageSize": 7237844
+        "embedderHeapUsedSize": 11838640,
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -6058,7 +6058,7 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 95995,
+        "frames": 68986,
         "visible": 50905,
         "point": {
           "x": 633.6,
@@ -6069,7 +6069,7 @@
           633.6,
           443
         ],
-        "radius": 343.245
+        "radius": 343.244
       },
       "matched": 100000,
       "depth": 0,
@@ -6077,30 +6077,30 @@
       "panel": "inspect",
       "selection": "800082293",
       "rate": 60,
-      "t": 1783872058470,
-      "lastLatency": 133.5,
-      "lastCompute": 133,
+      "t": 1783872058494,
+      "lastLatency": 177.8,
+      "lastCompute": 177.3,
       "marks": 10
     },
     {
-      "ms": 595023.527,
+      "ms": 595036.143,
       "heap": {
-        "usedSize": 79143456,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 12019896,
-        "backingStorageSize": 16096429
+        "usedSize": 74111644,
+        "totalSize": 81408000,
+        "embedderHeapUsedSize": 4595336,
+        "backingStorageSize": 16185029
       },
       "dom": {
         "documents": 2,
-        "nodes": 667,
-        "jsEventListeners": 452
+        "nodes": 582,
+        "jsEventListeners": 276
       },
       "workers": 2,
       "populationHeap": {
-        "usedSize": 157941996,
+        "usedSize": 161017028,
         "totalSize": 175964160,
         "embedderHeapUsedSize": 11968720,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 6,
@@ -6110,8 +6110,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 96793,
-        "visible": 50864,
+        "frames": 69649,
+        "visible": 50862,
         "point": {
           "x": 633.6,
           "y": 443
@@ -6121,7 +6121,7 @@
           633.6,
           443
         ],
-        "radius": 343.245
+        "radius": 343.244
       },
       "matched": 100000,
       "depth": 0,
@@ -6129,30 +6129,30 @@
       "panel": "layers",
       "selection": "800082293",
       "rate": 60,
-      "t": 1783872358110,
-      "lastLatency": 149.4,
-      "lastCompute": 148.6,
+      "t": 1783872358500,
+      "lastLatency": 171.3,
+      "lastCompute": 171.1,
       "marks": 10
     },
     {
-      "ms": 600031.563,
+      "ms": 600029.813,
       "heap": {
-        "usedSize": 83920224,
-        "totalSize": 129904640,
-        "embedderHeapUsedSize": 32256784,
-        "backingStorageSize": 17305371
+        "usedSize": 73999656,
+        "totalSize": 78786560,
+        "embedderHeapUsedSize": 24844808,
+        "backingStorageSize": 17393744
       },
       "dom": {
         "documents": 2,
-        "nodes": 1004,
-        "jsEventListeners": 905
+        "nodes": 918,
+        "jsEventListeners": 733
       },
       "workers": 1,
       "populationHeap": {
-        "usedSize": 161043384,
+        "usedSize": 157989536,
         "totalSize": 175964160,
         "embedderHeapUsedSize": 12228000,
-        "backingStorageSize": 7237844
+        "backingStorageSize": 7238525
       },
       "stats": {
         "draws": 4,
@@ -6162,8 +6162,8 @@
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 97615,
-        "visible": 75480,
+        "frames": 70462,
+        "visible": 75481,
         "moving": false,
         "center": [
           720,
@@ -6176,30 +6176,30 @@
       "analysisDepth": 0,
       "panel": null,
       "rate": 60,
-      "t": 1783872658476,
-      "lastLatency": 132.4,
-      "lastCompute": 131.9,
+      "t": 1783872658500,
+      "lastLatency": 147.8,
+      "lastCompute": 146.2,
       "marks": 10
     }
   ],
   "end": {
     "heap": {
-      "usedSize": 84146948,
-      "totalSize": 129904640,
-      "embedderHeapUsedSize": 32407912,
-      "backingStorageSize": 17305563
+      "usedSize": 74185436,
+      "totalSize": 78786560,
+      "embedderHeapUsedSize": 24998160,
+      "backingStorageSize": 17393744
     },
     "dom": {
       "documents": 2,
-      "nodes": 1009,
-      "jsEventListeners": 914
+      "nodes": 920,
+      "jsEventListeners": 734
     },
     "workers": 1,
     "populationHeap": {
-      "usedSize": 164451028,
-      "totalSize": 175964160,
+      "usedSize": 158107404,
+      "totalSize": 176226304,
       "embedderHeapUsedSize": 12228000,
-      "backingStorageSize": 7237844
+      "backingStorageSize": 7238525
     },
     "stats": {
       "draws": 4,
@@ -6209,8 +6209,8 @@
       "dpr": 1,
       "auto": 1,
       "textured": true,
-      "frames": 97626,
-      "visible": 75487,
+      "frames": 70468,
+      "visible": 75485,
       "moving": false,
       "center": [
         720,
@@ -6223,29 +6223,29 @@
     "analysisDepth": 0,
     "panel": null,
     "rate": 60,
-    "t": 1783872662478,
-    "lastLatency": 132.4,
-    "lastCompute": 131.9,
+    "t": 1783872660678,
+    "lastLatency": 147.8,
+    "lastCompute": 146.2,
     "marks": 10
   },
   "after": {
     "heap": {
-      "usedSize": 73315904,
+      "usedSize": 73498984,
       "totalSize": 75902976,
-      "embedderHeapUsedSize": 3808456,
-      "backingStorageSize": 16480425
+      "embedderHeapUsedSize": 3778288,
+      "backingStorageSize": 16571446
     },
     "dom": {
       "documents": 2,
-      "nodes": 458,
-      "jsEventListeners": 259
+      "nodes": 481,
+      "jsEventListeners": 253
     },
     "workers": 1,
     "populationHeap": {
-      "usedSize": 155762200,
-      "totalSize": 158400512,
-      "embedderHeapUsedSize": 562360,
-      "backingStorageSize": 7237844
+      "usedSize": 155624100,
+      "totalSize": 161284096,
+      "embedderHeapUsedSize": 435176,
+      "backingStorageSize": 7238525
     },
     "stats": {
       "draws": 4,
@@ -6255,8 +6255,8 @@
       "dpr": 1,
       "auto": 1,
       "textured": true,
-      "frames": 97688,
-      "visible": 75486,
+      "frames": 70513,
+      "visible": 75470,
       "moving": false,
       "center": [
         720,
@@ -6269,17 +6269,17 @@
     "analysisDepth": 0,
     "panel": null,
     "rate": 60,
-    "t": 1783872691932,
-    "lastLatency": 213.1,
-    "lastCompute": 198.5,
+    "t": 1783872685416,
+    "lastLatency": 147.8,
+    "lastCompute": 146.2,
     "marks": 10
   },
   "coverage": {
-    "warmupMs": 4731.7,
+    "warmupMs": 4892.5,
     "warmup": [
       {
-        "ms": 62.7,
-        "t": 1783866960757.8,
+        "ms": 90.3,
+        "t": 1783866960791.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6287,12 +6287,12 @@
           1783866990008,
           1783867020008
         ],
-        "latency": 176.2,
-        "compute": 139.9
+        "latency": 205.1,
+        "compute": 183.6
       },
       {
-        "ms": 655.9,
-        "t": 1783866998575.8,
+        "ms": 667.5,
+        "t": 1783866999983.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6300,12 +6300,12 @@
           1783867020008,
           1783867050008
         ],
-        "latency": 162.8,
-        "compute": 153.6
+        "latency": 172.8,
+        "compute": 172.2
       },
       {
-        "ms": 1140.7,
-        "t": 1783867028749.8,
+        "ms": 1161.6,
+        "t": 1783867030163.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6313,12 +6313,12 @@
           1783867050008,
           1783867080008
         ],
-        "latency": 151.2,
-        "compute": 150.7
+        "latency": 162,
+        "compute": 160.8
       },
       {
-        "ms": 1630.9,
-        "t": 1783867058209.8,
+        "ms": 1660.6,
+        "t": 1783867059617.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6326,12 +6326,12 @@
           1783867080008,
           1783867110008
         ],
-        "latency": 138.1,
-        "compute": 137.9
+        "latency": 163.9,
+        "compute": 163.4
       },
       {
-        "ms": 2133.1,
-        "t": 1783867088389.8,
+        "ms": 2146.3,
+        "t": 1783867089083.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6339,12 +6339,12 @@
           1783867110008,
           1783867140008
         ],
-        "latency": 143.3,
-        "compute": 142.8
+        "latency": 152,
+        "compute": 151.5
       },
       {
-        "ms": 2644,
-        "t": 1783867118941.8,
+        "ms": 2654.8,
+        "t": 1783867119623.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6352,12 +6352,12 @@
           1783867140008,
           1783867170008
         ],
-        "latency": 151.4,
-        "compute": 147.8
+        "latency": 160.7,
+        "compute": 160.2
       },
       {
-        "ms": 3138,
-        "t": 1783867148749.8,
+        "ms": 3162.8,
+        "t": 1783867149803.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6365,12 +6365,12 @@
           1783867170008,
           1783867200008
         ],
-        "latency": 148.3,
-        "compute": 146.1
+        "latency": 157.3,
+        "compute": 156.9
       },
       {
-        "ms": 3745.1,
-        "t": 1783867185115.8,
+        "ms": 3659.3,
+        "t": 1783867179989.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6378,12 +6378,12 @@
           1783867200008,
           1783867230008
         ],
-        "latency": 252.2,
-        "compute": 248.3
+        "latency": 164.1,
+        "compute": 163.8
       },
       {
-        "ms": 4131.5,
-        "t": 1783867208389.8,
+        "ms": 4150.1,
+        "t": 1783867209437.7,
         "rate": 60,
         "pair": true,
         "seek": 0,
@@ -6391,175 +6391,253 @@
           1783867230008,
           1783867260008
         ],
-        "latency": 141.9,
-        "compute": 141.4
+        "latency": 149.6,
+        "compute": 148.9
       }
     ],
     "reductions": [],
-    "frames": 96564,
-    "missing": 1402,
+    "frames": 69589,
+    "missing": 1255,
     "stale": 0,
     "wrongRate": 0,
     "peakDepth": 1,
     "peakAnalysis": 3,
     "gaps": [
       {
-        "ms": 5039.2,
-        "duration": 303.2,
-        "afterSeek": true
+        "ms": 112.3,
+        "duration": 12.2,
+        "afterSeek": false
       },
       {
-        "ms": 25033.2,
-        "duration": 297.5,
-        "afterSeek": true
-      },
-      {
-        "ms": 45039.4,
-        "duration": 297.1,
-        "afterSeek": true
-      },
-      {
-        "ms": 65039.6,
-        "duration": 290.7,
-        "afterSeek": true
-      },
-      {
-        "ms": 85039.6,
-        "duration": 296.9,
-        "afterSeek": true
-      },
-      {
-        "ms": 105027.7,
-        "duration": 260.4,
-        "afterSeek": true
-      },
-      {
-        "ms": 125033.6,
-        "duration": 315.1,
-        "afterSeek": true
-      },
-      {
-        "ms": 145033.9,
-        "duration": 315.1,
-        "afterSeek": true
-      },
-      {
-        "ms": 165027.8,
-        "duration": 260.6,
-        "afterSeek": true
-      },
-      {
-        "ms": 185046.1,
-        "duration": 296.9,
-        "afterSeek": true
-      },
-      {
-        "ms": 205034.1,
+        "ms": 5039.7,
         "duration": 321.2,
         "afterSeek": true
       },
       {
-        "ms": 225028,
-        "duration": 272.8,
+        "ms": 5542.7,
+        "duration": 18.2,
+        "afterSeek": false
+      },
+      {
+        "ms": 25045.7,
+        "duration": 303,
         "afterSeek": true
       },
       {
-        "ms": 245034.2,
-        "duration": 284.8,
+        "ms": 45058.1,
+        "duration": 339.3,
         "afterSeek": true
       },
       {
-        "ms": 265046.4,
-        "duration": 321.2,
+        "ms": 45561,
+        "duration": 30.4,
+        "afterSeek": false
+      },
+      {
+        "ms": 65040,
+        "duration": 327.2,
         "afterSeek": true
       },
       {
-        "ms": 285028.2,
-        "duration": 278.8,
+        "ms": 65542.9,
+        "duration": 97,
+        "afterSeek": false
+      },
+      {
+        "ms": 85052.1,
+        "duration": 333.4,
         "afterSeek": true
       },
       {
-        "ms": 305034.5,
-        "duration": 284.8,
+        "ms": 85567.2,
+        "duration": 42.5,
+        "afterSeek": false
+      },
+      {
+        "ms": 105034,
+        "duration": 303,
         "afterSeek": true
       },
       {
-        "ms": 325028.5,
-        "duration": 266.6,
+        "ms": 125034,
+        "duration": 303.1,
         "afterSeek": true
       },
       {
-        "ms": 345034.5,
-        "duration": 254.9,
+        "ms": 145034.2,
+        "duration": 315.1,
         "afterSeek": true
       },
       {
-        "ms": 365034.8,
-        "duration": 278.8,
+        "ms": 165040.4,
+        "duration": 321.1,
         "afterSeek": true
       },
       {
-        "ms": 385040.9,
-        "duration": 290.9,
+        "ms": 165543.3,
+        "duration": 6.1,
+        "afterSeek": false
+      },
+      {
+        "ms": 185046.5,
+        "duration": 315.2,
         "afterSeek": true
       },
       {
-        "ms": 405034.8,
-        "duration": 290.9,
+        "ms": 205034.4,
+        "duration": 291,
         "afterSeek": true
       },
       {
-        "ms": 425028.8,
-        "duration": 290.9,
+        "ms": 225034.6,
+        "duration": 308.9,
         "afterSeek": true
       },
       {
-        "ms": 445041.1,
+        "ms": 245040.7,
         "duration": 339.4,
         "afterSeek": true
       },
       {
-        "ms": 445550.1,
-        "duration": 24.3,
+        "ms": 245543.6,
+        "duration": 30.4,
         "afterSeek": false
       },
       {
-        "ms": 465029.1,
+        "ms": 265040.8,
+        "duration": 345.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 265543.8,
+        "duration": 54.6,
+        "afterSeek": false
+      },
+      {
+        "ms": 285028.7,
+        "duration": 309.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 305040.9,
+        "duration": 327.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 305550.1,
+        "duration": 18.1,
+        "afterSeek": false
+      },
+      {
+        "ms": 325035,
+        "duration": 315.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 345035,
+        "duration": 315.2,
+        "afterSeek": true
+      },
+      {
+        "ms": 365047.5,
+        "duration": 442.2,
+        "afterSeek": true
+      },
+      {
+        "ms": 365550.3,
+        "duration": 181.8,
+        "afterSeek": false
+      },
+      {
+        "ms": 385041.3,
+        "duration": 327.3,
+        "afterSeek": true
+      },
+      {
+        "ms": 385550.4,
+        "duration": 18.1,
+        "afterSeek": false
+      },
+      {
+        "ms": 405041.3,
+        "duration": 303.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 425035.4,
+        "duration": 351.5,
+        "afterSeek": true
+      },
+      {
+        "ms": 425538.4,
+        "duration": 42.4,
+        "afterSeek": false
+      },
+      {
+        "ms": 445035.5,
+        "duration": 303,
+        "afterSeek": true
+      },
+      {
+        "ms": 465047.7,
+        "duration": 309.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 485041.6,
+        "duration": 321.2,
+        "afterSeek": true
+      },
+      {
+        "ms": 505029.6,
+        "duration": 303.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 525041.8,
+        "duration": 303.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 545035.9,
+        "duration": 315.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 565035.9,
         "duration": 278.9,
         "afterSeek": true
       },
       {
-        "ms": 485047.4,
-        "duration": 315,
-        "afterSeek": true
-      },
-      {
-        "ms": 505029.1,
-        "duration": 291.1,
-        "afterSeek": true
-      },
-      {
-        "ms": 525047.7,
-        "duration": 296.8,
-        "afterSeek": true
-      },
-      {
-        "ms": 545035.5,
-        "duration": 272.8,
-        "afterSeek": true
-      },
-      {
-        "ms": 565029.7,
-        "duration": 248.3,
-        "afterSeek": true
-      },
-      {
-        "ms": 585035.7,
-        "duration": 266.6,
+        "ms": 585036.1,
+        "duration": 284.8,
         "afterSeek": true
       }
     ],
-    "tasks": []
+    "tasks": [
+      {
+        "ms": 135046.1,
+        "duration": 63,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "ms": 243492.1,
+        "duration": 52,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "ms": 395053.4,
+        "duration": 50,
+        "panel": null,
+        "color": "group"
+      }
+    ]
   },
-  "long": []
+  "long": [
+    63,
+    52,
+    50
+  ]
 }

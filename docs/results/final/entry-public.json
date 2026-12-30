@@ -4,20 +4,20 @@
   "summary": [
     {
       "warm": false,
-      "medianGlobe": 567.7,
-      "medianPick": 733.4,
-      "medianCatalog": 2102.5,
-      "medianTransfer": 576857,
-      "lcpP75": 788,
+      "medianGlobe": 689.2,
+      "medianPick": 928.3,
+      "medianCatalog": 2624.2,
+      "medianTransfer": 598281,
+      "lcpP75": 896,
       "clsP75": 0.003
     },
     {
       "warm": true,
-      "medianGlobe": 261.1,
-      "medianPick": 445,
-      "medianCatalog": 1138.6,
-      "medianTransfer": 464,
-      "lcpP75": 412,
+      "medianGlobe": 297.1,
+      "medianPick": 526.8,
+      "medianCatalog": 1576.7,
+      "medianTransfer": 485,
+      "lcpP75": 564,
       "clsP75": 0.003
     }
   ],
@@ -27,294 +27,322 @@
       "warm": false,
       "worker": [
         {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
-          "transfer": 1435078
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
+          "transfer": 1624742
         }
       ],
       "network": {
-        "bodyToPick": 576857,
-        "bodyToCatalog": 2011262,
+        "bodyToPick": 598281,
+        "bodyToCatalog": 2222350,
         "transfers": [
           {
             "path": "/?lab=1",
-            "bytes": 527,
-            "start": 1.905,
-            "end": 61.419
+            "bytes": 559,
+            "start": 2.263,
+            "end": 65.189
           },
           {
             "path": "/maps/day.webp",
             "bytes": 44364,
-            "start": 71.849,
-            "end": 219.212
+            "start": 79.46,
+            "end": 203.531
           },
           {
-            "path": "/assets/index-42_jzuG0.js",
-            "bytes": 127165,
-            "start": 79.453,
-            "end": 314.391
+            "path": "/assets/index-Dn6DQksD.js",
+            "bytes": 124465,
+            "start": 89.385,
+            "end": 297.392
           },
           {
-            "path": "/assets/three-Dc0qKAvt.js",
-            "bytes": 134290,
-            "start": 79.563,
-            "end": 316.777
+            "path": "/assets/jsx-runtime-C7vCqlvo.js",
+            "bytes": 4584,
+            "start": 89.725,
+            "end": 139.032
           },
           {
             "path": "/maps/night.webp",
             "bytes": 24838,
-            "start": 80.173,
-            "end": 202.902
+            "start": 89.873,
+            "end": 189.084
           },
           {
-            "path": "/assets/index-DG4wsF4J.css",
-            "bytes": 8925,
-            "start": 80.913,
-            "end": 171.078
+            "path": "/assets/filters-BK2aFnHF.js",
+            "bytes": 18015,
+            "start": 93.824,
+            "end": 188.98
+          },
+          {
+            "path": "/assets/three-Dc0qKAvt.js",
+            "bytes": 134290,
+            "start": 93.948,
+            "end": 297.502
+          },
+          {
+            "path": "/assets/index-pvMxk_v3.css",
+            "bytes": 10092,
+            "start": 140.588,
+            "end": 207.148
           },
           {
             "path": "/maps/clouds.webp",
             "bytes": 154742,
-            "start": 81.985,
-            "end": 329.108
+            "start": 190.48,
+            "end": 343.165
           },
           {
-            "path": "/assets/population.worker-5LX5irEl.js",
-            "bytes": 17255,
-            "start": 411.844,
-            "end": 469.808
+            "path": "/assets/population.worker-CE_NYPq6.js",
+            "bytes": 17560,
+            "start": 468.478,
+            "end": 545.511
           },
           {
             "path": "/assets/satellite-B_X-FlOd.webp",
             "bytes": 3700,
-            "start": 413.25,
-            "end": 464.4
+            "start": 472.856,
+            "end": 523.023
           },
           {
             "path": "/assets/rocket-CM15pLqH.webp",
             "bytes": 3962,
-            "start": 413.615,
-            "end": 464.412
+            "start": 473.537,
+            "end": 525.588
           },
           {
             "path": "/assets/debris-jnC2ypEg.webp",
             "bytes": 5808,
-            "start": 413.673,
-            "end": 464.421
+            "start": 473.784,
+            "end": 527.868
           },
           {
             "path": "/api/manifest",
-            "bytes": 464,
-            "start": 412.804,
-            "end": 464.431
+            "bytes": 485,
+            "start": 470.562,
+            "end": 527.903
           },
           {
             "path": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
             "bytes": 28384,
-            "start": 507.001,
-            "end": 576.247
+            "start": 609.044,
+            "end": 683.826
           },
           {
             "path": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
             "bytes": 22152,
-            "start": 507.201,
-            "end": 576.237
+            "start": 609.476,
+            "end": 683.806
           },
           {
             "path": "/apse.svg",
             "bytes": 281,
-            "start": 525.428,
-            "end": 579.809
+            "start": 700.342,
+            "end": 759.17
           },
           {
-            "path": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-            "bytes": 1434405,
-            "start": 702.366,
-            "end": 1519.851
+            "path": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+            "bytes": 1624069,
+            "start": 883.009,
+            "end": 1907.714
           },
           {
             "path": "/maps/day-detail.webp",
             "bytes": 743990,
-            "start": 2264.693,
-            "end": 3065.612
+            "start": 2914.72,
+            "end": 3726.427
           },
           {
             "path": "/maps/night-detail.webp",
             "bytes": 445538,
-            "start": 2265.822,
-            "end": 2860.499
+            "start": 2915.378,
+            "end": 3509.332
           },
           {
             "path": "/maps/clouds-detail.webp",
             "bytes": 679708,
-            "start": 2265.97,
-            "end": 3049.757
+            "start": 2915.764,
+            "end": 3710.853
           }
         ]
       },
-      "origin": 1798327172166.6,
+      "origin": 1798625812675,
       "marks": {
-        "apse.globe": 567.7,
-        "apse.catalog.demo": 733.4,
-        "apse.catalog": 733.4,
-        "apse.pick": 733.4,
-        "apse.catalog.public": 2264.5,
-        "apse.filter.draw": 2264.5
+        "apse.globe": 689.2,
+        "apse.catalog.demo": 928.3,
+        "apse.catalog": 928.3,
+        "apse.pick": 928.3,
+        "apse.catalog.public": 2913.9,
+        "apse.filter.draw": 2914
       },
       "assets": [
         {
           "file": "/",
-          "bytes": 827,
-          "encoded": 527,
+          "bytes": 859,
+          "encoded": 559,
           "start": 0,
-          "end": 62.6
+          "end": 66.4
         },
         {
           "file": "/maps/day.webp",
           "bytes": 44664,
           "encoded": 44364,
-          "start": 70.5,
-          "end": 220
+          "start": 77.8,
+          "end": 204.1
         },
         {
           "file": "/maps/night.webp",
           "bytes": 25138,
           "encoded": 24838,
-          "start": 70.8,
-          "end": 203.6
+          "start": 78.6,
+          "end": 189.7
         },
         {
           "file": "/maps/clouds.webp",
           "bytes": 155042,
           "encoded": 154742,
-          "start": 70.9,
-          "end": 329.9
+          "start": 78.8,
+          "end": 344.1
         },
         {
-          "file": "/assets/index-42_jzuG0.js",
-          "bytes": 127465,
-          "encoded": 127165,
-          "start": 71,
-          "end": 315.3
+          "file": "/assets/index-Dn6DQksD.js",
+          "bytes": 124765,
+          "encoded": 124465,
+          "start": 78.9,
+          "end": 298
+        },
+        {
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
+          "bytes": 4884,
+          "encoded": 4584,
+          "start": 79.1,
+          "end": 140.6
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 18315,
+          "encoded": 18015,
+          "start": 79.2,
+          "end": 189.5
         },
         {
           "file": "/assets/three-Dc0qKAvt.js",
           "bytes": 134590,
           "encoded": 134290,
-          "start": 71,
-          "end": 318
+          "start": 79.3,
+          "end": 299.4
         },
         {
-          "file": "/assets/index-DG4wsF4J.css",
-          "bytes": 9225,
-          "encoded": 8925,
-          "start": 71.2,
-          "end": 171.9
+          "file": "/assets/index-pvMxk_v3.css",
+          "bytes": 10392,
+          "encoded": 10092,
+          "start": 79.4,
+          "end": 207.7
         },
         {
           "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 412.8,
-          "end": 466.6
+          "bytes": 785,
+          "encoded": 485,
+          "start": 469.7,
+          "end": 529.1
         },
         {
           "file": "/assets/satellite-B_X-FlOd.webp",
           "bytes": 4000,
           "encoded": 3700,
-          "start": 413.4,
-          "end": 466.7
+          "start": 471.2,
+          "end": 524.5
         },
         {
           "file": "/assets/rocket-CM15pLqH.webp",
           "bytes": 4262,
           "encoded": 3962,
-          "start": 413.4,
-          "end": 466.8
+          "start": 471.7,
+          "end": 527.1
         },
         {
           "file": "/assets/debris-jnC2ypEg.webp",
           "bytes": 6108,
           "encoded": 5808,
-          "start": 413.6,
-          "end": 466.9
+          "start": 472,
+          "end": 529.3
         },
         {
           "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
           "bytes": 28684,
           "encoded": 28384,
-          "start": 419.5,
-          "end": 577.7
+          "start": 482.2,
+          "end": 684.8
         },
         {
           "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
           "bytes": 22452,
           "encoded": 22152,
-          "start": 419.7,
-          "end": 577.1
+          "start": 482.5,
+          "end": 684.3
+        },
+        {
+          "file": "/assets/population.worker-CE_NYPq6.js",
+          "bytes": 17860,
+          "encoded": 17560,
+          "start": 640.2,
+          "end": 546.1
         },
         {
           "file": "/apse.svg",
           "bytes": 581,
           "encoded": 281,
-          "start": 524.9,
-          "end": 581.3
+          "start": 697.8,
+          "end": 760.6
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
-          "bytes": 17555,
-          "encoded": 17255,
-          "start": 529.6,
-          "end": 470.7
-        },
-        {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 695.8,
-          "end": 683.8
+          "encoded": 17560,
+          "start": 871.8,
+          "end": 854.2
         },
         {
           "file": "/maps/day-detail.webp",
           "bytes": 744290,
           "encoded": 743990,
-          "start": 2264,
-          "end": 3066.5
+          "start": 2912.8,
+          "end": 3727.1
         },
         {
           "file": "/maps/night-detail.webp",
           "bytes": 445838,
           "encoded": 445538,
-          "start": 2264.2,
-          "end": 2861.3
+          "start": 2913.3,
+          "end": 3509.5
         },
         {
           "file": "/maps/clouds-detail.webp",
           "bytes": 680008,
           "encoded": 679708,
-          "start": 2264.4,
-          "end": 3050.6
+          "start": 2913.6,
+          "end": 3711.6
         }
       ],
-      "toPick": 576857,
-      "initialJS": 295965,
+      "toPick": 598281,
+      "initialJS": 316474,
       "long": [
-        69,
-        89
+        126,
+        131,
+        58,
+        62
       ],
       "cls": 0.003,
-      "lcp": 708,
+      "lcp": 876,
       "input": 0,
       "stats": {
         "draws": 4,
-        "submitted": 17110,
+        "submitted": 19701,
         "geometries": 3,
         "textures": 4,
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 515,
-        "visible": 9993,
+        "frames": 500,
+        "visible": 11591,
         "moving": false,
         "center": [
           720,
@@ -328,231 +356,250 @@
       "warm": true,
       "worker": [
         {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
           "transfer": 0
         }
       ],
       "network": {
-        "bodyToPick": 464,
-        "bodyToCatalog": 464,
+        "bodyToPick": 485,
+        "bodyToCatalog": 485,
         "transfers": [
           {
             "path": "/?lab=1",
             "bytes": 0,
-            "start": 2.236,
-            "end": 46.737
+            "start": 6.219,
+            "end": 58.831
           },
           {
             "path": "/maps/day.webp",
             "bytes": 0,
-            "start": 67.496,
-            "end": 123.622
+            "start": 109.085,
+            "end": 152.963
           },
           {
             "path": "/maps/night.webp",
             "bytes": 0,
-            "start": 68.226,
-            "end": 124.344
+            "start": 109.652,
+            "end": 153.575
           },
           {
             "path": "/maps/clouds.webp",
             "bytes": 0,
-            "start": 76.765,
-            "end": 125.145
+            "start": 121.313,
+            "end": 167.981
           },
           {
             "path": "/api/manifest",
-            "bytes": 464,
-            "start": 138.849,
-            "end": 201.275
+            "bytes": 485,
+            "start": 226.355,
+            "end": 293.76
           },
           {
             "path": "/apse.svg",
             "bytes": 0,
-            "start": 181.706,
-            "end": 234.807
+            "start": 363.428,
+            "end": 419.991
           },
           {
             "path": "/maps/day-detail.webp",
             "bytes": 0,
-            "start": 1062.196,
-            "end": 1107.017
+            "start": 1598.716,
+            "end": 1641.878
           },
           {
             "path": "/maps/night-detail.webp",
             "bytes": 0,
-            "start": 1062.917,
-            "end": 1107.293
+            "start": 1599.909,
+            "end": 1642.684
           },
           {
             "path": "/maps/clouds-detail.webp",
             "bytes": 0,
-            "start": 1063.056,
-            "end": 1107.561
+            "start": 1600.179,
+            "end": 1643.433
           }
         ]
       },
-      "origin": 1798327176060.8,
+      "origin": 1798625817249.2,
       "marks": {
-        "apse.globe": 228.7,
-        "apse.catalog.demo": 407.7,
-        "apse.catalog": 407.7,
-        "apse.pick": 407.7,
-        "apse.catalog.public": 1061.7,
-        "apse.filter.draw": 1061.7
+        "apse.globe": 355.3,
+        "apse.catalog.demo": 594,
+        "apse.catalog": 594.1,
+        "apse.pick": 594.1,
+        "apse.catalog.public": 1598.3,
+        "apse.filter.draw": 1598.3
       },
       "assets": [
         {
           "file": "/",
           "bytes": 300,
-          "encoded": 527,
+          "encoded": 559,
           "start": 0,
-          "end": 47.9
+          "end": 60.4
         },
         {
           "file": "/maps/day.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 66.5,
-          "end": 125.1
+          "start": 107.3,
+          "end": 154.6
         },
         {
           "file": "/maps/night.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 66.9,
-          "end": 125.8
+          "start": 107.8,
+          "end": 155.2
         },
         {
           "file": "/maps/clouds.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 67.1,
-          "end": 126.5
+          "start": 107.9,
+          "end": 169.4
         },
         {
-          "file": "/assets/index-42_jzuG0.js",
+          "file": "/assets/index-Dn6DQksD.js",
           "bytes": 0,
-          "encoded": 127165,
-          "start": 67.2,
-          "end": 67.2
+          "encoded": 124465,
+          "start": 108.2,
+          "end": 108.2
+        },
+        {
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
+          "bytes": 0,
+          "encoded": 4584,
+          "start": 108.5,
+          "end": 108.5
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 0,
+          "encoded": 18015,
+          "start": 108.6,
+          "end": 108.6
         },
         {
           "file": "/assets/three-Dc0qKAvt.js",
           "bytes": 0,
           "encoded": 134290,
-          "start": 67.4,
-          "end": 67.4
+          "start": 108.8,
+          "end": 108.8
         },
         {
-          "file": "/assets/index-DG4wsF4J.css",
+          "file": "/assets/index-pvMxk_v3.css",
           "bytes": 0,
-          "encoded": 8925,
-          "start": 67.4,
-          "end": 67.4
+          "encoded": 10092,
+          "start": 109,
+          "end": 109
         },
         {
           "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
           "bytes": 0,
           "encoded": 28384,
-          "start": 83,
-          "end": 83
+          "start": 131.4,
+          "end": 131.4
         },
         {
           "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
           "bytes": 0,
           "encoded": 22152,
-          "start": 83.1,
-          "end": 83.1
+          "start": 131.5,
+          "end": 131.5
         },
         {
           "file": "/assets/satellite-B_X-FlOd.webp",
           "bytes": 0,
           "encoded": 3700,
-          "start": 100.7,
-          "end": 100.7
+          "start": 162.1,
+          "end": 162.1
         },
         {
           "file": "/assets/rocket-CM15pLqH.webp",
           "bytes": 0,
           "encoded": 3962,
-          "start": 101,
-          "end": 101
+          "start": 162.6,
+          "end": 162.6
         },
         {
           "file": "/assets/debris-jnC2ypEg.webp",
           "bytes": 0,
           "encoded": 5808,
-          "start": 101.3,
-          "end": 101.3
+          "start": 163,
+          "end": 163
         },
         {
           "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 138.2,
-          "end": 202.3
+          "bytes": 785,
+          "encoded": 485,
+          "start": 225,
+          "end": 295.2
         },
         {
           "file": "/apse.svg",
           "bytes": 300,
           "encoded": 281,
-          "start": 180.9,
-          "end": 236.1
+          "start": 361.5,
+          "end": 421.7
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 234.8,
-          "end": 140.1
+          "encoded": 17560,
+          "start": 367.7,
+          "end": 228.3
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 367.3,
-          "end": 354.3
+          "encoded": 17560,
+          "start": 538.4,
+          "end": 521.5
         },
         {
           "file": "/maps/day-detail.webp",
           "bytes": 300,
           "encoded": 743990,
-          "start": 1061.1,
-          "end": 1111
+          "start": 1597.5,
+          "end": 1646.7
         },
         {
           "file": "/maps/night-detail.webp",
           "bytes": 300,
           "encoded": 445538,
-          "start": 1061.4,
-          "end": 1110.3
+          "start": 1597.8,
+          "end": 1645.9
         },
         {
           "file": "/maps/clouds-detail.webp",
           "bytes": 300,
           "encoded": 679708,
-          "start": 1061.5,
-          "end": 1111.3
+          "start": 1598,
+          "end": 1647.2
         }
       ],
-      "toPick": 464,
-      "initialJS": 295965,
-      "long": [],
+      "toPick": 485,
+      "initialJS": 316474,
+      "long": [
+        73,
+        62,
+        66,
+        52
+      ],
       "cls": 0.003,
-      "lcp": 372,
+      "lcp": 564,
       "input": 0,
       "stats": {
         "draws": 4,
-        "submitted": 17110,
+        "submitted": 19701,
         "geometries": 3,
         "textures": 4,
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 367,
-        "visible": 9992,
+        "frames": 373,
+        "visible": 11590,
         "moving": false,
         "center": [
           720,
@@ -566,295 +613,322 @@
       "warm": false,
       "worker": [
         {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
-          "transfer": 1435078
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
+          "transfer": 1624742
         }
       ],
       "network": {
-        "bodyToPick": 576857,
-        "bodyToCatalog": 2011262,
+        "bodyToPick": 598281,
+        "bodyToCatalog": 2222350,
         "transfers": [
           {
             "path": "/?lab=1",
-            "bytes": 527,
-            "start": 1.379,
-            "end": 57.475
+            "bytes": 559,
+            "start": 3.292,
+            "end": 70.403
           },
           {
             "path": "/maps/day.webp",
             "bytes": 44364,
-            "start": 66.862,
-            "end": 210.334
+            "start": 83.264,
+            "end": 192.824
           },
           {
-            "path": "/assets/index-42_jzuG0.js",
-            "bytes": 127165,
-            "start": 74.242,
-            "end": 305.427
+            "path": "/assets/index-Dn6DQksD.js",
+            "bytes": 124465,
+            "start": 94.517,
+            "end": 289.588
           },
           {
-            "path": "/assets/three-Dc0qKAvt.js",
-            "bytes": 134290,
-            "start": 74.341,
-            "end": 313.68
+            "path": "/assets/jsx-runtime-C7vCqlvo.js",
+            "bytes": 4584,
+            "start": 94.837,
+            "end": 148.114
           },
           {
             "path": "/maps/night.webp",
             "bytes": 24838,
-            "start": 74.393,
-            "end": 193.857
+            "start": 95.528,
+            "end": 188.975
           },
           {
-            "path": "/assets/index-DG4wsF4J.css",
-            "bytes": 8925,
-            "start": 76.718,
-            "end": 163.031
+            "path": "/assets/filters-BK2aFnHF.js",
+            "bytes": 18015,
+            "start": 96.381,
+            "end": 182.578
+          },
+          {
+            "path": "/assets/index-pvMxk_v3.css",
+            "bytes": 10092,
+            "start": 98.451,
+            "end": 179.987
+          },
+          {
+            "path": "/assets/three-Dc0qKAvt.js",
+            "bytes": 134290,
+            "start": 149.746,
+            "end": 321.604
           },
           {
             "path": "/maps/clouds.webp",
             "bytes": 154742,
-            "start": 76.952,
-            "end": 321.442
+            "start": 181.821,
+            "end": 352.847
           },
           {
-            "path": "/assets/population.worker-5LX5irEl.js",
-            "bytes": 17255,
-            "start": 402.96,
-            "end": 460.53
+            "path": "/assets/population.worker-CE_NYPq6.js",
+            "bytes": 17560,
+            "start": 464.379,
+            "end": 525.144
           },
           {
             "path": "/assets/satellite-B_X-FlOd.webp",
             "bytes": 3700,
-            "start": 404.664,
-            "end": 451.76
+            "start": 468.852,
+            "end": 517.703
           },
           {
             "path": "/assets/rocket-CM15pLqH.webp",
             "bytes": 3962,
-            "start": 404.952,
-            "end": 453.881
+            "start": 469.335,
+            "end": 517.735
           },
           {
             "path": "/assets/debris-jnC2ypEg.webp",
             "bytes": 5808,
-            "start": 405.013,
-            "end": 460.516
+            "start": 469.45,
+            "end": 521.785
           },
           {
             "path": "/api/manifest",
-            "bytes": 464,
-            "start": 403.447,
-            "end": 460.524
+            "bytes": 485,
+            "start": 467.597,
+            "end": 521.798
           },
           {
             "path": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
             "bytes": 28384,
-            "start": 496.12,
-            "end": 564.363
+            "start": 597.373,
+            "end": 679.333
           },
           {
             "path": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
             "bytes": 22152,
-            "start": 496.944,
-            "end": 564.348
+            "start": 598.279,
+            "end": 679.314
           },
           {
             "path": "/apse.svg",
             "bytes": 281,
-            "start": 512.915,
-            "end": 564.357
+            "start": 683.868,
+            "end": 729.275
           },
           {
-            "path": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-            "bytes": 1434405,
-            "start": 685.607,
-            "end": 1322.411
-          },
-          {
-            "path": "/maps/day-detail.webp",
-            "bytes": 743990,
-            "start": 2021.309,
-            "end": 2824.854
+            "path": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+            "bytes": 1624069,
+            "start": 864.25,
+            "end": 1592.523
           },
           {
             "path": "/maps/night-detail.webp",
             "bytes": 445538,
-            "start": 2021.813,
-            "end": 2619.679
+            "start": 2613.515,
+            "end": 3206.824
+          },
+          {
+            "path": "/maps/day-detail.webp",
+            "bytes": 743990,
+            "start": 2612.734,
+            "end": 3423.863
           },
           {
             "path": "/maps/clouds-detail.webp",
             "bytes": 679708,
-            "start": 2021.926,
-            "end": 2808.99
+            "start": 2613.699,
+            "end": 3393.633
           }
         ]
       },
-      "origin": 1798327178931.2,
+      "origin": 1798625820782.7,
       "marks": {
-        "apse.globe": 554.8,
-        "apse.catalog.demo": 711.8,
-        "apse.catalog": 711.9,
-        "apse.pick": 711.9,
-        "apse.catalog.public": 2020.7,
-        "apse.filter.draw": 2020.7
+        "apse.globe": 674.9,
+        "apse.catalog.demo": 905.8,
+        "apse.catalog": 905.9,
+        "apse.pick": 905.9,
+        "apse.catalog.public": 2611.7,
+        "apse.filter.draw": 2611.8
       },
       "assets": [
         {
           "file": "/",
-          "bytes": 827,
-          "encoded": 527,
+          "bytes": 859,
+          "encoded": 559,
           "start": 0,
-          "end": 58.9
+          "end": 71.4
         },
         {
           "file": "/maps/day.webp",
           "bytes": 44664,
           "encoded": 44364,
-          "start": 66.8,
-          "end": 211.2
+          "start": 82,
+          "end": 193.2
         },
         {
           "file": "/maps/night.webp",
           "bytes": 25138,
           "encoded": 24838,
-          "start": 67,
-          "end": 194.8
+          "start": 82.3,
+          "end": 189.4
         },
         {
-          "file": "/assets/index-42_jzuG0.js",
-          "bytes": 127465,
-          "encoded": 127165,
-          "start": 67.2,
-          "end": 306.4
+          "file": "/assets/index-Dn6DQksD.js",
+          "bytes": 124765,
+          "encoded": 124465,
+          "start": 82.4,
+          "end": 290
         },
         {
           "file": "/maps/clouds.webp",
           "bytes": 155042,
           "encoded": 154742,
-          "start": 67.2,
-          "end": 322.5
+          "start": 82.4,
+          "end": 353.5
+        },
+        {
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
+          "bytes": 4884,
+          "encoded": 4584,
+          "start": 82.5,
+          "end": 149.4
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 18315,
+          "encoded": 18015,
+          "start": 82.6,
+          "end": 183.3
         },
         {
           "file": "/assets/three-Dc0qKAvt.js",
           "bytes": 134590,
           "encoded": 134290,
-          "start": 67.3,
-          "end": 314.9
+          "start": 82.7,
+          "end": 322.4
         },
         {
-          "file": "/assets/index-DG4wsF4J.css",
-          "bytes": 9225,
-          "encoded": 8925,
-          "start": 67.4,
-          "end": 163.9
+          "file": "/assets/index-pvMxk_v3.css",
+          "bytes": 10392,
+          "encoded": 10092,
+          "start": 82.8,
+          "end": 180.4
         },
         {
           "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 403.6,
-          "end": 462.2
+          "bytes": 785,
+          "encoded": 485,
+          "start": 466.3,
+          "end": 523.3
         },
         {
           "file": "/assets/satellite-B_X-FlOd.webp",
           "bytes": 4000,
           "encoded": 3700,
-          "start": 404.4,
-          "end": 453.6
+          "start": 468,
+          "end": 520.1
         },
         {
           "file": "/assets/rocket-CM15pLqH.webp",
           "bytes": 4262,
           "encoded": 3962,
-          "start": 404.5,
-          "end": 455.4
+          "start": 468.3,
+          "end": 520.3
         },
         {
           "file": "/assets/debris-jnC2ypEg.webp",
           "bytes": 6108,
           "encoded": 5808,
-          "start": 404.6,
-          "end": 462.3
+          "start": 468.7,
+          "end": 523.7
         },
         {
           "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
           "bytes": 28684,
           "encoded": 28384,
-          "start": 409.8,
-          "end": 566
+          "start": 477.1,
+          "end": 679.9
         },
         {
           "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
           "bytes": 22452,
           "encoded": 22152,
-          "start": 410.2,
-          "end": 565.2
+          "start": 477.3,
+          "end": 679.6
+        },
+        {
+          "file": "/assets/population.worker-CE_NYPq6.js",
+          "bytes": 17860,
+          "encoded": 17560,
+          "start": 626.8,
+          "end": 525.7
         },
         {
           "file": "/apse.svg",
           "bytes": 581,
           "encoded": 281,
-          "start": 512.2,
-          "end": 566.1
+          "start": 682.2,
+          "end": 730.9
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
-          "bytes": 17555,
-          "encoded": 17255,
-          "start": 519.2,
-          "end": 462
-        },
-        {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 677.5,
-          "end": 664.2
+          "encoded": 17560,
+          "start": 854.3,
+          "end": 834.3
         },
         {
           "file": "/maps/day-detail.webp",
           "bytes": 744290,
           "encoded": 743990,
-          "start": 2019.9,
-          "end": 2825.9
+          "start": 2610.5,
+          "end": 3424.4
         },
         {
           "file": "/maps/night-detail.webp",
           "bytes": 445838,
           "encoded": 445538,
-          "start": 2020.2,
-          "end": 2620.5
+          "start": 2611.1,
+          "end": 3207.1
         },
         {
           "file": "/maps/clouds-detail.webp",
           "bytes": 680008,
           "encoded": 679708,
-          "start": 2020.4,
-          "end": 2810
+          "start": 2611.4,
+          "end": 3394.1
         }
       ],
-      "toPick": 576857,
-      "initialJS": 295965,
+      "toPick": 598281,
+      "initialJS": 316474,
       "long": [
-        66,
-        88,
-        54
+        109,
+        122,
+        57,
+        63
       ],
       "cls": 0.003,
-      "lcp": 684,
+      "lcp": 872,
       "input": 0,
       "stats": {
         "draws": 4,
-        "submitted": 17110,
+        "submitted": 19701,
         "geometries": 3,
         "textures": 4,
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 476,
-        "visible": 9988,
+        "frames": 493,
+        "visible": 11602,
         "moving": false,
         "center": [
           720,
@@ -868,233 +942,251 @@
       "warm": true,
       "worker": [
         {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
           "transfer": 0
         }
       ],
       "network": {
-        "bodyToPick": 464,
-        "bodyToCatalog": 464,
+        "bodyToPick": 485,
+        "bodyToCatalog": 485,
         "transfers": [
           {
             "path": "/?lab=1",
             "bytes": 0,
-            "start": 1.828,
-            "end": 60.808
+            "start": 2.802,
+            "end": 50.337
           },
           {
             "path": "/maps/day.webp",
             "bytes": 0,
-            "start": 79.251,
-            "end": 121.104
+            "start": 77.707,
+            "end": 127.716
           },
           {
             "path": "/maps/night.webp",
             "bytes": 0,
-            "start": 79.608,
-            "end": 121.591
+            "start": 78.313,
+            "end": 128.154
           },
           {
             "path": "/maps/clouds.webp",
             "bytes": 0,
-            "start": 88.623,
-            "end": 136.699
+            "start": 86.739,
+            "end": 128.531
           },
           {
             "path": "/api/manifest",
-            "bytes": 464,
-            "start": 156.209,
-            "end": 208.893
+            "bytes": 485,
+            "start": 177.717,
+            "end": 234.444
           },
           {
             "path": "/apse.svg",
             "bytes": 0,
-            "start": 209.134,
-            "end": 262.241
+            "start": 300.412,
+            "end": 347.612
           },
           {
             "path": "/maps/day-detail.webp",
             "bytes": 0,
-            "start": 1154.59,
-            "end": 1197.946
+            "start": 1579.969,
+            "end": 1626.397
           },
           {
             "path": "/maps/night-detail.webp",
             "bytes": 0,
-            "start": 1154.918,
-            "end": 1198.55
+            "start": 1581.836,
+            "end": 1627.1
           },
           {
             "path": "/maps/clouds-detail.webp",
             "bytes": 0,
-            "start": 1155.233,
-            "end": 1199.333
+            "start": 1582.174,
+            "end": 1628.163
           }
         ]
       },
-      "origin": 1798327182588.8,
+      "origin": 1798625825032.3,
       "marks": {
-        "apse.globe": 261.1,
-        "apse.catalog.demo": 445.6,
-        "apse.catalog": 445.7,
-        "apse.pick": 445.7,
-        "apse.catalog.public": 1154.9,
-        "apse.filter.draw": 1155
+        "apse.globe": 297.1,
+        "apse.catalog.demo": 526.6,
+        "apse.catalog": 526.8,
+        "apse.pick": 526.8,
+        "apse.catalog.public": 1576.7,
+        "apse.filter.draw": 1576.8
       },
       "assets": [
         {
           "file": "/",
           "bytes": 300,
-          "encoded": 527,
+          "encoded": 559,
           "start": 0,
-          "end": 61
+          "end": 51.7
         },
         {
           "file": "/maps/day.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 78.2,
-          "end": 122.3
+          "start": 76.1,
+          "end": 129.1
         },
         {
           "file": "/maps/night.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 78.7,
-          "end": 122.8
+          "start": 76.4,
+          "end": 129.7
+        },
+        {
+          "file": "/assets/index-Dn6DQksD.js",
+          "bytes": 0,
+          "encoded": 124465,
+          "start": 76.6,
+          "end": 76.6
         },
         {
           "file": "/maps/clouds.webp",
           "bytes": 300,
           "encoded": 0,
-          "start": 78.8,
-          "end": 137.7
+          "start": 76.6,
+          "end": 130.3
         },
         {
-          "file": "/assets/index-42_jzuG0.js",
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
           "bytes": 0,
-          "encoded": 127165,
-          "start": 79,
-          "end": 79
+          "encoded": 4584,
+          "start": 76.8,
+          "end": 76.8
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 0,
+          "encoded": 18015,
+          "start": 76.9,
+          "end": 76.9
         },
         {
           "file": "/assets/three-Dc0qKAvt.js",
           "bytes": 0,
           "encoded": 134290,
-          "start": 79.2,
-          "end": 79.2
+          "start": 77,
+          "end": 77
         },
         {
-          "file": "/assets/index-DG4wsF4J.css",
+          "file": "/assets/index-pvMxk_v3.css",
           "bytes": 0,
-          "encoded": 8925,
-          "start": 79.3,
-          "end": 79.3
+          "encoded": 10092,
+          "start": 77.1,
+          "end": 77.1
         },
         {
           "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
           "bytes": 0,
           "encoded": 28384,
-          "start": 93,
-          "end": 93
+          "start": 95.1,
+          "end": 95.1
         },
         {
           "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
           "bytes": 0,
           "encoded": 22152,
-          "start": 93.2,
-          "end": 93.2
+          "start": 95.2,
+          "end": 95.2
         },
         {
           "file": "/assets/satellite-B_X-FlOd.webp",
           "bytes": 0,
           "encoded": 3700,
-          "start": 113.7,
-          "end": 113.7
+          "start": 123.1,
+          "end": 123.1
         },
         {
           "file": "/assets/rocket-CM15pLqH.webp",
           "bytes": 0,
           "encoded": 3962,
-          "start": 114,
-          "end": 114
+          "start": 124,
+          "end": 124
         },
         {
           "file": "/assets/debris-jnC2ypEg.webp",
           "bytes": 0,
           "encoded": 5808,
-          "start": 114.3,
-          "end": 114.3
+          "start": 124.4,
+          "end": 124.4
         },
         {
           "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 155.7,
-          "end": 210
+          "bytes": 785,
+          "encoded": 485,
+          "start": 176.8,
+          "end": 236
         },
         {
           "file": "/apse.svg",
           "bytes": 300,
           "encoded": 281,
-          "start": 208,
-          "end": 263.6
+          "start": 299.8,
+          "end": 348.8
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 267.1,
-          "end": 157.5
+          "encoded": 17560,
+          "start": 305.1,
+          "end": 179.5
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 407.1,
-          "end": 393.8
+          "encoded": 17560,
+          "start": 467.8,
+          "end": 453.5
         },
         {
           "file": "/maps/day-detail.webp",
           "bytes": 300,
           "encoded": 743990,
-          "start": 1154.4,
-          "end": 1203
+          "start": 1575.8,
+          "end": 1633.1
         },
         {
           "file": "/maps/night-detail.webp",
           "bytes": 300,
           "encoded": 445538,
-          "start": 1154.6,
-          "end": 1202.2
+          "start": 1576.1,
+          "end": 1632.1
         },
         {
           "file": "/maps/clouds-detail.webp",
           "bytes": 300,
           "encoded": 679708,
-          "start": 1154.8,
-          "end": 1203.4
+          "start": 1576.4,
+          "end": 1633.5
         }
       ],
-      "toPick": 464,
-      "initialJS": 295965,
+      "toPick": 485,
+      "initialJS": 316474,
       "long": [
-        53
+        63,
+        60,
+        67,
+        58,
+        56
       ],
       "cls": 0.003,
-      "lcp": 412,
+      "lcp": 472,
       "input": 0,
       "stats": {
         "draws": 4,
-        "submitted": 17110,
+        "submitted": 19701,
         "geometries": 3,
         "textures": 4,
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 379,
-        "visible": 9986,
+        "frames": 358,
+        "visible": 11597,
         "moving": false,
         "center": [
           720,
@@ -1108,536 +1200,579 @@
       "warm": false,
       "worker": [
         {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
-          "transfer": 1435078
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
+          "transfer": 1624742
         }
       ],
       "network": {
-        "bodyToPick": 576857,
-        "bodyToCatalog": 2011262,
+        "bodyToPick": 598281,
+        "bodyToCatalog": 2222350,
         "transfers": [
           {
             "path": "/?lab=1",
-            "bytes": 527,
-            "start": 2.393,
-            "end": 60.738
+            "bytes": 559,
+            "start": 3.308,
+            "end": 67.682
           },
           {
             "path": "/maps/day.webp",
             "bytes": 44364,
-            "start": 69.727,
-            "end": 214.763
+            "start": 81.369,
+            "end": 152.256
           },
           {
-            "path": "/assets/index-42_jzuG0.js",
-            "bytes": 127165,
-            "start": 79.981,
-            "end": 310.73
-          },
-          {
-            "path": "/assets/three-Dc0qKAvt.js",
-            "bytes": 134290,
-            "start": 80.086,
-            "end": 319.43
+            "path": "/assets/index-Dn6DQksD.js",
+            "bytes": 124465,
+            "start": 93.839,
+            "end": 270.154
           },
           {
             "path": "/maps/night.webp",
             "bytes": 24838,
-            "start": 80.116,
-            "end": 199.394
+            "start": 93.992,
+            "end": 192.045
           },
           {
-            "path": "/assets/index-DG4wsF4J.css",
-            "bytes": 8925,
-            "start": 81.576,
-            "end": 168.375
+            "path": "/assets/jsx-runtime-C7vCqlvo.js",
+            "bytes": 4584,
+            "start": 94.144,
+            "end": 161.904
+          },
+          {
+            "path": "/assets/filters-BK2aFnHF.js",
+            "bytes": 18015,
+            "start": 95.503,
+            "end": 192.033
+          },
+          {
+            "path": "/assets/index-pvMxk_v3.css",
+            "bytes": 10092,
+            "start": 97.43,
+            "end": 192.019
+          },
+          {
+            "path": "/assets/three-Dc0qKAvt.js",
+            "bytes": 134290,
+            "start": 154.274,
+            "end": 332.476
           },
           {
             "path": "/maps/clouds.webp",
             "bytes": 154742,
-            "start": 82.857,
-            "end": 326.16
+            "start": 164.203,
+            "end": 340.069
           },
           {
-            "path": "/assets/population.worker-5LX5irEl.js",
-            "bytes": 17255,
-            "start": 442.052,
-            "end": 512.34
+            "path": "/assets/population.worker-CE_NYPq6.js",
+            "bytes": 17560,
+            "start": 491.169,
+            "end": 549.66
           },
           {
             "path": "/assets/satellite-B_X-FlOd.webp",
             "bytes": 3700,
-            "start": 444.037,
-            "end": 506.183
+            "start": 494.965,
+            "end": 543.143
           },
           {
             "path": "/assets/rocket-CM15pLqH.webp",
             "bytes": 3962,
-            "start": 444.69,
-            "end": 506.191
+            "start": 495.551,
+            "end": 543.159
           },
           {
             "path": "/assets/debris-jnC2ypEg.webp",
             "bytes": 5808,
-            "start": 444.803,
-            "end": 510.34
+            "start": 495.731,
+            "end": 546.767
           },
           {
             "path": "/api/manifest",
-            "bytes": 464,
-            "start": 443.078,
-            "end": 510.36
+            "bytes": 485,
+            "start": 494.461,
+            "end": 546.796
           },
           {
             "path": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
             "bytes": 28384,
-            "start": 542.255,
-            "end": 620.413
+            "start": 633.356,
+            "end": 717.497
           },
           {
             "path": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
             "bytes": 22152,
-            "start": 542.743,
-            "end": 620.37
+            "start": 634.64,
+            "end": 717.475
           },
           {
             "path": "/apse.svg",
             "bytes": 281,
-            "start": 563.188,
-            "end": 620.4
+            "start": 721.288,
+            "end": 778.885
           },
           {
-            "path": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-            "bytes": 1434405,
-            "start": 790.041,
-            "end": 1434.081
+            "path": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+            "bytes": 1624069,
+            "start": 891.771,
+            "end": 1597.296
           },
           {
             "path": "/maps/day-detail.webp",
             "bytes": 743990,
-            "start": 2103.566,
-            "end": 2909.587
+            "start": 2625.024,
+            "end": 3439.208
           },
           {
             "path": "/maps/night-detail.webp",
             "bytes": 445538,
-            "start": 2104.609,
-            "end": 2707.605
+            "start": 2625.931,
+            "end": 3220.448
           },
           {
             "path": "/maps/clouds-detail.webp",
             "bytes": 679708,
-            "start": 2104.815,
-            "end": 2893.948
+            "start": 2626.613,
+            "end": 3408.557
           }
         ]
       },
-      "origin": 1798327185571.3,
+      "origin": 1798625828582.4,
       "marks": {
-        "apse.globe": 611.6,
-        "apse.catalog.demo": 827.7,
-        "apse.catalog": 827.8,
-        "apse.pick": 827.8,
-        "apse.catalog.public": 2102.5,
-        "apse.filter.draw": 2102.5
+        "apse.globe": 711,
+        "apse.catalog.demo": 928.5,
+        "apse.catalog": 928.5,
+        "apse.pick": 928.5,
+        "apse.catalog.public": 2624.2,
+        "apse.filter.draw": 2624.3
       },
       "assets": [
         {
           "file": "/",
-          "bytes": 827,
-          "encoded": 527,
+          "bytes": 859,
+          "encoded": 559,
           "start": 0,
-          "end": 62.3
+          "end": 69
         },
         {
           "file": "/maps/day.webp",
           "bytes": 44664,
           "encoded": 44364,
-          "start": 69.3,
-          "end": 215.5
+          "start": 79.5,
+          "end": 153.1
         },
         {
           "file": "/maps/night.webp",
           "bytes": 25138,
           "encoded": 24838,
-          "start": 69.5,
-          "end": 200.5
+          "start": 80.1,
+          "end": 193.2
         },
         {
           "file": "/maps/clouds.webp",
           "bytes": 155042,
           "encoded": 154742,
-          "start": 69.6,
-          "end": 327.1
+          "start": 80.2,
+          "end": 340.8
         },
         {
-          "file": "/assets/index-42_jzuG0.js",
-          "bytes": 127465,
-          "encoded": 127165,
-          "start": 69.7,
-          "end": 311.6
+          "file": "/assets/index-Dn6DQksD.js",
+          "bytes": 124765,
+          "encoded": 124465,
+          "start": 80.4,
+          "end": 270.6
+        },
+        {
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
+          "bytes": 4884,
+          "encoded": 4584,
+          "start": 80.5,
+          "end": 163.7
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 18315,
+          "encoded": 18015,
+          "start": 80.6,
+          "end": 192.9
         },
         {
           "file": "/assets/three-Dc0qKAvt.js",
           "bytes": 134590,
           "encoded": 134290,
-          "start": 69.8,
-          "end": 320.4
+          "start": 80.7,
+          "end": 333.2
         },
         {
-          "file": "/assets/index-DG4wsF4J.css",
-          "bytes": 9225,
-          "encoded": 8925,
-          "start": 69.9,
-          "end": 169.1
+          "file": "/assets/index-pvMxk_v3.css",
+          "bytes": 10392,
+          "encoded": 10092,
+          "start": 80.9,
+          "end": 192.5
         },
         {
           "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 442.6,
-          "end": 511.7
+          "bytes": 785,
+          "encoded": 485,
+          "start": 493.1,
+          "end": 548.1
         },
         {
           "file": "/assets/satellite-B_X-FlOd.webp",
           "bytes": 4000,
           "encoded": 3700,
-          "start": 443.9,
-          "end": 508.9
+          "start": 494.6,
+          "end": 544.7
         },
         {
           "file": "/assets/rocket-CM15pLqH.webp",
           "bytes": 4262,
           "encoded": 3962,
-          "start": 444,
-          "end": 508.6
+          "start": 494.7,
+          "end": 544.8
         },
         {
           "file": "/assets/debris-jnC2ypEg.webp",
           "bytes": 6108,
           "encoded": 5808,
-          "start": 444,
-          "end": 511.9
+          "start": 494.8,
+          "end": 548.3
         },
         {
           "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
           "bytes": 28684,
           "encoded": 28384,
-          "start": 451.2,
-          "end": 624.5
+          "start": 505.5,
+          "end": 720.3
         },
         {
           "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
           "bytes": 22452,
           "encoded": 22152,
-          "start": 451.4,
-          "end": 621.1
+          "start": 505.7,
+          "end": 719.9
+        },
+        {
+          "file": "/assets/population.worker-CE_NYPq6.js",
+          "bytes": 17860,
+          "encoded": 17560,
+          "start": 662.9,
+          "end": 550.5
         },
         {
           "file": "/apse.svg",
           "bytes": 581,
           "encoded": 281,
-          "start": 562.3,
-          "end": 624.9
+          "start": 719,
+          "end": 780.1
         },
         {
-          "file": "/assets/population.worker-5LX5irEl.js",
-          "bytes": 17555,
-          "encoded": 17255,
-          "start": 566.3,
-          "end": 513.2
-        },
-        {
-          "file": "/assets/population.worker-5LX5irEl.js",
+          "file": "/assets/population.worker-CE_NYPq6.js",
           "bytes": 0,
-          "encoded": 17255,
-          "start": 783.7,
-          "end": 765
+          "encoded": 17560,
+          "start": 883.3,
+          "end": 864.7
         },
         {
           "file": "/maps/day-detail.webp",
           "bytes": 744290,
           "encoded": 743990,
-          "start": 2102,
-          "end": 2910.7
+          "start": 2622.9,
+          "end": 3439.8
         },
         {
           "file": "/maps/night-detail.webp",
           "bytes": 445838,
           "encoded": 445538,
-          "start": 2102.3,
-          "end": 2708.1
+          "start": 2623.8,
+          "end": 3221
         },
         {
           "file": "/maps/clouds-detail.webp",
           "bytes": 680008,
           "encoded": 679708,
-          "start": 2102.4,
-          "end": 2894.6
+          "start": 2624,
+          "end": 3409.1
         }
       ],
-      "toPick": 576857,
-      "initialJS": 295965,
+      "toPick": 598281,
+      "initialJS": 316474,
       "long": [
-        91,
-        93,
+        123,
+        131,
+        56,
+        58
+      ],
+      "cls": 0.003,
+      "lcp": 896,
+      "input": 0,
+      "stats": {
+        "draws": 4,
+        "submitted": 19701,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 505,
+        "visible": 11597,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 282.59
+      }
+    },
+    {
+      "run": 3,
+      "warm": true,
+      "worker": [
+        {
+          "file": "/api/snapshots/ct-b4343cd365137819668a0d06405eeabf",
+          "encoded": 1624069,
+          "transfer": 0
+        }
+      ],
+      "network": {
+        "bodyToPick": 485,
+        "bodyToCatalog": 485,
+        "transfers": [
+          {
+            "path": "/?lab=1",
+            "bytes": 0,
+            "start": 2.524,
+            "end": 57.342
+          },
+          {
+            "path": "/maps/day.webp",
+            "bytes": 0,
+            "start": 89.177,
+            "end": 133.884
+          },
+          {
+            "path": "/maps/night.webp",
+            "bytes": 0,
+            "start": 89.625,
+            "end": 134.335
+          },
+          {
+            "path": "/maps/clouds.webp",
+            "bytes": 0,
+            "start": 99.307,
+            "end": 148.926
+          },
+          {
+            "path": "/api/manifest",
+            "bytes": 485,
+            "start": 181.168,
+            "end": 239.218
+          },
+          {
+            "path": "/apse.svg",
+            "bytes": 0,
+            "start": 240.437,
+            "end": 288.441
+          },
+          {
+            "path": "/maps/day-detail.webp",
+            "bytes": 0,
+            "start": 1488.19,
+            "end": 1543.881
+          },
+          {
+            "path": "/maps/night-detail.webp",
+            "bytes": 0,
+            "start": 1488.982,
+            "end": 1544.344
+          },
+          {
+            "path": "/maps/clouds-detail.webp",
+            "bytes": 0,
+            "start": 1489.14,
+            "end": 1544.747
+          }
+        ]
+      },
+      "origin": 1798625832849.3,
+      "marks": {
+        "apse.globe": 295,
+        "apse.catalog.demo": 517.2,
+        "apse.catalog": 517.3,
+        "apse.pick": 517.3,
+        "apse.catalog.public": 1487.6,
+        "apse.filter.draw": 1487.6
+      },
+      "assets": [
+        {
+          "file": "/",
+          "bytes": 300,
+          "encoded": 559,
+          "start": 0,
+          "end": 58.8
+        },
+        {
+          "file": "/maps/day.webp",
+          "bytes": 300,
+          "encoded": 0,
+          "start": 87.4,
+          "end": 135.2
+        },
+        {
+          "file": "/maps/night.webp",
+          "bytes": 300,
+          "encoded": 0,
+          "start": 87.9,
+          "end": 135.7
+        },
+        {
+          "file": "/maps/clouds.webp",
+          "bytes": 300,
+          "encoded": 0,
+          "start": 88.2,
+          "end": 149.9
+        },
+        {
+          "file": "/assets/index-Dn6DQksD.js",
+          "bytes": 0,
+          "encoded": 124465,
+          "start": 88.5,
+          "end": 88.5
+        },
+        {
+          "file": "/assets/jsx-runtime-C7vCqlvo.js",
+          "bytes": 0,
+          "encoded": 4584,
+          "start": 88.6,
+          "end": 88.6
+        },
+        {
+          "file": "/assets/filters-BK2aFnHF.js",
+          "bytes": 0,
+          "encoded": 18015,
+          "start": 88.7,
+          "end": 88.7
+        },
+        {
+          "file": "/assets/three-Dc0qKAvt.js",
+          "bytes": 0,
+          "encoded": 134290,
+          "start": 88.8,
+          "end": 88.8
+        },
+        {
+          "file": "/assets/index-pvMxk_v3.css",
+          "bytes": 0,
+          "encoded": 10092,
+          "start": 88.9,
+          "end": 88.9
+        },
+        {
+          "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
+          "bytes": 0,
+          "encoded": 28384,
+          "start": 106.6,
+          "end": 106.6
+        },
+        {
+          "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
+          "bytes": 0,
+          "encoded": 22152,
+          "start": 106.9,
+          "end": 106.9
+        },
+        {
+          "file": "/assets/satellite-B_X-FlOd.webp",
+          "bytes": 0,
+          "encoded": 3700,
+          "start": 131.1,
+          "end": 131.1
+        },
+        {
+          "file": "/assets/rocket-CM15pLqH.webp",
+          "bytes": 0,
+          "encoded": 3962,
+          "start": 131.6,
+          "end": 131.6
+        },
+        {
+          "file": "/assets/debris-jnC2ypEg.webp",
+          "bytes": 0,
+          "encoded": 5808,
+          "start": 131.9,
+          "end": 131.9
+        },
+        {
+          "file": "/api/manifest",
+          "bytes": 785,
+          "encoded": 485,
+          "start": 179.8,
+          "end": 240.5
+        },
+        {
+          "file": "/apse.svg",
+          "bytes": 300,
+          "encoded": 281,
+          "start": 238.5,
+          "end": 289.4
+        },
+        {
+          "file": "/assets/population.worker-CE_NYPq6.js",
+          "bytes": 0,
+          "encoded": 17560,
+          "start": 304.8,
+          "end": 181.9
+        },
+        {
+          "file": "/assets/population.worker-CE_NYPq6.js",
+          "bytes": 0,
+          "encoded": 17560,
+          "start": 453.2,
+          "end": 437.7
+        },
+        {
+          "file": "/maps/day-detail.webp",
+          "bytes": 300,
+          "encoded": 743990,
+          "start": 1486.5,
+          "end": 1549.5
+        },
+        {
+          "file": "/maps/night-detail.webp",
+          "bytes": 300,
+          "encoded": 445538,
+          "start": 1487.1,
+          "end": 1548.8
+        },
+        {
+          "file": "/maps/clouds-detail.webp",
+          "bytes": 300,
+          "encoded": 679708,
+          "start": 1487.3,
+          "end": 1549.7
+        }
+      ],
+      "toPick": 485,
+      "initialJS": 316474,
+      "long": [
+        57,
+        59,
+        60,
         51
       ],
       "cls": 0.003,
-      "lcp": 788,
+      "lcp": 468,
       "input": 0,
       "stats": {
         "draws": 4,
-        "submitted": 17110,
+        "submitted": 19701,
         "geometries": 3,
         "textures": 4,
         "dpr": 1,
         "auto": 1,
         "textured": true,
-        "frames": 476,
-        "visible": 9973,
-        "moving": false,
-        "center": [
-          720,
-          443
-        ],
-        "radius": 282.59
-      }
-    },
-    {
-      "run": 3,
-      "warm": true,
-      "worker": [
-        {
-          "file": "/api/snapshots/ct-6ca280e3cd6acfe05d4a0694756ffd36",
-          "encoded": 1434405,
-          "transfer": 0
-        }
-      ],
-      "network": {
-        "bodyToPick": 464,
-        "bodyToCatalog": 464,
-        "transfers": [
-          {
-            "path": "/?lab=1",
-            "bytes": 0,
-            "start": 1.855,
-            "end": 55.417
-          },
-          {
-            "path": "/maps/day.webp",
-            "bytes": 0,
-            "start": 80.202,
-            "end": 134.415
-          },
-          {
-            "path": "/maps/night.webp",
-            "bytes": 0,
-            "start": 80.618,
-            "end": 135.403
-          },
-          {
-            "path": "/maps/clouds.webp",
-            "bytes": 0,
-            "start": 89.264,
-            "end": 136.204
-          },
-          {
-            "path": "/api/manifest",
-            "bytes": 464,
-            "start": 165.648,
-            "end": 222.44
-          },
-          {
-            "path": "/apse.svg",
-            "bytes": 0,
-            "start": 271.201,
-            "end": 321.331
-          },
-          {
-            "path": "/maps/day-detail.webp",
-            "bytes": 0,
-            "start": 1139.165,
-            "end": 1193.968
-          },
-          {
-            "path": "/maps/night-detail.webp",
-            "bytes": 0,
-            "start": 1139.592,
-            "end": 1194.496
-          },
-          {
-            "path": "/maps/clouds-detail.webp",
-            "bytes": 0,
-            "start": 1139.917,
-            "end": 1194.925
-          }
-        ]
-      },
-      "origin": 1798327189305,
-      "marks": {
-        "apse.globe": 267.7,
-        "apse.catalog.demo": 444.8,
-        "apse.catalog": 445,
-        "apse.pick": 445,
-        "apse.catalog.public": 1138.6,
-        "apse.filter.draw": 1138.6
-      },
-      "assets": [
-        {
-          "file": "/",
-          "bytes": 300,
-          "encoded": 527,
-          "start": 0,
-          "end": 56.8
-        },
-        {
-          "file": "/maps/day.webp",
-          "bytes": 300,
-          "encoded": 0,
-          "start": 78.6,
-          "end": 135.8
-        },
-        {
-          "file": "/maps/night.webp",
-          "bytes": 300,
-          "encoded": 0,
-          "start": 79.1,
-          "end": 136.5
-        },
-        {
-          "file": "/maps/clouds.webp",
-          "bytes": 300,
-          "encoded": 0,
-          "start": 79.2,
-          "end": 137.1
-        },
-        {
-          "file": "/assets/index-42_jzuG0.js",
-          "bytes": 0,
-          "encoded": 127165,
-          "start": 79.5,
-          "end": 79.5
-        },
-        {
-          "file": "/assets/three-Dc0qKAvt.js",
-          "bytes": 0,
-          "encoded": 134290,
-          "start": 79.6,
-          "end": 79.6
-        },
-        {
-          "file": "/assets/index-DG4wsF4J.css",
-          "bytes": 0,
-          "encoded": 8925,
-          "start": 79.7,
-          "end": 79.7
-        },
-        {
-          "file": "/assets/geist-latin-wght-normal-BQdwXu15.woff2",
-          "bytes": 0,
-          "encoded": 28384,
-          "start": 96.6,
-          "end": 96.6
-        },
-        {
-          "file": "/assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
-          "bytes": 0,
-          "encoded": 22152,
-          "start": 96.9,
-          "end": 96.9
-        },
-        {
-          "file": "/assets/satellite-B_X-FlOd.webp",
-          "bytes": 0,
-          "encoded": 3700,
-          "start": 117.4,
-          "end": 117.4
-        },
-        {
-          "file": "/assets/rocket-CM15pLqH.webp",
-          "bytes": 0,
-          "encoded": 3962,
-          "start": 117.9,
-          "end": 117.9
-        },
-        {
-          "file": "/assets/debris-jnC2ypEg.webp",
-          "bytes": 0,
-          "encoded": 5808,
-          "start": 118.1,
-          "end": 118.1
-        },
-        {
-          "file": "/api/manifest",
-          "bytes": 764,
-          "encoded": 464,
-          "start": 164.2,
-          "end": 223.8
-        },
-        {
-          "file": "/apse.svg",
-          "bytes": 300,
-          "encoded": 281,
-          "start": 270.8,
-          "end": 323
-        },
-        {
-          "file": "/assets/population.worker-5LX5irEl.js",
-          "bytes": 0,
-          "encoded": 17255,
-          "start": 276.5,
-          "end": 167.2
-        },
-        {
-          "file": "/assets/population.worker-5LX5irEl.js",
-          "bytes": 0,
-          "encoded": 17255,
-          "start": 406.5,
-          "end": 392.3
-        },
-        {
-          "file": "/maps/day-detail.webp",
-          "bytes": 300,
-          "encoded": 743990,
-          "start": 1137.3,
-          "end": 1198.8
-        },
-        {
-          "file": "/maps/night-detail.webp",
-          "bytes": 300,
-          "encoded": 445538,
-          "start": 1138,
-          "end": 1198.1
-        },
-        {
-          "file": "/maps/clouds-detail.webp",
-          "bytes": 300,
-          "encoded": 679708,
-          "start": 1138.3,
-          "end": 1199
-        }
-      ],
-      "toPick": 464,
-      "initialJS": 295965,
-      "long": [
-        54,
-        50
-      ],
-      "cls": 0.003,
-      "lcp": 412,
-      "input": 0,
-      "stats": {
-        "draws": 4,
-        "submitted": 17110,
-        "geometries": 3,
-        "textures": 4,
-        "dpr": 1,
-        "auto": 1,
-        "textured": true,
-        "frames": 374,
-        "visible": 9976,
+        "frames": 369,
+        "visible": 11591,
         "moving": false,
         "center": [
           720,
