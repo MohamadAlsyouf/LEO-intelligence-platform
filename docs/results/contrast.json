@@ -929,9 +929,18 @@
         },
         {
           "selector": ".target-label strong",
-          "label": "SIM POLAR 3292",
-          "pixels": 430,
-          "min": 20.287,
+          "label": "SIM OTHER LEO 3292",
+          "pixels": 442,
+          "min": 20.194,
+          "p05": 20.51,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label strong",
+          "label": "SIM OTHER LEO 3292",
+          "pixels": 428,
+          "min": 20.194,
           "p05": 20.51,
           "target": 4.5,
           "low": 0
@@ -975,7 +984,7 @@
         {
           "selector": ".ap-follow button",
           "label": "Stop following",
-          "pixels": 346,
+          "pixels": 343,
           "min": 6.996,
           "p05": 6.996,
           "target": 4.5,
@@ -984,7 +993,7 @@
         {
           "selector": ".ap-follow button",
           "label": "Ground track",
-          "pixels": 337,
+          "pixels": 338,
           "min": 17.457,
           "p05": 17.457,
           "target": 4.5,
@@ -1083,7 +1092,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:00",
-          "pixels": 105,
+          "pixels": 101,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1092,7 +1101,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:20",
-          "pixels": 100,
+          "pixels": 97,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1101,7 +1110,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:40",
-          "pixels": 101,
+          "pixels": 92,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1200,9 +1209,9 @@
         {
           "selector": "svg",
           "label": "Keyboard shortcuts",
-          "pixels": 64,
+          "pixels": 63,
           "min": 8.381,
-          "p05": 8.405,
+          "p05": 8.495,
           "target": 3,
           "low": 0
         },
@@ -1668,7 +1677,7 @@
         {
           "selector": ".ap-follow button",
           "label": "Follow",
-          "pixels": 160,
+          "pixels": 164,
           "min": 6.996,
           "p05": 6.996,
           "target": 4.5,
@@ -1677,7 +1686,7 @@
         {
           "selector": ".ap-follow button",
           "label": "Ground track",
-          "pixels": 337,
+          "pixels": 338,
           "min": 17.457,
           "p05": 17.457,
           "target": 4.5,
@@ -1776,7 +1785,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:00",
-          "pixels": 105,
+          "pixels": 103,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1785,7 +1794,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:20",
-          "pixels": 104,
+          "pixels": 99,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1794,7 +1803,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "14:40",
-          "pixels": 101,
+          "pixels": 99,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1803,7 +1812,7 @@
         {
           "selector": ".ap-chart-tick",
           "label": "15:00",
-          "pixels": 106,
+          "pixels": 116,
           "min": 12.25,
           "p05": 12.25,
           "target": 4.5,
@@ -1893,7 +1902,7 @@
         {
           "selector": "svg",
           "label": "Keyboard shortcuts",
-          "pixels": 64,
+          "pixels": 63,
           "min": 9.611,
           "p05": 9.611,
           "target": 3,
@@ -2489,7 +2498,7 @@
           "label": "Modeled",
           "pixels": 164,
           "min": 7.618,
-          "p05": 9.84,
+          "p05": 9.92,
           "target": 4.5,
           "low": 0
         },
@@ -2613,7 +2622,7 @@
         {
           "selector": ".count span",
           "label": "objects",
-          "pixels": 168,
+          "pixels": 166,
           "min": 5.814,
           "p05": 6.213,
           "target": 4.5,
@@ -2740,8 +2749,8 @@
           "selector": ".hud .scope-button",
           "label": "Low Earth orbit",
           "pixels": 337,
-          "min": 11.58,
-          "p05": 12.145,
+          "min": 11.615,
+          "p05": 13.102,
           "target": 4.5,
           "low": 0
         },
@@ -2749,8 +2758,8 @@
           "selector": ".count strong",
           "label": "4,601",
           "pixels": 543,
-          "min": 8.414,
-          "p05": 10.418,
+          "min": 9.235,
+          "p05": 12.123,
           "target": 3,
           "low": 0
         },
@@ -2758,8 +2767,8 @@
           "selector": ".count span",
           "label": "objects",
           "pixels": 158,
-          "min": 6.398,
-          "p05": 6.521,
+          "min": 6.419,
+          "p05": 6.477,
           "target": 4.5,
           "low": 0
         },
@@ -2767,17 +2776,17 @@
           "selector": ".source span",
           "label": "2026-07-12",
           "pixels": 196,
-          "min": 10.56,
-          "p05": 11.63,
+          "min": 9.782,
+          "p05": 10.19,
           "target": 4.5,
           "low": 0
         },
         {
           "selector": ".source span",
           "label": "Modeled",
-          "pixels": 166,
-          "min": 7.836,
-          "p05": 8.889,
+          "pixels": 167,
+          "min": 9.508,
+          "p05": 9.914,
           "target": 4.5,
           "low": 0
         },
@@ -2785,25 +2794,34 @@
           "selector": ".source span",
           "label": "Synthetic demo",
           "pixels": 239,
-          "min": 12.812,
-          "p05": 13.759,
+          "min": 13.224,
+          "p05": 14.469,
           "target": 4.5,
           "low": 0
         },
         {
           "selector": ".target-label strong",
-          "label": "SIM POLAR 3292",
-          "pixels": 333,
-          "min": 19.616,
-          "p05": 20.044,
+          "label": "SIM OTHER LEO 3292",
+          "pixels": 300,
+          "min": 19.593,
+          "p05": 20.06,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label strong",
+          "label": "SIM OTHER LEO 3292",
+          "pixels": 291,
+          "min": 19.593,
+          "p05": 20.093,
           "target": 4.5,
           "low": 0
         },
         {
           "selector": ".target-label span",
           "label": "900003292",
-          "pixels": 245,
-          "min": 19.068,
+          "pixels": 241,
+          "min": 19.47,
           "p05": 20.027,
           "target": 4.5,
           "low": 0
@@ -2947,8 +2965,8 @@
           "selector": "svg",
           "label": "Low Earth orbit",
           "pixels": 6,
-          "min": 6.849,
-          "p05": 6.849,
+          "min": 12.013,
+          "p05": 12.013,
           "target": 3,
           "low": 0
         }
@@ -3018,9 +3036,9 @@
         {
           "selector": ".target-label strong",
           "label": "ISS",
-          "pixels": 82,
-          "min": 19.693,
-          "p05": 20.136,
+          "pixels": 80,
+          "min": 19.727,
+          "p05": 20.152,
           "target": 4.5,
           "low": 0
         },
@@ -3028,8 +3046,8 @@
           "selector": ".target-label span",
           "label": "25544",
           "pixels": 116,
-          "min": 20.06,
-          "p05": 20.313,
+          "min": 19.593,
+          "p05": 19.928,
           "target": 4.5,
           "low": 0
         },

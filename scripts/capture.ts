@@ -100,6 +100,7 @@ async function save(page: Page, name: string) {
       snapshot: a.s.manifest?.id,
       count: a.s.members.matches.length,
       selection: a.s.selected?.id,
+      workspace: a.s.workspace,
       context: a.s.context,
       camera: a.rig.snapshot,
       view: [innerWidth, innerHeight],
@@ -181,6 +182,63 @@ async function shotTime(page: Page, t: number, lon?: number, lat?: number) {
   await settled(page)
   await page.waitForTimeout(650)
 }
+
+async function studyScenes(page: Page, phone = false) {
+  async function capture(name: string, selector: string) {
+    await page.locator(selector).first().waitFor()
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all(
+        [...document.querySelectorAll<HTMLImageElement>('dialog[open] img')].map((i) => i.decode()),
+      )
+    })
+    await page.mouse.move(0, 0)
+    await page.waitForTimeout(400)
+    await save(page, phone ? `phone-${name}` : name)
+  }
+  await page.evaluate(() => window.__apse.atlas.workspace({ page: 'rankings' }))
+  await capture('rankings', '.rank-types')
+  if (!phone && manifest) {
+    await page.locator('dialog').getByRole('button', { name: 'Companies', exact: true }).click()
+    await capture('companies', '.rank-rows')
+  }
+  if (
+    manifest &&
+    (await page.evaluate(() => window.__apse.atlas.affiliations.some((e) => e.fragmentParent)))
+  ) {
+    const dialog = page.locator('dialog.workspace')
+    await dialog.getByRole('button', { name: /^Debris [\d,]+$/ }).click()
+    await dialog.getByRole('button', { name: 'Parents', exact: true }).click()
+    await capture('parents', '.rank-result')
+  }
+  await page.evaluate(
+    (lesson) => window.__apse.atlas.workspace({ page: 'guide', lesson }),
+    phone ? 'geo' : 'orbit',
+  )
+  await capture('study', '.orbit-lab')
+  if (!phone) {
+    await page.evaluate(() => window.__apse.atlas.workspace({ page: 'guide', lesson: 'hardware' }))
+    await capture('hardware', '.guide-anatomy')
+    await page.evaluate(() => window.__apse.atlas.workspace({ page: 'guide', lesson: 'ground' }))
+    await capture('link', '.guide-link')
+  }
+  await page.keyboard.press('Escape')
+  await page.locator('dialog.workspace').waitFor({ state: 'detached' })
+  const fragment = await page.evaluate(() => {
+    const a = window.__apse.atlas
+    const record = a.s.entries.find(
+      (e) => e.category === 'Debris' && Math.abs(e.epoch - a.t) <= 7 * 86400000,
+    )
+    if (!record) return false
+    a.select({ id: record.id, reveal: true })
+    return true
+  })
+  if (fragment) {
+    await settled(page)
+    if (!phone) await page.locator('.origin-facts summary').click()
+    await capture('debris', '.origin-facts')
+  }
+}
 try {
   const page = await open(1440, 900, { delay: true })
   await shotTime(page, day + 13 * 3600000 + 23 * 60000, 18, 24)
@@ -205,6 +263,14 @@ try {
   await settled(page)
   await save(page, 'empty')
   await page.close()
+  const desk = await open(1440, 900)
+  await shotTime(desk, epoch)
+  await studyScenes(desk)
+  await desk.close()
+  const compact = await open(390, 844)
+  await shotTime(compact, epoch)
+  await studyScenes(compact, true)
+  await compact.close()
   const short = await open(1280, 720, { stale: true })
   await station(short)
   await save(short, 'stale')

@@ -25,6 +25,12 @@ NASA Earth Observatory provides the three equirectangular inputs. See [NASA Eart
 - The [Vallado SGP4 verification data](https://celestrak.org/publications/AIAA/2006-6753/) are included for testing with the [source distribution notice](../tests/physics/python-sgp4.LICENSE). The [accuracy note](accuracy.md) explains provenance and tolerances.
 - All demonstration populations, owner labels in the demo and scale fixtures are generated. The ISS analogue in the synthetic demo is fictional. LeoLabs data and services are absent.
 
+## Study material
+
+Space Foundation’s *The Space Briefing Book* (2019), supplied as the Space 101 study PDF, informs the six chapters of the [field guide](study.md). The lessons reference the PDF’s page numbers. The course, interactive diagrams, quiz questions and glossary are written for APSE. Neither the original PDF nor its page images are part of the app. The [lesson files](../src/study/content/) include individual links for further reading.
+
+The [orbit rules](orbit-regimes.md) and [attribution notes](attribution.md) list other sources and explain where APSE uses approximate criteria or incomplete evidence.
+
 ## Software and type
 
 [Geist Sans](../public/licenses/geist.txt) and [Geist Mono](../public/licenses/geist-mono.txt) are local Latin variable WOFF2 files distributed through Fontsource under the SIL Open Font License. [Bundled software notices](../public/licenses/third-party.txt) cover React, React DOM, Scheduler, Lucide React, Three.js and satellite.js. Regenerate after updating dependencies with `node scripts/notices.mjs --write`.
