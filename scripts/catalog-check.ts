@@ -5,7 +5,7 @@ import { DiskCache } from '../server/providers/cache'
 import { validatePublicBytes } from '../src/catalog'
 import { attributionIndex } from '../src/attribution'
 import { dimensions, entityFor } from '../src/core/entities'
-import { clean, membership } from '../src/core/filters'
+import { clean, membership, operationChoices } from '../src/core/filters'
 import { DEMO_UTC, generated } from '../src/core/generate'
 import { inSpan } from '../src/core/policy'
 import { aggregate, filtersForGroup } from '../src/core/rank'
@@ -27,7 +27,9 @@ async function readSource() {
   assert(bytes)
   return validatePublicBytes(bytes, current.id)
 }
-const { records, manifest } = await readSource()
+const dataset = await readSource()
+const { records, manifest } = dataset
+const directory = 'directory' in dataset ? (dataset.directory ?? []) : []
 const instant = manifest.kind === 'demo' ? DEMO_UTC : manifest.generated
 const entries: Entry[] = [],
   heights: number[] = []
@@ -129,6 +131,66 @@ for (const by of dimensions) {
     }
   }
 }
+// Derive the expected mission status directly from SATCAT rather than
+// accepting the UI's partition as a reference for the ranking and globe.
+let statusChecks = 0
+const expanded =
+  manifest.catalog &&
+  (() => {
+    const statuses = entries.map((e) =>
+      e.category !== 'Payload'
+        ? null
+        : e.ops === '-'
+          ? 'inactive'
+          : e.ops && ['+', 'P', 'B', 'S', 'X'].includes(e.ops)
+            ? 'active'
+            : 'unknown',
+    )
+    const activity = Object.fromEntries(
+      operationChoices.map((operation) => {
+        const expected = entries.flatMap((_entry, i) => (statuses[i] === operation ? [i] : []))
+        const visible = expected.filter((i) => current.mask[i] === 2)
+        assert.deepEqual(membership(entries, positions, instant, { ...all, operation }).matches, visible)
+        for (const by of dimensions) {
+          if (by === 'parent') continue
+          const result = aggregate(entries, links, { by, category: 'Payload', operation })
+          const union = [...result.rows, result.other]
+            .flatMap((group) => group.indices)
+            .sort((a, b) => a - b)
+          assert.deepEqual(union, expected)
+          assert.equal(result.activity[operation], expected.length)
+          statusChecks++
+        }
+        return [operation, { loaded: expected.length, modeled: visible.length }]
+      }),
+    )
+    const byType = (rows: readonly { category: string }[]) =>
+      Object.fromEntries(categories.map((c) => [c, rows.filter((e) => e.category === c).length]))
+    const missing = directory.filter((e) => e.state === 'unplaced')
+    assert.equal(missing.length, manifest.catalog?.unplaced)
+    assert.equal(
+      entries.length + directory.length,
+      new Set([...entries, ...directory].map((e) => e.id)).size,
+    )
+    const outside = count((i) => !inSpan(entries[i].epoch, instant))
+    return {
+      publicCatalog: manifest.catalog,
+      searchable: entries.length + directory.length,
+      earthOrbit: entries.length + missing.length,
+      withoutElements: byType(missing),
+      modeledByType: byType(current.matches.map((i) => entries[i])),
+      outsideModelWindow: outside,
+      otherModelFailures: entries.length - outside - current.matches.length,
+      payloadStatus: activity,
+      statusChecks,
+      orbitSources: Object.fromEntries(
+        ['celestrak', 'spacetrack', 'supgp'].map((s) => [
+          s,
+          count((i) => entries[i].elementSource === s),
+        ]),
+      ),
+    }
+  })()
 const report = {
   source: manifest.source,
   coverage: manifest.coverage,
@@ -138,6 +200,7 @@ const report = {
   modeled: current.matches.length,
   rejected: manifest.rejected,
   types: coverage,
+  ...expanded,
   orbits,
   note: 'Orbit tags can overlap. Catalog associations describe evidence for each selected dimension. Model availability is evaluated at the publication time or the synthetic epoch.',
   breakdown,
