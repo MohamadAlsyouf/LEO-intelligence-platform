@@ -6,7 +6,7 @@
     "npm": "10.9.0",
     "settings": {
       "CI": true,
-      "APSE_OFFLINE": true
+      "LEO_TO_GEO_OFFLINE": true
     },
     "commands": [
       "npm ci --offline --no-fund --no-audit",
@@ -43,7 +43,7 @@
   "comparison": "Source, fixture, configuration and distribution bytes and file lists matched. The isolated build had its own node_modules outside the repository and no public cache. A deferred keyboard focus transfer was corrected after a WebKit test failure. The isolated build, unit tests and entire browser suite were repeated after the correction.",
   "files": [
     {
-      "file": "apse.svg",
+      "file": "leo-to-geo.svg",
       "bytes": 281,
       "sha256": "dba9845156e1b10950ac00a742400f85caa9de64ffdf1e43f9120f6d22134d4d"
     },

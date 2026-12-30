@@ -1,5 +1,5 @@
 {
-  "check": "Upgrade of the existing local APSE cache on server startup, using the live provider and the same update ledger",
+  "check": "Upgrade of the existing local LEO to GEO cache on server startup, using the live provider and the same update ledger",
   "previous": "ct-e76f4bc08410b8aa2f26a418ac0baf3c",
   "publication": "ct-b4343cd365137819668a0d06405eeabf",
   "generated": "2026-12-30T09:25:00.427Z",

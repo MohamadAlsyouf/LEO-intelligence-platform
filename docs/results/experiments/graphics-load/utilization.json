@@ -1,5 +1,5 @@
 {
-  "method": "Windows Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine and Win32_PerfFormattedData_PerfOS_Processor and Memory. Instantaneous samples near the indicated UTC, grouped on each 3D engine. APSE Chrome is the group of Chromium processes run from the local Playwright browser folder. The other group includes the rest of Windows. Each sum rounds process percentages and omits zeros. These are observations, not averages or a controlled reproduction.",
+  "method": "Windows Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine and Win32_PerfFormattedData_PerfOS_Processor and Memory. Instantaneous samples near the indicated UTC, grouped on each 3D engine. LEO to GEO Chrome is the group of Chromium processes run from the local Playwright browser folder. The other group includes the rest of Windows. Each sum rounds process percentages and omits zeros. These are observations, not averages or a controlled reproduction.",
   "samples": [
     {
       "utc": "2026-12-26 22:07:47 UTC",
@@ -7,13 +7,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 88,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 11,
           "adapter": "A"
         }
@@ -27,13 +27,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 86,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 11,
           "adapter": "A"
         }
@@ -47,13 +47,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 90,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 10,
           "adapter": "A"
         }
@@ -63,11 +63,11 @@
     },
     {
       "utc": "2026-12-26 22:11:17 UTC",
-      "tag": "Before comparison, no APSE test browser",
+      "tag": "Before comparison, no LEO to GEO test browser",
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 97,
           "adapter": "A"
         }
@@ -81,13 +81,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 52,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 21,
           "adapter": "A"
         }
@@ -97,11 +97,11 @@
     },
     {
       "utc": "2026-12-26 22:19:09 UTC",
-      "tag": "After Auto resolution trial, no APSE browser",
+      "tag": "After Auto resolution trial, no LEO to GEO browser",
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 48,
           "adapter": "A"
         }
@@ -111,11 +111,11 @@
     },
     {
       "utc": "2026-12-26 22:42:23 UTC",
-      "tag": "Before current production benchmark, no APSE browser",
+      "tag": "Before current production benchmark, no LEO to GEO browser",
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 85,
           "adapter": "A"
         }
@@ -129,13 +129,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 58,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 25,
           "adapter": "A"
         }
@@ -149,13 +149,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 66,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 27,
           "adapter": "A"
         }
@@ -165,11 +165,11 @@
     },
     {
       "utc": "2026-12-26 23:18:31 UTC",
-      "tag": "Before large-interval release benchmark, no APSE browser",
+      "tag": "Before large-interval release benchmark, no LEO to GEO browser",
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 78,
           "adapter": "A"
         }
@@ -183,13 +183,13 @@
       "gpu": [
         {
           "engine": "0-3D",
-          "apseChrome": false,
+          "leoToGeoChrome": false,
           "percent": 60,
           "adapter": "A"
         },
         {
           "engine": "0-3D",
-          "apseChrome": true,
+          "leoToGeoChrome": true,
           "percent": 36,
           "adapter": "A"
         }

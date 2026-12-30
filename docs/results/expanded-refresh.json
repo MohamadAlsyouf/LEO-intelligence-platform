@@ -1,5 +1,5 @@
 {
-  "source": "Local APSE server and retained public snapshots. Publication times reflect actual checks, including gaps where the host clock advanced past the deadline.",
+  "source": "Local LEO to GEO server and retained public snapshots. Publication times reflect actual checks, including gaps where the host clock advanced past the deadline.",
   "editions": [
     {
       "id": "ct-b4343cd365137819668a0d06405eeabf",

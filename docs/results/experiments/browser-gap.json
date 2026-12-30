@@ -2,7 +2,7 @@
   "when": "2026-12-26T20:43:07.160Z",
   "method": "Two independent Chromium processes. CDP tracing started about 115.5 s after Playwright launched Chromium and collected about 7.6 s. A requestAnimationFrame observer marked intervals over 24 ms. The reported gap is inside that window. Process-relative times in ms. Trace event counts include compositor flags separate from callback-based estimates.",
   "production": "Production build before reusing stable masks. Same 30k seeded orbits and 3 desktop sweeps, after the generated, network and cached-public entry runs. Tracing adds overhead. This is a diagnostic experiment.",
-  "control": "Independent about:blank page. A single 1440 by 900 WebGL2 canvas. Each frame only varies the clear color and clears the color buffer. No APSE code, textures or catalog.",
+  "control": "Independent about:blank page. A single 1440 by 900 WebGL2 canvas. Each frame only varies the clear color and clears the color buffer. No LEO to GEO code, textures or catalog.",
   "hardware": {
     "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
     "chromium": "161.0.8219.4",
@@ -25,7 +25,7 @@
     12.1,
     54.6
   ],
-  "instrumentedAPSE": {
+  "instrumentedLeoToGeo": {
     "traceStartMs": 115578.2,
     "events": 591825,
     "gap": {

@@ -5,11 +5,11 @@
       "source": "30k seeded in worker",
       "warm": false,
       "marks": {
-        "apse.globe": 569,
-        "apse.catalog.benchmark": 971.1,
-        "apse.catalog": 971.1,
-        "apse.pick": 971.1,
-        "apse.filter.draw": 971.1
+        "leo-to-geo.globe": 569,
+        "leo-to-geo.catalog.benchmark": 971.1,
+        "leo-to-geo.catalog": 971.1,
+        "leo-to-geo.pick": 971.1,
+        "leo-to-geo.filter.draw": 971.1
       },
       "longTasksStartDuration": [
         [
@@ -75,11 +75,11 @@
       "source": "30k seeded in worker",
       "warm": true,
       "marks": {
-        "apse.globe": 197.9,
-        "apse.catalog.benchmark": 574.4,
-        "apse.catalog": 574.4,
-        "apse.pick": 574.5,
-        "apse.filter.draw": 574.5
+        "leo-to-geo.globe": 197.9,
+        "leo-to-geo.catalog.benchmark": 574.4,
+        "leo-to-geo.catalog": 574.4,
+        "leo-to-geo.pick": 574.5,
+        "leo-to-geo.filter.draw": 574.5
       },
       "longTasksStartDuration": [
         [
@@ -125,12 +125,12 @@
       "source": "CelesTrak with demo",
       "warm": false,
       "marks": {
-        "apse.globe": 478.7,
-        "apse.catalog.demo": 589.3,
-        "apse.catalog": 589.3,
-        "apse.pick": 589.3,
-        "apse.catalog.public": 1156.9,
-        "apse.filter.draw": 1156.9
+        "leo-to-geo.globe": 478.7,
+        "leo-to-geo.catalog.demo": 589.3,
+        "leo-to-geo.catalog": 589.3,
+        "leo-to-geo.pick": 589.3,
+        "leo-to-geo.catalog.public": 1156.9,
+        "leo-to-geo.filter.draw": 1156.9
       },
       "longTasksStartDuration": [
         [
@@ -184,12 +184,12 @@
       "source": "CelesTrak with demo",
       "warm": true,
       "marks": {
-        "apse.globe": 180,
-        "apse.catalog.demo": 280.1,
-        "apse.catalog": 280.1,
-        "apse.pick": 280.1,
-        "apse.catalog.public": 715.9,
-        "apse.filter.draw": 715.9
+        "leo-to-geo.globe": 180,
+        "leo-to-geo.catalog.demo": 280.1,
+        "leo-to-geo.catalog": 280.1,
+        "leo-to-geo.pick": 280.1,
+        "leo-to-geo.catalog.public": 715.9,
+        "leo-to-geo.filter.draw": 715.9
       },
       "longTasksStartDuration": [
         [
@@ -237,11 +237,11 @@
       "source": "30k seeded in worker",
       "warm": false,
       "marks": {
-        "apse.globe": 484.8,
-        "apse.catalog.benchmark": 714.5,
-        "apse.catalog": 714.5,
-        "apse.pick": 714.5,
-        "apse.filter.draw": 714.5
+        "leo-to-geo.globe": 484.8,
+        "leo-to-geo.catalog.benchmark": 714.5,
+        "leo-to-geo.catalog": 714.5,
+        "leo-to-geo.pick": 714.5,
+        "leo-to-geo.filter.draw": 714.5
       },
       "longTasksStartDuration": [
         [
@@ -295,11 +295,11 @@
       "source": "30k seeded in worker",
       "warm": true,
       "marks": {
-        "apse.globe": 187.9,
-        "apse.catalog.benchmark": 388.1,
-        "apse.catalog": 388.1,
-        "apse.pick": 388.1,
-        "apse.filter.draw": 388.1
+        "leo-to-geo.globe": 187.9,
+        "leo-to-geo.catalog.benchmark": 388.1,
+        "leo-to-geo.catalog": 388.1,
+        "leo-to-geo.pick": 388.1,
+        "leo-to-geo.filter.draw": 388.1
       },
       "longTasksStartDuration": [
         [
@@ -349,12 +349,12 @@
       "source": "CelesTrak with demo",
       "warm": false,
       "marks": {
-        "apse.globe": 458.9,
-        "apse.catalog.demo": 508.1,
-        "apse.catalog": 508.1,
-        "apse.pick": 508.1,
-        "apse.catalog.public": 937,
-        "apse.filter.draw": 937.1
+        "leo-to-geo.globe": 458.9,
+        "leo-to-geo.catalog.demo": 508.1,
+        "leo-to-geo.catalog": 508.1,
+        "leo-to-geo.pick": 508.1,
+        "leo-to-geo.catalog.public": 937,
+        "leo-to-geo.filter.draw": 937.1
       },
       "longTasksStartDuration": [
         [
@@ -404,12 +404,12 @@
       "source": "CelesTrak with demo",
       "warm": true,
       "marks": {
-        "apse.globe": 187.4,
-        "apse.catalog.demo": 233.2,
-        "apse.catalog": 233.2,
-        "apse.pick": 233.2,
-        "apse.catalog.public": 536.5,
-        "apse.filter.draw": 536.5
+        "leo-to-geo.globe": 187.4,
+        "leo-to-geo.catalog.demo": 233.2,
+        "leo-to-geo.catalog": 233.2,
+        "leo-to-geo.pick": 233.2,
+        "leo-to-geo.catalog.public": 536.5,
+        "leo-to-geo.filter.draw": 536.5
       },
       "longTasksStartDuration": [
         [
@@ -461,11 +461,11 @@
       "source": "30k seeded in worker",
       "warm": false,
       "marks": {
-        "apse.globe": 492.6,
-        "apse.catalog.benchmark": 775.3,
-        "apse.catalog": 775.3,
-        "apse.pick": 775.3,
-        "apse.filter.draw": 775.3
+        "leo-to-geo.globe": 492.6,
+        "leo-to-geo.catalog.benchmark": 775.3,
+        "leo-to-geo.catalog": 775.3,
+        "leo-to-geo.pick": 775.3,
+        "leo-to-geo.filter.draw": 775.3
       },
       "longTasksStartDuration": [
         [
@@ -511,11 +511,11 @@
       "source": "30k seeded in worker",
       "warm": true,
       "marks": {
-        "apse.globe": 169.2,
-        "apse.catalog.benchmark": 385.2,
-        "apse.catalog": 385.2,
-        "apse.pick": 385.2,
-        "apse.filter.draw": 385.2
+        "leo-to-geo.globe": 169.2,
+        "leo-to-geo.catalog.benchmark": 385.2,
+        "leo-to-geo.catalog": 385.2,
+        "leo-to-geo.pick": 385.2,
+        "leo-to-geo.filter.draw": 385.2
       },
       "longTasksStartDuration": [],
       "textureCalls": [
@@ -556,12 +556,12 @@
       "source": "CelesTrak with demo",
       "warm": false,
       "marks": {
-        "apse.globe": 443.1,
-        "apse.catalog.demo": 530.7,
-        "apse.catalog": 530.7,
-        "apse.pick": 530.7,
-        "apse.catalog.public": 942.8,
-        "apse.filter.draw": 942.8
+        "leo-to-geo.globe": 443.1,
+        "leo-to-geo.catalog.demo": 530.7,
+        "leo-to-geo.catalog": 530.7,
+        "leo-to-geo.pick": 530.7,
+        "leo-to-geo.catalog.public": 942.8,
+        "leo-to-geo.filter.draw": 942.8
       },
       "longTasksStartDuration": [],
       "textureCalls": [
@@ -602,12 +602,12 @@
       "source": "CelesTrak with demo",
       "warm": true,
       "marks": {
-        "apse.globe": 168.6,
-        "apse.catalog.demo": 216.7,
-        "apse.catalog": 216.7,
-        "apse.pick": 216.7,
-        "apse.catalog.public": 499.9,
-        "apse.filter.draw": 499.9
+        "leo-to-geo.globe": 168.6,
+        "leo-to-geo.catalog.demo": 216.7,
+        "leo-to-geo.catalog": 216.7,
+        "leo-to-geo.pick": 216.7,
+        "leo-to-geo.catalog.public": 499.9,
+        "leo-to-geo.filter.draw": 499.9
       },
       "longTasksStartDuration": [],
       "textureCalls": [

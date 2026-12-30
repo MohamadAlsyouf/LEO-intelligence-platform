@@ -1,6 +1,6 @@
 {
   "started": "2026-12-26T23:47:42.019Z",
-  "method": "Production root URL without lab or benchmark flags. The service restarted on the same loopback origin with APSE_OFFLINE=1. Same Chromium profile followed by a fresh profile. No routed responses.",
+  "method": "Production root URL without lab or benchmark flags. The service restarted on the same loopback origin with LEO_TO_GEO_OFFLINE=1. Same Chromium profile followed by a fresh profile. No routed responses.",
   "pages": [
     {
       "name": "live-home",

@@ -3,11 +3,11 @@
     "mode": "?bench=30000&transfer=1",
     "warm": false,
     "marks": {
-      "apse.globe": 656.8999998569489,
-      "apse.catalog.benchmark": 2011.0999999046326,
-      "apse.catalog": 2011.0999999046326,
-      "apse.pick": 2011.0999999046326,
-      "apse.filter.draw": 2011.0999999046326
+      "leo-to-geo.globe": 656.8999998569489,
+      "leo-to-geo.catalog.benchmark": 2011.0999999046326,
+      "leo-to-geo.catalog": 2011.0999999046326,
+      "leo-to-geo.pick": 2011.0999999046326,
+      "leo-to-geo.filter.draw": 2011.0999999046326
     },
     "long": [
       [
@@ -171,11 +171,11 @@
     "mode": "?bench=30000&transfer=1",
     "warm": true,
     "marks": {
-      "apse.globe": 225.10000014305115,
-      "apse.catalog.benchmark": 955.6000001430511,
-      "apse.catalog": 955.6000001430511,
-      "apse.pick": 955.6000001430511,
-      "apse.filter.draw": 955.6000001430511
+      "leo-to-geo.globe": 225.10000014305115,
+      "leo-to-geo.catalog.benchmark": 955.6000001430511,
+      "leo-to-geo.catalog": 955.6000001430511,
+      "leo-to-geo.pick": 955.6000001430511,
+      "leo-to-geo.filter.draw": 955.6000001430511
     },
     "long": [],
     "loaf": [
