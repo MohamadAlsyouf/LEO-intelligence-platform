@@ -1,0 +1,33 @@
+{
+  "command": "node --import tsx tests/catalog/cache-audit.ts",
+  "source": "CelesTrak GP + SATCAT",
+  "coverage": "Active + IRIDIUM 33 debris",
+  "snapshot": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+  "gpDirectoryUtc": "2026-12-26T16:05:26.000Z",
+  "metadataDirectoryUtc": "2026-12-25T20:45:45.000Z",
+  "gpTransferUtc": "2026-12-26T17:29:35.837Z",
+  "metadataTransferUtc": "2026-12-26T17:29:42.023Z",
+  "generatedAndEvaluatedUtc": "2026-12-26T17:29:44.096Z",
+  "jsonBytes": 11350632,
+  "gzipLevel5Bytes": 1434405,
+  "checks": {
+    "parsed": 17110,
+    "rejected": 0,
+    "uniqueIds": 17110,
+    "sixDigitIds": 1266,
+    "missingOwner": 113,
+    "futureEpochs": 1,
+    "byType": {
+      "Payload": 17000,
+      "Rocket body": 2,
+      "Debris": 108,
+      "Unknown": 0
+    },
+    "maxEpochResidualMs": 0.000244140625,
+    "failedToInitialize": 0,
+    "outsideModelSpan": 5,
+    "propagationFailuresInSpan": 0,
+    "validStates": 17105,
+    "validLeo": 16313
+  }
+}

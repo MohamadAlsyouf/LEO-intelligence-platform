@@ -1,0 +1,221 @@
+import type { SatRec } from 'satellite.js'
+import { MAX_IMPORT_BYTES, MAX_SNAPSHOT_BYTES, parseGP, validatePublicBytes } from '../catalog'
+import { createOrbit, meanOrbit, stateInto } from '../physics'
+import type { Entry, Snapshot } from '../shared'
+import { INTERVAL, type Source, type WorkerReply, type WorkerRequest } from './buffers'
+import { cachedSnapshot, saveSnapshot } from './cache'
+import { catalogIndex } from './catalog-index'
+import { BENCH_SEED, DEMO_UTC, fromRecords, generated, historySample } from './generate'
+import { SPAN } from './policy'
+
+const port = self as unknown as DedicatedWorkerGlobalScope
+const send = (message: WorkerReply, transfer: Transferable[] = []) => port.postMessage(message, transfer)
+const satellites: SatRec[] = []
+const epochs: number[] = []
+const pool: Float32Array[] = []
+let edge: { t: number; buffer: Float32Array } | undefined
+let seek = 0
+let catalog = 0
+type Job = Extract<WorkerRequest, { type: 'advance' }>
+let pending: Job | undefined
+let running = false
+const issues: string[] = []
+let storeAfterIndex: Uint8Array | undefined
+
+async function load(source: Source): Promise<Snapshot> {
+  switch (source.kind) {
+    case 'demo':
+      return generated()
+    case 'historical':
+      return historySample()
+    case 'benchmark': {
+      if (!source.wire) return generated(source.count, true, source.count === 100000)
+      const response = await fetch('/api/benchmark.csv', {
+        redirect: 'error',
+        signal: AbortSignal.timeout(20000),
+      })
+      if (!response.ok) throw Error('The transfer benchmark requires the local benchmark runner.')
+      const csv = await response.text()
+      const { records, rejected } = parseGP(csv, 'Synthetic benchmark')
+      if (rejected || records.length !== source.count) throw Error('Incomplete benchmark snapshot.')
+      return fromRecords(
+        records,
+        {
+          kind: 'benchmark',
+          id: `bench-wire-${BENCH_SEED}`,
+          source: 'Synthetic benchmark',
+          coverage: 'Generated GP CSV · 30,000 LEO test objects',
+          fetched: DEMO_UTC,
+        },
+        0,
+        csv.length,
+      )
+    }
+    case 'import': {
+      if (source.file.size > MAX_IMPORT_BYTES) throw Error('File exceeds the 32 MiB import limit.')
+      const { records, rejected, reasons } = parseGP(await source.file.text(), 'Local import')
+      if (!records.length)
+        throw Error('No usable GP elements. Check the CSV or OMM JSON fields and frame.')
+      for (const [reason, n] of Object.entries(reasons)) issues.push(`${n} × ${reason}`)
+      return fromRecords(
+        records,
+        {
+          kind: 'import',
+          id: `local-${crypto.randomUUID()}`,
+          source: 'Local import',
+          fetched: Date.now(),
+          coverage: 'Private GP file · this tab only',
+        },
+        rejected,
+        source.file.size,
+      )
+    }
+    case 'public': {
+      if (!/^ct-[0-9a-f]{32}$/.test(source.id)) throw Error('Invalid public snapshot ID.')
+      if (source.cached) {
+        const saved = await cachedSnapshot()
+        if (!saved || saved.id !== source.id) throw Error('The stored snapshot is unavailable.')
+        return validatePublicBytes(saved.bytes, source.id)
+      }
+      const response = await fetch(`/api/snapshots/${source.id}`, {
+        signal: AbortSignal.timeout(30_000),
+        redirect: 'error',
+      })
+      if (!response.ok) throw Error(`Snapshot unavailable (HTTP ${response.status}).`)
+      if (Number(response.headers.get('Content-Length')) > MAX_SNAPSHOT_BYTES)
+        throw Error('Snapshot too large.')
+      const bytes = new Uint8Array(await response.arrayBuffer())
+      const snapshot = await validatePublicBytes(bytes, source.id)
+      if (snapshot.manifest.retain) storeAfterIndex = bytes
+      return snapshot
+    }
+  }
+}
+
+async function index(source: Source) {
+  const { manifest, records } = await load(source)
+  const entries: Entry[] = []
+  let sent = 0
+  for (const record of records) {
+    try {
+      const orbit = meanOrbit(record)
+      const sat = createOrbit(record)
+      satellites.push(sat)
+      epochs.push(record.epoch)
+      entries.push(Object.assign(record, orbit))
+    } catch {
+      continue
+    }
+    if (entries.length - sent >= 768) {
+      send({ type: 'entries', catalog, entries: entries.slice(sent) })
+      sent = entries.length
+    }
+  }
+  if (!satellites.length) throw Error('No valid orbits in this snapshot.')
+  if (satellites.length < records.length)
+    issues.push(`${String(records.length - satellites.length)} orbits failed SGP4 initialization.`)
+  if (sent < entries.length) send({ type: 'entries', catalog, entries: entries.slice(sent) })
+  const index = catalogIndex(entries)
+  if (storeAfterIndex) {
+    await saveSnapshot(manifest, storeAfterIndex).catch(() =>
+      issues.push('Local snapshot storage unavailable.'),
+    )
+    storeAfterIndex = undefined
+  }
+  send({ type: 'ready', catalog, manifest, issues, index }, [index.byName.buffer])
+}
+
+const acquire = () => pool.pop() ?? new Float32Array(satellites.length * 6)
+function release(data: Float32Array) {
+  if (pool.length < 6 && data.length === satellites.length * 6) pool.push(data)
+}
+// Yield to cancellation without nested timer clamping.
+const tasks = new MessageChannel()
+const yieldJob = () =>
+  new Promise<void>((resolve) => {
+    tasks.port1.onmessage = () => resolve()
+    tasks.port2.postMessage(null)
+  })
+
+async function produce(job: Job) {
+  const before = performance.now()
+  const { start, end, reverse } = job
+  const a = acquire()
+  const b = acquire()
+  const reuseA = edge?.t === start
+  const reuseB = edge?.t === end
+  if (edge && reuseA) a.set(edge.buffer)
+  if (edge && reuseB) b.set(edge.buffer)
+  for (let i = 0; i < satellites.length; i++) {
+    if (i && (i & 4095) === 0) {
+      await yieldJob()
+      if (seek !== job.seek) {
+        release(a)
+        release(b)
+        return
+      }
+    }
+    const sat = satellites[i]
+    const at = i * 6
+    // One guard interval supports Hermite pairs that straddle a model limit.
+    // Only the actual display instant decides visibility, in membership().
+    if (!reuseA) {
+      if (Math.abs(epochs[i] - start) <= SPAN + INTERVAL) stateInto(sat, start, a, at)
+      else a.fill(Number.NaN, at, at + 6)
+    }
+    if (!reuseB) {
+      if (Math.abs(epochs[i] - end) <= SPAN + INTERVAL) stateInto(sat, end, b, at)
+      else b.fill(Number.NaN, at, at + 6)
+    }
+  }
+  edge ??= { t: 0, buffer: acquire() }
+  edge.t = reverse ? start : end
+  edge.buffer.set(reverse ? a : b)
+  send({ type: 'pair', catalog, seek: job.seek, start, end, a, b, ms: performance.now() - before }, [
+    a.buffer,
+    b.buffer,
+  ])
+}
+
+async function drain() {
+  if (running) return
+  running = true
+  try {
+    while (pending) {
+      const next = pending
+      pending = undefined
+      if (next.seek === seek) await produce(next)
+    }
+  } finally {
+    running = false
+  }
+}
+
+function fail(err: unknown) {
+  send({
+    type: 'error',
+    catalog,
+    message: err instanceof Error ? err.message : 'Catalog processing failed.',
+  })
+}
+port.onmessage = ({ data }: MessageEvent<WorkerRequest>) => {
+  switch (data.type) {
+    case 'load':
+      catalog = data.catalog
+      index(data.source).catch(fail)
+      break
+    case 'release':
+      release(data.data)
+      break
+    case 'cancel':
+      seek = data.seek
+      pending = undefined
+      break
+    case 'advance':
+      if (data.catalog !== catalog || data.seek < seek) return
+      seek = data.seek
+      pending = data
+      drain().catch(fail)
+      break
+  }
+}
