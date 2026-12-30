@@ -10,8 +10,8 @@ const collision = {
 const collisionNote =
   'The two spacecraft collided on 10 February 2009. The fragment name identifies its parent. It assigns no fault.'
 
-interface Fragment extends Association {
-  name: RegExp
+interface Fragment<Name extends RegExp | string = RegExp> extends Association {
+  name: Name
   code: string
   parentDesignator: string
   readonly fragmentParent: Entity & { readonly kind: 'spacecraft' }
@@ -229,6 +229,55 @@ const fragments: Fragment[] = [
     ],
   },
 ]
+
+// These launches each have one SATCAT payload. The directory explicitly names
+// its debris with the same parent name and owner. Keep the list closed, since
+// other launches can have several payloads or similarly named rocket bodies.
+function catalogParent(parent: string, id: string, designator: string, code: string): Fragment<string> {
+  return {
+    name: `${parent.toUpperCase()} DEB`,
+    code,
+    parentDesignator: designator,
+    fragmentParent: { id, name: parent, kind: 'spacecraft' },
+    lineage: `${parent} · cataloged debris`,
+    organization: null,
+    organizationRole: null,
+    evidence: 'lineage',
+    note: `The fragment name, source code and launch match SATCAT payload ${designator} (NORAD ${id}). These fields leave the cause and date of the debris release open.`,
+    sources: [{ label: `CelesTrak · SATCAT payload ${id}`, url: 'https://celestrak.org/satcat/' }],
+  }
+}
+
+const catalogParents = [
+  catalogParent('Yaogan-50 02', '68196', '2026-051A', 'PRC'),
+  catalogParent('Cosmos 1823', '17535', '1987-020A', 'CIS'),
+  catalogParent('Cosmos 839', '9011', '1976-067A', 'CIS'),
+  catalogParent('Cosmos 1375', '13259', '1982-055A', 'CIS'),
+  catalogParent('Cosmos 886', '9634', '1976-126A', 'CIS'),
+  catalogParent('Meteor 2-17', '18820', '1988-005A', 'CIS'),
+  catalogParent('Meteor 2-8', '13113', '1982-025A', 'CIS'),
+  catalogParent('Meteor 2-5', '11605', '1979-095A', 'CIS'),
+  catalogParent('Cosmos 397', '4964', '1971-015A', 'CIS'),
+  catalogParent('Cosmos 249', '3504', '1968-091A', 'CIS'),
+  catalogParent('Cosmos 252', '3530', '1968-097A', 'CIS'),
+  catalogParent('Meteor 2-11', '15099', '1984-072A', 'CIS'),
+  catalogParent('USA 32', '19460', '1988-078A', 'US'),
+  catalogParent('Meteor 2-7', '12456', '1981-043A', 'CIS'),
+  catalogParent('Cosmos 374', '4594', '1970-089A', 'CIS'),
+  catalogParent('Satcom 3', '11635', '1979-101A', 'US'),
+  catalogParent('Cosmos 375', '4598', '1970-091A', 'CIS'),
+  catalogParent('Resurs O1', '23342', '1994-074A', 'CIS'),
+  catalogParent('Cosmos 2421', '29247', '2006-026A', 'CIS'),
+  catalogParent('Solwind', '11278', '1979-017A', 'US'),
+  catalogParent('Cosmos 844', '9046', '1976-072A', 'CIS'),
+  catalogParent('Cosmos 554', '6432', '1973-021A', 'CIS'),
+  catalogParent('Cosmos 1813', '17297', '1987-004A', 'CIS'),
+  catalogParent('Cosmos 1461', '14064', '1983-044A', 'CIS'),
+  catalogParent('USA 193', '29651', '2006-057A', 'US'),
+]
+
+const parentIds = new Set([...fragments, ...catalogParents].map((item) => item.fragmentParent.id))
+const catalogByLaunch = new Map(catalogParents.map((item) => [item.parentDesignator.slice(0, 8), item]))
 
 interface Vehicle extends Association {
   name: RegExp | string
@@ -611,12 +660,18 @@ export function lineage(entry: ObjectIdentity, name: string, code: string): Asso
   const piece = entry.designator?.trim().toUpperCase()
   if (!piece || !/^\d{4}-\d{3}[A-Z]{1,3}$/.test(piece)) return
   // A known parent cannot also be a cataloged fragment.
-  if (fragments.some((fragment) => entry.id === fragment.fragmentParent.id)) return
+  if (parentIds.has(entry.id)) return
+  const launch = piece.slice(0, 8)
+  const parent = catalogByLaunch.get(launch)
+  // Without independent event documentation, require a source code and the
+  // literal SATCAT name. No optional spelling, missing owner or trailing '*'.
+  if (parent && parent.name === name && parent.code === code && piece !== parent.parentDesignator)
+    return parent
   return fragments.find(
     (fragment) =>
       (!code || code === fragment.code) &&
       fragment.name.test(name) &&
       piece !== fragment.parentDesignator &&
-      piece.slice(0, 8) === fragment.parentDesignator.slice(0, 8),
+      launch === fragment.parentDesignator.slice(0, 8),
   )
 }

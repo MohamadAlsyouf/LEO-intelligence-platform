@@ -131,6 +131,51 @@ describe('Rocket stages and launch programs', () => {
   })
 })
 
+describe('Parent spacecraft identified from the SATCAT directory', () => {
+  it.each([
+    ['YAOGAN-50 02 DEB', 'PRC', '2026-051', '68196'],
+    ['COSMOS 1823 DEB', 'CIS', '1987-020', '17535'],
+    ['METEOR 2-17 DEB', 'CIS', '1988-005', '18820'],
+    ['USA 32 DEB', 'US', '1988-078', '19460'],
+    ['SATCOM 3 DEB', 'US', '1979-101', '11635'],
+    ['RESURS O1 DEB', 'CIS', '1994-074', '23342'],
+    ['SOLWIND DEB', 'US', '1979-017', '11278'],
+  ])('requires a complete name, source and launch for %s', (name, owner, launch, id) => {
+    const piece: ObjectIdentity = { ...vehicle(name, owner, `${launch}ZZ`), category: 'Debris' }
+    const result = attribution(piece, 'public')
+    expect(result.fragmentParent).toMatchObject({ id, kind: 'spacecraft' })
+    expect(result.organization).toBeNull()
+    expect(result.organizationRole).toBeNull()
+    expect(result.sources[0].label).toContain(id)
+    expect(result.note).toContain(`${launch}A`)
+    expect(attribution(piece, 'import').evidence).toBe('unverified')
+    expect(attribution(piece, 'benchmark').fragmentParent).toBeNull()
+    for (const conflict of [
+      { id },
+      { owner: null },
+      { owner: 'FR' },
+      { designator: null },
+      { designator: `${launch}A` },
+      { designator: '2000-055Z' },
+      { name: `${name} *` },
+      { name: `${name}RIS` },
+      { category: 'Rocket body' as const },
+    ])
+      expect(attribution({ ...piece, ...conflict }, 'public').fragmentParent).toBeNull()
+  })
+
+  it('keeps rocket fragments and multi-payload launch candidates out of this directory rule', () => {
+    for (const [name, owner, designator] of [
+      ['COSMOS 1691 DEB', 'CIS', '1985-094ZZ'],
+      ['CZ-6A DEB', 'PRC', '2026-051ZZ'],
+      ['DELTA 1 DEB', 'US', '1979-017ZZ'],
+    ]) {
+      const piece: ObjectIdentity = { ...vehicle(name, owner, designator), category: 'Debris' }
+      expect(attribution(piece, 'public').fragmentParent).toBeNull()
+    }
+  })
+})
+
 describe('Documented debris events', () => {
   it.each([
     ['NOAA 16 DEB', 'US', '2000-055', '26536', 'NOAA 16', 482, 'noaa'],
