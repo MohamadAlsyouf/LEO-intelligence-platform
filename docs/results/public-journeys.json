@@ -1,0 +1,171 @@
+{
+  "started": "2026-12-30T21:39:55.435Z",
+  "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+  "chromium": "161.0.8219.4",
+  "delivery": "Production build over loopback, public cache only. Phone is a touch and viewport emulation.",
+  "checks": [
+    "Rankings → Rocket bodies → Unplaced, rocket-body filter selected and no unavailable position offered",
+    "Rankings → Rocket bodies → View rocket bodies on atlas",
+    "Earth, GEO and Fit all framing with unchanged membership",
+    "Payload status selection and debris parent → stage",
+    "Directory, mission dates and records without a status code",
+    "Historical fragment evidence, Westford needles and rocket-stage inspector"
+  ],
+  "issuesChecked": [
+    "uncaught page errors",
+    "HTTP statuses 400 and above",
+    "non-local resource requests",
+    "sampled horizontal overflow in the workspace, directory and rankings"
+  ],
+  "issues": [],
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "scenes": [
+        {
+          "label": "start",
+          "at": "2026-12-30T21:40:03.450Z",
+          "scope": "leo",
+          "modeled": 28438,
+          "matches": 28438,
+          "zoom": 1
+        },
+        {
+          "label": "rocket",
+          "at": "2026-12-30T21:40:03.450Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.17053206002728513
+        },
+        {
+          "label": "frame GEO",
+          "at": "2026-12-30T21:40:03.450Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.19
+        },
+        {
+          "label": "frame Earth",
+          "at": "2026-12-30T21:40:11.457Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 1
+        },
+        {
+          "label": "frame Fit all",
+          "at": "2026-12-30T21:40:11.457Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.017553446871304612
+        }
+      ],
+      "additionalRocketBodies": 87,
+      "parents": "7,344 of 10,453 grouped · 70.3% coverage",
+      "selectedStage": "CZ-6A Y2 Stage 2",
+      "directory": {
+        "earthOrbit": 36107,
+        "tracked": 33138,
+        "unplaced": 2969,
+        "reentered": 35885,
+        "other": 431,
+        "total": 72423
+      },
+      "recordedEndOfContact": {
+        "earthOrbit": 718,
+        "tracked": 712,
+        "unplaced": 6,
+        "reentered": 0,
+        "other": 0,
+        "total": 718
+      },
+      "endOfContactWithoutStatus": {
+        "earthOrbit": 278,
+        "tracked": 273,
+        "unplaced": 5,
+        "reentered": 0,
+        "other": 0,
+        "total": 278
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "scenes": [
+        {
+          "label": "start",
+          "at": "2026-12-30T21:40:27.729Z",
+          "scope": "leo",
+          "modeled": 28438,
+          "matches": 28438,
+          "zoom": 1
+        },
+        {
+          "label": "rocket",
+          "at": "2026-12-30T21:40:27.729Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.17053206002728513
+        },
+        {
+          "label": "frame GEO",
+          "at": "2026-12-30T21:40:27.729Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.19
+        },
+        {
+          "label": "frame Earth",
+          "at": "2026-12-30T21:40:27.729Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 1
+        },
+        {
+          "label": "frame Fit all",
+          "at": "2026-12-30T21:40:35.729Z",
+          "scope": "all",
+          "modeled": 32987,
+          "matches": 2227,
+          "zoom": 0.017553446871304612
+        }
+      ],
+      "additionalRocketBodies": 87,
+      "parents": "7,344 of 10,453 grouped · 70.3% coverage",
+      "selectedStage": "CZ-6A Y2 Stage 2",
+      "directory": {
+        "earthOrbit": 36107,
+        "tracked": 33138,
+        "unplaced": 2969,
+        "reentered": 35885,
+        "other": 431,
+        "total": 72423
+      },
+      "recordedEndOfContact": {
+        "earthOrbit": 718,
+        "tracked": 712,
+        "unplaced": 6,
+        "reentered": 0,
+        "other": 0,
+        "total": 718
+      },
+      "endOfContactWithoutStatus": {
+        "earthOrbit": 278,
+        "tracked": 273,
+        "unplaced": 5,
+        "reentered": 0,
+        "other": 0,
+        "total": 278
+      }
+    }
+  ]
+}
