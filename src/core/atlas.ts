@@ -1,0 +1,1003 @@
+import { validateManifest } from '../catalog'
+import { type SatRec, createOrbit, sampleAt } from '../physics'
+import { Rig } from '../scene/rig'
+import type { Entry, Manifest, Observer, Panel, Sample, Selection, SheetSize } from '../shared'
+import { Analysis } from './analysis'
+import type { Pair, Source } from './buffers'
+import { cachedManifest } from './cache'
+import { OrbitClock } from './clock'
+import {
+  clean,
+  colorMembers,
+  type Filters,
+  heightsAt,
+  leo,
+  type Membership,
+  membership,
+  type Range,
+  resampleStatic,
+} from './filters'
+import { DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID } from './generate'
+import { DAY, inSpan, stale } from './policy'
+import { Population } from './population'
+import {
+  type Camera,
+  decodeScene,
+  defaultLayers,
+  type Layers,
+  type Preferences,
+  preferencesFrom,
+  readPreferences,
+  type SceneSpec,
+  STORAGE_KEY,
+} from './preferences'
+
+export class Signal<T> {
+  private listeners = new Set<() => void>()
+  constructor(public value: T) {}
+  read = () => this.value
+  listen = (listener: () => void) => {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+  patch(fields: Partial<T>) {
+    this.value = { ...this.value, ...fields }
+    for (const listener of this.listeners) listener()
+  }
+}
+export type Model = {
+  entries: Entry[]
+  members: Membership
+  legend?: Map<string, string>
+  manifest: Manifest | null
+  latest: Manifest | null
+  status: string
+  issues: string[]
+  sourceMessage: string
+  busy: string
+  computing: boolean
+  context: 'globe' | 'map' | 'lost'
+  selected: Entry | null
+  following: boolean
+  outside: boolean
+  panel: Panel | null
+  candidates: Entry[]
+  size: SheetSize
+  prefs: Preferences
+  layers: Layers
+  filters: Filters
+  preview?: Range | null
+  notice: string
+  observer: Observer | null
+  locating: boolean
+  threshold: number
+  prediction: number
+  revision: number
+}
+export type Reading = {
+  t: number
+  rate: number
+  reference: number
+  sample: Sample | null
+  samples: Sample[]
+  intervals: [number, number][]
+  orbit: 'playing' | 'ended' | null
+}
+const initialMembers = membership([], new Float64Array(), 0, clean())
+type FetchPlan = { source: Source; scene?: SceneSpec; auto?: boolean; startup?: boolean }
+const mark = (name: string) => {
+  performance.clearMarks(name)
+  performance.mark(name)
+}
+export class Atlas {
+  readonly model: Signal<Model>
+  readonly reading: Signal<Reading>
+  private cursors = new Set<(t: number, sample: Sample | null) => void>()
+  // Only moving marks need an update at paint frequency. Keep React state,
+  // chart paths, text alternatives and the rest of the inspector independent.
+  onFrame = (paint: (t: number, sample: Sample | null) => void) => {
+    this.cursors.add(paint)
+    paint(this.t, this.sample)
+    return () => {
+      this.cursors.delete(paint)
+    }
+  }
+  readonly clock = new OrbitClock(DEMO_UTC)
+  readonly rig = new Rig()
+  readonly analysis = new Analysis(() => {
+    this.lastUi = 0
+    this.invalidate()
+  })
+  invalidate = () => {}
+  population?: Population
+  private loading?: Population
+  private staged?: { pop: Population; manifest: Manifest; issues: string[]; plan: FetchPlan }
+  private sat?: SatRec
+  private lastUi = 0
+  private lastHeights = 0
+  private dirtyMask = true
+  private dirtyColors = true
+  private dirtyHeights = true
+  private touched = false
+  private stopped = false
+  private refreshTimer?: number
+  private recheck = 0
+  private noticeTimer?: number
+  private previewRate?: number
+  private history: Panel[] = []
+  private previous?: Camera
+  private privateCamera = false
+  private pickThreshold = 10
+  private pendingSeek = false
+  private benchmark = false
+  private restored = false
+  private lastOrbitStatus: Reading['orbit'] = null
+  private guardSwitch = false
+  // A server-side update may span many short manifest polls. These must not
+  // repeatedly abort the same download or retry a rejected snapshot.
+  private attemptedPublic?: string
+  private failedPublic?: string
+  private media = matchMedia('(prefers-reduced-motion: reduce)')
+  private pendingPublic?: { manifest: Manifest; cached: boolean }
+  private latestCached = false
+  private globeMarked = false
+  private catalogMarked = false
+  private pickMarked = false
+  private markedCatalog = 0
+  private publicSequence = 0
+  private sourceGeneration = 0
+  anchor = DEMO_UTC
+  sample: Sample | null = null
+  selectedIndex = -1
+  pair: Pair | null = null
+  reveal = false
+  scrubbing = false
+  t = DEMO_UTC
+  constructor() {
+    const { prefs, warning } = readPreferences()
+    this.model = new Signal<Model>({
+      entries: [],
+      members: initialMembers,
+      manifest: null,
+      latest: null,
+      status: 'Reading local cache…',
+      issues: [],
+      sourceMessage: '',
+      busy: 'Preparing orbit models…',
+      computing: false,
+      context: 'globe',
+      selected: null,
+      following: false,
+      outside: false,
+      panel: null,
+      candidates: [],
+      size: 'half',
+      prefs,
+      layers: defaultLayers(),
+      filters: clean(),
+      notice: warning,
+      observer: null,
+      locating: false,
+      threshold: 10,
+      prediction: 0,
+      revision: 0,
+    })
+    this.reading = new Signal<Reading>({
+      t: DEMO_UTC,
+      rate: 1,
+      reference: DEMO_UTC,
+      sample: null,
+      samples: [],
+      intervals: [],
+      orbit: null,
+    })
+    this.configure()
+    this.rig.home(this.t, 1, true)
+  }
+  get s() {
+    return this.model.value
+  }
+  private configure = () => {
+    const { motion } = this.s.prefs
+    this.rig.reduced = motion === 'reduced' || (motion === 'system' && this.media.matches)
+    document.documentElement.dataset.motion = this.rig.reduced ? 'reduced' : 'full'
+    this.invalidate()
+  }
+  start() {
+    this.stopped = false
+    this.media.addEventListener('change', this.configure)
+    const bench = new URLSearchParams(location.search).get('bench')
+    if (
+      ['127.0.0.1', 'localhost'].includes(location.hostname) &&
+      (bench === '30000' || bench === '100000')
+    ) {
+      this.benchmark = true
+      const wire = bench === '30000' && new URLSearchParams(location.search).get('transfer') === '1'
+      this.load({
+        source: { kind: 'benchmark', count: bench === '30000' ? 30000 : 100000, wire },
+        startup: true,
+      })
+      return
+    }
+    if (location.hash) this.openHash()
+    if (!this.loading) this.load({ source: { kind: 'demo' }, startup: true })
+    void this.refresh()
+    window.addEventListener('hashchange', this.openHash)
+  }
+  touch = () => {
+    this.touched = true
+  }
+  searchOpened = (open: boolean) => {
+    if (open) this.touch()
+  }
+  private patch(fields: Partial<Model>) {
+    this.model.patch(fields)
+    this.invalidate()
+  }
+  notice = (message: string, ms = 5000) => {
+    clearTimeout(this.noticeTimer)
+    this.patch({ notice: message })
+    if (message && ms) this.noticeTimer = window.setTimeout(() => this.patch({ notice: '' }), ms)
+  }
+  private openHash = () => {
+    this.touch()
+    if (!location.hash) return
+    try {
+      this.restore(decodeScene(location.hash))
+    } catch {
+      this.notice('This link is invalid or from an unsupported version. Showing the local view.', 0)
+    }
+  }
+  private consider(manifest: Manifest, cached = false) {
+    const current = this.s.manifest
+    if (current?.kind === 'public' && current.generated > manifest.generated) {
+      this.patch({ status: 'Service returned an older publication. Keeping the newer local snapshot.' })
+      return
+    }
+    this.latestCached = cached
+    this.patch({ latest: manifest })
+    if (manifest.id === this.s.manifest?.id || this.pendingPublic?.manifest.id === manifest.id) return
+    if (!this.touched && !this.guardSwitch && manifest.id !== this.attemptedPublic) {
+      if (!this.s.manifest && this.loading) {
+        this.pendingPublic = { manifest, cached }
+        return
+      }
+      this.attemptedPublic = manifest.id
+      this.load({ source: { kind: 'public', id: manifest.id, cached }, auto: true })
+    }
+  }
+  refresh = async (manual = false) => {
+    if (this.stopped || this.benchmark) return
+    clearTimeout(this.refreshTimer)
+    const sequence = ++this.publicSequence
+    let updating = false
+    let available = false
+    try {
+      const response = await fetch('/api/manifest', {
+        cache: 'no-store',
+        redirect: 'error',
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!response.ok) throw Error()
+      const result = await response.json()
+      if (this.stopped || sequence !== this.publicSequence) return
+      updating = Boolean(result.refreshing)
+      this.patch({
+        status: typeof result.status === 'string' ? result.status.slice(0, 300) : 'Local service ready',
+      })
+      if (result.manifest) {
+        const meta = validateManifest(result.manifest)
+        if (meta.kind !== 'public') throw Error()
+        this.consider(meta)
+        available = true
+      }
+      if (manual)
+        this.notice(available ? 'Local cache checked.' : 'No public snapshot in the local cache yet.')
+    } catch {
+      if (!this.stopped && sequence === this.publicSequence)
+        this.patch({ status: 'Local snapshot service unavailable.' })
+    }
+    if (this.stopped || sequence !== this.publicSequence) return
+    if (!available && !this.s.latest) {
+      const saved = await cachedManifest().catch(() => undefined)
+      if (saved && !this.stopped && sequence === this.publicSequence) {
+        try {
+          const m = validateManifest(saved)
+          if (m.kind === 'public' && m.retain) this.consider(m, true)
+        } catch {
+          /* Discard invalid persisted data. */
+        }
+      }
+    }
+    if (this.stopped || sequence !== this.publicSequence || !this.s.prefs.autoRefresh) return
+    const delay = updating && this.recheck++ < 45 ? 2500 : 300_000
+    this.refreshTimer = window.setTimeout(() => void this.refresh(), delay)
+  }
+  private cancelSource() {
+    this.sourceGeneration++
+    this.loading?.dispose()
+    this.loading = undefined
+    this.staged = undefined
+  }
+  private load(plan: FetchPlan) {
+    this.cancelSource()
+    if (plan.source.kind === 'public' && !plan.source.cached) this.failedPublic = undefined
+    const generation = this.sourceGeneration
+    this.patch({
+      busy:
+        plan.source.kind === 'public'
+          ? 'Loading public snapshot…'
+          : plan.source.kind === 'import'
+            ? 'Checking GP file…'
+            : 'Preparing orbit models…',
+    })
+    const pop = new Population(
+      plan.source,
+      (manifest, issues) => {
+        if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
+        if (plan.auto && this.touched) {
+          pop.dispose()
+          this.loading = undefined
+          this.patch({ busy: '' })
+          return
+        }
+        this.staged = { pop, manifest, issues, plan }
+        this.commit()
+      },
+      (message) => {
+        if (this.stopped) return
+        if (pop === this.population) {
+          this.notice(message, 0)
+          return
+        }
+        if (pop !== this.loading) return
+        this.loading = undefined
+        pop.dispose()
+        this.patch({ busy: '' })
+        const missing = () => {
+          if (generation !== this.sourceGeneration || this.stopped) return
+          if (plan.scene && plan.source.kind !== 'demo') {
+            this.patch({
+              sourceMessage: 'Linked snapshot unavailable. Showing a synthetic demo at its own epoch.',
+            })
+            this.load({
+              source: { kind: 'demo' },
+              scene: {
+                ...plan.scene,
+                snapshot: DEMO_ID,
+                t: DEMO_UTC,
+                selection: undefined,
+                camera: undefined,
+                filters: clean(),
+              },
+            })
+          } else if (!this.s.manifest && plan.source.kind !== 'demo') {
+            this.notice(`${message} Opening the synthetic demo.`, 8500)
+            this.load({ source: { kind: 'demo' }, startup: true })
+          } else
+            this.notice(
+              message + (this.s.manifest ? ' Keeping the current view.' : ''),
+              this.s.manifest ? 8500 : 0,
+            )
+        }
+        if (plan.source.kind === 'public' && !plan.source.cached) {
+          const source = plan.source
+          this.failedPublic = source.id
+          void cachedManifest()
+            .catch(() => undefined)
+            .then((saved) => {
+              if (generation !== this.sourceGeneration || this.stopped) return
+              if (saved?.id === source.id) {
+                this.load({ ...plan, source: { ...source, cached: true } })
+                return
+              }
+              // A link or explicit switch always requires its exact edition.
+              // Only untouched startup may fall back to a different public copy.
+              if (saved && plan.auto && !this.touched && this.s.manifest?.kind === 'demo') {
+                try {
+                  const meta = validateManifest(saved)
+                  if (meta.retain && meta.kind === 'public') {
+                    this.load({ auto: true, source: { kind: 'public', id: meta.id, cached: true } })
+                    return
+                  }
+                } catch {
+                  /* The last copy is unusable. Preserve the active view. */
+                }
+              }
+              missing()
+            })
+        } else missing()
+      },
+    )
+    this.loading = pop
+  }
+  private commit() {
+    if (!this.staged) return
+    const { pop, manifest, issues, plan } = this.staged
+    const preserve = Boolean(
+      plan.startup && this.touched && !this.s.manifest && manifest.kind === 'demo',
+    )
+    this.staged = undefined
+    this.population?.dispose()
+    this.population = pop
+    this.loading = undefined
+    if (plan.source.kind === 'public' && plan.source.cached && this.s.latest?.id === manifest.id) {
+      this.latestCached = true
+      this.failedPublic = undefined
+    }
+    this.pair = null
+    pop.onPair = () => this.invalidate()
+    this.sat = undefined
+    this.sample = null
+    this.selectedIndex = -1
+    this.previous = undefined
+    this.history = []
+    this.analysis.select()
+    this.previewRate = undefined
+    this.anchor =
+      manifest.kind === 'historical'
+        ? HISTORICAL_UTC
+        : manifest.kind === 'public'
+          ? Date.now()
+          : manifest.kind === 'import'
+            ? Math.round(manifest.epochs[1])
+            : DEMO_UTC
+    if (!preserve) this.clock.reset(this.anchor, manifest.kind === 'public')
+    this.t = this.clock.at()
+    this.lastHeights = 0
+    this.lastUi = 0
+    this.dirtyMask = this.dirtyHeights = true
+    const filters = clean(manifest.kind === 'benchmark' && manifest.valid === 100000 ? 'all' : 'leo')
+    if (!pop.entries.some(leo)) filters.scope = 'all'
+    this.privateCamera = false
+    this.patch({
+      entries: pop.entries,
+      manifest,
+      issues,
+      busy: '',
+      computing: true,
+      members: initialMembers,
+      legend: undefined,
+      panel: preserve ? this.s.panel : null,
+      selected: null,
+      following: false,
+      filters: preserve ? this.s.filters : filters,
+      preview: undefined,
+      layers: preserve ? this.s.layers : defaultLayers(),
+      locating: false,
+      sourceMessage: plan.scene && this.s.sourceMessage ? this.s.sourceMessage : '',
+      revision: this.s.revision + 1,
+    })
+    if (!preserve) this.rig.home(this.t, this.overviewZoom(), true)
+    if (plan.scene) this.applyScene(plan.scene)
+    if (plan.auto && plan.source.kind === 'public' && plan.source.cached && this.failedPublic)
+      this.notice('Public download unavailable. Using the last verified snapshot on this device.', 8500)
+    if (manifest.kind === 'historical' && !plan.scene) this.select({ id: '25544' })
+    this.population.at(this.clock.at(), this.clock.rate)
+    if (this.pendingPublic) {
+      const incoming = this.pendingPublic
+      this.pendingPublic = undefined
+      this.consider(incoming.manifest, incoming.cached)
+    }
+  }
+  switchSource = (source: Source) => {
+    this.touch()
+    this.guardSwitch = true
+    this.pendingPublic = undefined
+    this.patch({ sourceMessage: '' })
+    this.load({ source })
+  }
+  current = () => {
+    if (this.s.latest)
+      this.switchSource({ kind: 'public', id: this.s.latest.id, cached: this.latestCached })
+  }
+  private overviewZoom() {
+    if (this.s.filters.scope === 'leo') return 1
+    let max = 2000
+    for (const e of this.s.entries) if (e.apogee > max) max = e.apogee
+    return Math.max(0.006, 8250 / (6378 + max))
+  }
+  private tickUi(now: number) {
+    this.lastUi = now
+    const orbit = this.clock.orbit?.status ?? null
+    this.lastOrbitStatus = orbit
+    this.reading.patch({
+      t: this.t,
+      rate: this.clock.rate,
+      reference: this.s.manifest?.kind === 'public' ? Date.now() : this.anchor,
+      sample: this.sample,
+      samples: this.sample ? this.analysis.samples : [],
+      intervals: this.analysis.intervals,
+      orbit,
+    })
+  }
+  tick(now: number) {
+    this.t = this.clock.at(now)
+    this.pair = this.population?.at(this.t, this.clock.rate) ?? null
+    if (!this.pair && this.population) {
+      const rate = this.population.sustainableRate(this.clock.rate)
+      if (rate !== this.clock.rate) {
+        this.clock.limit(rate, now)
+        this.lastUi = 0
+        this.notice(`Reduced playback to ${rate}× because positions were arriving late.`)
+      }
+    }
+    this.sample =
+      this.sat && this.s.selected && inSpan(this.s.selected.epoch, this.t)
+        ? sampleAt(this.sat, this.t)
+        : null
+    if (this.sample) this.analysis.update(this.t, this.scrubbing)
+    const { filters, layers, panel, members } = this.s
+    const dynamic = Boolean(
+      filters.altitude || layers.color === 'altitude' || panel === 'altitude' || panel === 'catalog',
+    )
+    if (this.population && this.s.computing === Boolean(this.pair)) this.patch({ computing: !this.pair })
+    if (this.pair && this.t !== members.instant && this.previewRate === undefined) {
+      const boundary = this.t <= members.safeAfter || this.t >= members.safeBefore
+      const due = now - this.lastHeights >= (dynamic ? 900 : 8000)
+      const accelerated = dynamic && Math.abs(this.t - members.instant) >= 60_000
+      if (!this.clock.rate || boundary || due || accelerated) this.dirtyHeights = true
+    }
+    if (this.pair && (this.dirtyHeights || this.dirtyMask)) {
+      this.updateMembers(this.dirtyHeights, now)
+    }
+    if (
+      !this.lastUi ||
+      now - this.lastUi >= (this.clock.rate ? 100 : 30_000) ||
+      this.lastOrbitStatus !== (this.clock.orbit?.status ?? null)
+    )
+      this.tickUi(now)
+  }
+  private updateMembers(resample: boolean, now = performance.now()) {
+    if (!this.pair) return
+    const { entries, filters, preview, prefs, layers, selected } = this.s
+    const heights = resample ? heightsAt(this.pair, this.t) : this.s.members.heights
+    if (resample && this.sample && this.selectedIndex >= 0)
+      heights[this.selectedIndex] = this.sample.height
+    if (resample) this.lastHeights = now
+    const color = layers.color
+    const safe = prefs.palette === 'safe'
+    const legend = color === 'owner' || color === 'group' ? this.population?.index?.[color] : undefined
+    let m =
+      !this.dirtyMask && !filters.altitude && preview === undefined
+        ? resampleStatic(this.s.members, heights, this.t)
+        : null
+    if (!m) {
+      m = membership(
+        entries,
+        heights,
+        resample ? this.t : this.s.members.instant,
+        filters,
+        color,
+        safe,
+        preview,
+        legend,
+      )
+    } else if (this.dirtyColors || color === 'altitude') {
+      m = colorMembers(entries, m, color, safe, legend)
+    }
+    this.dirtyMask = this.dirtyHeights = this.dirtyColors = false
+    this.patch({ members: m, legend })
+    if (
+      selected &&
+      preview === undefined &&
+      m.mask[this.selectedIndex] !== 2 &&
+      this.sample &&
+      !this.s.computing
+    ) {
+      this.clear(false)
+      this.notice('Selection is outside the current filters.')
+    }
+  }
+  rendered(textured: boolean) {
+    for (const paint of this.cursors) paint(this.t, this.sample)
+    if (textured && !this.globeMarked) {
+      mark('apse.globe')
+      this.globeMarked = true
+    }
+    if (this.pair && this.s.members.mask.length === this.s.entries.length) {
+      if (this.markedCatalog !== this.s.revision && this.s.manifest) {
+        mark(`apse.catalog.${this.s.manifest.kind}`)
+        this.markedCatalog = this.s.revision
+      }
+      if (!this.catalogMarked) {
+        mark('apse.catalog')
+        this.catalogMarked = true
+      }
+      if (this.s.members.matches.length && !this.pickMarked) {
+        mark('apse.pick')
+        this.pickMarked = true
+      }
+      if (this.pendingSeek) {
+        mark('apse.seek')
+        this.pendingSeek = false
+      }
+    }
+  }
+  open = (panel: Panel) => {
+    this.touch()
+    if (this.s.panel === panel) return
+    if (this.s.panel === 'altitude') this.cancelPreview()
+    if (this.s.panel && this.s.panel !== 'candidates') this.history.push(this.s.panel)
+    if (this.history.length > 6) this.history.shift()
+    this.patch({ panel, size: panel === 'catalog' ? 'full' : 'half', locating: false })
+    if (
+      panel === 'ground' &&
+      this.s.observer &&
+      (!this.analysis.passes || this.t < this.s.prediction || this.t >= this.s.prediction + DAY)
+    )
+      this.observe(this.s.observer)
+    if (panel === 'altitude' || panel === 'catalog') this.dirtyHeights = true
+  }
+  size = (size: SheetSize) => this.patch({ size })
+  close = () => {
+    if (this.s.locating) {
+      this.patch({ locating: false })
+      return
+    }
+    if (this.s.panel === 'altitude') this.cancelPreview()
+    if (this.s.panel === 'inspect') {
+      this.clear()
+      return
+    }
+    const panel = this.history.pop() ?? (this.s.selected ? 'inspect' : null)
+    this.patch({ panel, size: 'half', locating: false })
+  }
+  clear = (restore = true) => {
+    if (restore && this.previous) this.rig.go(this.previous)
+    this.previous = undefined
+    this.analysis.select()
+    this.selectedIndex = -1
+    this.sat = undefined
+    this.sample = null
+    this.reveal = false
+    if (this.clock.orbit) this.clock.speed(0)
+    this.lastUi = 0
+    this.history = this.history.filter((x) => x !== 'inspect' && x !== 'ground')
+    this.patch({
+      selected: null,
+      following: false,
+      outside: false,
+      panel: ['inspect', 'ground'].includes(this.s.panel ?? '') ? null : this.s.panel,
+    })
+  }
+  select = ({ id, reveal }: Selection, keepCamera = false) => {
+    this.touch()
+    const idx = this.population?.indices.get(id)
+    if (idx === undefined) {
+      this.notice('Object missing from this snapshot.')
+      return
+    }
+    const entry = this.s.entries[idx]
+    // An explicit choice in the still-active catalog is newer than any source
+    // request in flight, including an asynchronous IndexedDB lookup.
+    this.cancelSource()
+    if (this.s.busy) this.patch({ busy: '' })
+    if (this.s.preview !== undefined) this.cancelPreview()
+    if (reveal) this.filter(clean(leo(entry) ? this.s.filters.scope : 'all'))
+    if (!this.s.selected) this.previous = this.rig.snapshot
+    this.sat = createOrbit(entry)
+    this.analysis.select(entry, this.sat)
+    if (this.clock.orbit) this.clock.speed(0)
+    this.selectedIndex = idx
+    this.history = []
+    this.lastUi = 0
+    this.reveal = !keepCamera
+    this.t = this.clock.at()
+    this.sample = inSpan(entry.epoch, this.t) ? sampleAt(this.sat, this.t) : null
+    if (this.sample) this.analysis.update(this.t, false)
+    this.tickUi(performance.now())
+    this.patch({
+      selected: entry,
+      panel: 'inspect',
+      size: 'half',
+      following: false,
+      outside: false,
+      locating: false,
+    })
+    mark('apse.selection.input')
+  }
+  candidates = (indices: number[]) => {
+    if (indices.length === 1) this.select({ id: this.s.entries[indices[0]].id })
+    else if (indices.length) {
+      this.patch({ candidates: indices.map((i) => this.s.entries[i]) })
+      this.open('candidates')
+    }
+  }
+  visible = (_: Entry, index: number) => this.s.members.mask[index] === 2
+  home = () => {
+    this.touch()
+    this.clear(false)
+    this.cancelPreview()
+    this.previous = undefined
+    this.history = []
+    this.patch({ panel: null, locating: false })
+    this.rig.home(this.clock.at(), this.overviewZoom(), this.privateCamera)
+    this.privateCamera = false
+  }
+  follow = () => {
+    if (!this.sample && !this.s.following) {
+      this.notice('No valid position at this instant.')
+      return
+    }
+    this.reveal = !this.s.following
+    if (!this.reveal) this.rig.stop()
+    this.patch({ following: !this.s.following })
+  }
+  markOutside = (outside: boolean) => {
+    if (this.s.outside !== outside) this.patch({ outside })
+  }
+  showSelected = () => {
+    this.reveal = true
+    this.invalidate()
+  }
+  interrupt = (rotate = true) => {
+    this.touch()
+    this.reveal = false
+    this.rig.stop()
+    if (rotate && this.s.following) this.patch({ following: false })
+    this.invalidate()
+  }
+  zoom = (factor: number) => {
+    this.interrupt(false)
+    this.rig.zoom(factor)
+  }
+  private timeChanged(jump = false) {
+    this.touch()
+    this.previewRate = undefined
+    if (jump) {
+      this.population?.cancel()
+      this.pendingSeek = true
+      this.dirtyHeights = true
+      mark('apse.seek.input')
+    } else this.population?.setDirection(this.clock.rate)
+    this.lastUi = 0
+    this.invalidate()
+  }
+  seek = (t: number) => {
+    if (!Number.isFinite(t) || t < Date.UTC(1957, 0, 1) || t > Date.UTC(2200, 0, 1)) {
+      this.notice('Enter a UTC date from 1957 to 2199.')
+      return
+    }
+    this.clock.set(t)
+    this.timeChanged(true)
+  }
+  beginSeek = () => {
+    this.scrubbing = true
+  }
+  endSeek = () => {
+    this.scrubbing = false
+    this.lastUi = 0
+    this.invalidate()
+  }
+  rate = (rate: number) => {
+    if (Math.abs(rate) > 120 && this.s.entries.length > 60000) {
+      this.notice('This catalog uses a 120× playback limit to keep positions current.')
+      rate = 120 * Math.sign(rate)
+    }
+    this.clock.speed(rate)
+    this.timeChanged()
+  }
+  toggle = () => {
+    this.clock.toggle()
+    this.timeChanged()
+  }
+  resetTime = () => {
+    const live = this.s.manifest?.kind === 'public'
+    this.clock.reset(live ? Date.now() : this.anchor, live)
+    this.timeChanged(true)
+  }
+  jumpToEpoch = () => {
+    const { entries, filters } = this.s
+    let epoch = -Infinity
+    for (const e of entries) if (filters.scope === 'all' || leo(e)) epoch = Math.max(epoch, e.epoch)
+    if (Number.isFinite(epoch)) {
+      this.filter(clean(filters.scope))
+      this.seek(Math.round(epoch))
+    }
+  }
+  orbit = () => {
+    const active = this.clock.orbit
+    if (active?.status === 'playing') this.rate(0)
+    else if (active) this.seek(active.start)
+    else if (this.s.selected && this.sample && leo(this.s.selected)) {
+      const now = performance.now()
+      const end = this.clock.at(now) + this.s.selected.period * 60_000
+      if (!inSpan(this.s.selected.epoch, end)) {
+        this.notice('A full orbit would exceed the 14-day model limit. Choose an earlier time.')
+        return
+      }
+      this.clock.playOrbit(this.s.selected.period, now)
+      this.timeChanged()
+    }
+  }
+  filter = (filters: Filters, preview?: Range | null) => {
+    this.touch()
+    const changed = this.s.filters.scope !== filters.scope
+    this.dirtyMask = true
+    if (filters.altitude && preview === undefined) this.dirtyHeights = true
+    this.patch({ filters, preview })
+    if (changed) this.rig.home(this.t, this.overviewZoom())
+    mark('apse.filter.input')
+  }
+  startPreview = () => {
+    if (this.previewRate !== undefined) return
+    this.previewRate = this.clock.hold()
+    this.lastUi = 0
+    this.dirtyHeights = true
+    this.invalidate()
+  }
+  endPreview = () => {
+    if (this.previewRate === undefined) return
+    this.clock.release(this.previewRate)
+    this.previewRate = undefined
+    this.lastUi = 0
+    this.invalidate()
+  }
+  preview = (bounds: Range | null | undefined) => {
+    this.patch({ preview: bounds })
+    this.dirtyMask = true
+  }
+  cancelPreview = () => {
+    this.endPreview()
+    if (this.s.preview !== undefined) this.preview(undefined)
+  }
+  layer = (fields: Partial<Layers>) => {
+    this.touch()
+    this.patch({
+      layers: { ...this.s.layers, ...fields },
+      legend: fields.color ? undefined : this.s.legend,
+    })
+    if (fields.color) this.dirtyColors = this.dirtyHeights = true
+  }
+  preferences = (fields: Partial<Preferences>) => {
+    let prefs: Preferences
+    try {
+      prefs = preferencesFrom({ ...this.s.prefs, ...fields })
+    } catch {
+      this.notice('Invalid preferences. Check names and saved filters.')
+      return false
+    }
+    this.patch({ prefs })
+    this.configure()
+    this.dirtyMask = true
+    if (fields.autoRefresh === true) void this.refresh()
+    if (fields.autoRefresh === false) clearTimeout(this.refreshTimer)
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs))
+    } catch {
+      this.notice('Storage blocked. Changes apply to this tab only.')
+      return false
+    }
+    return true
+  }
+  watch = () => {
+    if (!this.persistable) {
+      this.notice('Bookmarks are disabled for private imports and benchmark data.')
+      return
+    }
+    const id = this.s.selected?.id
+    const list = this.s.prefs.watch
+    if (!id) return
+    if (!list.includes(id) && list.length >= 300) {
+      this.notice('Watchlist limit reached. Remove an object to add another.')
+      return
+    }
+    this.preferences({ watch: list.includes(id) ? list.filter((n) => n !== id) : [...list, id] })
+  }
+  locate = (threshold: number) => {
+    this.privateCamera = true
+    this.pickThreshold = threshold
+    this.patch({ locating: !this.s.locating, size: 'peek' })
+  }
+  acceptPoint = (place: Observer) => this.observe(place, this.pickThreshold)
+  observe = (observer: Observer, threshold = this.s.threshold) => {
+    this.privateCamera = true
+    this.analysis.predict(this.t, observer, threshold)
+    this.patch({ observer, threshold, locating: false, prediction: this.t, size: 'half' })
+  }
+  setContext = (context: Model['context']) => this.patch({ context })
+  get persistable() {
+    return Boolean(this.s.manifest && !['import', 'benchmark'].includes(this.s.manifest.kind))
+  }
+  publicFilters(filters: Filters) {
+    const safe = { ...filters }
+    if (safe.owner && !this.s.entries.some((e) => (e.owner ?? 'Unknown') === safe.owner))
+      delete safe.owner
+    if (safe.group && !this.s.entries.some((e) => e.groups.includes(safe.group ?? ''))) delete safe.group
+    return safe
+  }
+  scene(): SceneSpec {
+    const { manifest, selected, filters, layers, prefs } = this.s
+    if (!manifest || manifest.kind === 'import' || manifest.kind === 'benchmark')
+      throw Error('Private imports and benchmarks cannot be shared.')
+    return {
+      v: 1,
+      snapshot: manifest.id,
+      t: Math.round(this.clock.at()),
+      selection: selected?.id,
+      filters: this.publicFilters(filters),
+      camera: this.privateCamera || this.s.panel === 'ground' ? undefined : this.rig.snapshot,
+      layers,
+      frame: prefs.frame,
+      units: prefs.units,
+    }
+  }
+  restore = (scene: SceneSpec) => {
+    this.touch()
+    this.guardSwitch = true
+    this.restored = true
+    this.pendingPublic = undefined
+    this.cancelSource()
+    this.patch({ sourceMessage: '', busy: '' })
+    if (scene.snapshot === this.s.manifest?.id) {
+      this.applyScene(scene)
+      return
+    }
+    const source: Source =
+      scene.snapshot === HISTORY_ID
+        ? { kind: 'historical' }
+        : scene.snapshot === DEMO_ID
+          ? { kind: 'demo' }
+          : { kind: 'public', id: scene.snapshot }
+    this.load({ source, scene })
+  }
+  private applyScene(scene: SceneSpec) {
+    this.clear(false)
+    this.dirtyMask = true
+    this.previewRate = undefined
+    this.history = []
+    this.privateCamera = false
+    this.clock.set(scene.t)
+    this.t = scene.t
+    this.patch({
+      panel: null,
+      filters: this.publicFilters(scene.filters),
+      layers: scene.layers,
+      prefs: { ...this.s.prefs, units: scene.units, frame: scene.frame },
+      preview: undefined,
+      legend: undefined,
+    })
+    if (scene.camera) this.rig.go(scene.camera, true)
+    else this.rig.home(scene.t, this.overviewZoom(), true)
+    if (scene.selection) this.select({ id: scene.selection }, Boolean(scene.camera))
+    this.timeChanged(true)
+  }
+  get canSwitch() {
+    const { manifest, latest } = this.s
+    return Boolean(
+      latest &&
+        latest.id !== manifest?.id &&
+        !this.s.busy &&
+        (this.touched || this.restored || this.guardSwitch || this.retryPublic),
+    )
+  }
+  get retryPublic() {
+    return Boolean(this.failedPublic && this.failedPublic === this.s.latest?.id)
+  }
+  get warning() {
+    const { manifest, selected } = this.s
+    if (!manifest || !selected) return undefined
+    if (!inSpan(selected.epoch, this.t))
+      return 'Outside the ±14 day model limit. Return closer to the element epoch.'
+    if (!this.sample) return 'SGP4 cannot model this object at the selected UTC.'
+    if (Math.abs(selected.epoch - this.t) > 3 * DAY)
+      return 'More than 3 days from epoch. Uncertainty increases over time and after maneuvers.'
+    if (manifest.kind === 'public' && stale(manifest.fetched)) return 'Snapshot is over 6 hours old.'
+    return undefined
+  }
+  dispose() {
+    this.stopped = true
+    this.media.removeEventListener('change', this.configure)
+    clearTimeout(this.noticeTimer)
+    clearTimeout(this.refreshTimer)
+    window.removeEventListener('hashchange', this.openHash)
+    this.cancelSource()
+    this.population?.dispose()
+    this.population = undefined
+    this.analysis.dispose()
+    this.invalidate = () => {}
+  }
+}
