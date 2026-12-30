@@ -1,18 +1,26 @@
-import { altitude } from '../physics'
 import type { Attribution } from '../attribution'
+import { type Operation, operationOf } from '../catalog/operations'
+import { altitude } from '../physics'
 import { hasOrbitTag, isLeo, type OrbitCode } from '../physics/regimes'
-import { type Association, isAssociated } from './entities'
-import { categories, type Category, type Entry } from '../shared'
+import { type Category, categories, type Entry } from '../shared'
 import { coefficients, component, type Pair } from './buffers'
+import { type Association, isAssociated } from './entities'
 import { inSpan, SPAN } from './policy'
 
 export type Range = [number, number]
 export const numeric = ['altitude', 'inclination', 'perigee', 'period'] as const
 export type Numeric = (typeof numeric)[number]
 export type ColorBy = 'category' | Numeric | 'owner' | 'group'
+export const operationLabels = {
+  active: 'Active',
+  inactive: 'Inactive',
+  unknown: 'Unknown',
+} satisfies Record<Operation, string>
+export const operationChoices = Object.keys(operationLabels) as Operation[]
 export interface Filters {
   scope: 'leo' | 'all'
   categories: Category[]
+  operation?: Operation
   orbit?: OrbitCode
   associations?: Association[]
   owner?: string
@@ -26,12 +34,22 @@ export const clean = (scope: Filters['scope'] = 'leo'): Filters => ({
   scope,
   categories: [...categories],
 })
+// A status requires payloads. Keep the other type choices for when it is cleared.
+export function withOperation(f: Filters, operation?: Operation): Filters {
+  return {
+    ...f,
+    operation,
+    categories:
+      operation && !f.categories.includes('Payload') ? [...f.categories, 'Payload'] : f.categories,
+  }
+}
 export const leo = isLeo
 export const between = (v: number, bounds?: Range) => !bounds || (v >= bounds[0] && v <= bounds[1])
 export const activeFilters = (f: Filters) =>
   f.categories.length < categories.length ||
   Boolean(
-    f.orbit ||
+    f.operation ||
+      f.orbit ||
       f.associations?.length ||
       f.owner ||
       f.group ||
@@ -168,6 +186,7 @@ export function membership(
     }
     scopeCount++
     if (
+      (f.operation && operationOf(e) !== f.operation) ||
       (f.orbit && !hasOrbitTag(e, f.orbit)) ||
       (f.associations?.length &&
         (!affiliations || !f.associations.every((g) => isAssociated(affiliations[i], g, e.category)))) ||

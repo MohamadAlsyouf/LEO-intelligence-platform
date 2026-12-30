@@ -1,18 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, ArrowUpDown, ArrowDown, ArrowUp, Bookmark, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { associationName } from '../core/entities'
 import {
   activeFilters,
-  clean,
   type ColorBy,
+  clean,
   type Filters,
   type Numeric,
   numeric,
+  operationChoices,
+  operationLabels,
   palettes,
   type Range,
+  withOperation,
 } from '../core/filters'
-import { associationName } from '../core/entities'
-import { orbitCodes, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
 import { count } from '../core/policy'
+import { type OrbitCode, orbitCodes, orbitInfo, orbitTags } from '../physics/regimes'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
 import { categories, type Entry } from '../shared'
 import type { BodyProps } from './Panels'
@@ -30,6 +33,11 @@ export function FilterChips({ a, s }: Omit<BodyProps, 'panel'>) {
     chips.push({
       text: f.categories.length ? f.categories.join(', ') : 'No types',
       reset: { categories: [...categories] },
+    })
+  if (f.operation)
+    chips.push({
+      text: `Payload status · ${operationLabels[f.operation]}`,
+      reset: { operation: undefined },
     })
   if (f.orbit) chips.push({ text: f.orbit, reset: { orbit: undefined } })
   for (const group of f.associations ?? [])
@@ -64,6 +72,46 @@ export function FilterChips({ a, s }: Omit<BodyProps, 'panel'>) {
   ) : null
 }
 export function Types({ a, s }: Omit<BodyProps, 'panel'>) {
+  const note = useId()
+  const hasStatus = useMemo(
+    () => s.entries.some((entry) => entry.category === 'Payload' && entry.ops != null),
+    [s.entries],
+  )
+  const f = s.filters
+  return (
+    <>
+      <ObjectChoices a={a} s={s} />
+      {(hasStatus || f.operation) && (
+        <>
+          <label>
+            Payload status
+            <select
+              value={f.operation ?? ''}
+              aria-describedby={note}
+              onChange={(e) => {
+                const operation = operationChoices.find((op) => op === e.target.value)
+                a.filter(withOperation(f, operation))
+              }}
+            >
+              <option value="">All</option>
+              {operationChoices.map((op) => (
+                <option key={op} value={op}>
+                  {operationLabels[op]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p id={note}>
+            {hasStatus
+              ? 'Choosing a status shows only payloads. Missing status counts as Unknown.'
+              : 'This catalog has no status data. All payloads count as Unknown.'}
+          </p>
+        </>
+      )}
+    </>
+  )
+}
+function ObjectChoices({ a, s }: Omit<BodyProps, 'panel'>) {
   const f = s.filters
   return (
     <fieldset className="choices">

@@ -1,8 +1,8 @@
-import { categories, type Units } from '../shared'
-import { type ColorBy, type Filters, numeric, type Range, clean } from './filters'
-import { DEMO_ID, ORIGINAL_DEMO_ID, HISTORY_ID } from './generate'
-import { dimensions } from './entities'
 import { orbitCodes } from '../physics/regimes'
+import { categories, type Units } from '../shared'
+import { dimensions } from './entities'
+import { type ColorBy, clean, type Filters, numeric, operationChoices, type Range } from './filters'
+import { DEMO_ID, HISTORY_ID, ORIGINAL_DEMO_ID } from './generate'
 
 export type Motion = 'system' | 'reduced' | 'full'
 export type Quality = 'auto' | 'battery' | 'quality'
@@ -107,9 +107,19 @@ function id(v: unknown) {
   return v
 }
 export function filtersFrom(input: unknown) {
-  const x = obj(input, ['scope', 'categories', 'group', 'owner', 'orbit', 'associations', ...numeric])
+  const x = obj(input, [
+    'scope',
+    'categories',
+    'operation',
+    'group',
+    'owner',
+    'orbit',
+    'associations',
+    ...numeric,
+  ])
   const f = clean(oneOf(x.scope, ['leo', 'all']))
   f.categories = [...new Set(list(x.categories, 4, (s) => oneOf(s, categories)))]
+  if (x.operation !== undefined) f.operation = oneOf(x.operation, operationChoices)
   if (x.group !== undefined) f.group = label(x.group)
   if (x.owner !== undefined) f.owner = label(x.owner)
   if (x.orbit !== undefined) f.orbit = oneOf(x.orbit, orbitCodes)

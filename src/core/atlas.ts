@@ -1,3 +1,4 @@
+import { operationOf } from '../catalog/operations'
 import { attributionIndex } from '../attribution'
 import { hasOrbitTag } from '../physics/regimes'
 import { associationName, isAssociated, type Association } from './entities'
@@ -562,7 +563,12 @@ export class Atlas {
       if (e.apogee <= max || (f.orbit && !hasOrbitTag(e, f.orbit))) continue
       if (f.associations && links && !f.associations.every((g) => isAssociated(links[i], g, e.category)))
         continue
-      if ((f.orbit || f.associations?.length) && !f.categories.includes(e.category)) continue
+      if (
+        !f.categories.includes(e.category) ||
+        (f.operation && operationOf(e) !== f.operation) ||
+        !inSpan(e.epoch, this.t)
+      )
+        continue
       max = e.apogee
     }
     return Math.max(0.006, 8250 / (6378 + max))
