@@ -849,6 +849,10 @@ export class Atlas {
     if (rotate && this.s.following) this.patch({ following: false })
     this.invalidate()
   }
+  frameView = (zoom = this.overviewZoom()) => {
+    this.interrupt(false)
+    this.rig.go({ ...this.rig.snapshot, zoom })
+  }
   zoom = (factor: number) => {
     this.interrupt(false)
     this.rig.zoom(factor)

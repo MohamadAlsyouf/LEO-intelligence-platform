@@ -267,6 +267,34 @@ function Hud({ a, s }: Part) {
             <ChevronDown size={12} />
           </button>
         )}
+        {manifest?.catalog && f.scope === 'all' && s.context === 'globe' && !s.panel && !s.selected && (
+          <fieldset aria-label="Camera framing" className="orbit-framing">
+            <button
+              type="button"
+              className="icon"
+              title="Zoom to Earth and low orbits"
+              onClick={() => a.frameView(1)}
+            >
+              Earth
+            </button>
+            <button
+              type="button"
+              className="icon"
+              title="Zoom to the geostationary belt"
+              onClick={() => a.frameView(0.19)}
+            >
+              GEO
+            </button>
+            <button
+              type="button"
+              className="icon"
+              title="Fit all matching orbit heights"
+              onClick={() => a.frameView()}
+            >
+              Fit all
+            </button>
+          </fieldset>
+        )}
         <fieldset className="desktop-only category-key" aria-label="Toggle object types">
           {categories.map((c, i) => (
             <button

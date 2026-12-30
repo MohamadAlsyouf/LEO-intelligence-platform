@@ -405,3 +405,46 @@ image[data-kind="debris"] {
   background: #362519;
   border-color: #68442d;
 }
+.orbit-framing {
+  display: inline-flex;
+  align-items: center;
+  margin: 10px 0 0;
+  padding: 2px;
+  background: #0f1824e8;
+  border: 1px solid #334358;
+  border-radius: 8px;
+}
+.hud .orbit-framing button.icon {
+  font-size: 0.79rem;
+  color: #cce4fd;
+  min-height: 30px;
+  padding-inline: 9px;
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .orbit-framing {
+    position: fixed;
+    right: 14px;
+    top: calc(var(--header) + 71px);
+    margin: 0;
+  }
+  .hud .orbit-framing button.icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 355px) {
+  .orbit-framing {
+    right: 7px;
+  }
+  .hud:has(.orbit-framing) button.group-focus {
+    font-size: 0.75rem;
+    max-width: 38vw;
+  }
+}
+@media (max-height: 520px) {
+  .orbit-framing {
+    display: none;
+  }
+}

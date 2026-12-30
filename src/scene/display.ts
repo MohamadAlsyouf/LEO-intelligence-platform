@@ -290,8 +290,12 @@ export class Display {
       sample && s.following ? this.focus : null,
       this.touches.size > 0,
     )
-    // Close zoom can put white ice directly behind the unboxed controls.
-    const closeUp = !this.map && rig.state.zoom > 1.28
+    // Bright terrain at high zoom and transfer orbits crossing behind the
+    // controls both need a shaded edge for the labels to remain legible.
+    const closeUp =
+      !this.map &&
+      (rig.state.zoom > 1.28 ||
+        (s.manifest?.catalog !== undefined && s.filters.scope === 'all' && rig.state.zoom > 0.16))
     if (closeUp !== this.closeUp) {
       this.closeUp = closeUp
       this.host.classList.toggle('close-up', closeUp)
