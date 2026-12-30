@@ -1,12 +1,13 @@
 import { ArrowUpRight, Check, FileUp, RefreshCcw } from 'lucide-react'
 import type { Atlas, Model } from '../core/atlas'
 import { ago, count, stale, utc } from '../core/policy'
+import { orbitTags } from '../physics/regimes'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import type { Panel } from '../shared'
 import { Altitude } from './Altitude'
 import Ground from './Ground'
 import { Profile, Settings, Share } from './Identity'
-import { Catalog, FiltersPanel, LayersPanel } from './PopulationPanels'
+import { Catalog, FiltersPanel, LayersPanel, OrbitFilter } from './PopulationPanels'
 import './panels.css'
 
 export type BodyProps = { a: Atlas; s: Model; panel: Panel }
@@ -129,7 +130,7 @@ function Scope({ a, s }: BodyProps) {
           key={scope}
           aria-pressed={scope === s.filters.scope}
           onClick={() => {
-            a.filter({ ...s.filters, scope })
+            a.filter({ ...s.filters, scope, orbit: undefined })
             a.close()
           }}
         >
@@ -144,6 +145,10 @@ function Scope({ a, s }: BodyProps) {
           </span>
         </button>
       ))}
+      <OrbitFilter a={a} s={s} />
+      <button type="button" onClick={() => a.workspace({ page: 'guide', lesson: 'orbit' })}>
+        Learn about orbit types <ArrowUpRight size={16} />
+      </button>
       <p>
         {s.manifest?.coverage} · {count(s.entries.length)} loaded. {count(s.members.scopeCount)} valid in
         scope before filters. {count(s.members.invalid)} outside model limits or invalid in this scope.
@@ -192,11 +197,11 @@ export default function Panels(props: BodyProps) {
               key={e.id}
               onClick={() => a.select({ id: e.id })}
             >
-              <img src={hardwareImage(hardwareKind(e))} alt="" />
+              <img data-kind={hardwareKind(e)} src={hardwareImage(hardwareKind(e))} alt="" />
               <span>
                 <strong>{e.name}</strong>
                 <small>
-                  {e.id} · {e.category}
+                  {e.id} · {e.category} · {orbitTags(e)[0]}
                 </small>
               </span>
               <ArrowUpRight size={16} />

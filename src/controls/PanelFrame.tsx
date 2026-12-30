@@ -65,7 +65,13 @@ export function PanelFrame(props: PanelFrameProps) {
   const closeCurrent = useEffectEvent(() => onClose())
   useEffect(() => {
     function dismissKey(e: KeyboardEvent) {
-      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return
+      if (
+        e.key !== 'Escape' ||
+        e.defaultPrevented ||
+        e.isComposing ||
+        document.querySelector('dialog[open]')
+      )
+        return
       e.preventDefault()
       closeCurrent()
     }

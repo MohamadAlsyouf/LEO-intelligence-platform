@@ -83,7 +83,7 @@ for (const view of ['globe', 'map'] as const) {
     const { x, y } = await isolateStation(page, view)
     await page.mouse.move(x + 10, y)
     await expect(page.locator('.hover-label strong')).toHaveText('ISS (demo)')
-    await expect(page.locator('.hover-label span')).toHaveText('Space station')
+    await expect(page.locator('.hover-label span')).toHaveText('Space station · LEO')
     await expect(page.locator('.hover-label')).toBeVisible()
     const ring = page.locator('.hover-ring')
     await expect(ring).toHaveJSProperty('hidden', false)

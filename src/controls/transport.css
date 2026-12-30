@@ -358,7 +358,7 @@ input.ap-seek {
     white-space: normal;
   }
 }
-@container apse-time (width < 20rem) {
+@container apse-time (width < 18.5rem) {
   .ap-deck .ap-clock {
     grid-area: 2 / 2 / 3 / 5;
     font-size: min(1rem, 6cqw);

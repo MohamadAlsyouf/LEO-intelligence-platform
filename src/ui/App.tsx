@@ -28,9 +28,14 @@ import { Atlas, type Model, type Signal } from '../core/atlas'
 import { activeFilters, clean, leo, palettes } from '../core/filters'
 import { ago, count, date, stale } from '../core/policy'
 import { Display } from '../scene/display'
+import { Dossier } from './Dossier'
+import { associationName } from '../core/entities'
+import { categoryKind } from '../scene/hardware'
+import './discovery.css'
 import { keyImage } from './key'
 import { categories, type Category, type Panel } from '../shared'
 
+const Workspace = lazy(() => import('./Workspace'))
 const Panels = lazy(() => import('./Panels'))
 const titles: Record<Panel, string> = {
   inspect: 'Selected object',
@@ -109,6 +114,7 @@ function InspectorContent({ a, s }: { a: Atlas; s: Model }) {
       orbit={r.orbit}
       warning={a.warning}
       sourceAge={manifest.kind === 'public' ? ago(manifest.fetched) : undefined}
+      dossier={<Dossier a={a} entry={selected} manifest={manifest} units={prefs.units} />}
       onSource={() => a.open('sources')}
     />
   )
@@ -218,7 +224,8 @@ function Hud({ a, s }: Part) {
     <>
       <div className="hud">
         <button type="button" className="icon scope-button" onClick={() => a.open('scope')}>
-          {f.scope === 'leo' ? 'Low Earth orbit' : 'All loaded orbits'} <ChevronDown size={14} />
+          {f.orbit ? `${f.orbit} orbits` : f.scope === 'leo' ? 'Low Earth orbit' : 'All loaded orbits'}{' '}
+          <ChevronDown size={14} />
         </button>
         <div className="count">
           <strong data-count={m.matches.length}>
@@ -243,6 +250,14 @@ function Hud({ a, s }: Part) {
                 : 'objects'}
           </span>
         </div>
+        {Boolean(f.associations?.length) && (
+          <button type="button" className="icon group-focus" onClick={() => a.open('filters')}>
+            {f.associations
+              ?.map((group) => associationName(a.affiliations, group) ?? 'Missing group')
+              .join(' · ')}
+            <ChevronDown size={12} />
+          </button>
+        )}
         <fieldset className="desktop-only category-key" aria-label="Toggle object types">
           {categories.map((c, i) => (
             <button
@@ -255,6 +270,7 @@ function Hud({ a, s }: Part) {
             >
               <img
                 className="type-mark"
+                data-kind={categoryKind(c)}
                 src={keyImage(c)}
                 alt=""
                 style={{
@@ -459,7 +475,14 @@ export function App() {
   const s = useSignal(atlas.model)
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey || event.isComposing)
+      if (
+        atlas.s.workspace ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.isComposing
+      )
         return
       const target = event.target as HTMLElement
       if (target.closest('input, textarea, select, [contenteditable], [role="slider"]')) return
@@ -482,12 +505,23 @@ export function App() {
       onWheelCapture={atlas.touch}
       onKeyDownCapture={atlas.touch}
     >
+      <svg className="type-effects" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="debris-red" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 1.06 .11 0 .14 .077 .257 .026 0 .018 .088 .294 .028 0 .035 0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+      </svg>
       <Header
         entries={s.entries}
         visible={atlas.visible}
         onSelect={atlas.select}
         onOpen={atlas.open}
         onHome={atlas.home}
+        onWorkspace={(page) => atlas.workspace({ page })}
         onSearchChange={atlas.searchOpened}
         profile={s.prefs.profile}
         panel={s.panel}
@@ -514,6 +548,17 @@ export function App() {
         />
       </main>
       <Deck a={atlas} s={s} />
+      {s.workspace && (
+        <Suspense
+          fallback={
+            <div role="status" className="toast">
+              Opening {s.workspace.page === 'guide' ? 'field guide' : 'rankings'}…
+            </div>
+          }
+        >
+          <Workspace a={atlas} s={s} target={s.workspace} />
+        </Suspense>
+      )}
     </div>
   )
 }

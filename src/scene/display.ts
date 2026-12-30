@@ -2,6 +2,7 @@ import { Vector3 } from 'three'
 import type { Atlas } from '../core/atlas'
 import { fixed, gmst, surface } from '../physics'
 import { Globe } from './globe'
+import { orbitTags } from '../physics/regimes'
 import { hardwareImage, hardwareKind, hardwareLabel } from './hardware'
 import { GroundMap } from './map'
 import { pickRadius, selectedRadius } from './markers'
@@ -256,6 +257,12 @@ export class Display {
   private render = (now: number) => {
     this.raf = 0
     if (this.stopped || document.hidden) return
+    // A modal workspace covers the entire surface. The shared clock keeps
+    // its anchor, while the GPU and picking loop rest until the next reveal.
+    if (this.a.s.workspace && this.a.s.manifest && !this.a.s.busy && !this.a.s.computing) {
+      this.lastFrame = 0
+      return
+    }
     const a = this.a,
       rig = a.rig
     if (this.layout || this.lastRatio !== devicePixelRatio) {
@@ -379,6 +386,7 @@ export class Display {
     if (this.labelId !== labelId) {
       this.labelId = labelId
       this.markerImage.src = hardwareImage(hardwareKind(selected))
+      this.markerImage.dataset.kind = hardwareKind(selected)
       const short = selected.id === '25544' ? 'ISS' : selected.name
       this.label.replaceChildren()
       node('strong', '', this.label).textContent = short
@@ -440,7 +448,10 @@ export class Display {
     if (this.hoverImage.dataset.kind !== kind) {
       this.hoverImage.dataset.kind = kind
       this.hoverImage.src = hardwareImage(kind)
-      this.hoverType.textContent = hardwareLabel(kind)
+    }
+    if (this.hoverType.dataset.for !== entry.id) {
+      this.hoverType.dataset.for = entry.id
+      this.hoverType.textContent = [hardwareLabel(kind), ...orbitTags(entry).slice(0, 2)].join(' · ')
     }
     if (this.hoverName.textContent !== entry.name) this.hoverName.textContent = entry.name
     const y = hit.y < top + radius + 70 ? hit.y + radius + 4 : hit.y - radius - 68

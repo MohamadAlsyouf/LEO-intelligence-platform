@@ -247,6 +247,7 @@ export function Inspector(props: InspectorProps) {
           </button>
         </div>
         <img
+          data-kind={kind}
           src={hardwareImage(kind)}
           alt={`${hardwareLabel(kind)} illustration`}
           title="Illustration of the object type. Size and orientation are symbolic."
@@ -258,6 +259,7 @@ export function Inspector(props: InspectorProps) {
           </span>
         </p>
       </div>
+      {props.dossier}
       {warning && <p className="ap-warning">{warning}</p>}
       {!sample && (
         <div className="ap-unavailable">

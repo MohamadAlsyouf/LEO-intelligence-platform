@@ -10,6 +10,8 @@ import {
   palettes,
   type Range,
 } from '../core/filters'
+import { associationName } from '../core/entities'
+import { orbitCodes, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
 import { count } from '../core/policy'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
 import { categories, type Entry } from '../shared'
@@ -29,6 +31,12 @@ export function FilterChips({ a, s }: Omit<BodyProps, 'panel'>) {
       text: f.categories.length ? f.categories.join(', ') : 'No types',
       reset: { categories: [...categories] },
     })
+  if (f.orbit) chips.push({ text: f.orbit, reset: { orbit: undefined } })
+  for (const group of f.associations ?? [])
+    chips.push({
+      text: associationName(a.affiliations, group) ?? 'Missing group',
+      reset: { associations: f.associations?.filter((item) => item !== group) },
+    })
   if (f.group) chips.push({ text: f.group, reset: { group: undefined } })
   if (f.owner) chips.push({ text: `Owner ${f.owner}`, reset: { owner: undefined } })
   for (const key of numeric) {
@@ -43,7 +51,7 @@ export function FilterChips({ a, s }: Omit<BodyProps, 'panel'>) {
     <div className="chips">
       {chips.map(({ text, reset }) => (
         <button
-          key={text}
+          key={text + JSON.stringify(reset)}
           type="button"
           aria-label={`Remove ${text}`}
           onClick={() => a.filter({ ...f, ...reset })}
@@ -76,6 +84,7 @@ export function Types({ a, s }: Omit<BodyProps, 'panel'>) {
           />
           <img
             className="type-mark"
+            data-kind={categoryKind(category)}
             src={hardwareImage(categoryKind(category))}
             alt=""
             style={{
@@ -151,6 +160,38 @@ function RangeFilter({
     </fieldset>
   )
 }
+export function OrbitFilter({ a, s }: Omit<BodyProps, 'panel'>) {
+  const f = s.filters
+  return (
+    <>
+      <label>
+        Orbit type
+        <select
+          aria-label="Orbit type"
+          value={f.orbit ?? ''}
+          onChange={(e) => {
+            const orbit = e.target.value as OrbitCode | ''
+            a.filter({ ...f, scope: orbit ? 'all' : f.scope, orbit: orbit || undefined })
+          }}
+        >
+          <option value="">Any in scope</option>
+          {orbitCodes.map((code) => (
+            <option key={code} value={code}>
+              {code} · {orbitInfo[code].name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {f.orbit ? (
+        <p>{orbitInfo[f.orbit].summary} Selecting a type searches all loaded orbits.</p>
+      ) : (
+        <p>
+          Choosing an orbit type searches all altitudes. A single object can match more than one type.
+        </p>
+      )}
+    </>
+  )
+}
 export function FiltersPanel({ a, s }: BodyProps) {
   const f = s.filters
   const [name, setName] = useState('')
@@ -177,6 +218,7 @@ export function FiltersPanel({ a, s }: BodyProps) {
       </div>
       <FilterChips a={a} s={s} />
       <Types a={a} s={s} />
+      <OrbitFilter a={a} s={s} />
       <button type="button" className="full" onClick={() => a.open('altitude')}>
         Altitude distribution <ChevronRight size={16} />
       </button>
@@ -203,7 +245,7 @@ export function FiltersPanel({ a, s }: BodyProps) {
       <p>
         {s.manifest?.kind === 'demo'
           ? 'Simulated owner codes.'
-          : 'SATCAT owner codes describe ownership. Operator and launch country may differ.'}{' '}
+          : 'SATCAT identifies a catalog source. The operator and launch country can differ.'}{' '}
         Unknown means no owner code was supplied.
       </p>
       <label>
@@ -447,14 +489,14 @@ export function Catalog({ a, s }: BodyProps) {
                   className="icon object-row"
                   onClick={() => a.select({ id: e.id })}
                 >
-                  <img src={hardwareImage(hardwareKind(e))} alt="" />
+                  <img data-kind={hardwareKind(e)} src={hardwareImage(hardwareKind(e))} alt="" />
                   <span>
                     <strong>
                       {e.name}
                       {s.prefs.watch.includes(e.id) && <Bookmark size={12} />}
                     </strong>
                     <small>
-                      {e.id} · {e.category}
+                      {e.id} · {e.category} · {orbitTags(e)[0]}
                     </small>
                   </span>
                   <small>{secondary}</small>

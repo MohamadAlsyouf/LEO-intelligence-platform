@@ -1,4 +1,15 @@
-import { ChevronRight, CircleUserRound, Layers, Search, Settings, Share2, X } from 'lucide-react'
+import { orbitTags } from '../physics/regimes'
+import {
+  BookOpen,
+  ChartNoAxesColumn,
+  ChevronRight,
+  CircleUserRound,
+  Layers,
+  Search,
+  Settings,
+  Share2,
+  X,
+} from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
@@ -63,7 +74,8 @@ function ObjectSearch({ entries, visible, onSelect, onOpen, onSearchChange }: He
 
   useEffect(() => {
     function shortcut(e: globalThis.KeyboardEvent) {
-      if (e.isComposing || e.defaultPrevented || e.altKey) return
+      if (e.isComposing || e.defaultPrevented || e.altKey || document.querySelector('dialog[open]'))
+        return
       const target = e.target as HTMLElement | null
       const key = e.key.toLowerCase()
       const palette = (e.ctrlKey || e.metaKey) && key === 'k'
@@ -218,11 +230,17 @@ function ObjectSearch({ entries, visible, onSelect, onOpen, onSearchChange }: He
                       aria-selected={i === cursor}
                       onClick={() => choose(i)}
                     >
-                      <img src={hardwareImage(hardwareKind(entry))} width="32" height="32" alt="" />
+                      <img
+                        data-kind={hardwareKind(entry)}
+                        src={hardwareImage(hardwareKind(entry))}
+                        width="32"
+                        height="32"
+                        alt=""
+                      />
                       <span>
                         <strong>{entry.name}</strong>
                         <small>
-                          NORAD {entry.id} · {entry.category}
+                          NORAD {entry.id} · {entry.category} · {orbitTags(entry)[0]}
                         </small>
                       </span>
                       <span className="ap-reason">
@@ -259,15 +277,41 @@ export function Header(props: HeaderProps) {
   const { onOpen, onHome, profile, panel } = props
   return (
     <header className="ap-header">
-      {onHome ? (
-        <button type="button" className="icon ap-brand" aria-label={`${brand} home`} onClick={onHome}>
-          <Wordmark />
-        </button>
-      ) : (
-        <span className="ap-brand">
-          <Wordmark />
-        </span>
-      )}
+      <div className="ap-start">
+        {onHome ? (
+          <button type="button" className="icon ap-brand" aria-label={`${brand} home`} onClick={onHome}>
+            <Wordmark />
+          </button>
+        ) : (
+          <span className="ap-brand">
+            <Wordmark />
+          </span>
+        )}
+        {props.onWorkspace && (
+          <div className="ap-sections">
+            <button
+              className="icon"
+              type="button"
+              aria-label="Rankings"
+              title="Rankings"
+              onClick={() => props.onWorkspace?.('rankings')}
+            >
+              <ChartNoAxesColumn size={18} />
+              <span>Rankings</span>
+            </button>
+            <button
+              className="icon"
+              type="button"
+              aria-label="Field guide"
+              title="Field guide"
+              onClick={() => props.onWorkspace?.('guide')}
+            >
+              <BookOpen size={18} />
+              <span>Field guide</span>
+            </button>
+          </div>
+        )}
+      </div>
       <ObjectSearch {...props} />
       <nav aria-label="Scene and profile">
         <button

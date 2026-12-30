@@ -59,7 +59,7 @@ function Sky({ look, threshold, kind }: { look: Look; threshold: number; kind: H
       {look.elevation >= 0 && (
         <g transform={`translate(${109 + r * Math.sin(angle)},${109 - r * Math.cos(angle)})`}>
           <circle r="12" fill="#101822" stroke="#ff7038" strokeWidth="2" />
-          <image href={hardwareImage(kind)} x="-10" y="-10" width="20" height="20" />
+          <image data-kind={kind} href={hardwareImage(kind)} x="-10" y="-10" width="20" height="20" />
         </g>
       )}
     </svg>

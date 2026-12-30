@@ -9,6 +9,7 @@ export interface HeaderProps {
   profile?: string
   panel?: Panel | null
   onHome?: () => void
+  onWorkspace?: (page: 'rankings' | 'guide') => void
   onSearchChange?: (open: boolean) => void
 }
 
@@ -64,4 +65,5 @@ export interface InspectorProps extends SeekProps {
   warning?: string
   sourceAge?: string
   onSource?: () => void
+  dossier?: ReactNode
 }

@@ -20,6 +20,7 @@ import { surface } from '../physics'
 import type { Sample } from '../shared'
 import type { markerStyle } from './markers'
 import { world } from './spatial'
+import { hardwareKinds } from './hardware'
 import { HardwareSheet } from './symbols'
 
 export class Traffic {
@@ -93,7 +94,9 @@ export class Traffic {
           // Preserve the layer value on the model. A small amount of fill
           // light keeps the dark photovoltaic surfaces visible over space.
           vec3 lit=photo.rgb*1.18+photo.a*.1;
-          photo.rgb=category ? lit*mix(vec3(1.),dotColor.rgb,.55)
+          // Saturated red keeps fragments recognizable at model zoom.
+          bool fragmentModel=abs(sprite.x-${hardwareKinds.indexOf('debris')}.0)<.5;
+          photo.rgb=category && !fragmentModel ? lit*mix(vec3(1.),dotColor.rgb,.55)
             : dotColor.rgb*(.32*photo.a+dot(lit,vec3(.25,.6,.15)));
           icon=mix(icon,photo,sprite.y);
         }
