@@ -66,6 +66,19 @@ function Coverage({ a, s }: BodyProps) {
         )}
         Some orbits are withheld, lost or unpublished. Smaller debris can escape detection.
       </p>
+      {c.gcatEdition && (
+        <p>
+          Stage names and debris origins use a dated adaptation of{' '}
+          <a href="https://planet4589.org/space/gcat/" target="_blank" rel="noreferrer">
+            J. McDowell’s GCAT
+          </a>{' '}
+          · {c.gcatEdition} ·{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            CC BY 4.0
+          </a>
+          .
+        </p>
+      )}
       {c.gpFetched && <p>CelesTrak GP retrieved {utc(c.gpFetched)}</p>}
       {c.satTrack && (
         <>

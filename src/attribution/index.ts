@@ -1,4 +1,5 @@
 import type { SourceKind } from '../shared'
+import { corroborated } from './catalogEvidence'
 import { corroborate } from './corroborate'
 import { lineage } from './lineage'
 import { mission } from './missions'
@@ -111,7 +112,8 @@ export function attribution(entry: ObjectIdentity, kind: SourceKind): Attributio
     // label for all occurrences of the code, regardless of catalog order.
     if (documented) return associated(documented, owner, documented.country, isImport)
   }
-  const link = mission(entry, name, code) ?? lineage(entry, name, code)
+  const base = mission(entry, name, code) ?? lineage(entry, name, code)
+  const link = kind === 'public' ? corroborated(entry, base) : base
   if (link) return associated(link, owner, country, isImport)
   const organization = catalogOrganization(code) ?? null
   return {

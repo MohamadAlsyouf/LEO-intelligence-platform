@@ -1035,3 +1035,10 @@ button.rank-result[aria-current="true"] {
     display: none;
   }
 }
+.rank-parent {
+  height: 1.13rem;
+  width: 1.4rem;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-inline-end: 0.48rem;
+}

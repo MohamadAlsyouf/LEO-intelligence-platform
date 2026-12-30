@@ -61,7 +61,12 @@ export function Dossier({
     catalog: 'Catalog source code',
     family: 'Spacecraft family and catalog code',
     identity: 'Matched mission record',
-    lineage: entry.category === 'Rocket body' ? 'Launch vehicle evidence' : 'Parent spacecraft evidence',
+    lineage:
+      entry.category === 'Rocket body'
+        ? 'Launch vehicle evidence'
+        : fragmentParent?.kind === 'stage'
+          ? 'Rocket stage evidence'
+          : 'Parent spacecraft evidence',
     synthetic: 'Simulated record',
     unverified: manifest.kind === 'import' ? 'Unverified file' : 'Unverified association',
   }[data.evidence]
@@ -161,6 +166,9 @@ export function Dossier({
           </section>
         )}
         {lineage && <h4>{lineage}</h4>}
+        {entry.evidence?.kind === 'vehicle' && entry.evidence.name !== lineage && (
+          <p>Stage · GCAT · {entry.evidence.name}</p>
+        )}
         <span className="evidence">{basis}</span>
         <p>{data.note}</p>
         {entry.alternateName && (
@@ -168,7 +176,12 @@ export function Dossier({
             Also listed as <strong>{entry.alternateName}</strong>.
           </p>
         )}
-        {fragmentParent && row('parent', 'Parent spacecraft', fragmentParent)}
+        {fragmentParent &&
+          row(
+            'parent',
+            fragmentParent.kind === 'stage' ? 'Parent rocket stage' : 'Parent spacecraft',
+            fragmentParent,
+          )}
         {owner && row('owner', synthetic ? 'Simulated code' : `Code ${entry.owner}`, owner)}
         {country &&
           row('country', country.kind === 'historical' ? 'Historical group' : 'Country', country)}

@@ -4,11 +4,12 @@ import { parseBulk } from '../../server/providers/expanded'
 import { DAY } from '../../src/core/policy'
 import { button, expect, pause, ready, records, test, wall } from './model'
 
+type Scenario = 'default' | 'fragment' | 'stage'
 const oldEpoch = wall - 30 * DAY
 
 // Synthetic GP and metadata. The duplicate ISS has newer CelesTrak elements.
 // SATCAT retires a recent GP for 950008 and supplies two additional identities.
-async function loadExpanded(page: Page) {
+async function loadExpanded(page: Page, scenario: Scenario = 'default') {
   const rows = [
     ['25544', 'ISS (ZARYA)', '1998-067A', 'PAY', '+', 'ISS', '1998-11-20', '', 'EA', 'ORB'],
     ['950001', 'DORMANT DEMO', '2023-012A', 'PAY', '-', 'US', '2023-02-01', '', 'EA', 'ORB'],
@@ -21,6 +22,26 @@ async function loadExpanded(page: Page) {
     ['950008', 'RETURNED DEMO', '2020-025A', 'PAY', 'D', 'FR', '2020-05-07', '2026-07-11', 'EA', 'ORB'],
     ['950009', 'LUNAR DEMO', '2024-055A', 'PAY', '+', 'US', '2024-03-17', '', 'MO', 'ORB'],
   ]
+  if (scenario === 'stage') {
+    // Real catalog identities with synthetic test orbits. One named parent and its fragment.
+    rows[2] = ['54236', 'CZ-6A R/B', '2022-151B', 'R/B', '', 'PRC', '2022-11-11', '', 'EA', 'ORB']
+    rows[3] = ['54262', 'CZ-6A DEB', '2022-151D', 'DEB', '', 'PRC', '2022-11-11', '', 'EA', 'ORB']
+  }
+  if (scenario === 'fragment') {
+    rows[7] = [
+      '950007',
+      'FENGYUN 1C DEB',
+      '1999-025ZY',
+      'DEB',
+      '',
+      'PRC',
+      '1999-05-10',
+      '',
+      'EA',
+      'ORB',
+      'NEA',
+    ]
+  }
   const catalog = new StagedCatalog(true)
   const station = records[0].omm
   catalog.add(
@@ -60,8 +81,8 @@ async function loadExpanded(page: Page) {
   )
   catalog.fullCatalog(
     [
-      'NORAD_CAT_ID,OBJECT_NAME,OBJECT_ID,OBJECT_TYPE,OPS_STATUS_CODE,OWNER,LAUNCH_DATE,DECAY_DATE,ORBIT_CENTER,ORBIT_TYPE',
-      ...rows.map((row) => row.join(',')),
+      'NORAD_CAT_ID,OBJECT_NAME,OBJECT_ID,OBJECT_TYPE,OPS_STATUS_CODE,OWNER,LAUNCH_DATE,DECAY_DATE,ORBIT_CENTER,ORBIT_TYPE,DATA_STATUS_CODE',
+      ...rows.map((row) => (row.length === 10 ? `${row.join(',')},` : row.join(','))),
     ].join('\n'),
     wall,
     rows.length,
@@ -86,8 +107,8 @@ async function loadExpanded(page: Page) {
   await pause(page)
 }
 
-async function openDirectory(page: Page) {
-  await loadExpanded(page)
+async function openDirectory(page: Page, scenario: Scenario = 'default') {
+  await loadExpanded(page, scenario)
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '6')
   await page.locator('.ap-sections').getByRole('button', { name: 'Rankings', exact: true }).click()
   const dialog = page.locator('dialog.workspace')
@@ -148,6 +169,46 @@ test('directory searches all identities without offering positions for catalog-o
     .toBeLessThanOrEqual(1)
 })
 
+test('an unplaced fragment retains its origin, catalog status and references on a phone', async ({
+  page,
+}) => {
+  const dialog = await openDirectory(page, 'fragment')
+  await page.setViewportSize({ width: 360, height: 800 })
+  await dialog.getByRole('button', { name: /^Unplaced/ }).click()
+  await dialog.getByRole('button', { name: /^FENGYUN 1C DEB/ }).click()
+  const details = dialog.locator('.dir-facts')
+  await expect(details).toContainText('Fengyun 1C · NORAD 25730')
+  await expect(details).toContainText('No elements available (NEA)')
+  await details.locator('summary').click()
+  await expect(details).toContainText('11 January 2007')
+  await expect(details.getByRole('link', { name: /NASA/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/orbitaldebris\.jsc\.nasa\.gov\//,
+  )
+  await expect(dialog.locator('.dir-inspect')).toHaveCount(0)
+  expect(await details.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+})
+
+test('a cataloged fragment links back to the exact rocket stage through directory, atlas, rankings and study', async ({
+  page,
+}) => {
+  const dialog = await openDirectory(page, 'stage')
+  await dialog.getByRole('button', { name: /^CZ-6A DEB/ }).click()
+  await expect(dialog.locator('.dir-facts')).toContainText('Parent rocket stage')
+  await expect(dialog.locator('.dir-facts')).toContainText('CZ-6A Y2 Stage 2 · NORAD 54236')
+  await dialog.getByRole('button', { name: /^Inspect CZ-6A DEB/ }).click()
+  await page.locator('.origin-facts summary').click()
+  await expect(page.locator('.origin-facts')).toContainText('GCAT')
+  await page.locator('.origin-row').filter({ hasText: 'Parent rocket stage' }).click()
+  const rows = dialog.locator('.rank-result')
+  await expect(rows).toHaveCount(1)
+  await expect(rows.getByAltText('Rocket stage')).toBeVisible()
+  await expect(dialog.locator('.fragment-event')).toContainText('Parent rocket stage · NORAD 54236')
+  await dialog.getByRole('button', { name: 'Study space debris', exact: true }).click()
+  await expect(dialog.locator('.catalog-case')).toContainText('Parent rocket stage')
+  await dialog.getByRole('button', { name: 'Compare parent stages', exact: true }).click()
+  await expect(dialog.locator('.detail-heading h2')).toHaveText('CZ-6A Y2 Stage 2')
+})
 test('directory filters by SATCAT activity independently of GP, source and object type', async ({
   page,
 }) => {

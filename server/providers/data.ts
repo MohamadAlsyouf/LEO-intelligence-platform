@@ -304,7 +304,7 @@ export class StagedCatalog {
     }
     this.metadataTime = fetched
     this.metadataUpdated = updated ?? Infinity
-    this.sources.push('full-v3', String(fetched))
+    this.sources.push('full-v4', catalog.gcatEdition ?? '', String(fetched))
     return catalog.satcatRows
   }
 
@@ -348,7 +348,7 @@ export class StagedCatalog {
         .join(' + ')
       if (this.catalog) {
         manifest.catalog = this.catalog
-        manifest.coverage += ' · SATCAT'
+        manifest.coverage += this.catalog.gcatEdition ? ' · SATCAT + GCAT' : ' · SATCAT'
       } else if (this.bulkSource) {
         manifest.catalog = {
           satTrack: this.bulkSource,

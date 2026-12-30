@@ -2,8 +2,6 @@ import { MAX_IMPORT_BYTES } from '../../src/catalog/gp'
 import type { Manifest } from '../../src/shared'
 import { type Attempt, DiskCache, type Ledger } from './cache'
 import { type Access, ProviderError } from './contracts'
-import { spaceTrack } from './sattrack'
-import { boundedBody } from './transfer'
 import {
   broadGroups,
   type DirectoryVersion,
@@ -11,11 +9,13 @@ import {
   type Family,
   type GPGroup,
   publicGroups,
-  rejectionNote,
   type RequestKey,
+  rejectionNote,
   StagedCatalog,
   updateMarker,
 } from './data'
+import { spaceTrack } from './sattrack'
+import { boundedBody } from './transfer'
 
 const hour = 3_600_000
 const cooldown = 15 * 60_000
@@ -74,9 +74,12 @@ export function createProvider(options: Options): CatalogProvider {
   const coverage = JSON.stringify([groups, options.satcat])
   // The old scheduler stored only a GP deadline. Reconcile its cached
   // directories once, including any new SATCAT marker with groups still due.
-  const config = broad ? `public-v2:${coverage}` : options.satcat ? `v2:${coverage}` : coverage
+  const config = broad ? `public-v3:${coverage}` : options.satcat ? `v2:${coverage}` : coverage
   const priorConfigs = new Set([coverage])
-  if (broad) priorConfigs.add(`public-v1:${coverage}`)
+  if (broad) {
+    priorConfigs.add(`public-v1:${coverage}`)
+    priorConfigs.add(`public-v2:${coverage}`)
+  }
   // The original on/off option enabled Iridium alone.
   if (options.debris !== true) {
     priorConfigs.add(JSON.stringify([options.debris === 'iridium', options.satcat]))

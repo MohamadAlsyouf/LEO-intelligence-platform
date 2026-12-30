@@ -53,7 +53,7 @@ const objectLabels: Record<Category, string> = {
 const dimensionDescription: Record<Dimension, string> = {
   country: 'Catalog countries and historical groups. Multinational sources stay separate.',
   parent:
-    'Fragment names and launch designators identify the parent spacecraft. Pieces from the same collision can have different parents.',
+    'Parent records distinguish spacecraft from rocket stages. Pieces from one collision can have different parents.',
   company:
     'Company associations from identified spacecraft, parent missions, vehicles and catalog codes.',
   agency: 'Civil and government agencies linked to a mission or catalog source.',
@@ -242,11 +242,14 @@ function GroupDetail({
             <div className="fragment-event">
               {fragment ? (
                 <>
-                  <span className="micro">Parent spacecraft · NORAD {group.entity?.id}</span>
+                  <span className="micro">
+                    {group.entity?.kind === 'stage' ? 'Parent rocket stage' : 'Parent spacecraft'} ·
+                    NORAD {group.entity?.id}
+                  </span>
                   <p>{fragment.lineage}</p>
                 </>
               ) : (
-                <p>The available records do not identify a parent spacecraft with confidence.</p>
+                <p>The available records do not identify a parent with confidence.</p>
               )}
             </div>
           ) : (
@@ -375,9 +378,9 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
         establish ownership today or responsibility for a breakup.
       </p>
       <p>
-        Select Debris and then Parents to compare fragments by original spacecraft. A fragment can have a
-        known parent but no documented company or agency. The denominator includes only debris in your
-        current scope, including unidentified fragments.
+        Select Debris and then Parents to compare fragments by spacecraft or rocket stage. A fragment can
+        have a known parent but no documented company or agency. The denominator includes only debris in
+        your current scope, including unidentified fragments.
       </p>
       <p>
         Ranks use counts. Equal totals share a rank. Percentages use every object in your chosen scope,
@@ -432,7 +435,11 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
   const q = nameMatch(term.trim())
   const source = s.manifest
   const filtered = q
-    ? rows.filter((g) => nameMatch(`${nameOf(g, by)} ${g.entity?.id}`).includes(q))
+    ? rows.filter((g) =>
+        nameMatch(
+          `${nameOf(g, by)} ${g.entity?.id} ${by === 'parent' ? (g.entity?.kind === 'stage' ? 'rocket stage' : 'spacecraft') : ''}`,
+        ).includes(q),
+      )
     : rows
   const current =
     selected === null && other.total
@@ -715,6 +722,15 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                 >
                   <span className="ordinal">{group.rank}</span>
                   <span className="rank-name">
+                    {by === 'parent' && (
+                      <img
+                        className="rank-parent"
+                        alt={group.entity?.kind === 'stage' ? 'Rocket stage' : 'Spacecraft'}
+                        src={hardwareImage(
+                          categoryKind(group.entity?.kind === 'stage' ? 'Rocket body' : 'Payload'),
+                        )}
+                      />
+                    )}
                     {nameOf(group, by)}
                     {by === 'owner' && group.entity?.kind !== 'synthetic' && <small>{id}</small>}
                   </span>

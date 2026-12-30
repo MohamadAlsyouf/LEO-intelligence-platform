@@ -7,9 +7,10 @@ import { createProvider } from '../../server/providers'
 import { endpoints, publicGroups, type RequestKey } from '../../server/providers/data'
 import { parseBulk } from '../../server/providers/expanded'
 import { satTrackEndpoint } from '../../server/providers/sattrack'
+import { attribution } from '../../src/attribution'
 import { validatePublicBytes, validateSnapshot } from '../../src/catalog'
-import { searchIndex, searchMatches } from '../../src/controls/search'
 import { operationOf } from '../../src/catalog/operations'
+import { searchIndex, searchMatches } from '../../src/controls/search'
 
 const temp: string[] = []
 afterEach(async () => {
@@ -134,6 +135,52 @@ async function setup() {
 }
 
 describe('public GP and complete SATCAT', () => {
+  it('validates parent evidence against this edition and limits it to public data', async () => {
+    const { provider, current } = await setup()
+    await provider().check()
+    const snapshot = await current()
+    const coverage = snapshot.manifest.catalog
+    const stage = snapshot.records.find((r) => r.id === '3')
+    const child = snapshot.records.find((r) => r.id === '4')
+    if (!stage || !child || !coverage) throw Error('Missing stage or debris fixture')
+    coverage.gcatEdition = '2026-12-29'
+    stage.designator = stage.omm.OBJECT_ID = '2026-001C'
+    child.designator = child.omm.OBJECT_ID = '2026-001D'
+    const evidence = { kind: 'stage' as const, id: '3', name: 'Demo stage', designator: '2026-001C' }
+    child.evidence = evidence
+    expect(validateSnapshot(snapshot).records.find((r) => r.id === '4')?.evidence).toEqual(evidence)
+    expect(attribution(child, 'public')).toMatchObject({
+      organization: null,
+      fragmentParent: { kind: 'stage', id: '3', name: 'Demo stage' },
+    })
+    expect(attribution(child, 'import').fragmentParent).toBeNull()
+    expect(attribution(child, 'demo').fragmentParent).toBeNull()
+    child.evidence = { kind: 'uncertain' }
+    expect(attribution(child, 'public').fragmentParent).toBeNull()
+    expect(validateSnapshot(snapshot).records.find((r) => r.id === '4')?.evidence).toEqual({
+      kind: 'uncertain',
+    })
+    for (const patch of [
+      { id: '4' },
+      { id: '999' },
+      { name: '' },
+      { kind: 'spacecraft' as const },
+      { designator: '2026-002C' },
+      { extra: 'untrusted' },
+    ]) {
+      child.evidence = { ...evidence, ...patch }
+      expect(() => validateSnapshot(snapshot)).toThrow(/evidence/)
+    }
+    child.evidence = evidence
+    stage.owner = 'PRC'
+    expect(() => validateSnapshot(snapshot)).toThrow(/evidence/)
+    stage.owner = 'US'
+    stage.designator = stage.omm.OBJECT_ID = evidence.designator = '2026-002C'
+    expect(() => validateSnapshot(snapshot)).toThrow(/evidence/)
+    stage.designator = stage.omm.OBJECT_ID = evidence.designator = '2026-001C'
+    delete coverage.gcatEdition
+    expect(() => validateSnapshot(snapshot)).toThrow(/evidence/)
+  })
   it('unifies overlapping batches and keeps unplaced, decayed and non-Earth entries out of the orbit model', async () => {
     const { provider, current, calls, list } = await setup()
     await provider().check()

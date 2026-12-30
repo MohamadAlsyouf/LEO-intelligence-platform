@@ -91,7 +91,9 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
   const fields = [
     [
       data.fragmentParent
-        ? 'Parent spacecraft'
+        ? data.fragmentParent.kind === 'stage'
+          ? 'Parent rocket stage'
+          : 'Parent spacecraft'
         : role === 'vehicle'
           ? 'Launch vehicle'
           : role === 'mission'
@@ -152,7 +154,8 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
             })
           }
         >
-          Compare parent spacecraft <ArrowUpRight size={15} />
+          {data.fragmentParent.kind === 'stage' ? 'Compare parent stages' : 'Compare parent spacecraft'}{' '}
+          <ArrowUpRight size={15} />
         </button>
       )}
     </figure>

@@ -1,6 +1,7 @@
 import {
   categories,
   type CatalogListing,
+  type CatalogIdentity,
   type GPRecord,
   type Manifest,
   type PublicCoverage,
@@ -33,6 +34,12 @@ function count(value: unknown, min: number, max: number): value is number {
 function coverage(c: PublicCoverage) {
   if (
     !c ||
+    (c.gcatEdition !== undefined &&
+      (!c.satcatRows ||
+        !label(c.gcatEdition, 10) ||
+        !/^\d{4}-\d\d-\d\d$/.test(c.gcatEdition) ||
+        !Number.isFinite(Date.parse(c.gcatEdition)) ||
+        !new Date(c.gcatEdition).toISOString().startsWith(c.gcatEdition))) ||
     (c.gpFetched !== undefined && !instant(c.gpFetched)) ||
     !count(c.satcatRows, 0, MAX_RECORDS) ||
     !count(c.merged, 0, 8 * MAX_RECORDS) ||
@@ -123,6 +130,7 @@ function validateRecord(value: unknown): GPRecord {
     category: row.category,
     epoch: row.epoch,
     owner: row.owner,
+    ...(row.evidence !== undefined && { evidence: row.evidence }),
     ...(row.alternateName && { alternateName: row.alternateName }),
     ...(row.ops && { ops: row.ops }),
     ...(row.elementSource && { elementSource: row.elementSource }),
@@ -136,6 +144,8 @@ function listing(value: CatalogListing, seen: Set<string>): CatalogListing {
     !value ||
     typeof value !== 'object' ||
     'epoch' in value ||
+    'groups' in value ||
+    'elementSource' in value ||
     'alternateName' in value ||
     'omm' in value ||
     typeof value.id !== 'string' ||
@@ -161,6 +171,44 @@ function listing(value: CatalogListing, seen: Set<string>): CatalogListing {
   return value
 }
 
+// Cross-check every asserted GCAT parent against the exact parent record
+// carried by this edition. Retired parents can be in the metadata directory.
+function checkEvidence(row: CatalogIdentity, index: Map<string, CatalogIdentity> | undefined) {
+  const proof = row.evidence
+  if (proof === undefined) return
+  if (!index || !proof || typeof proof !== 'object' || Array.isArray(proof))
+    throw Error('Invalid catalog evidence')
+  if (proof.kind === 'uncertain' && row.category === 'Debris' && Object.keys(proof).length === 1) return
+  if (
+    !row.designator ||
+    !/^\d{4}-\d{3}[A-Z]{1,3}$/.test(row.designator) ||
+    !('name' in proof) ||
+    !label(proof.name, 160)
+  )
+    throw Error('Invalid catalog evidence')
+  if (proof.kind === 'vehicle' && row.category === 'Rocket body' && Object.keys(proof).length === 2)
+    return
+  if (proof.kind === 'stage' || proof.kind === 'spacecraft') {
+    const parent = index.get(proof.id)
+    if (
+      row.category === 'Debris' &&
+      Object.keys(proof).length === 4 &&
+      parent &&
+      row.id !== parent.id &&
+      row.owner &&
+      row.owner === parent.owner &&
+      parent.category === (proof.kind === 'stage' ? 'Rocket body' : 'Payload') &&
+      parent.designator === proof.designator &&
+      parent.designator !== row.designator &&
+      parent.designator &&
+      /^\d{4}-\d{3}[A-Z]{1,3}$/.test(parent.designator) &&
+      parent.designator.slice(0, 8) === row.designator.slice(0, 8)
+    )
+      return
+  }
+  throw Error('Inconsistent catalog evidence')
+}
+
 export function validateSnapshot(value: unknown): Snapshot {
   const snapshot = value as Partial<Snapshot> | null
   const manifest = validateManifest(snapshot?.manifest)
@@ -182,6 +230,8 @@ export function validateSnapshot(value: unknown): Snapshot {
   if (manifest.epochs[0] !== earliest || manifest.epochs[1] !== latest) {
     throw new Error('Inconsistent epoch span')
   }
+  if (!manifest.catalog?.gcatEdition && records.some((row) => row.evidence !== undefined))
+    throw Error('Unexpected catalog evidence')
   if (snapshot.directory !== undefined || manifest.catalog) {
     const c = manifest.catalog
     if (
@@ -195,6 +245,13 @@ export function validateSnapshot(value: unknown): Snapshot {
     for (const row of snapshot.directory) totals[listing(row, seen).state]++
     if (totals.decayed !== c.decayed || totals.other !== c.other || totals.unplaced !== c.unplaced)
       throw Error('Inconsistent catalog listing counts')
+    const index = c.gcatEdition ? new Map<string, CatalogIdentity>() : undefined
+    if (index) {
+      for (const entry of records) index.set(entry.id, entry)
+      for (const row of snapshot.directory) index.set(row.id, row)
+      for (const row of records) checkEvidence(row, index)
+    }
+    for (const row of snapshot.directory) checkEvidence(row, index)
     return { manifest, records, directory: snapshot.directory }
   }
   return { manifest, records }

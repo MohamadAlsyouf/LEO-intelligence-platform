@@ -11,6 +11,7 @@ import { operationCode } from '../../src/catalog/operations'
 import { csvObjects } from '../../src/catalog/csv'
 import type { CatalogListing, GPRecord, PublicCoverage } from '../../src/shared'
 import { ProviderError } from './contracts'
+import { fragmentEvidence, gcatEdition } from './fragmentEvidence'
 
 // SatTrack's public "objects" export contains several different kinds of data.
 // Only map the documented mean elements and object identity. In particular,
@@ -183,7 +184,26 @@ export function attachDirectory(csv: string, records: Map<string, GPRecord>, min
     remove.length > Math.max(2, records.size * 0.05)
   )
     throw new ProviderError('invalid', 'Insufficient SATCAT coverage')
+  // Keep the two independent identity checks separate. GCAT must first
+  // match the full SATCAT piece. A tracked child and any tracked parent
+  // must then agree with the winning GP's international designator.
+  const evidence = fragmentEvidence([...directory, ...updates.map(([, entry]) => entry)])
+  const conflicting = new Set(
+    updates
+      .filter(([gp, entry]) => !gp.designator || gp.designator !== entry.designator)
+      .map(([gp]) => gp.id),
+  )
+  if (evidence.size) catalog.gcatEdition = gcatEdition
+  for (const [id, item] of evidence) {
+    if (conflicting.has(id) || ('id' in item && conflicting.has(item.id))) evidence.delete(id)
+  }
+  for (const row of directory) {
+    const proof = evidence.get(row.id)
+    if (proof) row.evidence = proof
+  }
   for (const [gp, entry] of updates) {
+    const proof = evidence.get(entry.id)
+    if (proof) gp.evidence = proof
     // GP and SATCAT can publish different names for the same object.
     // Retain both for lookup. Prefer a specific catalog name over a
     // placeholder and use SATCAT for stage variants. The name is the only

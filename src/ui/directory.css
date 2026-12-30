@@ -297,6 +297,34 @@
   color: var(--text);
   font-weight: 540;
 }
+.dir-evidence {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+}
+.dir-evidence summary,
+.dir-evidence a {
+  color: var(--text);
+  min-height: 44px;
+  padding-block: 12px;
+}
+.dir-evidence summary {
+  cursor: pointer;
+}
+.dir-evidence a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: 18px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dir-evidence a:hover,
+.dir-evidence summary:hover {
+  color: var(--orange);
+}
+.directory .dir-evidence svg {
+  flex-shrink: 0;
+}
 .dir-footer {
   border-top: 1px solid var(--line);
   padding: 5px var(--gutter);

@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { attribution } from '../attribution'
 import { catalogSource } from '../attribution/sources'
 import { type Operation, operationInfo, operationOf } from '../catalog/operations'
 import { searchIndex, searchMatches } from '../controls/search'
@@ -81,6 +82,8 @@ const missing = { NEA: 'No elements available', NIE: 'No initial elements', NCE:
 
 function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProps['s']; time: number }) {
   const tracked = 'epoch' in row
+  const details = useMemo(() => s.manifest && attribution(row, s.manifest.kind), [row, s.manifest])
+  const relation = details?.organizationRole
   const status = row.category === 'Payload' && operationInfo(row.ops)
   const origin = tracked && row.elementSource
   const originLabel = origin ? elementSources[origin] : s.manifest?.source
@@ -97,6 +100,21 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
         {fact('Also listed as', row.alternateName)}
         {fact('Designator', row.designator ?? 'Unavailable')}
         {fact('Catalog source', row.owner && row.owner !== source ? `${source} · ${row.owner}` : source)}
+        {details?.fragmentParent &&
+          fact(
+            details.fragmentParent.kind === 'stage' ? 'Parent rocket stage' : 'Parent spacecraft',
+            `${details.fragmentParent.name} · NORAD ${details.fragmentParent.id}`,
+          )}
+        {row.category === 'Rocket body' &&
+          details?.lineage !== (row.evidence?.kind === 'vehicle' ? row.evidence.name : null) &&
+          fact('Vehicle family', details?.lineage?.split(' · ')[0])}
+        {row.evidence?.kind === 'vehicle' && fact('Stage · GCAT', row.evidence.name)}
+        {relation &&
+          relation !== 'catalog' &&
+          fact(
+            relation === 'vehicle' ? 'Vehicle association' : 'Mission association',
+            details?.organization?.name,
+          )}
         {tracked ? (
           <>
             {fact('Elements', originLabel)}
@@ -122,6 +140,24 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
           </>
         )}
       </dl>
+      {details &&
+        (details.lineage ||
+          row.evidence?.kind === 'uncertain' ||
+          (relation && relation !== 'catalog')) && (
+          <details className="dir-evidence">
+            <summary>
+              {row.evidence?.kind === 'uncertain'
+                ? 'Why the parent is uncertain'
+                : 'How this link was identified'}
+            </summary>
+            <p>{details.note}</p>
+            {details.sources.map(({ url, label }) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer">
+                {label} <ArrowUpRight size={14} />
+              </a>
+            ))}
+          </details>
+        )}
       {status && (
         <p>
           <strong>
@@ -139,7 +175,9 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
           : row.state === 'decayed'
             ? 'This is a historical record. The catalog no longer lists the object in orbit.'
             : row.state === 'unplaced'
-              ? 'No usable orbital elements are available here. The atlas cannot place this object.'
+              ? row.dataStatus
+                ? 'No usable orbital elements are available here. A catalog entry alone cannot give a position.'
+                : 'No usable orbital elements are available here. An object can remain in the catalog for years after routine tracking ends.'
               : 'LEO to GEO has no separate Earth orbit to display for this object.'}
       </p>
     </div>

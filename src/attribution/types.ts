@@ -1,11 +1,21 @@
 import type { GPRecord } from '../shared'
 
-export type ObjectIdentity = Pick<GPRecord, 'id' | 'name' | 'owner' | 'category' | 'designator'>
+export type ObjectIdentity = Pick<
+  GPRecord,
+  'id' | 'name' | 'owner' | 'category' | 'designator' | 'evidence'
+>
 export type OrganizationKind = 'company' | 'agency' | 'organization' | 'joint'
 export interface Entity {
   readonly id: string
   readonly name: string
-  readonly kind: 'country' | 'historical' | 'spacecraft' | OrganizationKind | 'synthetic' | 'unknown'
+  readonly kind:
+    | 'country'
+    | 'historical'
+    | 'spacecraft'
+    | 'stage'
+    | OrganizationKind
+    | 'synthetic'
+    | 'unknown'
 }
 export interface Organization extends Entity {
   readonly kind: OrganizationKind
@@ -22,7 +32,7 @@ export interface Attribution {
   /** One association at most. A spacecraft family does not establish its present operator. */
   readonly organization: Organization | null
   readonly organizationRole: 'mission' | 'parent' | 'vehicle' | 'catalog' | null
-  /** Original spacecraft, keyed by its NORAD number even if its operator is unknown. */
+  /** Original spacecraft or rocket stage, keyed by its NORAD number even if its operator is unknown. */
   readonly fragmentParent: Entity | null
   readonly lineage: string | null
   readonly note: string
