@@ -4,6 +4,7 @@
   align-items: center;
 }
 .ap-start {
+  container: nav-start / inline-size;
   min-width: 0;
   gap: clamp(12px, 1.6vw, 32px);
 }
@@ -87,6 +88,19 @@
     width: 20px;
     height: 20px;
     color: var(--text);
+  }
+}
+@container nav-start (width < 23rem) {
+  .ap-sections button span {
+    display: none;
+  }
+  .ap-sections button.icon {
+    width: 44px;
+  }
+}
+@container nav-start (width < 12rem) {
+  .ap-brand span {
+    display: none;
   }
 }
 @media (max-width: 350px) {

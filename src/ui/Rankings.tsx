@@ -400,9 +400,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
     if (table.current) table.current.scrollTop = 0
   }
   useLayoutEffect(() => {
-    const el = title.current
-    const focus = requestAnimationFrame(() => el?.focus({ preventScroll: true }))
-    return () => cancelAnimationFrame(focus)
+    title.current?.focus({ preventScroll: true })
   }, [])
   function goBack() {
     setMethod(false)

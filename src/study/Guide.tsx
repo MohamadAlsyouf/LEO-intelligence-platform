@@ -57,7 +57,7 @@ function Contents({ item, progress, open, mode, collapse, section, setSection, s
     const exact = glossary.filter((t) => t.term.toLowerCase() === q.trim().toLowerCase())
     if (exact.length) return exact
     return glossary.filter((t) =>
-      words.every((w) => (`${t.term} ${t.name} ${t.definition}`).toLowerCase().includes(w)),
+      words.every((w) => `${t.term} ${t.name} ${t.definition}`.toLowerCase().includes(w)),
     )
   }, [q])
   const items = section === 'saved' ? results.filter((l) => progress.saved.includes(l.id)) : results
@@ -362,11 +362,11 @@ export default function Guide({ a, s, lesson }: WorkProps & { lesson?: string })
   const [section, setSection] = useState<Section>('contents')
   const [nav, setNav] = useState(false)
   const main = useRef<HTMLDivElement>(null)
+  const lastPage = useRef('')
   const scroll = useRef<HTMLDivElement>(null)
   const item = getLesson(progress.current) ?? lessons[0]
   const collapse = useCallback(() => {
     setNav(false)
-    requestAnimationFrame(() => main.current?.focus({ preventScroll: true }))
   }, [])
   function change(patch: Partial<Progress>) {
     setProgress((previous) => ({ ...previous, ...patch }))
@@ -383,16 +383,22 @@ export default function Guide({ a, s, lesson }: WorkProps & { lesson?: string })
   useEffect(() => {
     setSession(!writeProgress(progress))
   }, [progress])
+  // Transfer focus during the layout change. A delayed frame can otherwise
+  // steal the first key from a newly focused control in the lesson.
   useLayoutEffect(() => {
     const root = main.current
-    if (!root || nav || root.dataset.studyPage !== view + item.id) return
-    root.scrollTop = 0
-    const id = requestAnimationFrame(() => root.focus({ preventScroll: true }))
-    return () => cancelAnimationFrame(id)
-  }, [view, item, nav])
+    if (!root) return
+    if (nav) {
+      scroll.current?.querySelector<HTMLButtonElement>('.guide-hide')?.focus({ preventScroll: true })
+      return
+    }
+    const page = view + item.id
+    if (lastPage.current !== page) root.scrollTop = 0
+    lastPage.current = page
+    root.focus({ preventScroll: true })
+  }, [view, item.id, nav])
   useEffect(() => {
     if (!nav) return
-    scroll.current?.querySelector<HTMLButtonElement>('.guide-hide')?.focus({ preventScroll: true })
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !e.isComposing) {
         e.preventDefault()
@@ -443,7 +449,7 @@ export default function Guide({ a, s, lesson }: WorkProps & { lesson?: string })
           collapse={collapse}
         />
       </nav>
-      <div tabIndex={-1} ref={main} data-study-page={view + item.id} className="guide-main">
+      <div tabIndex={-1} ref={main} className="guide-main">
         {view !== 'read' && (
           <button type="button" className="flat-link read-again" onClick={() => mode('read')}>
             <ArrowLeft size={16} />

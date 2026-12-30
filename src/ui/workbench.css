@@ -1,4 +1,5 @@
 .workspace {
+  container: work / inline-size;
   --blue: #acdafe;
   --base: #080c12;
   --card: #0e141c;
@@ -28,7 +29,8 @@
 }
 .workspace[open] {
   display: grid;
-  grid-template-rows: var(--header) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(var(--header), auto) minmax(0, 1fr);
 }
 .workspace::backdrop {
   background: #05080d;
@@ -176,6 +178,8 @@
   .workspace summary {
     min-height: 44px;
   }
+}
+@container work (width <= 47.5rem) {
   .work-header {
     gap: 6px;
     padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right));
@@ -204,7 +208,7 @@
     gap: 7px;
   }
 }
-@media (max-width: 354px) {
+@container work (width <= 22.125rem) {
   .work-header nav button svg {
     display: none;
   }
@@ -215,5 +219,25 @@
 @media (max-height: 470px) and (orientation: landscape) {
   .workspace {
     --header: calc(47px + env(safe-area-inset-top));
+  }
+}
+@container work (width < 19.75rem) {
+  .work-header .work-brand {
+    display: none;
+  }
+  .work-header nav {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-header nav .icon {
+    padding: 5px 2px;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .work-header .work-close {
+    flex: none;
   }
 }

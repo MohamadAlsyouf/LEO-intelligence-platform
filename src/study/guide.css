@@ -1,6 +1,6 @@
 .guide-shell {
   display: grid;
-  grid-template-columns: clamp(264px, 21vw, 321px) minmax(0, 1fr);
+  grid-template-columns: clamp(16.5rem, 21vw, 20rem) minmax(0, 1fr);
   min-height: 0;
 }
 .guide-bar,
@@ -681,9 +681,9 @@
     min-height: 35px;
   }
 }
-@media (max-width: 1130px) {
+@container work (width <= 70.625rem) {
   .guide-shell {
-    grid-template-columns: 246px minmax(0, 1fr);
+    grid-template-columns: 15.375rem minmax(0, 1fr);
   }
   .contents-inner {
     padding-inline: 15px;
@@ -715,8 +715,9 @@
     margin: 19px 2px 0;
   }
 }
-@media (max-width: 850px) {
+@container work (width <= 53.125rem) {
   .guide-shell {
+    min-width: 0;
     display: flex;
     flex-direction: column;
   }
@@ -803,7 +804,7 @@
     font-size: 1.09rem;
   }
 }
-@media (max-width: 570px) {
+@container work (width <= 35.625rem) {
   .study-activity {
     display: block;
   }
@@ -852,7 +853,7 @@
     max-width: 100%;
   }
 }
-@media (max-width: 368px) {
+@container work (width <= 23rem) {
   .guide-bar .icon {
     font-size: 0.78rem;
     gap: 5px;
@@ -869,5 +870,34 @@
   }
   .article-top .save-lesson {
     flex: none;
+  }
+}
+@container work (width < 20rem) {
+  .guide-bar button.icon,
+  .guide-sections button.icon {
+    padding: 5px 1px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .guide-bar .icon svg,
+  .guide-sections .icon svg {
+    display: none;
+  }
+  .guide-layout,
+  .guide-main,
+  .lesson-article,
+  .study-activity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .article-top .kicker {
+    letter-spacing: 0;
+  }
+  .guide-footer {
+    flex-wrap: wrap;
+  }
+  .case-fields button {
+    flex-wrap: wrap;
   }
 }

@@ -13,6 +13,9 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
     const dialog = root.current
     if (!dialog) return
     dialog.showModal()
+    // When an already loaded page mounts with its dialog the descendants
+    // could not receive focus until showModal made the dialog interactive.
+    dialog.querySelector<HTMLElement>('.guide-main, .rank-top h1')?.focus({ preventScroll: true })
     return () => dialog.close()
   }, [])
   const guide = target.page === 'guide'
@@ -72,7 +75,12 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
         {target.page === 'guide' ? (
           <Guide key={target.lesson} a={a} s={s} lesson={target.lesson} />
         ) : (
-          <Rankings key={target.association?.id} a={a} s={s} initial={target.association} />
+          <Rankings
+            key={JSON.stringify([s.revision, target.association])}
+            a={a}
+            s={s}
+            initial={target.association}
+          />
         )}
       </Suspense>
     </dialog>

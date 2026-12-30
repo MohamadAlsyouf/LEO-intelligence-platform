@@ -202,12 +202,7 @@ export function Cards({ open, mode }: Pick<StudyProps, 'open' | 'mode'>) {
           All terms
         </button>
       </div>
-      <button
-        type="button"
-        className="flashcard"
-        aria-expanded={flipped}
-        onClick={() => flip(!flipped)}
-      >
+      <button type="button" className="flashcard" aria-expanded={flipped} onClick={() => flip(!flipped)}>
         <strong>{card.term}</strong>
         {flipped ? (
           <>
