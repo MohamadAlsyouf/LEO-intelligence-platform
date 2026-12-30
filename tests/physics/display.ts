@@ -3,10 +3,12 @@ import { Vector3 } from 'three'
 import { coefficients, component, pairInterval, type Pair } from '../../src/core/buffers'
 import { clean, heightsAt, membership } from '../../src/core/filters'
 import { BENCH_SEED, DEMO_UTC, generated, randomSource } from '../../src/core/generate'
-import { createOrbit, meanOrbit, stateInto } from '../../src/physics/index'
+import { inSpan } from '../../src/core/policy'
+import { createOrbit, meanOrbit, sampleAt, stateInto } from '../../src/physics/index'
+import { isLeo } from '../../src/physics/regimes'
 import { Rig } from '../../src/scene/rig'
 import { projected, R } from '../../src/scene/spatial'
-import type { GPRecord } from '../../src/shared'
+import type { GPRecord, Snapshot } from '../../src/shared'
 
 const f = Math.fround
 const W = 1440
@@ -163,6 +165,45 @@ function compare(
     cpuMetres: stats(cpuMetres),
     altitudeMetres: stats(altitudeMetres),
     visiblePixels: stats(pixels),
+  }
+}
+
+// Replay one interval centered on publication. Count every element set,
+// including IDs that can only be located at their own historical epochs.
+export function publicDisplayReport({ manifest, records }: Snapshot, probe?: VertexProbe) {
+  const intervalMs = pairInterval(records.length)
+  const at = manifest.generated
+  const start = at - intervalMs / 2
+  const end = start + intervalMs
+  const low: GPRecord[] = [],
+    other: GPRecord[] = []
+  let validAtEpoch = 0,
+    outside = 0,
+    boundary = 0,
+    unavailable = 0
+  for (const record of records) {
+    const sat = createOrbit(record)
+    const usable = (t: number) => (sampleAt(sat, t)?.height ?? 0) > 0
+    if (usable(record.epoch)) validAtEpoch++
+    if (!inSpan(record.epoch, at)) outside++
+    else if (!inSpan(record.epoch, start) || !inSpan(record.epoch, end)) boundary++
+    else if (!usable(at) || !usable(start) || !usable(end)) unavailable++
+    else (isLeo(meanOrbit(record)) ? low : other).push(record)
+  }
+  if (!low.length || !other.length) throw Error('The public display check needs LEO and higher orbits')
+  return {
+    snapshot: manifest.id,
+    publication: new Date(at).toISOString(),
+    loaded: records.length,
+    validAtEpoch,
+    outside,
+    boundary,
+    unavailable,
+    seed: BENCH_SEED,
+    viewport: [W, H],
+    intervalMs,
+    leo: compare(low, 'leo', start, intervalMs, probe),
+    deep: compare(other, 'all', start, intervalMs, probe),
   }
 }
 

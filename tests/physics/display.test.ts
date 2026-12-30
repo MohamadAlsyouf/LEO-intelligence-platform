@@ -1,11 +1,37 @@
 import { Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { randomSource } from '../../src/core/generate'
+import { generated, randomSource } from '../../src/core/generate'
+import { SPAN } from '../../src/core/policy'
 import { surface } from '../../src/physics/index'
 import { hidden, observerOnEarth, POLAR, world } from '../../src/scene/spatial'
-import { displayReport } from './display'
+import { displayReport, publicDisplayReport } from './display'
 
 describe('Production buffers, display rotation and camera projection', () => {
+  it('includes both sides of LEO, distinguishes expired records from a boundary and replays their epochs', () => {
+    const fixture = generated(101, true, true)
+    for (const [i, age] of [
+      [1, SPAN + 1],
+      [2, SPAN - 1],
+    ]) {
+      const record = fixture.records[i]
+      record.epoch = fixture.manifest.generated - age
+      record.omm.EPOCH = new Date(record.epoch).toISOString().slice(0, -1)
+    }
+    const report = publicDisplayReport(fixture)
+    expect(report).toMatchObject({
+      loaded: 101,
+      validAtEpoch: 101,
+      outside: 1,
+      boundary: 1,
+      unavailable: 0,
+    })
+    expect([report.leo.records, report.deep.records]).toEqual([79, 20])
+    for (const group of [report.leo, report.deep]) {
+      expect(group.shaderMetres.count).toBe(group.records * 8)
+      expect(group.visibilityMismatches + group.filterMismatches).toBe(0)
+    }
+  })
+
   it('keeps the ordinary LEO population within 100 m at p99 and subpixel on screen', () => {
     const { leo, deep, intervalMs, large } = displayReport()
     expect([intervalMs, large.intervalMs]).toEqual([20_000, 30_000])
