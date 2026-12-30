@@ -14,3 +14,10 @@ export function elementFetch(entry: Pick<GPRecord, 'elementSource'>, manifest: M
       : manifest.catalog?.satTrack?.fetched) ?? manifest.fetched
   )
 }
+
+/** Analyst numbers may be reassigned. Saved scenes can link to the original snapshot while it remains available. */
+export function provisional(entry: Pick<GPRecord, 'name' | 'groups' | 'designator'>) {
+  return (
+    entry.groups.includes('analyst') || (!entry.designator && /^TBA - TO BE ASSIGNED$/i.test(entry.name))
+  )
+}
