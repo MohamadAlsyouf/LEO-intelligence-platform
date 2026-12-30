@@ -5,6 +5,7 @@ import { chromium, type Page } from '@playwright/test'
 import sharp from 'sharp'
 import type { Manifest } from '../src/shared'
 
+const catalogOnly = process.argv.includes('--catalog')
 const service = await server(4198)
 const folder = process.env.LEO_TO_GEO_GALLERY || 'docs/gallery'
 const publish = folder === 'docs/gallery'
@@ -239,7 +240,68 @@ async function studyScenes(page: Page, phone = false) {
     await capture('debris', '.origin-facts')
   }
 }
-try {
+async function catalogScenes(width: number, height: number) {
+  const page = await open(width, height)
+  const prefix = width < 760 ? 'catalog-phone-' : 'catalog-'
+  const dialog = page.locator('dialog.workspace')
+  const button = (name: string | RegExp) =>
+    dialog.getByRole('button', { name, exact: typeof name === 'string' })
+  async function record(name: string) {
+    await page.mouse.move(0, 0)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all(
+        [...document.querySelectorAll<HTMLImageElement>('dialog[open] img')].map((el) => el.decode()),
+      )
+    })
+    await page.waitForTimeout(350)
+    await save(page, prefix + name)
+  }
+  const rankings = async () => {
+    await page.locator('.ap-sections').getByRole('button', { name: 'Rankings', exact: true }).click()
+    await dialog.locator('.rank-result').first().waitFor()
+  }
+  await shotTime(page, epoch)
+  await rankings()
+  await button(/^Rocket/).click()
+  await record('stages')
+  await button(/^View rocket bodies on atlas/).click()
+  await settled(page)
+  await record('orbits')
+  await rankings()
+  await button(/^Payloads/).click()
+  await button(/^Inactive/).click()
+  await record('inactive')
+  await button(/^Debris/).click()
+  await button('Parents').click()
+  await dialog.locator('.rank-result').first().waitFor()
+  await record('parents')
+  const stage = dialog
+    .locator('.rank-result')
+    .filter({ has: page.getByAltText('Rocket stage') })
+    .first()
+  if (await stage.count()) {
+    await stage.click()
+    await dialog
+      .locator('.fragment-event')
+      .getByText(/Parent rocket stage/)
+      .waitFor()
+    await record('fragment')
+  }
+  await dialog.locator('nav').getByRole('button', { name: 'Directory' }).click()
+  await dialog.locator('.dir-record').first().waitFor()
+  await record('directory')
+  await dialog.getByLabel('Payload activity').selectOption('silent')
+  const first = dialog.locator('.dir-record').first()
+  if (await first.count()) {
+    await first.click()
+    await dialog.locator('.mission-history').waitFor()
+    await record('history')
+  }
+  await page.close()
+}
+
+async function mainScenes() {
   const page = await open(1440, 900, { delay: true })
   await shotTime(page, day + 13 * 3600000 + 23 * 60000, 18, 24)
   await save(page, 'overview')
@@ -349,8 +411,19 @@ try {
   await settled(sky)
   await save(sky, 'sky')
   await sky.close()
+}
+try {
+  if (catalogOnly) {
+    if (!manifest?.catalog?.satcatRows)
+      throw Error('The public catalog gallery requires a verified SATCAT snapshot')
+    await catalogScenes(1440, 900)
+    await catalogScenes(360, 800)
+  } else await mainScenes()
 } finally {
-  await writeFile(`${folder}/index.json`, `${JSON.stringify({ scenes, errors }, null, 2)}\n`)
+  await writeFile(
+    `${folder}/${catalogOnly ? 'catalog-index' : 'index'}.json`,
+    `${JSON.stringify({ scenes, errors }, null, 2)}\n`,
+  )
   await browser.close()
   service.close()
 }
