@@ -21,9 +21,11 @@ assert(
   'An intact expanded edition and its original SATCAT file must be in the cache.',
 )
 const raw = await cache.read(current.id)
+const satcatUTC = current.metadataUpdated
 assert(raw)
-const { records, directory } = await validatePublicBytes(raw, current.id)
-assert(directory)
+const snapshot = await validatePublicBytes(raw, current.id)
+assert(snapshot.directory)
+const { records, directory } = snapshot
 const elements = new Map(records.map((r) => [r.id, r]))
 const metadata = new Map(directory.map((r) => [r.id, r]))
 const missing = directory.filter((r) => r.state === 'unplaced')
@@ -44,9 +46,7 @@ for (const r of csvObjects((await cache.raw(attempt.hash)).toString('utf8'))) {
   if (orbit) orbiting++
   // A departure date on a lunar or planetary mission is not an Earth reentry.
   const reentered =
-    r.ORBIT_CENTER === 'EA' &&
-    r.ORBIT_TYPE !== 'DOC' &&
-    (decay || ['IMP', 'LAN'].includes(r.ORBIT_TYPE))
+    r.ORBIT_CENTER === 'EA' && r.ORBIT_TYPE !== 'DOC' && (decay || ['IMP', 'LAN'].includes(r.ORBIT_TYPE))
   if ('state' in entry) assert.equal(entry.state, reentered ? 'decayed' : orbit ? 'unplaced' : 'other')
   else assert(orbit, 'Historical or non-Earth identity entered the model')
   if (elements.has(id) && r.OBJECT_TYPE === 'PAY') {
@@ -85,9 +85,12 @@ async function compareLost(path: string) {
   const other = missing.filter((r) => r.dataStatus !== 'NEA')
   return {
     asOf,
+    sameReleaseTime: satcatUTC === undefined ? null : Date.parse(asOf) === satcatUTC,
     sha256: sha(raw),
     identities: lost.size,
     alsoTracked: records.filter((r) => lost.has(r.id)).length,
+    historical: directory.filter((r) => r.state === 'decayed' && lost.has(r.id)).length,
+    other: directory.filter((r) => r.state === 'other' && lost.has(r.id)).length,
     missingWithoutNEA: other.length,
     matched: other.filter((r) => lost.has(r.id)).length,
     unexplained: other.filter((r) => !lost.has(r.id)).length,
@@ -120,6 +123,7 @@ console.log(
     {
       edition: current.id,
       generated: new Date(current.generated),
+      satcatUpdated: satcatUTC === undefined ? null : new Date(satcatUTC),
       satcatSHA256: attempt.hash,
       verifiedSatcat: ids.size,
       orbiting,
