@@ -1,0 +1,344 @@
+import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
+import { StagedCatalog } from '../../server/providers/data'
+import { meanOrbit } from '../../src/physics'
+import { hasOrbitTag } from '../../src/physics/regimes'
+import { DEMO_ID, generated, ORIGINAL_DEMO_ID } from '../../src/core/generate'
+import { button, expect, open, pause, ready, records, station, test, wall } from './model'
+
+// Tiny explicitly mocked catalog. Simulated elements are intentional.
+// Parent mission evidence requires both the catalog name and launch.
+async function loadKnown(page: Page) {
+  const rows = [
+    ['25544', 'ISS (ZARYA)', '1998-067A', 'ISS', 'PAY'],
+    ['900001', 'STARLINK-3210', '2021-037C', 'US', 'PAY'],
+    ['900002', 'STARLINK-4321', '2022-040A', 'US', 'PAY'],
+    ['900003', 'FALCON 9 R/B', '2022-040B', 'US', 'R/B'],
+    ['900004', 'IRIDIUM 33 DEB', '1997-051ZX', 'US', 'DEB'],
+    ['900005', 'TEST UNRESOLVED', '2026-111A', '', 'UNK'],
+    ['900006', 'TEST CHINA', '2026-142C', 'PRC', 'PAY'],
+  ]
+  const result = new StagedCatalog()
+  const groups = ['active', 'iridium-33-debris'] as const
+  for (const group of groups) {
+    const source = rows.filter((r) => (r[4] === 'DEB') === (group === 'iridium-33-debris'))
+    const raw = source.map(([id, name, d], i) => ({
+      ...records[i].omm,
+      NORAD_CAT_ID: id,
+      OBJECT_NAME: name,
+      OBJECT_ID: d,
+    }))
+    result.add(
+      'gp',
+      group,
+      [Object.keys(raw[0]).join(','), ...raw.map((r) => Object.values(r).join(','))].join('\n'),
+      wall,
+      1,
+    )
+  }
+  for (const group of groups) {
+    const source = rows.filter((r) => (r[4] === 'DEB') === (group === 'iridium-33-debris'))
+    result.add(
+      'satcat',
+      group,
+      [
+        'OBJECT_NAME,NORAD_CAT_ID,OWNER,OBJECT_TYPE,PERIOD,LAUNCH_SITE',
+        ...source.map(([id, name, , owner, kind]) => [name, id, owner, kind, 93, 'TEST'].join(',')),
+      ].join('\n'),
+      wall,
+      1,
+    )
+  }
+  const { bytes, manifest } = await result.encode(wall)
+  await page.clock.setFixedTime(wall)
+  await page.route('**/api/manifest', (route) =>
+    route.fulfill({ json: { manifest, status: 'Fixture', refreshing: false } }),
+  )
+  await page.route('**/api/snapshots/*', (route) =>
+    route.fulfill({ body: bytes, contentType: 'application/json' }),
+  )
+  await page.goto('/?lab=1')
+  await ready(page, 'public')
+  await pause(page)
+}
+const desk = (page: Page) => page.locator('dialog.workspace')
+const action = (page: Page, name: string) => desk(page).getByRole('button', { name, exact: true })
+const enter = (page: Page, name: 'Rankings' | 'Field guide') =>
+  page.locator('.ap-sections').getByRole('button', { name, exact: true }).click()
+
+test('orbit indicators, guided comparisons, Earth rotation and exact catalog filtering', async ({
+  page,
+}) => {
+  await open(page)
+  await pause(page)
+  await station(page)
+  const panel = page.locator('.dossier')
+  await expect(panel.locator('.orbit-tags')).toHaveText('LEO')
+  await expect(panel.locator('.tag-summary')).toContainText('2,000 km')
+  await panel.locator('.orbit-facts summary').click()
+  await button(page, 'Study LEO').click()
+  await expect(desk(page).locator('h1')).toContainText('LEO')
+  await action(page, 'GEO').click()
+  await expect(desk(page).locator('.lab-values')).toContainText('35,786 km')
+  await expect(desk(page).locator('.lab-values')).toContainText('1436.1 min')
+  await action(page, 'Example ground track').click()
+  const slider = desk(page).getByRole('slider')
+  await slider.focus()
+  await slider.press('Home')
+  const atStart = await desk(page).locator('.lab-values').textContent()
+  await slider.press('End')
+  expect(await desk(page).locator('.lab-values').textContent()).toEqual(atStart)
+  await action(page, 'GSO').click()
+  await slider.press('Home')
+  const first = await desk(page).locator('.lab-values').textContent()
+  await slider.press('PageUp')
+  expect(await desk(page).locator('.lab-values').textContent()).not.toEqual(first)
+  await action(page, 'Play example orbit').click()
+  await expect(action(page, 'Pause example')).toBeVisible()
+  await action(page, 'Pause example').click()
+  await page.keyboard.press('Escape')
+  await expect(desk(page)).toHaveCount(0)
+  await expect(page.locator('[data-object]')).toContainText('ISS')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('[data-apse-panel]')).toHaveCount(0)
+  await button(page, 'Filters').click()
+  const select = page.getByLabel('Orbit type', { exact: true })
+  const catalog = generated().records.map((r) => ({ ...r, ...meanOrbit(r) }))
+  for (const code of ['LEO', 'MEO', 'GEO', 'GSO', 'HEO', 'Polar', 'SSO'] as const) {
+    const expected = catalog.filter((r) => hasOrbitTag(r, code))
+    expect(expected.length).toBeGreaterThan(0)
+    await select.selectOption(code)
+    await expect(page.locator('[data-count]')).toHaveAttribute('data-count', String(expected.length))
+  }
+  await page.keyboard.press('Escape')
+  await enter(page, 'Rankings')
+  await desk(page).getByLabel('Ranking scope').selectOption('globe')
+  await expect(desk(page).getByLabel('Rank by orbit type')).toBeDisabled()
+  await action(page, 'Show on atlas').click()
+  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.filters.orbit)).toBe('SSO')
+})
+
+test('public association ranks, exact category counts, red debris, object lineage and scene restoration', async ({
+  page,
+}) => {
+  await loadKnown(page)
+  await enter(page, 'Rankings')
+  await expect(action(page, 'All objects 7')).toContainText('7')
+  await expect(action(page, 'Rocket bodies 1')).toContainText('1')
+  await expect(action(page, 'Unknown 1')).toContainText('1')
+  await expect(desk(page).locator('.rank-result')).toHaveCount(2)
+  await expect(desk(page).locator('.rank-result').first()).toContainText('United States')
+  await expect(desk(page).locator('.rank-result').first().locator('strong')).toHaveText('4')
+  await expect(desk(page).locator('.rank-coverage')).toContainText('5 of 7 grouped')
+  await action(page, 'Companies').click()
+  await expect(desk(page).locator('.rank-result').first()).toContainText('SpaceX')
+  await expect(desk(page).locator('.rank-result').first().locator('strong')).toHaveText('3')
+  await action(page, 'Organizations').click()
+  await expect(desk(page).locator('.rank-result')).toContainText('ISS partnership')
+  await action(page, 'Agencies').click()
+  await expect(desk(page).locator('.rank-empty')).toContainText('No supported matches')
+  await action(page, 'Source codes').click()
+  await action(page, 'Unknown 1').click()
+  await desk(page).locator('.rank-foot button').click()
+  await action(page, 'Browse objects').click()
+  await expect(desk(page).locator('.roster-rows')).toContainText('TEST UNRESOLVED')
+  await action(page, 'Companies').click()
+  await action(page, 'Debris 1').click()
+  await expect(desk(page).locator('.rank-result')).toContainText('Iridium')
+  await action(page, 'Show on atlas').click()
+  await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
+  const snapshot = await page.evaluate(() => {
+    const a = window.__apse.atlas
+    const idx = a.s.members.matches[0]
+    return {
+      id: a.s.entries[idx].id,
+      rgba: [...a.s.members.rgba.slice(idx * 4, idx * 4 + 4)],
+      spec: a.scene(),
+    }
+  })
+  expect(snapshot.id).toEqual('900004')
+  expect(snapshot.rgba).toEqual([255, 64, 75, 255])
+  expect(snapshot.spec.filters.associations).toEqual([{ by: 'company', id: 'iridium' }])
+  await page.evaluate((spec) => {
+    const a = window.__apse.atlas
+    a.home()
+    a.restore(spec)
+  }, snapshot.spec)
+  await button(page, 'Catalog').click()
+  await page.locator('button.object-row').first().click()
+  await expect(page.locator('.origin-facts')).toContainText('From Iridium 33')
+  await page.locator('.origin-facts summary').click()
+  await expect(page.locator('.origin-facts')).toContainText('2009 collision')
+  await expect(page.locator('.origin-facts a').first()).toHaveAttribute('href', /^https:\/\//)
+  await page.locator('.origin-facts button').filter({ hasText: 'Parent mission' }).click()
+  await expect(desk(page).locator('.detail-heading h2')).toHaveText('Iridium')
+  await action(page, 'Browse objects').click()
+  await desk(page).locator('.roster-rows button').first().click()
+  await expect(page.locator('[data-object="900004"]')).toBeVisible()
+})
+
+test('globe rankings carry an unapplied altitude window into the selected group', async ({ page }) => {
+  await open(page)
+  await pause(page)
+  await button(page, 'Altitude').click()
+  await page.getByLabel('Minimum altitude in km').fill('500')
+  await page.getByLabel('Maximum altitude in km').fill('600')
+  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.preview)).toEqual([500, 600])
+  await enter(page, 'Rankings')
+  await desk(page).getByLabel('Ranking scope').selectOption('globe')
+  await expect(desk(page).locator('.rank-foot')).toContainText('Altitude preview')
+  const total = Number(
+    (await desk(page).locator('.rank-result strong').first().innerText()).replaceAll(',', ''),
+  )
+  expect(total).toBeGreaterThan(1)
+  await action(page, 'Show on atlas').click()
+  await expect(page.locator('[data-count]')).toHaveAttribute('data-count', String(total))
+  expect(await page.evaluate(() => window.__apse.atlas.s.filters.altitude)).toEqual([500, 600])
+})
+
+test('study guide links, glossary, answer feedback, bookmarks, and private local progress', async ({
+  page,
+}) => {
+  await open(page)
+  await enter(page, 'Field guide')
+  await action(page, 'Save lesson').click()
+  await desk(page)
+    .getByRole('button', { name: /Gravity ends/ })
+    .click()
+  await expect(desk(page).locator('.quiz-result')).toContainText('Review')
+  await action(page, 'Try again').click()
+  await desk(page)
+    .getByRole('button', { name: /Both fall/ })
+    .click()
+  await expect(desk(page).locator('.quiz-result')).toContainText('Correct')
+  await action(page, 'Glossary').click()
+  await desk(page).getByLabel('Search field guide').fill('SSO')
+  await desk(page).locator('.vocabulary summary').first().click()
+  await expect(desk(page).locator('.vocabulary')).toContainText(/Sun-synchronous/i)
+  await action(page, 'Read lesson').first().click()
+  await expect(desk(page).locator('h1')).toContainText('SSO')
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('apse.study.1') ?? '{}'))
+  expect(stored).toEqual({ current: 'sso', saved: ['orbit'], answers: { orbit: 1 } })
+  expect(page.url()).not.toContain('sso')
+  await page.reload()
+  await ready(page, 'demo')
+  await enter(page, 'Field guide')
+  await expect(desk(page).locator('h1')).toContainText('SSO')
+  await expect(desk(page).locator('.guide-practice')).toContainText('1 of 24 correct')
+  await action(page, 'Saved').click()
+  await desk(page).locator('.lesson-index').first().click()
+  await expect(desk(page).locator('h1')).toContainText('How to fall')
+  await action(page, 'Glossary').click()
+  await desk(page)
+    .getByRole('button', { name: /Practice .*flashcards/ })
+    .click()
+  await desk(page).locator('.flashcard').click()
+  await expect(desk(page).locator('.flashcard')).toContainText('Hide definition')
+  await action(page, 'Review later').click()
+  await action(page, 'Review 1 flagged').click()
+  await expect(desk(page).locator('.review-heading')).toContainText('1 / 1')
+  await desk(page).locator('.flash-links').getByText('Practice questions').click()
+  await expect(desk(page).locator('.study-review')).toContainText('Question 1 / 23')
+  await action(page, 'Reset practice').click()
+  await action(page, 'Clear answers').click()
+  await expect(desk(page).locator('.guide-practice')).toContainText('0 of 24 correct')
+})
+
+test('original version of the offline demo remains reproducible alongside the new deep orbit examples', async ({
+  page,
+}) => {
+  await open(page)
+  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.id)).toEqual(DEMO_ID)
+  await page.evaluate((id) => {
+    const a = window.__apse.atlas
+    a.restore({ ...a.scene(), snapshot: id, selection: '900000024' })
+  }, ORIGINAL_DEMO_ID)
+  await expect
+    .poll(() => page.evaluate(() => window.__apse.atlas.s.manifest?.id))
+    .toEqual(ORIGINAL_DEMO_ID)
+  const old = generated(25, false, true, true).records[24]
+  expect(await page.evaluate(() => window.__apse.atlas.s.entries[24].omm)).toEqual(old.omm)
+  expect(old.omm.INCLINATION).toEqual(1.2)
+})
+
+test.describe('phone study and rankings', () => {
+  test.use({ viewport: { width: 360, height: 800 }, hasTouch: true })
+  test('opens interactive diagrams and turns a ranking into a real selection', async ({ page }) => {
+    await loadKnown(page)
+    await enter(page, 'Field guide')
+    const menu = desk(page).locator('.guide-bar')
+    await menu.getByText('Lessons').tap()
+    await action(page, 'Satellite missions').tap()
+    await action(page, 'Inside a satellite').tap()
+    await desk(page)
+      .getByRole('button', { name: /6\. Camera payload/ })
+      .tap()
+    await expect(desk(page).locator('.guide-anatomy')).toContainText('Camera payload')
+    await menu.getByText('Lessons').tap()
+    await desk(page).locator('.lesson-index').filter({ hasText: 'Will I see' }).tap()
+    const angle = desk(page).getByRole('slider', { name: /Observer elevation/ })
+    await angle.press('End')
+    await expect(desk(page).locator('.guide-link')).toContainText('2.35 ms')
+    await menu.getByText('Lessons').tap()
+    await action(page, 'Launch & flight').tap()
+    await action(page, 'From liftoff to orbit').tap()
+    await desk(page)
+      .getByRole('button', { name: /6\. Engine nozzle/ })
+      .tap()
+    await expect(desk(page).locator('.guide-anatomy')).toContainText('Engine nozzle')
+    await action(page, 'Rankings').tap()
+    await action(page, 'Companies').tap()
+    await desk(page).locator('.rank-result').first().tap()
+    await action(page, 'Browse objects').tap()
+    await desk(page).getByLabel('Find an object').fill('4321')
+    await desk(page).locator('.roster-rows button').first().tap()
+    await expect(page.locator('[data-object]')).toContainText('STARLINK-4321')
+    await expect(page.locator('.origin-facts')).toContainText('SpaceX')
+    const positions = await page.evaluate(() => ({
+      bottom: document.querySelector('.ap-follow')?.getBoundingClientRect().bottom,
+      deck: document.querySelector('.ap-deck')?.getBoundingClientRect().top,
+    }))
+    expect(positions.bottom).toBeLessThanOrEqual(positions.deck ?? 0)
+  })
+})
+
+test('keyboard and WCAG inspection across desktop and mobile workspaces', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await loadKnown(page)
+  async function scan(name: string) {
+    const audit = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+    expect
+      .soft(
+        audit.violations.map((v) => ({
+          rule: v.id,
+          targets: v.nodes.map((n) => [n.target, n.failureSummary]),
+        })),
+        name,
+      )
+      .toEqual([])
+  }
+  await enter(page, 'Field guide')
+  await desk(page).locator('.orbit-lab').waitFor()
+  await scan('Guide')
+  await page.keyboard.press('Control+k')
+  await expect(desk(page)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(desk(page)).toHaveCount(0)
+  await enter(page, 'Rankings')
+  await desk(page).locator('.rank-result').first().waitFor()
+  await scan('Rankings')
+  await page.setViewportSize({ width: 360, height: 800 })
+  await desk(page).locator('.rank-result').first().click()
+  await scan('Phone ranking detail')
+  await action(page, 'Field guide').click()
+  await desk(page).locator('.guide-bar').waitFor()
+  await scan('Phone guide')
+  await desk(page).locator('.guide-bar button').first().click()
+  await expect(desk(page).locator('.guide-menu')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(desk(page)).toBeVisible()
+  await expect(desk(page).locator('.guide-menu')).not.toBeVisible()
+})
