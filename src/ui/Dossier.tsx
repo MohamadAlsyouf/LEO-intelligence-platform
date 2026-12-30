@@ -1,3 +1,5 @@
+import { MissionHistory } from './MissionHistory'
+import { provisional } from '../catalog/origins'
 import { operationInfo } from '../catalog/operations'
 import { operationLabels } from '../core/filters'
 import { ArrowUpRight, BookOpen, ChartNoAxesColumn, ChevronDown } from 'lucide-react'
@@ -70,6 +72,7 @@ export function Dossier({
     synthetic: 'Simulated record',
     unverified: manifest.kind === 'import' ? 'Unverified file' : 'Unverified association',
   }[data.evidence]
+  const temporary = manifest.kind === 'public' && provisional(entry)
   const imported = manifest.kind === 'import'
   const status =
     entry.category === 'Payload' && (manifest.catalog || entry.ops)
@@ -149,7 +152,7 @@ export function Dossier({
               </b>
             )}
             {imported ? 'File · ' : synthetic ? 'Demo · ' : ''}
-            {origin}
+            {temporary ? 'Provisional track' : origin}
           </span>
           <ChevronDown size={15} />
         </summary>
@@ -165,6 +168,19 @@ export function Dossier({
             </a>
           </section>
         )}
+        {temporary && (
+          <section>
+            <h4>Provisional tracking number</h4>
+            <p>
+              This object has no confirmed catalog identity. Analysts can reassign this number. A saved
+              scene links to this edition while the snapshot remains available.
+            </p>
+            <a href="https://www.space-track.org/documentation" target="_blank" rel="noreferrer">
+              Space-Track · Analyst objects <ArrowUpRight size={13} />
+            </a>
+          </section>
+        )}
+        <MissionHistory row={entry} manifest={manifest} />
         {lineage && <h4>{lineage}</h4>}
         {entry.evidence?.kind === 'vehicle' && entry.evidence.name !== lineage && (
           <p>Stage · GCAT · {entry.evidence.name}</p>

@@ -225,7 +225,9 @@ function Hud({ a, s }: Part) {
         {Boolean(f.operation || f.associations?.length) && (
           <button type="button" className="icon group-focus" onClick={() => a.open('filters')}>
             {[
-              f.operation && `${operationLabels[f.operation]} payloads`,
+              f.operation === 'unknown'
+                ? 'Payloads with unknown status'
+                : f.operation && `${operationLabels[f.operation]} payloads`,
               ...(f.associations ?? []).map(
                 (group) => associationName(a.affiliations, group) ?? 'Missing group',
               ),

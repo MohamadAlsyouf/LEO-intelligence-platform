@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { elementFetch } from '../catalog/origins'
+import { elementFetch, provisional } from '../catalog/origins'
 import { Inspector } from '../controls/Inspector'
 import type { Atlas, Model } from '../core/atlas'
 import { leo } from '../core/filters'
@@ -20,7 +20,11 @@ export default function InspectorContent({ a, s }: { a: Atlas; s: Model }) {
       t={r.t}
       manifest={manifest}
       units={prefs.units}
-      watched={a.persistable && prefs.watch.includes(selected.id)}
+      watched={
+        a.persistable &&
+        prefs.watch.includes(selected.id) &&
+        !(manifest.kind === 'public' && provisional(selected))
+      }
       following={s.following}
       groundTrack={s.layers.track}
       showPath={s.context === 'globe' && s.layers.path}

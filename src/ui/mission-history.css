@@ -1,0 +1,24 @@
+.mission-history {
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #0d1721;
+  border-left: 2px solid #7aa4c5;
+  color: #c2d1df;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mission-history strong {
+  color: var(--text);
+}
+.mission-history a {
+  display: inline-flex;
+  align-items: center;
+  color: #c0dffc;
+  gap: 4px;
+  text-underline-offset: 3px;
+  min-height: 32px;
+}
+.mission-history p:last-child {
+  font-size: 0.79rem;
+}

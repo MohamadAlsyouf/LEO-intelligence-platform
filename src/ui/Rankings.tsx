@@ -18,20 +18,21 @@ import {
   Search,
 } from 'lucide-react'
 import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { Operation } from '../catalog/operations'
+import { provisional } from '../catalog/origins'
 import {
-  dimensions,
-  dimensionLabels,
-  unassigned,
   type Association,
   type Dimension,
+  dimensionLabels,
+  dimensions,
+  unassigned,
 } from '../core/entities'
-import { count, utc } from '../core/policy'
-import { aggregate, filtersForView, filtersForGroup, type Bucket, type Query } from '../core/rank'
-import type { Operation } from '../catalog/operations'
 import { operationChoices, operationLabels, palettes } from '../core/filters'
-import { categories, type Category } from '../shared'
-import { orbitCodes, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
+import { count, utc } from '../core/policy'
+import { aggregate, type Bucket, filtersForGroup, filtersForView, type Query } from '../core/rank'
+import { type OrbitCode, orbitCodes, orbitInfo, orbitTags } from '../physics/regimes'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
+import { type Category, categories } from '../shared'
 import { Distribution } from './Distribution'
 import type { WorkProps } from './Workspace'
 import './rankings.css'
@@ -168,6 +169,7 @@ function Roster({
               <span>
                 <strong>{entry.name}</strong>
                 <small>
+                  {s.manifest?.kind === 'public' && provisional(entry) && 'Provisional ID '}
                   {entry.id} · {entry.category} · {query.orbit ?? orbitTags(entry)[0]}
                   <span className="sr-only">
                     {' '}
@@ -229,9 +231,15 @@ function GroupDetail({
         <div className="kicker">{summary}</div>
         <h2>{title}</h2>
         <p>
-          {count(group.total)} {query.operation && `${operationLabels[query.operation].toLowerCase()} `}
-          {query.category ? objectLabels[query.category].toLowerCase() : 'objects'} <span>·</span>{' '}
-          {percent(group.total, total)} of this view
+          {count(group.total)}{' '}
+          {query.operation === 'unknown'
+            ? `payload${group.total === 1 ? '' : 's'} with unknown status`
+            : query.operation
+              ? `${operationLabels[query.operation].toLowerCase()} payload${group.total === 1 ? '' : 's'}`
+              : query.category
+                ? objectLabels[query.category].toLowerCase()
+                : 'objects'}{' '}
+          <span>·</span> {percent(group.total, total)} of this view
         </p>
       </div>
       {roster ? (
@@ -356,7 +364,8 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
                 <>
                   Only objects with usable orbital elements appear here. The directory also lists objects
                   without a path. Payload status comes from SATCAT, independent of whether a position is
-                  available. Active includes standby, spare, partial and extended missions.
+                  available. Active includes standby, spare, partial and extended missions. Unknown
+                  includes missing codes and explicit question marks.
                 </>
               ) : (
                 'This sample covers only the listed groups.'
@@ -511,7 +520,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                 setOrbit(undefined)
               }}
             >
-              <option value="catalog">Loaded catalog</option>
+              <option value="catalog">Tracked orbits</option>
               <option value="globe">Globe matches</option>
             </select>
           </label>
@@ -618,11 +627,13 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           >
             <Globe2 size={16} />
             View{' '}
-            {operation
-              ? `${operationLabels[operation].toLowerCase()} payloads`
-              : category
-                ? objectLabels[category].toLowerCase()
-                : query.orbit}{' '}
+            {operation === 'unknown'
+              ? 'payloads with unknown status'
+              : operation
+                ? `${operationLabels[operation].toLowerCase()} payloads`
+                : category
+                  ? objectLabels[category].toLowerCase()
+                  : query.orbit}{' '}
             on atlas
           </button>
         </div>
@@ -778,7 +789,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                       ? by === 'owner'
                         ? 'View unassigned objects'
                         : 'View source codes'
-                      : 'Show full catalog'}
+                      : 'Show all tracked'}
                 </button>
               </div>
             )}
@@ -796,7 +807,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                 ? s.preview === undefined
                   ? 'Globe matches'
                   : 'Altitude preview'
-                : 'Loaded catalog'}{' '}
+                : 'Tracked orbits'}{' '}
               · {query.orbit ? `${query.orbit} ${count(amount)} of ` : ''}
               {count(base)}
             </span>

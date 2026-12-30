@@ -1,3 +1,4 @@
+import { provisional } from '../catalog/origins'
 import { ArrowUpRight, Check, FileUp, RefreshCcw } from 'lucide-react'
 import type { Atlas, Model } from '../core/atlas'
 import { ago, count, inSpan, stale, utc } from '../core/policy'
@@ -17,9 +18,11 @@ function Coverage({ a, s }: BodyProps) {
     c = m?.catalog
   if (!m || !c) return null
   const { instant, heights } = s.members
-  let outside = 0,
+  let temporary = 0,
+    outside = 0,
     valid = 0
   for (let i = 0; i < s.entries.length; i++) {
+    if (provisional(s.entries[i])) temporary++
     if (!inSpan(s.entries[i].epoch, instant)) outside++
     else if (heights[i] > 0 && Number.isFinite(heights[i])) valid++
   }
@@ -35,6 +38,7 @@ function Coverage({ a, s }: BodyProps) {
     <>
       <dl className="coverage-totals">
         {row('With orbital elements', m.valid)}
+        {temporary > 0 && row('Of these, provisional tracks', temporary)}
         {!loading && (
           <>
             {row('Modeled at selected UTC', valid)}
@@ -64,6 +68,7 @@ function Coverage({ a, s }: BodyProps) {
         ) : (
           'The full SATCAT is unavailable. Source codes and payload status may be missing. '
         )}
+        {temporary > 0 && 'Analyst numbers are provisional and may be reused between editions. '}
         Some orbits are withheld, lost or unpublished. Smaller debris can escape detection.
       </p>
       {c.gcatEdition && (

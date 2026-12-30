@@ -1,4 +1,4 @@
-import { elementFetch, elementSources } from '../catalog/origins'
+import { elementFetch, elementSources, provisional } from '../catalog/origins'
 import { Bookmark, ChevronDown, Orbit, Telescope } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { hardwareImage, hardwareKind, hardwareLabel } from '../scene/hardware'
@@ -260,7 +260,8 @@ export function Inspector(props: InspectorProps) {
         <p className="ap-identifiers">
           <strong>{entry.category === 'Payload' ? hardwareLabel(kind) : entry.category}</strong>
           <span>
-            {entry.category === 'Payload' && 'Payload · '}NORAD {entry.id}
+            {entry.category === 'Payload' && 'Payload · '}
+            {manifest.kind === 'public' && provisional(entry) ? 'Provisional' : 'NORAD'} {entry.id}
           </span>
         </p>
       </div>

@@ -1,4 +1,6 @@
-import { elementSources } from '../catalog/origins'
+import { missionHistory } from '../catalog/missionHistory'
+import { MissionHistory } from './MissionHistory'
+import { elementSources, provisional } from '../catalog/origins'
 import {
   ArrowDownWideNarrow,
   ArrowUpRight,
@@ -27,6 +29,7 @@ import type { WorkProps } from './Workspace'
 import './directory.css'
 
 type Row = Entry | CatalogListing
+type Activity = Operation | '' | 'ended' | 'silent'
 type Scope = CatalogListing['state'] | 'tracked' | 'earth' | 'all'
 const scopes = [
   ['earth', 'Earth orbit', Earth],
@@ -85,6 +88,7 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
   const details = useMemo(() => s.manifest && attribution(row, s.manifest.kind), [row, s.manifest])
   const relation = details?.organizationRole
   const status = row.category === 'Payload' && operationInfo(row.ops)
+  const temporary = tracked && s.manifest?.kind === 'public' && provisional(row)
   const origin = tracked && row.elementSource
   const originLabel = origin ? elementSources[origin] : s.manifest?.source
   const fact = (title: string, value?: string | null) =>
@@ -98,7 +102,7 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
     <div className="dir-facts">
       <dl>
         {fact('Also listed as', row.alternateName)}
-        {fact('Designator', row.designator ?? 'Unavailable')}
+        {fact('Designator', temporary ? 'Provisional track' : (row.designator ?? 'Unavailable'))}
         {fact('Catalog source', row.owner && row.owner !== source ? `${source} · ${row.owner}` : source)}
         {details?.fragmentParent &&
           fact(
@@ -158,6 +162,12 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
             ))}
           </details>
         )}
+      {temporary && (
+        <p>
+          Analysts can reassign this number. A saved scene links to this edition while the snapshot
+          remains available.
+        </p>
+      )}
       {status && (
         <p>
           <strong>
@@ -167,6 +177,7 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
           · {status.description}
         </p>
       )}
+      <MissionHistory row={row} manifest={s.manifest} />
       <p>
         {tracked
           ? inSpan(row.epoch, time)
@@ -193,7 +204,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
   const [input, setInput] = useState(initialQuery)
   const [chosen, setScope] = useState<Scope>()
   const [category, setType] = useState<Category | ''>('')
-  const [activity, setActivity] = useState<Operation | ''>('')
+  const [activity, setActivity] = useState<Activity>('')
   const [owner, setOwner] = useState('')
   const [sort, setSort] = useState<keyof typeof orders | ''>('')
   const [expanded, expand] = useState<string>()
@@ -229,7 +240,10 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
     const results: Row[] = []
     for (const row of matches) {
       if (category && row.category !== category) continue
-      if (activity && operationOf(row) !== activity) continue
+      if (activity === 'ended' || activity === 'silent') {
+        if (activity === 'silent' && row.ops) continue
+        if (!missionHistory(row, s.manifest)) continue
+      } else if (activity && operationOf(row) !== activity) continue
       if (owner && (row.owner ?? '—') !== owner) continue
       const state = 'state' in row ? row.state : 'tracked'
       const earth = state === 'tracked' || state === 'unplaced'
@@ -240,7 +254,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
     }
     if (sort) results.sort(orders[sort])
     return { totals, results }
-  }, [matches, scope, category, activity, owner, sort])
+  }, [matches, scope, category, activity, owner, sort, s.manifest])
 
   useLayoutEffect(() => {
     title.current?.focus({ preventScroll: true })
@@ -337,7 +351,15 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
             </button>
           ))}
         </fieldset>
-        <p className="dir-note">{notes[scope]}</p>
+        <p className="dir-note">
+          {activity === 'silent'
+            ? 'GCAT records an end of contact for these orbiting payloads. SATCAT supplies no status code.'
+            : activity === 'ended'
+              ? 'GCAT records an end of contact. Includes orbiting payloads with inactive or missing SATCAT status.'
+              : activity === 'unknown'
+                ? 'SATCAT gives no status code or explicitly marks the payload status unknown (?).'
+                : notes[scope]}
+        </p>
       </div>
       <fieldset className="dir-tools" aria-label="Filter and sort the directory">
         <select
@@ -357,9 +379,10 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
         </select>
         <select
           aria-label="Payload activity"
+          className={activity === 'silent' ? 'dir-contact' : undefined}
           value={activity}
           onChange={(e) => {
-            const next = e.target.value as Operation | ''
+            const next = e.target.value as Activity
             setActivity(next)
             if (next) setType('Payload')
             change()
@@ -369,6 +392,12 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
           <option value="active">Active payloads</option>
           <option value="inactive">Inactive payloads</option>
           <option value="unknown">Unknown status</option>
+          {s.manifest?.catalog?.satcatRows ? (
+            <optgroup label="GCAT · in orbit">
+              <option value="ended">End of contact</option>
+              <option value="silent">No status · contact ended</option>
+            </optgroup>
+          ) : null}
         </select>
         {sourceOptions ? (
           <select
@@ -429,6 +458,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
           <ul aria-label="Directory results">
             {results.slice(start, start + pageSize).map((row) => {
               const placed = 'epoch' in row
+              const temporary = placed && s.manifest?.kind === 'public' && provisional(row)
               const state = placed ? 'tracked' : row.state
               const kind = hardwareKind(row)
               const source = row.owner ? (sources.get(row.owner) ?? row.owner) : 'Unknown'
@@ -450,7 +480,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
                           <strong>{row.name}</strong>
                           <small>
                             <span className="dir-compact">
-                              <span className="sr-only">NORAD </span>
+                              {temporary ? 'Provisional ' : <span className="sr-only">NORAD </span>}
                               {row.id} ·{' '}
                             </span>
                             <span data-type={row.category}>{row.category}</span>
@@ -461,7 +491,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
                       <span className="dir-id">
                         <span className="sr-only">NORAD </span>
                         {row.id}
-                        <small>{row.designator ?? '—'}</small>
+                        <small>{temporary ? 'Provisional' : (row.designator ?? '—')}</small>
                       </span>
                       <span className="dir-source">
                         {source}
@@ -495,7 +525,7 @@ export function Directory({ a, s, initialQuery = '' }: WorkProps & { initialQuer
                       <button
                         type="button"
                         className="icon dir-inspect"
-                        aria-label={`Inspect ${row.name} · NORAD ${row.id}`}
+                        aria-label={`Inspect ${row.name} · ${temporary ? 'Provisional' : 'NORAD'} ${row.id}`}
                         title="Open inspector and clear globe filters"
                         onClick={() => {
                           a.workspace()

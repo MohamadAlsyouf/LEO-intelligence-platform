@@ -1,3 +1,4 @@
+import { provisional } from '../catalog/origins'
 import { useMemo, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
@@ -78,13 +79,16 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
   if (!entry || !s.manifest) return null
   const data = attribution(entry, s.manifest.kind)
   const kind = hardwareKind(entry)
-  const code = entry.designator
+  const temporary = s.manifest.kind === 'public' && provisional(entry)
+  const code = temporary ? null : entry.designator
   const identity = code?.match(/^(\d{4})-(\d{3})([A-Z]+)$/)
   const notes = [
     data.note,
-    identity
-      ? `${identity[1]} is the launch year. ${identity[2]} identifies the launch within that year and ${identity[3]} identifies this piece. The NORAD number ${entry.id} is a separate object identifier.`
-      : 'The international designator normally links an object to its launch. The NORAD identifier follows this individual catalog entry.',
+    temporary
+      ? 'A provisional number helps analysts follow an object while they work out its identity. They may later reassign the number. It cannot reliably identify the same track in another catalog release.'
+      : identity
+        ? `${identity[1]} is the launch year. ${identity[2]} identifies the launch within that year and ${identity[3]} identifies this piece. The NORAD number ${entry.id} is a separate object identifier.`
+        : 'The international designator normally links an object to its launch. The NORAD identifier follows this individual catalog entry.',
     'This element set describes the orbit at its epoch. A prediction at another time uses the propagation model. The fetch time describes when LEO to GEO received the data.',
   ]
   const role = data.organizationRole
@@ -101,7 +105,7 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
             : 'Source',
       data.fragmentParent?.name ?? data.organization?.name ?? data.owner?.name ?? 'Unassigned',
     ],
-    ['Designator', code ?? 'Unavailable'],
+    ['Designator', temporary ? 'Provisional' : (code ?? 'Unavailable')],
     ['Epoch', utc(entry.epoch)],
   ]
   return (
@@ -112,7 +116,7 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
         <div>
           <h2>{entry.name}</h2>
           <p>
-            {entry.category} · NORAD {entry.id}
+            {entry.category} · {temporary ? 'Provisional' : 'NORAD'} {entry.id}
           </p>
           <span className="orbit-tags">
             {orbitTags(entry).map((t) => (

@@ -1,3 +1,4 @@
+import { provisional } from '../catalog/origins'
 import { useState, useRef } from 'react'
 import { Bookmark, Check, Clipboard, Download, Trash2, Upload } from 'lucide-react'
 import { clean } from '../core/filters'
@@ -245,7 +246,9 @@ export function Profile({ a, s }: BodyProps) {
       <ul className="items">
         {p.watch.map((id) => {
           const idx = a.population?.indices.get(id),
-            entry = idx !== undefined ? s.entries[idx] : null
+            candidate = idx !== undefined ? s.entries[idx] : null,
+            entry =
+              candidate && s.manifest?.kind === 'public' && provisional(candidate) ? null : candidate
           return (
             <li key={id}>
               <button
@@ -255,7 +258,7 @@ export function Profile({ a, s }: BodyProps) {
               >
                 <Bookmark size={15} />
                 {entry?.name ?? 'Unavailable'} · {id}
-                {idx !== undefined && s.members.mask[idx] !== 2 ? ' · Reveal' : ''}
+                {entry && idx !== undefined && s.members.mask[idx] !== 2 ? ' · Reveal' : ''}
               </button>
               <button
                 type="button"

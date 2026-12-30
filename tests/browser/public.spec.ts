@@ -4,7 +4,7 @@ import { parseBulk } from '../../server/providers/expanded'
 import { DAY } from '../../src/core/policy'
 import { button, expect, pause, ready, records, test, wall } from './model'
 
-type Scenario = 'default' | 'fragment' | 'stage'
+type Scenario = 'default' | 'fragment' | 'legacy' | 'stage'
 const oldEpoch = wall - 30 * DAY
 
 // Synthetic GP and metadata. The duplicate ISS has newer CelesTrak elements.
@@ -26,6 +26,10 @@ async function loadExpanded(page: Page, scenario: Scenario = 'default') {
     // Real catalog identities with synthetic test orbits. One named parent and its fragment.
     rows[2] = ['54236', 'CZ-6A R/B', '2022-151B', 'R/B', '', 'PRC', '2022-11-11', '', 'EA', 'ORB']
     rows[3] = ['54262', 'CZ-6A DEB', '2022-151D', 'DEB', '', 'PRC', '2022-11-11', '', 'EA', 'ORB']
+  }
+  if (scenario === 'legacy') {
+    rows[4] = ['20479', 'ORIZURU (DEBUT)', '1990-013B', 'PAY', '', 'JPN', '1990-02-07', '', 'EA', 'ORB']
+    rows[6][1] = 'TBA - TO BE ASSIGNED'
   }
   if (scenario === 'fragment') {
     rows[7] = [
@@ -209,6 +213,31 @@ test('a cataloged fragment links back to the exact rocket stage through director
   await dialog.getByRole('button', { name: 'Compare parent stages', exact: true }).click()
   await expect(dialog.locator('.detail-heading h2')).toHaveText('CZ-6A Y2 Stage 2')
 })
+test('mission history is distinct from the reported status and provisional IDs cannot be bookmarked', async ({
+  page,
+}) => {
+  const dialog = await openDirectory(page, 'legacy')
+  await dialog.getByLabel('Payload activity').selectOption('silent')
+  await expect(dialog.locator('.dir-note')).toContainText('SATCAT supplies no status code')
+  await expect(dialog.locator('.dir-object strong')).toHaveText(['ORIZURU (DEBUT)'])
+  await dialog.locator('.dir-record').click()
+  await expect(dialog.locator('.mission-history')).toContainText('End of contact · 1990-02-17')
+  await expect(dialog.locator('.dir-facts')).toContainText('Status unavailable')
+  await dialog.locator('.dir-inspect').click()
+  await expect(page.locator('.status-mark')).toHaveText('Status unknown')
+  await page.locator('.origin-facts summary').click()
+  await expect(page.locator('.mission-history')).toContainText('J. McDowell')
+  const field = page.getByRole('combobox', { name: 'Search name or NORAD ID' })
+  await field.fill('950006')
+  await page.getByRole('option', { name: /TBA - TO BE ASSIGNED.*Provisional 950006/ }).click()
+  await expect(page.locator('.ap-identifiers')).toContainText('Provisional 950006')
+  await expect(page.locator('.origin-facts summary')).toContainText('Provisional track')
+  await button(page, 'Add to watchlist').click()
+  await expect(page.locator('.toast')).toContainText('provisional ID can be reassigned')
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.prefs.watch)).not.toContain('950006')
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.scene().selection)).toBe('950006')
+})
+
 test('directory filters by SATCAT activity independently of GP, source and object type', async ({
   page,
 }) => {
@@ -267,6 +296,11 @@ test('ranking a payload status filters the atlas, keeps unknowns separate and ex
   const status = dialog.getByRole('group', { name: 'Rank by payload status' })
   await expect(status.getByRole('button', { name: /^Active\s*2$/ })).toBeVisible()
   await expect(status.getByRole('button', { name: /^Unknown\s*1$/ })).toBeVisible()
+  await status.getByRole('button', { name: /^Unknown/ }).click()
+  await expect(dialog.locator('.detail-heading')).toContainText('1 payload with unknown status')
+  await expect(
+    dialog.getByRole('button', { name: 'View payloads with unknown status on atlas' }),
+  ).toBeVisible()
   await status.getByRole('button', { name: /^Inactive\s*1$/ }).click()
   await expect(dialog.locator('.detail-heading')).toContainText('1 inactive payload')
   await dialog.getByRole('button', { name: 'View inactive payloads on atlas' }).click()

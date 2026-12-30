@@ -1,3 +1,4 @@
+import { provisional } from '../catalog/origins'
 import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { associationName } from '../core/entities'
@@ -552,7 +553,8 @@ export function Catalog({ a, s }: BodyProps) {
                   <span>
                     <strong>
                       {e.name}
-                      {s.prefs.watch.includes(e.id) && <Bookmark size={12} />}
+                      {s.prefs.watch.includes(e.id) &&
+                        !(s.manifest?.kind === 'public' && provisional(e)) && <Bookmark size={12} />}
                     </strong>
                     <small>
                       {e.id} · {e.category} · {s.filters.orbit ?? orbitTags(e)[0]}

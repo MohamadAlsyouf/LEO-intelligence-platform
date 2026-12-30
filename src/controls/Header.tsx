@@ -1,3 +1,4 @@
+import { provisional } from '../catalog/origins'
 import { orbitTags } from '../physics/regimes'
 import {
   BookOpen,
@@ -232,7 +233,8 @@ function ObjectSearch({ entries, visible, onSelect, onOpen, onDirectory, onSearc
                       <span>
                         <strong>{entry.name}</strong>
                         <small>
-                          NORAD {entry.id} · {entry.category} · {orbitTags(entry)[0]}
+                          {onDirectory && provisional(entry) ? 'Provisional' : 'NORAD'} {entry.id} ·{' '}
+                          {entry.category} · {orbitTags(entry)[0]}
                         </small>
                       </span>
                       <span className="ap-reason">

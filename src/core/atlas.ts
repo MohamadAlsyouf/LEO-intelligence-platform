@@ -1,4 +1,4 @@
-import { elementFetch } from '../catalog/origins'
+import { elementFetch, provisional } from '../catalog/origins'
 import { attributionIndex } from '../attribution'
 import { associationName, type Association } from './entities'
 import { validateManifest } from '../catalog'
@@ -987,6 +987,10 @@ export class Atlas {
     const id = this.s.selected?.id
     const list = this.s.prefs.watch
     if (!id) return
+    if (this.s.manifest?.kind === 'public' && this.s.selected && provisional(this.s.selected)) {
+      this.notice('This provisional ID can be reassigned. The watchlist requires a permanent ID.')
+      return
+    }
     if (!list.includes(id) && list.length >= 300) {
       this.notice('Watchlist limit reached. Remove an object to add another.')
       return
