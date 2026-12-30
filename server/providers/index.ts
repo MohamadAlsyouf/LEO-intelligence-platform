@@ -78,7 +78,15 @@ export function createProvider(options: Options): CatalogProvider {
   const groups = publicGroups.slice(0, options.debris === 'iridium' ? 2 : options.debris ? undefined : 1)
   // A new group can be missing from an otherwise fresh legacy cache. Reuse
   // the existing directory and per-dataset attempts on configuration changes.
-  const config = JSON.stringify([groups, options.satcat])
+  const coverage = JSON.stringify([groups, options.satcat])
+  // The old scheduler stored only a GP deadline. Reconcile its cached
+  // directories once, including any new SATCAT marker with groups still due.
+  const config = options.satcat ? `v2:${coverage}` : coverage
+  const priorConfigs = new Set([coverage])
+  // The original on/off option enabled Iridium alone.
+  if (options.debris !== true) {
+    priorConfigs.add(JSON.stringify([options.debris === 'iridium', options.satcat]))
+  }
   const families: Family[] = options.satcat ? ['gp', 'satcat'] : ['gp']
   const disabled = Boolean(process.env.CI && !options.test)
   let active: Promise<number | undefined> | undefined
@@ -123,6 +131,11 @@ export function createProvider(options: Options): CatalogProvider {
     return { bytes, at: item.at, updated: item.updated }
   }
 
+  function metadataDue(ledger: Ledger) {
+    const directory = ledger.attempts.satcat
+    return options.satcat && directory ? directory.at + cadence.satcat : Infinity
+  }
+
   async function ingest(ledger: Ledger) {
     // We own the exclusive writer lock. An outstanding request is from an
     // interrupted job, whereas a durable stop always needs operator review.
@@ -135,8 +148,12 @@ export function createProvider(options: Options): CatalogProvider {
       delete ledger.pending
       await cache.save(ledger)
     }
-    if (ledger.config === config && ledger.nextCheck && now() < ledger.nextCheck) return ledger.nextCheck
+    // A schedule upgrade alone must never shorten an explicit hold.
+    const keepDeadline =
+      ledger.config === config || (ledger.waiting && priorConfigs.has(ledger.config ?? ''))
+    if (keepDeadline && ledger.nextCheck && now() < ledger.nextCheck) return ledger.nextCheck
     const staged = new StagedCatalog()
+    let deferredGroup = Infinity
     let key: RequestKey = 'gp'
     let hasPrimary = false
     const decoder = new TextDecoder('utf-8', { fatal: true })
@@ -156,6 +173,11 @@ export function createProvider(options: Options): CatalogProvider {
         for (const group of groups) {
           key = `${family}-${group}`
           const body = await obtain(ledger, family, key, marker)
+          // Groups added later can still be on their own minimum interval
+          // after a new directory marker arrives. Reuse that marker when due.
+          if (ledger.attempts[key]?.marker !== marker.marker) {
+            deferredGroup = Math.min(deferredGroup, body.at + cadence[family])
+          }
           const floor = options.test?.minimumRows ?? (group === 'active' ? 1000 : 10)
           const minimum = Math.max(floor, Math.ceil((ledger.counts[key] ?? 0) * 0.9))
           ledger.counts[key] = staged.add(
@@ -171,11 +193,12 @@ export function createProvider(options: Options): CatalogProvider {
       }
       await publish()
       ledger.config = config
-      ledger.nextCheck =
+      const gpDue =
         Math.max(
           ledger.attempts.gp?.at ?? now(),
           ...groups.map((group) => ledger.attempts[`gp-${group}`]?.at ?? 0),
         ) + cadence.gp
+      ledger.nextCheck = Math.min(gpDue, metadataDue(ledger), deferredGroup)
       delete ledger.waiting
       await cache.save(ledger)
     } catch (error) {

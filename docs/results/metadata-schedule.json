@@ -1,0 +1,132 @@
+{
+  "previousDeadline": "2026-12-30T20:38:30.741Z",
+  "correctedDeadline": "2026-12-30T18:58:15.789Z",
+  "attemptsPreservedOnStartup": true,
+  "requests": {
+    "satcat": {
+      "at": "2026-12-30T18:58:16.562Z",
+      "sincePreviousSeconds": 43200.773
+    },
+    "satcat-active": {
+      "at": "2026-12-30T18:58:17.289Z",
+      "sincePreviousSeconds": 43201.439,
+      "providerUpdated": "2026-12-30T16:57:20.000Z"
+    },
+    "satcat-iridium-33-debris": {
+      "at": "2026-12-30T18:58:18.294Z",
+      "sincePreviousSeconds": 43202.093,
+      "providerUpdated": "2026-12-30T16:57:20.000Z"
+    }
+  },
+  "reused": [
+    "gp",
+    "gp-active",
+    "gp-iridium-33-debris",
+    "gp-cosmos-2251-debris",
+    "gp-fengyun-1c-debris",
+    "satcat-cosmos-2251-debris",
+    "satcat-fengyun-1c-debris"
+  ],
+  "prior": {
+    "snapshot": "ct-cabc167b8b91e89c424d4d36d75402c7",
+    "published": "2026-12-30T18:38:31.394Z",
+    "loaded": 19719,
+    "rejected": 0,
+    "types": {
+      "Payload": 17008,
+      "Rocket body": 2,
+      "Debris": 2682,
+      "Unknown": 27
+    },
+    "missingSource": 140
+  },
+  "latest": {
+    "snapshot": "ct-e981cdfffa094add904e51dd2404637f",
+    "published": "2026-12-30T18:58:18.856Z",
+    "loaded": 19719,
+    "rejected": 0,
+    "types": {
+      "Payload": 17035,
+      "Rocket body": 2,
+      "Debris": 2682,
+      "Unknown": 0
+    },
+    "missingSource": 113
+  },
+  "unchangedGP": 19719,
+  "previouslyUnknownClassified": 27,
+  "newOwnerCode": 27,
+  "nextCheck": "2026-12-30T20:38:30.741Z",
+  "lockReleased": true,
+  "browser": {
+    "start": "2026-12-30T18:54:24.023Z",
+    "mode": "Untouched phone-size Chromium tab, live local app, real wall time and default refresh, 2D view",
+    "events": [
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T18:54:25.150Z"
+      },
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T18:54:25.178Z"
+      },
+      {
+        "url": "/api/snapshots/ct-cabc167b8b91e89c424d4d36d75402c7",
+        "status": 200,
+        "at": "2026-12-30T18:54:26.349Z"
+      },
+      {
+        "url": "/api/manifest",
+        "status": 200,
+        "at": "2026-12-30T18:59:25.617Z"
+      },
+      {
+        "url": "/api/snapshots/ct-e981cdfffa094add904e51dd2404637f",
+        "status": 200,
+        "at": "2026-12-30T18:59:26.776Z"
+      }
+    ],
+    "issues": [],
+    "before": {
+      "at": "2026-12-30T18:54:29.499Z",
+      "id": "ct-cabc167b8b91e89c424d4d36d75402c7",
+      "latest": "ct-cabc167b8b91e89c424d4d36d75402c7",
+      "loaded": 19719,
+      "leo": 18863,
+      "types": {
+        "Payload": 17008,
+        "Rocket body": 2,
+        "Debris": 2682,
+        "Unknown": 27
+      },
+      "missingSource": 140,
+      "coverage": "Active + IRIDIUM 33, COSMOS 2251 & FENGYUN 1C debris",
+      "status": "CelesTrak snapshot available",
+      "auto": true
+    },
+    "after": {
+      "at": "2026-12-30T18:59:34.004Z",
+      "id": "ct-e981cdfffa094add904e51dd2404637f",
+      "latest": "ct-e981cdfffa094add904e51dd2404637f",
+      "loaded": 19719,
+      "leo": 18863,
+      "types": {
+        "Payload": 17035,
+        "Rocket body": 2,
+        "Debris": 2682,
+        "Unknown": 0
+      },
+      "missingSource": 113,
+      "coverage": "Active + IRIDIUM 33, COSMOS 2251 & FENGYUN 1C debris",
+      "status": "CelesTrak snapshot available",
+      "auto": true
+    },
+    "parentCounts": [
+      "1,995",
+      "579",
+      "108"
+    ]
+  }
+}

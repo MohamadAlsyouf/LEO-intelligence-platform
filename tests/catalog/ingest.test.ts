@@ -159,6 +159,104 @@ describe('expanded CelesTrak debris coverage', () => {
     expect(enriched.manifest.id).not.toBe(changed.manifest.id)
   })
 
+  it('checks SATCAT on time after a late GP refresh, including a saved GP-only deadline', async () => {
+    const { provider, restart, cacheDir, current, clock, calls, raw } = await setup(false, true)
+    const start = clock.t
+    await provider.check()
+    expect(calls.splice(0)).toEqual(['gp', 'gp-active', 'satcat', 'satcat-active'])
+
+    clock.t += 11 * hour
+    raw.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(clock.t) }])
+    expect(await restart().check()).toBe(start + 12 * hour)
+    expect(calls.splice(0)).toEqual(['gp', 'gp-active'])
+    const prior = await current()
+
+    // A server upgrade may inherit a timestamp based solely on GP.
+    const path = join(cacheDir, 'updates.json')
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    ledger.config = JSON.stringify([['active'], true])
+    ledger.nextCheck = start + 13 * hour
+    await writeFile(path, JSON.stringify(ledger))
+    clock.t = start + 12 * hour - 1
+    expect(await restart().check()).toBe(start + 12 * hour)
+    expect(JSON.parse(await readFile(path, 'utf8')).nextCheck).toBe(start + 12 * hour)
+    expect(calls).toEqual([])
+
+    clock.t++
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    raw['satcat-active'] = () => new Response([satHeader, 'A,900000001,US,PAY,123,TEST'].join('\n'))
+    expect(await restart().check()).toBe(start + 13 * hour)
+    await restart().check()
+    expect(calls).toEqual(['satcat', 'satcat-active'])
+    const enriched = await current()
+    expect(enriched.manifest.fetched).toBe(prior.manifest.fetched)
+    expect(enriched.manifest.metadataTime).toBe(clock.t)
+    expect(enriched.manifest.id).not.toBe(prior.manifest.id)
+    expect(enriched.snapshot.records[0].owner).toBe('US')
+  })
+
+  it('wakes for staggered SATCAT groups without repeating the directory or other files', async () => {
+    const { provider, restart, options, current, clock, calls, raw, cacheDir } = await setup(
+      'iridium',
+      true,
+    )
+    const start = clock.t
+    await provider.check()
+    clock.t += hour
+    options.debris = true
+    await restart().check()
+    calls.length = 0
+
+    clock.t = start + 11.5 * hour
+    expect(await restart().check()).toBe(start + 12 * hour)
+    expect(calls.splice(0)).toEqual(['gp'])
+    clock.t = start + 12 * hour
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    expect(await restart().check()).toBe(start + 13 * hour)
+    expect(calls.splice(0)).toEqual(metadataRequests.slice(0, 3))
+    const mixed = await current()
+    expect(mixed.manifest.metadataTime).toBe(start + hour)
+    // A legacy scheduler might already have the new directory and only
+    // some of its group files, with the next wake still based on GP.
+    const path = join(cacheDir, 'updates.json')
+    const legacy = JSON.parse(await readFile(path, 'utf8'))
+    legacy.config = JSON.stringify([expandedGroups, true])
+    legacy.nextCheck = start + 13.5 * hour
+    await writeFile(path, JSON.stringify(legacy))
+    clock.t = start + 13 * hour - 1
+    expect(await restart().check()).toBe(clock.t + 1)
+    expect(calls).toEqual([])
+    clock.t++
+    expect(await restart().check()).toBe(start + 13.5 * hour)
+    expect(calls.splice(0)).toEqual(metadataRequests.slice(3))
+    const complete = await current()
+    expect(complete.manifest.metadataTime).toBe(start + 12 * hour)
+    expect(complete.manifest.id).not.toBe(mixed.manifest.id)
+    clock.t = start + 13.5 * hour
+    await restart().check()
+    expect(calls).toEqual(['gp'])
+  })
+
+  it.each([
+    { mode: true, previous: [expandedGroups, true] },
+    { mode: false, previous: [false, true] },
+    { mode: 'iridium' as const, previous: [true, true] },
+  ])('preserves an explicit wait when upgrading coverage $mode', async ({ mode, previous }) => {
+    const { provider, restart, cacheDir, clock, calls } = await setup(mode, true)
+    await provider.check()
+    calls.length = 0
+    const path = join(cacheDir, 'updates.json')
+    const legacy = JSON.parse(await readFile(path, 'utf8'))
+    legacy.config = JSON.stringify(previous)
+    legacy.nextCheck = clock.t + 13 * hour
+    legacy.waiting = true
+    await writeFile(path, JSON.stringify(legacy))
+    clock.t += 12 * hour
+    expect(await restart().check()).toBe(legacy.nextCheck)
+    expect(calls).toEqual([])
+    expect(JSON.parse(await readFile(path, 'utf8'))).toEqual(legacy)
+  })
+
   it('upgrades a warm v1 ledger without replaying the old groups or losing the old edition', async () => {
     const { provider, restart, cacheDir, current, clock, calls, options } = await setup('iridium', true)
     await provider.check()
@@ -190,7 +288,7 @@ describe('expanded CelesTrak debris coverage', () => {
     expect(upgraded.manifest.id).not.toBe(previous.manifest.id)
     expect(await restart().read(previous.manifest.id)).toEqual(previous.bytes)
     const ledger = JSON.parse(await readFile(path, 'utf8'))
-    expect(ledger.config).toBe(JSON.stringify([expandedGroups, true]))
+    expect(ledger.config).toBe(`v2:${JSON.stringify([expandedGroups, true])}`)
     expect(ledger.attempts).toMatchObject(legacy.attempts)
     expect(ledger.counts).toMatchObject(legacy.counts)
     expect(ledger.nextCheck).toBe(clock.t + 2 * hour)
