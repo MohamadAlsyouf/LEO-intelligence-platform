@@ -1,0 +1,250 @@
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { resolve, extname, sep } from 'node:path'
+import { promisify } from 'node:util'
+import { gzip } from 'node:zlib'
+import { loadEnvFile } from 'node:process'
+import { existsSync } from 'node:fs'
+import type { createProvider } from './providers'
+
+if (existsSync('.env')) loadEnvFile()
+const dev = process.argv.includes('--dev')
+const ingest = process.argv.includes('--ingest')
+const resume = process.argv.includes('--resume')
+const disabled = process.env.APSE_OFFLINE === '1' || Boolean(process.env.CI)
+const cacheOnly = process.env.APSE_CACHE_ONLY === '1'
+const port = Number(process.env.PORT ?? (dev ? 5173 : 4173))
+const host = '127.0.0.1'
+const compress = promisify(gzip)
+const dist = resolve(process.argv.includes('--baseline') ? '.cache/baseline' : 'dist')
+const cacheDir = resolve(process.env.APSE_CACHE_DIR || '.cache/catalog')
+const additional = process.env.APSE_ORIGIN ? new URL(process.env.APSE_ORIGIN) : undefined
+if (additional && (additional.origin !== process.env.APSE_ORIGIN || additional.protocol !== 'https:'))
+  throw Error('APSE_ORIGIN must be an HTTPS origin with no path or trailing slash.')
+for (const folder of [resolve('public'), resolve('dist'), dist]) {
+  if ((cacheDir + sep).toLowerCase().startsWith((folder + sep).toLowerCase()))
+    throw Error('Place APSE_CACHE_DIR outside the public and build directories.')
+}
+const mime: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.json': 'application/json',
+  '.wasm': 'application/wasm',
+  '.txt': 'text/plain; charset=utf-8',
+}
+let provider: ReturnType<typeof createProvider> | undefined
+if (!disabled) {
+  const { createProvider } = await import('./providers/index')
+  provider = createProvider({
+    cacheDir,
+    debris: process.env.APSE_DEBRIS !== '0',
+    satcat: process.env.APSE_SATCAT !== '0',
+  })
+}
+
+const cache = new Map<string, Promise<{ body: Uint8Array; zipped?: Uint8Array; etag?: string }>>()
+async function serve(
+  req: IncomingMessage,
+  res: ServerResponse,
+  name: string,
+  load: () => Promise<Uint8Array | null>,
+  type: string,
+  policy: string,
+) {
+  let file = cache.get(name)
+  if (!file) {
+    file = (async () => {
+      const body = await load()
+      if (!body) throw Error('missing')
+      // Stable URLs such as /maps/day.webp revalidate across deployments.
+      // The same weak validator applies to the identity and gzip variants.
+      const etag =
+        policy === 'no-cache'
+          ? `W/"${createHash('sha256').update(body).digest('base64url')}"`
+          : undefined
+      if (body.byteLength < 1024 || !/javascript|json|text|svg|wasm/.test(type)) return { body, etag }
+      return { body, etag, zipped: await compress(body, { level: 5 }) }
+    })()
+    if (cache.size >= 64) cache.clear()
+    cache.set(name, file)
+  }
+  const result = await file.catch(() => null)
+  if (!result) {
+    cache.delete(name)
+    res.writeHead(404)
+    res.end('Not found')
+    return
+  }
+  if (result.etag) {
+    res.setHeader('ETag', result.etag)
+    const validators = req.headers['if-none-match']
+      ?.split(',')
+      .map((tag) => tag.trim().replace(/^W\//, ''))
+    if (validators?.some((tag) => tag === '*' || tag === result.etag?.slice(2))) {
+      res.writeHead(304, { 'Cache-Control': policy, Vary: 'Accept-Encoding' })
+      res.end()
+      return
+    }
+  }
+  const zipped = /\bgzip\b/.test(req.headers['accept-encoding'] || '') && result.zipped
+  if (zipped) res.setHeader('Content-Encoding', 'gzip')
+  const data = zipped || result.body
+  res.writeHead(200, {
+    'Content-Type': type,
+    'Content-Length': data.byteLength,
+    'Cache-Control': policy,
+    Vary: 'Accept-Encoding',
+  })
+  res.end(req.method === 'HEAD' ? undefined : data)
+}
+
+async function start() {
+  if (!dev && !existsSync(resolve(dist, 'index.html'))) throw Error('Run npm run build first.')
+  const server = createServer()
+  const vite = dev
+    ? await (await import('vite')).createServer({
+        server: {
+          middlewareMode: true,
+          hmr: { server },
+          fs: {
+            deny: [
+              '**/.env',
+              '**/.env.*',
+              '**/*.{crt,pem,key}',
+              '**/.git/**',
+              '**/.cache/**',
+              `${cacheDir.split(sep).join('/')}/**`,
+              '**/apse-brief/**',
+              '**/server/**',
+              '**/tests/**',
+            ],
+          },
+        },
+      })
+    : undefined
+  const handler = async (req: IncomingMessage, res: ServerResponse) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Referrer-Policy', 'no-referrer')
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader('Permissions-Policy', 'geolocation=(self), microphone=(), camera=()')
+    if (!dev)
+      res.setHeader(
+        'Content-Security-Policy',
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      )
+    if (!['GET', 'HEAD'].includes(req.method || '')) {
+      res.writeHead(405)
+      res.end()
+      return
+    }
+    const proxy = additional && !dev && additional.host === req.headers.host
+    const origin = proxy ? additional.origin : `http://${req.headers.host}`
+    if (
+      (!proxy && ![`http://localhost:${port}`, `http://${host}:${port}`].includes(origin)) ||
+      (req.headers.origin && req.headers.origin !== origin) ||
+      (req.headers['sec-fetch-site'] === 'cross-site' && req.url?.startsWith('/api/'))
+    ) {
+      res.writeHead(403)
+      res.end()
+      return
+    }
+    const path = new URL(req.url || '/', 'http://localhost').pathname
+    if (path === '/api/manifest') {
+      const manifest = (await provider?.manifest()) ?? null
+      const status = (await provider?.status()) ?? 'Offline mode'
+      res.writeHead(200, { 'Content-Type': mime['.json'], 'Cache-Control': 'private, no-store' })
+      res.end(JSON.stringify({ manifest, status, refreshing: updating }))
+      return
+    }
+    const id = /^\/api\/snapshots\/(ct-[0-9a-f]{32})$/.exec(path)?.[1]
+    if (id && provider) {
+      const p = provider
+      if (!(await p.retains(id))) {
+        cache.delete(path)
+        res.writeHead(404)
+        res.end()
+        return
+      }
+      if (!cache.has(path)) {
+        const previous = [...cache.keys()].filter((key) => key.startsWith('/api/snapshots/'))
+        if (previous.length >= 3) cache.delete(previous[0])
+      }
+      return serve(req, res, path, () => p.read(id), mime['.json'], 'private, max-age=7200, immutable')
+    }
+    if (path.startsWith('/api/')) {
+      res.writeHead(404)
+      res.end()
+      return
+    }
+    if (vite) {
+      vite.middlewares(req, res)
+      return
+    }
+    const local = path === '/' ? 'index.html' : path.slice(1)
+    const type = mime[extname(local)]
+    if (
+      !type ||
+      !/^[\w./-]+$/.test(local) ||
+      local.includes('..') ||
+      !/^(index\.html|apse\.svg|assets\/|maps\/|licenses\/)/.test(local)
+    ) {
+      res.writeHead(404)
+      res.end('Not found')
+      return
+    }
+    await serve(
+      req,
+      res,
+      local,
+      () => readFile(resolve(dist, local)),
+      type,
+      local.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
+    )
+  }
+  server.on('request', (req, res) =>
+    handler(req, res).catch(() => {
+      if (!res.headersSent) res.writeHead(500)
+      res.end('Local service error')
+    }),
+  )
+  server.listen(port, host, () => {
+    console.log(`APSE  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
+    if (provider && !cacheOnly) {
+      void update()
+      setInterval(update, 3600000).unref()
+    }
+  })
+}
+
+let updating = false
+async function update() {
+  if (updating || !provider) return
+  updating = true
+  try {
+    await provider.check()
+    console.log('Catalog', await provider.status())
+  } catch {
+    console.warn('Catalog check failed. Verify local cache access and provider status.')
+    if (ingest) process.exitCode = 1
+  } finally {
+    updating = false
+  }
+}
+if (ingest || resume) {
+  if (!provider || cacheOnly) throw Error('Network ingestion is disabled in CI and offline mode.')
+  if (resume) {
+    await provider.resume()
+    console.log(await provider.status())
+  } else {
+    await update()
+    const manifest = await provider.manifest()
+    console.log(manifest)
+    if (!manifest || !(await provider.status()).startsWith('CelesTrak snapshot available'))
+      process.exitCode = 1
+  }
+} else await start()

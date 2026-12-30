@@ -1,0 +1,482 @@
+import { readFileSync } from 'node:fs'
+import { mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createProvider } from '../../server/providers'
+import { endpoints, rejectionNote, type RequestKey, updateMarker } from '../../server/providers/data'
+import { validateManifest, validatePublicBytes, validateSnapshot } from '../../src/catalog'
+
+const csv = readFileSync('tests/fixtures/tiny.csv', 'utf8')
+const debris = csv.replace('900000001', '100000').replace('APSE, TEST', 'TEST DEB')
+const satHeader = 'OBJECT_NAME,NORAD_CAT_ID,OWNER,OBJECT_TYPE,PERIOD,LAUNCH_SITE'
+const hour = 3_600_000
+const secret = 'APSE_TEST_PRIVATE_CANARY_49256'
+const temporary: string[] = []
+
+function stamp(t: number) {
+  return `${new Date(t).toISOString().slice(0, 19).replace('T', ' ')} UTC`
+}
+
+afterEach(async () => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+  vi.restoreAllMocks()
+  for (const dir of temporary.splice(0)) await rm(dir, { recursive: true, force: true })
+})
+
+const fakePid = process.pid === 4242 ? 4243 : 4242
+async function setup(debrisEnabled = false, satcat = false) {
+  const cacheDir = await mkdtemp(join(tmpdir(), 'apse-test-'))
+  temporary.push(cacheDir)
+  const clock = { t: Date.UTC(2026, 0, 3) }
+  const calls: RequestKey[] = []
+  const raw: Record<RequestKey, () => Response | Promise<Response>> = {
+    gp: () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: '2026-01-02 22:05:01 UTC' }]),
+    satcat: () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: '2026-01-02 19:00:00 UTC' }]),
+    'gp-active': () => new Response(csv),
+    'gp-iridium-33-debris': () => new Response(debris),
+    'satcat-active': () =>
+      new Response([satHeader, '"A, B",900000001,ISS,PAY,123.456,OTHER'].join('\n')),
+    'satcat-iridium-33-debris': () =>
+      new Response([satHeader, 'DEB,100000,UNK,DEB,333,TEST'].join('\n')),
+  }
+  const requests: RequestInit[] = []
+  const fetchMock: typeof fetch = async (url, init) => {
+    const key = Object.entries(endpoints).find(([, target]) => target === String(url))?.[0] as RequestKey
+    if (!key) throw new Error('Unexpected external request')
+    calls.push(key)
+    requests.push(init ?? {})
+    return raw[key]()
+  }
+  const options = {
+    cacheDir,
+    debris: debrisEnabled,
+    satcat,
+    test: { fetch: fetchMock, now: () => clock.t, minimumRows: 1 },
+  }
+  const restart = () => createProvider(options)
+  const provider = restart()
+  const advance = () => {
+    clock.t += 2 * hour
+    const marker = stamp(clock.t)
+    raw.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: marker }])
+  }
+  async function current() {
+    const manifest = await provider.manifest()
+    if (!manifest) throw new Error(await provider.status())
+    const bytes = await provider.read(manifest.id)
+    if (!bytes) throw new Error('Missing published bytes')
+    const snapshot = await validatePublicBytes(bytes, manifest.id)
+    return { manifest, bytes, snapshot }
+  }
+  return { provider, raw, clock, advance, calls, restart, current, requests, cacheDir, options }
+}
+
+describe('durable public ingestion with an injected transport', () => {
+  it('fetches each enabled dataset once across concurrent jobs and many readers', async () => {
+    const { provider, restart, calls, current, requests } = await setup(true, true)
+    expect(await provider.manifest()).toBeNull()
+    expect(calls).toEqual([])
+    await Promise.all([...Array.from({ length: 20 }, () => provider.check()), restart().check()])
+    const { manifest, snapshot, bytes } = await current()
+    expect(calls).toEqual([
+      'gp',
+      'gp-active',
+      'gp-iridium-33-debris',
+      'satcat',
+      'satcat-active',
+      'satcat-iridium-33-debris',
+    ])
+    for (const request of requests) {
+      expect(request).toMatchObject({
+        method: 'GET',
+        redirect: 'manual',
+        headers: { 'Accept-Encoding': 'gzip, br' },
+      })
+    }
+    expect(manifest).toMatchObject({
+      version: 1,
+      kind: 'public',
+      source: 'CelesTrak GP + SATCAT',
+      coverage: 'Active + IRIDIUM 33 debris',
+      valid: 2,
+      rejected: 0,
+      bytes: bytes.length,
+      retain: true,
+      metadataTime: Date.UTC(2026, 0, 3),
+      gpUpdated: Date.UTC(2026, 0, 2, 22, 5, 1),
+      metadataUpdated: Date.UTC(2026, 0, 2, 19),
+    })
+    expect(snapshot.records).toMatchObject([
+      {
+        id: '900000001',
+        name: 'APSE, TEST',
+        owner: 'ISS',
+        category: 'Payload',
+        omm: { MEAN_MOTION: 15.06 },
+      },
+      { id: '100000', groups: ['iridium-33-debris'], owner: null, category: 'Debris' },
+    ])
+    await Promise.all(Array.from({ length: 30 }, () => restart().read(manifest.id)))
+    await restart().check()
+    expect(calls).toHaveLength(6)
+    expect(await provider.read('../updates.json')).toBeNull()
+    expect(await provider.read(`ct-${'f'.repeat(32)}`)).toBeNull()
+  })
+
+  it('honors directory and dataset cadence, reuses SATCAT, and distinguishes fetch and metadata ages', async () => {
+    const { provider, restart, calls, clock, advance, current, raw } = await setup(false, true)
+    await provider.check()
+    const original = await current()
+    clock.t += 2 * hour - 1
+    await restart().check()
+    expect(calls).toHaveLength(4)
+    clock.t++
+    await restart().check()
+    expect(calls.slice(4)).toEqual(['gp'])
+    expect(await provider.manifest()).toEqual(original.manifest)
+    advance()
+    await restart().check()
+    const { manifest } = await current()
+    expect(calls.slice(5)).toEqual(['gp', 'gp-active'])
+    expect(manifest.metadataTime).toBe(original.manifest.metadataTime)
+    expect(manifest.metadataUpdated).toBe(original.manifest.metadataUpdated)
+    expect(manifest.gpUpdated).toBe(clock.t)
+    expect(manifest.fetched).toBe(clock.t)
+    expect(await restart().read(original.manifest.id)).toEqual(original.bytes)
+    clock.t += 8 * hour
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    await restart().check()
+    expect(calls.slice(7)).toEqual(['gp', 'satcat', 'satcat-active'])
+    expect((await current()).manifest.metadataTime).toBe(clock.t)
+  })
+
+  it('reports bounded aggregate rejection reasons for the actual served version across restarts', async () => {
+    const { provider, restart, raw, current, advance, cacheDir } = await setup(true)
+    const [header, row] = csv.trimEnd().split(/\r?\n/)
+    const invalidEpoch = row.replace('2026-01-03', '2026-02-31')
+    const invalidMotion = row.replace('15.06', secret)
+    raw['gp-active'] = () => new Response([header, row, row, invalidEpoch, invalidMotion, ''].join('\n'))
+    raw['gp-iridium-33-debris'] = () => new Response(csv)
+    await provider.check()
+    const first = await current()
+    expect(first.manifest).toMatchObject({ valid: 1, rejected: 4 })
+    expect(first.snapshot.records[0].groups).toEqual(['active', 'iridium-33-debris'])
+    expect(first.manifest).not.toHaveProperty('rejections')
+    const status = await restart().status()
+    expect(status).toContain('Rejected 4 GP rows')
+    expect(status).toContain('2 × duplicate NORAD ID')
+    expect(status).toContain('1 × invalid epoch')
+    expect(status).toContain('1 × invalid elements')
+    expect(status).not.toContain(secret)
+    expect(status.length).toBeLessThanOrEqual(300)
+    const path = join(cacheDir, 'updates.json')
+    expect(await readFile(path, 'utf8')).not.toContain(secret)
+    advance()
+    raw['gp-active'] = () => new Response(csv)
+    raw['gp-iridium-33-debris'] = () => new Response(debris)
+    await restart().check()
+    const second = await current()
+    expect(await restart().status()).toBe('CelesTrak snapshot available')
+    await unlink(join(cacheDir, `${second.manifest.id}.json`))
+    expect(await restart().status()).toContain('2 × duplicate NORAD ID')
+    // An older ledger lacks the optional private diagnostic map.
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    delete ledger.rejections
+    await writeFile(path, JSON.stringify(ledger))
+    expect(await restart().status()).toContain('Rejected 4 GP rows (breakdown unavailable)')
+    expect(await restart().read(first.manifest.id)).toEqual(first.bytes)
+  })
+
+  it('keeps action messages readable, never displaying arbitrary rejection labels or inconsistent counts', () => {
+    const counts = { duplicate: 31, epoch: 2, elements: 6, model: 3, [secret]: 5 }
+    const note = rejectionNote(42, counts, 64)
+    expect(note.length).toBeLessThanOrEqual(64)
+    expect(note).toContain('31 × duplicate NORAD ID')
+    expect(note).toContain('11 more')
+    expect(rejectionNote(42, counts, 300)).not.toContain(secret)
+    expect(rejectionNote(47, counts, 300)).toContain('breakdown unavailable')
+    expect(rejectionNote(0, counts, 300)).toBe('')
+  })
+
+  it('ignores unrelated directory metadata and rejects unverifiable updates', () => {
+    const first = [{ FILE_NAME: 'satcat.csv', FILE_MTIME: '2026-01-01 12:34:56 UTC' }]
+    const second = [...first, { FILE_NAME: 'satcat-annex.csv', FILE_MTIME: '2026-01-03 00:00:00 UTC' }]
+    expect(updateMarker(JSON.stringify(first), 'satcat')).toEqual(
+      updateMarker(JSON.stringify(second), 'satcat'),
+    )
+    expect(() => updateMarker('[]', 'gp')).toThrow('Unrecognized')
+    expect(() => updateMarker('{"requestTime":2}', 'gp')).toThrow('Unrecognized')
+    expect(() => updateMarker(JSON.stringify(first), 'gp')).toThrow('Unrecognized')
+    expect(() => updateMarker(JSON.stringify([...first, ...first]), 'satcat')).toThrow('Unrecognized')
+    expect(updateMarker(JSON.stringify(first), 'satcat').updated).toBe(Date.UTC(2026, 0, 1, 12, 34, 56))
+  })
+
+  it('prevents a directory rollback from redownloading an earlier dataset', async () => {
+    const { provider, advance, raw, current, calls } = await setup()
+    await provider.check()
+    const original = await current()
+    advance()
+    raw.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: '2025-01-01 00:00:00 UTC' }])
+    await provider.check()
+    expect(await provider.status()).toContain('backwards')
+    expect(await current()).toEqual(original)
+    expect(calls).toEqual(['gp', 'gp-active', 'gp'])
+  })
+
+  it('resumes a directory schema review from saved FILE_MTIME metadata with zero duplicate requests', async () => {
+    const { provider, raw, cacheDir, calls, restart } = await setup(false, true)
+    raw.gp = () =>
+      Response.json([
+        { FILE_NAME: 'gp-data.csv', FILE_SIZE: 1000000, FILE_MTIME: '2026-01-03 00:05:26 UTC' },
+      ])
+    raw.satcat = () =>
+      Response.json([
+        { FILE_NAME: 'satcat.csv', FILE_SIZE: 101010, FILE_MTIME: '2026-01-02 19:02:13 UTC' },
+        { FILE_NAME: 'satcat-annex.csv', FILE_SIZE: 10, FILE_MTIME: '2026-01-01 00:00:00 UTC' },
+      ])
+    await provider.check()
+    const path = join(cacheDir, 'updates.json')
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    expect(calls).toEqual(['gp', 'gp-active', 'satcat', 'satcat-active'])
+    // Simulate a previous program version stopped after receiving only
+    // the GP directory. The resume operation has no transport of its own.
+    await writeFile(
+      path,
+      JSON.stringify({
+        version: 1,
+        attempts: { gp: ledger.attempts.gp },
+        counts: {},
+        published: [],
+        pause: { key: 'gp', message: 'Unrecognized update directory', until: ledger.attempts.gp.at },
+      }),
+    )
+    calls.length = 0
+    await restart().resume()
+    expect(calls).toEqual([])
+    await restart().check()
+    expect(calls).toEqual(['gp-active', 'satcat', 'satcat-active'])
+    expect((await restart().manifest())?.valid).toBe(1)
+  })
+
+  it.each([301, 403, 404, 429, 500, 503])(
+    'stops all datasets on HTTP %i, including across restarts',
+    async (status) => {
+      const { provider, restart, calls, clock, raw, cacheDir, advance } = await setup(true, true)
+      raw['gp-active'] = () =>
+        new Response(secret, { status, headers: { Location: `https://example.invalid/${secret}` } })
+      await provider.check()
+      expect(calls).toEqual(['gp', 'gp-active'])
+      expect(await provider.status()).toContain(`HTTP ${status}`)
+      expect(await provider.status()).not.toContain(secret)
+      expect(await readFile(join(cacheDir, 'updates.json'), 'utf8')).not.toContain(secret)
+      if (status === 500 || status === 503) {
+        clock.t += 15 * 60_000 - 1
+        await expect(restart().resume()).rejects.toThrow('Do not resume')
+        clock.t++
+      }
+      clock.t += 24 * hour
+      await restart().check()
+      expect(await restart().status()).toContain(`HTTP ${status}`)
+      expect(calls).toHaveLength(2)
+      raw['gp-active'] = () => new Response(csv)
+      await restart().resume()
+      expect(calls).toHaveLength(2)
+      await restart().check()
+      expect(calls.slice(2)).toEqual(['gp'])
+      expect(await restart().manifest()).toBeNull()
+      advance()
+      await restart().check()
+      expect((await provider.manifest())?.valid).toBe(2)
+    },
+  )
+
+  it('keeps a valid initial GP snapshot when optional SATCAT fails, without inventing owner metadata', async () => {
+    const { provider, raw, current, calls } = await setup(false, true)
+    raw.satcat = () => new Response('Overloaded', { status: 503 })
+    await provider.check()
+    expect(calls).toEqual(['gp', 'gp-active', 'satcat'])
+    const { manifest, snapshot } = await current()
+    expect(manifest.source).toBe('CelesTrak GP')
+    expect(manifest.metadataTime).toBeUndefined()
+    expect(manifest.metadataUpdated).toBeUndefined()
+    expect(snapshot.records[0].owner).toBeNull()
+    expect(snapshot.records[0].category).toBe('Unknown')
+    expect(await provider.status()).toContain('HTTP 503')
+  })
+
+  it.each([
+    'html',
+    'empty',
+    'misquoted',
+    'truncated',
+    'length',
+    'offline',
+    'status',
+    'oversized',
+    'metadata',
+  ])('preserves the exact last good snapshot after %s failures', async (caseName) => {
+    const { provider, raw, advance, current, restart, clock, calls } = await setup(false, true)
+    await provider.check()
+    const original = await current()
+    advance()
+    if (caseName === 'metadata') {
+      clock.t += 12 * hour
+      raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+      raw['satcat-active'] = () => new Response(satHeader)
+    } else {
+      raw['gp-active'] = () => {
+        switch (caseName) {
+          case 'html':
+            return new Response('<html>ERROR</html>')
+          case 'empty':
+            return new Response('')
+          case 'misquoted':
+            return new Response(csv.replace('"APSE, TEST"', '"APSE'))
+          case 'truncated':
+            return new Response(`${csv}\r\npartial,bad,line`)
+          case 'length':
+            return new Response(csv, { headers: { 'Content-Length': '20000' } })
+          case 'oversized':
+            return new Response(csv, { headers: { 'Content-Length': '998000000' } })
+          case 'status':
+            return new Response('', { status: 404 })
+          default:
+            throw new Error(`offline ${secret}`)
+        }
+      }
+    }
+    await restart().check()
+    const callCount = calls.length
+    expect(await restart().status()).toContain('paused')
+    expect(await restart().status()).not.toContain(secret)
+    clock.t += 24 * hour
+    await restart().check()
+    expect(calls).toHaveLength(callCount)
+    expect(await current()).toEqual(original)
+  })
+
+  it('cannot remove a live, inaccessible or malformed lock even on manual resume', async () => {
+    const { provider, restart, calls, cacheDir } = await setup()
+    const path = join(cacheDir, 'ingest.lock')
+    await writeFile(path, String(fakePid))
+    const probe = vi.spyOn(process, 'kill').mockReturnValue(true)
+    try {
+      await restart().check()
+      expect(await provider.status()).toContain('in progress')
+      await expect(restart().resume()).rejects.toThrow('lock owner')
+      probe.mockImplementation(() => {
+        throw Object.assign(new Error('Permission denied'), { code: 'EPERM' })
+      })
+      await restart().check()
+      expect(await provider.status()).toContain('Cannot verify')
+      await expect(restart().resume()).rejects.toThrow('lock owner')
+      expect(await readFile(path, 'utf8')).toBe(String(fakePid))
+      await writeFile(path, '')
+      await restart().check()
+      expect(await restart().status()).toContain('Cannot verify')
+      await expect(restart().resume()).rejects.toThrow('lock owner')
+      expect(await readFile(path, 'utf8')).toBe('')
+      expect(calls).toEqual([])
+    } finally {
+      probe.mockRestore()
+    }
+  })
+
+  it('retains only the latest three snapshot versions and evicts superseded staging bytes', async () => {
+    const { provider, raw, current, advance, cacheDir } = await setup()
+    const ids: string[] = []
+    for (let i = 0; i < 5; i++) {
+      advance()
+      const input = csv.replace('APSE, TEST', `TEST ${i}`).trimEnd()
+      raw['gp-active'] = () => new Response(`${input}\n${input.split(/\r?\n/)[1]}\n`)
+      await provider.check()
+      ids.push((await current()).manifest.id)
+    }
+    expect(await provider.read(ids[0])).toBeNull()
+    expect(await provider.read(ids[1])).toBeNull()
+    expect(await provider.retains(ids[1])).toBe(false)
+    expect(await provider.retains(ids[2])).toBe(true)
+    expect(await provider.read(ids[2])).not.toBeNull()
+    expect((await readdir(cacheDir)).filter((file) => file.endsWith('.data'))).toHaveLength(2)
+    const ledger = JSON.parse(await readFile(join(cacheDir, 'updates.json'), 'utf8'))
+    expect(Object.keys(ledger.rejections).sort()).toEqual(ids.slice(-3).sort())
+  })
+
+  it('refuses invalid, replayed or tampered data before use', async () => {
+    const { provider, current, cacheDir } = await setup()
+    await provider.check()
+    const { manifest, bytes, snapshot } = await current()
+    expect(() => validateManifest({ ...manifest, version: 2 })).toThrow('Invalid')
+    expect(() => validateManifest({ ...manifest, fetched: null })).toThrow('Invalid')
+    expect(() => validateSnapshot({ manifest, records: [] })).toThrow('length')
+    expect(() => validateSnapshot({ ...snapshot, manifest: { ...manifest, epochs: [0, 1] } })).toThrow(
+      'span',
+    )
+    expect(() =>
+      validateSnapshot({ manifest, records: [{ ...snapshot.records[0], id: '11' }] }),
+    ).toThrow('Inconsistent')
+    await expect(validatePublicBytes(bytes, `ct-${'f'.repeat(32)}`)).rejects.toThrow('ID')
+    const damaged = Uint8Array.from(bytes)
+    damaged[damaged.length - 18] ^= 1
+    await expect(validatePublicBytes(damaged, manifest.id)).rejects.toThrow('content')
+    await writeFile(join(cacheDir, `${manifest.id}.json`), damaged)
+    expect(await provider.read(manifest.id)).toBeNull()
+    expect(await provider.manifest()).toBeNull()
+    expect(await provider.status()).toContain('No intact')
+  })
+
+  it('serves an earlier verified publication if the latest file disappears, with no extra requests', async () => {
+    const { provider, restart, current, calls, cacheDir, advance } = await setup()
+    await provider.check()
+    const previous = await current()
+    advance()
+    await provider.check()
+    const latest = await current()
+    await unlink(join(cacheDir, `${latest.manifest.id}.json`))
+    const count = calls.length
+    expect(await restart().status()).toContain('earlier verified')
+    expect(await current()).toEqual(previous)
+    expect(calls).toHaveLength(count)
+  })
+
+  it('refuses to reset damaged rate-limit metadata or to call an upstream host from CI', async () => {
+    const { cacheDir, provider, calls } = await setup()
+    await writeFile(join(cacheDir, 'updates.json'), 'bad')
+    await expect(provider.check()).rejects.toThrow('ledger')
+    expect(await provider.manifest()).toBeNull()
+    expect(await provider.status()).toContain('ledger')
+    expect(calls).toEqual([])
+    const network = vi.fn()
+    vi.stubGlobal('fetch', network)
+    vi.stubEnv('CI', 'true')
+    const ci = createProvider({ cacheDir, debris: true, satcat: true })
+    await ci.check()
+    expect(await ci.status()).toContain('disabled in CI')
+    expect(network).not.toHaveBeenCalled()
+  })
+
+  it('keeps rate limits in force when changing group settings and losing the ledger', async () => {
+    const { provider, restart, calls, cacheDir, options } = await setup()
+    await provider.check()
+    expect(calls).toEqual(['gp', 'gp-active'])
+    options.debris = true
+    options.satcat = true
+    await restart().check()
+    expect((await restart().manifest())?.valid).toBe(2)
+    options.debris = false
+    options.satcat = false
+    await restart().check()
+    expect((await restart().manifest())?.valid).toBe(1)
+    options.debris = true
+    options.satcat = true
+    await restart().check()
+    expect((await restart().manifest())?.valid).toBe(2)
+    expect(new Set(calls).size).toBe(6)
+    expect(calls).toHaveLength(6)
+    await unlink(join(cacheDir, 'updates.json'))
+    await expect(restart().check()).rejects.toThrow('ledger')
+    expect(calls).toHaveLength(6)
+  })
+})
