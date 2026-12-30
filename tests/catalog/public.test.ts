@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -339,6 +339,100 @@ describe('public GP and complete SATCAT', () => {
       'gp-vela',
     ])
   })
+  it('waits for a fresh GP directory before expanding a warm cache without SatTrack', async () => {
+    const { clock, provider, calls, current, replies, ledger } = await setup()
+    replies.gp = () =>
+      Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(epoch - 1.5 * hour) }])
+    await provider('groups').check()
+    const legacy = await current()
+    calls.length = 0
+    clock.t += hour
+    replies.bulk = () => new Response(null, { status: 503 })
+    replies['gp-westford'] = () => new Response(csv(7))
+    expect(await provider().check()).toBe(epoch + 2 * hour)
+    expect(calls.filter((key) => key.startsWith('gp'))).toEqual([])
+    expect(calls.filter((key) => key === 'bulk')).toHaveLength(1)
+    expect((await current()).manifest.id).toBe(legacy.manifest.id)
+    expect((await ledger()).attempts['gp-analyst']).toBeUndefined()
+    calls.length = 0
+    await provider().check()
+    expect(calls).toEqual([])
+    clock.t += hour
+    replies.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(clock.t) }])
+    await provider().check()
+    expect(calls.filter((key) => key.startsWith('gp'))).toEqual([
+      'gp',
+      'gp-active',
+      'gp-analyst',
+      'gp-rocket-bodies',
+      'gp-debris',
+      'gp-cosmos',
+      'gp-westford',
+      'gp-vela',
+    ])
+    expect(calls).not.toContain('bulk')
+    const expanded = await current()
+    expect(expanded.manifest.catalog?.satcatRows).toBe(9)
+    expect(expanded.manifest.catalog?.satTrack).toBeUndefined()
+  })
+  it('keeps new GP groups deferred through an earlier SATCAT wake after upgrading', async () => {
+    const { clock, provider, calls, current, replies, ledger } = await setup()
+    await provider('groups').check()
+    clock.t += 10.5 * hour
+    replies.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(epoch + 9 * hour) }])
+    await provider('groups').check()
+    clock.t += hour
+    calls.length = 0
+    expect(await provider().check()).toBe(epoch + 12 * hour)
+    expect(calls.splice(0)).toEqual(['bulk', 'satcat-full'])
+    const mixed = await current()
+    clock.t += hour / 2
+    expect(await provider().check()).toBe(epoch + 12.5 * hour)
+    expect(calls.splice(0)).toEqual(['satcat'])
+    expect((await current()).manifest.id).toBe(mixed.manifest.id)
+    expect((await ledger()).attempts['gp-westford']).toBeUndefined()
+    clock.t += hour / 2
+    replies.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(clock.t) }])
+    await provider().check()
+    expect(calls).toEqual([
+      'gp',
+      'gp-active',
+      'gp-analyst',
+      'gp-rocket-bodies',
+      'gp-debris',
+      'gp-cosmos',
+      'gp-westford',
+      'gp-vela',
+    ])
+    expect((await ledger()).attempts['gp-westford'].updated).toBe(clock.t)
+  })
+  it('waits on a failed upgrade group when a later group has no prior attempt', async () => {
+    const { clock, provider, calls, current, replies, ledger } = await setup()
+    replies.gp = () =>
+      Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(epoch - 1.875 * hour) }])
+    await provider('groups').check()
+    const legacy = await current()
+    replies['gp-westford'] = () => new Response(null, { status: 503 })
+    await provider().check()
+    expect((await ledger()).pause.key).toBe('gp-westford')
+    expect((await ledger()).attempts['gp-vela']).toBeUndefined()
+    clock.t += hour / 4
+    calls.length = 0
+    await provider().resume()
+    expect(await provider().check()).toBe(epoch + 2 * hour)
+    expect(calls).toEqual([])
+    expect((await current()).manifest.id).toBe(legacy.manifest.id)
+    expect(await provider().status()).toContain('Waiting')
+    clock.t = epoch + 2 * hour
+    replies.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(clock.t) }])
+    replies['gp-westford'] = () => new Response(csv(7))
+    await provider().check()
+    expect(calls.filter((k) => k === 'gp-westford' || k === 'gp-vela')).toEqual([
+      'gp-westford',
+      'gp-vela',
+    ])
+    expect((await current()).records.find((r) => r.id === '7')?.groups).toEqual(['westford'])
+  })
   it('stops all CelesTrak requests after a non-200 and retains the verified catalog', async () => {
     const { clock, provider, calls, current, replies } = await setup()
     await provider().check()
@@ -379,6 +473,87 @@ describe('public GP and complete SATCAT', () => {
     expect(calls.filter((k) => k === 'gp-westford')).toHaveLength(1)
     expect((await current()).records.find((r) => r.id === '7')?.groups).toEqual(['westford'])
     expect((await current()).manifest.id).not.toBe(original)
+  })
+  it.each(['missing', 'damaged'])(
+    'publishes surviving data after a mid-batch stop if the only saved snapshot is %s',
+    async (loss) => {
+      const { provider, current, replies, clock, calls, ledger, cacheDir } = await setup()
+      await provider().check()
+      const original = (await current()).manifest
+      const path = join(cacheDir, `${original.id}.json`)
+      if (loss === 'missing') await rm(path)
+      else {
+        const bytes = await readFile(path)
+        bytes[bytes.length - 3] ^= 1
+        await writeFile(path, bytes)
+      }
+      expect(await provider().manifest()).toBeNull()
+      calls.length = 0
+      clock.t += 2 * hour
+      replies['gp-westford'] = () => new Response(null, { status: 503 })
+      await provider().check()
+      expect(calls.splice(0)).toEqual([
+        'gp',
+        'gp-active',
+        'gp-analyst',
+        'gp-rocket-bodies',
+        'gp-debris',
+        'gp-cosmos',
+        'gp-westford',
+      ])
+      const recovered = await current()
+      expect(recovered.manifest.id).not.toBe(original.id)
+      expect(recovered.manifest.catalog?.satTrack?.fetched).toBe(epoch)
+      expect(recovered.manifest.metadataTime).toBe(epoch)
+      expect(recovered.manifest.metadataUpdated).toBe(epoch)
+      expect(recovered.records.some((r) => r.id === '6')).toBe(false)
+      expect(recovered.directory?.find((r) => r.id === '6')?.state).toBe('decayed')
+      expect(recovered.records.find((r) => r.id === '2')?.elementSource).toBe('spacetrack')
+      expect(recovered.records.find((r) => r.id === '100001')?.elementSource).toBe('celestrak')
+      expect(recovered.manifest.coverage).not.toMatch(/Westford|Vela/)
+      expect((await ledger()).pause.key).toBe('gp-westford')
+      clock.t += 24 * hour
+      await provider().check()
+      expect(calls).toEqual([])
+      expect((await current()).manifest.id).toBe(recovered.manifest.id)
+    },
+  )
+  it('falls back to verified elements alone if the saved metadata no longer matches its hash', async () => {
+    const { provider, current, replies, clock, calls, ledger, cacheDir } = await setup()
+    await provider().check()
+    const before = await ledger()
+    await rm(join(cacheDir, `${before.published[0].id}.json`))
+    const prior = before.attempts['satcat-full']
+    await writeFile(join(cacheDir, `${prior.hash}.data`), meta.replace('PAY,D,US', 'PAY,+,US'))
+    calls.length = 0
+    clock.t += 2 * hour
+    replies.gp = () => new Response(null, { status: 503 })
+    await provider().check()
+    const recovered = await current()
+    expect(recovered.manifest.source).toBe('SatTrack')
+    expect(recovered.manifest.catalog?.satcatRows).toBe(0)
+    expect(recovered.manifest.metadataTime).toBeUndefined()
+    expect(recovered.records.every((r) => r.ops === undefined)).toBe(true)
+    expect((await ledger()).attempts['satcat-full']).toEqual(prior)
+    expect(calls).toEqual(['gp'])
+    expect(await provider().status()).toContain('503')
+  })
+  it('keeps the intact predecessor when a refresh stops with a missing latest snapshot', async () => {
+    const { provider, current, replies, clock, calls, ledger, cacheDir } = await setup()
+    await provider().check()
+    const first = await current()
+    clock.t += 2 * hour
+    await provider().check()
+    const before = await ledger()
+    await rm(join(cacheDir, `${before.published[0].id}.json`))
+    clock.t += 2 * hour
+    replies['gp-westford'] = () => new Response(null, { status: 503 })
+    calls.length = 0
+    await provider().check()
+    expect(calls.at(-1)).toBe('gp-westford')
+    expect((await ledger()).published).toEqual(before.published)
+    expect(await current()).toEqual(first)
+    expect(await provider().status()).toContain('503')
   })
   it('keeps a reduced first source functional when network coverage is incomplete', async () => {
     const { provider, current, replies, calls } = await setup()

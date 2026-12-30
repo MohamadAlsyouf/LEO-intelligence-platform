@@ -155,9 +155,13 @@ export function createProvider(options: Options): CatalogProvider {
     const bulk = broad
       ? await spaceTrack(cache, ledger, request, now, options.test?.minimumRows)
       : undefined
+    // A retained ledger entry may point at a missing or damaged file. Only
+    // verify the saved editions if needed, once per locked ingestion.
+    let retained: Promise<Manifest | null> | undefined
+    const available = () => (retained ??= cache.available(ledger))
     // Don't replace a validated mixed snapshot or block other checks on a
     // missing local bulk file. Recover the raw export at its next interval.
-    if (broad && !bulk && ledger.published[0]?.catalog?.satTrack && (await cache.available(ledger))) {
+    if (broad && !bulk && ledger.published[0]?.catalog?.satTrack && (await available())) {
       ledger.nextCheck = ledger.bulk?.sattrack?.due ?? now() + hour
       await cache.save(ledger)
       return ledger.nextCheck
@@ -170,18 +174,42 @@ export function createProvider(options: Options): CatalogProvider {
       }
     }
     let deferredGroup = Infinity
+    let deferredCoverage = false
     let key: RequestKey = 'gp'
     let hasPrimary = false
     let publishing = false
     const decoder = new TextDecoder('utf-8', { fatal: true })
     async function publish() {
-      const validCurrent =
-        ledger.published.length && (await cache.available(ledger))?.id === ledger.published[0].id
-      if (validCurrent && ledger.signature === staged.signature()) return
+      const signature = staged.signature()
+      if (
+        ledger.signature === signature &&
+        ledger.published.length &&
+        (await available())?.id === ledger.published[0].id
+      )
+        return
       publishing = true
       const { manifest, bytes } = await staged.encode(now())
       await cache.publish(ledger, manifest, bytes, staged.rejections)
-      ledger.signature = staged.signature()
+      ledger.signature = signature
+    }
+    async function restoreMetadata() {
+      if (!broad || key === 'satcat-full') return
+      const prior = ledger.attempts['satcat-full']
+      const count = ledger.counts['satcat-full']
+      if (
+        !prior?.hash ||
+        !count ||
+        !ledger.published.some((m) => m.metadataTime === prior.at && m.catalog?.satcatRows === count)
+      )
+        return
+      // Reuse only an accepted, digest-checked directory. In particular,
+      // keep known reentries out of surviving GP without a provider call.
+      try {
+        const raw = await cache.raw(prior.hash)
+        staged.fullCatalog(decoder.decode(raw), prior.at, count, prior.updated)
+      } catch {
+        // A missing file or unsuitable join still permits GP-only recovery.
+      }
     }
     try {
       for (const family of families) {
@@ -189,31 +217,27 @@ export function createProvider(options: Options): CatalogProvider {
         const existing = ledger.attempts[family]
         const directory = await obtain(ledger, family, key)
         const marker = updateMarker(decoder.decode(directory.bytes), family)
-        // When upgrading a warm cache after a release boundary, do not mark
-        // fresh downloads with a stale GP directory timestamp. Reuse the
-        // already verified groups until the next directory check is due.
-        const warmUpgrade =
+        // A SATCAT wake or a missing bulk export can occur between an
+        // upgrade and the next GP check. Keep unattempted groups deferred
+        // until the directory itself is checked again.
+        let gpGroups: readonly GPGroup[] = groups
+        if (
           family === 'gp' &&
           broad &&
-          bulk &&
-          ledger.config &&
-          ledger.config !== config &&
           existing?.at === directory.at &&
-          now() - marker.updated >= cadence.gp
-        let gpGroups: readonly GPGroup[] = groups
-        if (warmUpgrade) {
-          // Preserve previously verified batches on both groups → public
-          // and public → expanded upgrades. New batches need a fresh marker.
-          const verified = (group: GPGroup) => {
-            const attempt = ledger.attempts[`gp-${group}`]
-            return !!attempt?.hash && attempt.marker === marker.marker
-          }
-          const attempted = (group: GPGroup) => !!ledger.attempts[`gp-${group}`]
+          now() - marker.updated >= cadence.gp &&
+          groups.some((group) => !ledger.attempts[`gp-${group}`])
+        ) {
+          deferredCoverage = true
           // Keep every prior attempt, including unsuccessful or deferred
           // batches. Only obtain() can decide whether to reuse them or wait.
-          if (publicGroups.every(verified) && !groups.some((g) => g !== 'active' && attempted(g))) {
-            gpGroups = publicGroups
-          } else if (verified('active')) gpGroups = groups.filter(attempted)
+          const attempted = groups.filter((group) => ledger.attempts[`gp-${group}`])
+          if (!attempted.length) throw new ProviderError('paused', 'Waiting for a fresh GP directory')
+          const legacy = publicGroups.filter((group) => {
+            const attempt = ledger.attempts[`gp-${group}`]
+            return group !== 'active' && attempt?.hash && attempt.marker === marker.marker
+          })
+          gpGroups = [...attempted, ...legacy]
         }
         const datasets = family === 'gp' ? gpGroups : broad ? (['full'] as const) : limited
         for (const group of datasets) {
@@ -238,7 +262,9 @@ export function createProvider(options: Options): CatalogProvider {
         }
         if (family === 'gp') mergeBulk()
       }
-      await publish()
+      // Missing both the new groups and the bulk source is a partial
+      // upgrade. Keep any healthy edition until the next GP check.
+      if (!deferredCoverage || bulk || !(await available())) await publish()
       ledger.config = config
       const directoryAt = ledger.attempts.gp?.at ?? now()
       // Don't re-encode multiple full editions for staggered downloads
@@ -272,10 +298,11 @@ export function createProvider(options: Options): CatalogProvider {
         ledger.pause = { message: `${key} — ${detail}`, until, key }
       }
       await cache.save(ledger)
-      // A first install may still use valid GP if an optional source failed.
-      // An existing snapshot is never replaced by a partial refresh.
-      if (!publishing && !ledger.published.length && (bulk || (hasPrimary && key !== 'gp-active'))) {
+      // A partial refresh can restore service on first install or after
+      // every retained file was lost. Never displace an intact predecessor.
+      if (!publishing && (bulk || (hasPrimary && key !== 'gp-active')) && !(await available())) {
         mergeBulk()
+        await restoreMetadata()
         await publish()
         await cache.save(ledger)
       }
