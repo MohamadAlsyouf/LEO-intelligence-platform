@@ -116,6 +116,9 @@ async function start() {
         server: {
           middlewareMode: true,
           hmr: { server },
+          // Local catalogs, offline fixtures and browser artifacts are never
+          // modules. Avoid resetting an open scene when a test copy changes.
+          watch: { ignored: ['**/.cache/**', '**/test-results/**'] },
           fs: {
             deny: [
               '**/.env',
