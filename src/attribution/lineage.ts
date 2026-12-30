@@ -17,9 +17,155 @@ interface Fragment extends Association {
   readonly fragmentParent: Entity & { readonly kind: 'spacecraft' }
 }
 
+const noaa: Organization = { id: 'noaa', name: 'NOAA', kind: 'agency' }
+const dmsp = {
+  organization: { id: 'dod', name: 'U.S. Department of Defense', kind: 'agency' },
+  source: {
+    label: 'NOAA · Defense Meteorological Satellite Program',
+    url: 'https://www.aev.class.noaa.gov/search/DMSP',
+  },
+} as const
+
+// NASA's history gives both parent identifiers. The PDF page is offset from
+// the printed page number, so each source jumps to the actual event record.
+function documentedFragment(
+  name: RegExp,
+  code: string,
+  parentDesignator: string,
+  id: string,
+  parent: string,
+  event: string,
+  page: number,
+  note: string,
+  agency?: { organization: Organization; source: AttributionSource },
+): Fragment {
+  const sources = [
+    {
+      label: `NASA · ${parent} debris history`,
+      url: `https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=${page}`,
+    },
+  ]
+  if (agency) sources.push(agency.source)
+  return {
+    name,
+    code,
+    parentDesignator,
+    fragmentParent: { id, name: parent, kind: 'spacecraft' },
+    lineage: `${parent} · ${event}`,
+    organization: agency?.organization ?? null,
+    organizationRole: agency ? 'parent' : null,
+    evidence: 'lineage',
+    note,
+    sources,
+  }
+}
+
 // Require BOTH the catalog fragment name and its parent launch. Thousands of
 // unrelated objects can share a launch designator or the same breakup event.
 const fragments: Fragment[] = [
+  documentedFragment(
+    /^NOAA 16 DEB(?:RIS)?$/,
+    'US',
+    '2000-055A',
+    '26536',
+    'NOAA 16',
+    '2015 breakup',
+    482,
+    'NOAA retired this polar weather satellite in 2014. It broke up on 25 November 2015. The agency link describes the original mission.',
+    {
+      organization: noaa,
+      source: {
+        label: 'NOAA · NOAA-16 retirement',
+        url: 'https://www.noaa.gov/media-release/noaa-retires-noaa-16-polar-satellite',
+      },
+    },
+  ),
+  documentedFragment(
+    /^NOAA 17 DEB(?:RIS)?$/,
+    'US',
+    '2002-032A',
+    '27453',
+    'NOAA 17',
+    '2021 breakup',
+    488,
+    'NOAA retired this polar weather satellite in 2013. It broke up on 10 March 2021. The agency link describes the original mission.',
+    {
+      organization: noaa,
+      source: {
+        label: 'NOAA · NOAA-17 retirement',
+        url: 'https://www.noaa.gov/noaa-retires-polar-orbiting-satellite',
+      },
+    },
+  ),
+  documentedFragment(
+    /^COSMOS 1275 DEB(?:RIS)?$/,
+    'CIS',
+    '1981-053A',
+    '12504',
+    'Cosmos 1275',
+    '1981 breakup',
+    222,
+    'The name and launch identify the Parus satellite that broke up on 24 July 1981, just 50 days after launch.',
+  ),
+  documentedFragment(
+    /^COSMOS 970 DEB(?:RIS)?$/,
+    'CIS',
+    '1977-121A',
+    '10531',
+    'Cosmos 970',
+    '1977 breakup',
+    180,
+    'The fragment name and launch identify Cosmos 970. NASA records its breakup on 21 December 1977, the day it launched.',
+  ),
+  documentedFragment(
+    /^DMSP 5D-2 F13 DEB(?:RIS)?$/,
+    'US',
+    '1995-015A',
+    '23533',
+    'DMSP F13',
+    '2015 breakup',
+    442,
+    'USA 109 broke up on 3 February 2015. The agency link describes its original weather mission under the Defense Meteorological Satellite Program.',
+    dmsp,
+  ),
+  documentedFragment(
+    /^DMSP 5D-2 F11 DEB(?:RIS)?$/,
+    'US',
+    '1991-082A',
+    '21798',
+    'DMSP F11',
+    '2004 breakup',
+    394,
+    'USA 73 broke up on 15 April 2004 after retirement. The agency link describes its original weather mission under the Defense Meteorological Satellite Program.',
+    dmsp,
+  ),
+  documentedFragment(
+    /^OPS 4682 DEB(?:RIS)?$/,
+    'US',
+    '1965-027A',
+    '1314',
+    'OPS 4682',
+    'Multiple debris releases',
+    614,
+    'NASA records repeated debris releases from the SNAPSHOT spacecraft starting in November 1979. The individual release remains uncertain.',
+  ),
+  documentedFragment(
+    /^NIMBUS 2 DEB(?:RIS)?$/,
+    'US',
+    '1966-040A',
+    '2173',
+    'Nimbus 2',
+    'Multiple debris releases',
+    621,
+    'NASA recorded debris from Nimbus 2 starting in November 1997. Multiple release events make the date of a particular fragment uncertain.',
+    {
+      organization: { id: 'nasa', name: 'NASA', kind: 'agency' },
+      source: {
+        label: 'NASA · The Nimbus Earth observation program',
+        url: 'https://science.nasa.gov/earth/earth-observatory/the-legacy-of-nimbus-84542/',
+      },
+    },
+  ),
   {
     name: /^IRIDIUM 33 DEB(?:RIS)?$/,
     code: 'US',
@@ -432,7 +578,7 @@ export function lineage(entry: ObjectIdentity, name: string, code: string): Asso
   if (entry.category !== 'Debris') return
   const piece = entry.designator?.trim().toUpperCase()
   if (!piece || !/^\d{4}-\d{3}[A-Z]{1,3}$/.test(piece)) return
-  // Neither participant in a collision can also be a cataloged fragment.
+  // A known parent cannot also be a cataloged fragment.
   if (fragments.some((fragment) => entry.id === fragment.fragmentParent.id)) return
   return fragments.find(
     (fragment) =>

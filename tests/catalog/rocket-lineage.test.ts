@@ -122,3 +122,46 @@ describe('Rocket stages and launch programs', () => {
     expect(attributionIndex(records, 'public')[0].evidence).toBe('lineage')
   })
 })
+
+describe('Documented debris events', () => {
+  it.each([
+    ['NOAA 16 DEB', 'US', '2000-055', '26536', 'NOAA 16', 482, 'noaa'],
+    ['NOAA 17 DEB', 'US', '2002-032', '27453', 'NOAA 17', 488, 'noaa'],
+    ['COSMOS 1275 DEB', 'CIS', '1981-053', '12504', 'Cosmos 1275', 222, null],
+    ['COSMOS 970 DEB', 'CIS', '1977-121', '10531', 'Cosmos 970', 180, null],
+    ['DMSP 5D-2 F13 DEB', 'US', '1995-015', '23533', 'DMSP F13', 442, 'dod'],
+    ['DMSP 5D-2 F11 DEB', 'US', '1991-082', '21798', 'DMSP F11', 394, 'dod'],
+    ['OPS 4682 DEB', 'US', '1965-027', '1314', 'OPS 4682', 614, null],
+    ['NIMBUS 2 DEB', 'US', '1966-040', '2173', 'Nimbus 2', 621, 'nasa'],
+  ] as const)(
+    'joins %s to its launch and excludes conflicting identities',
+    (name, owner, launch, id, parent, page, agency) => {
+      const row: ObjectIdentity = { ...vehicle(name, owner, `${launch}ZZZ`), category: 'Debris' }
+      const result = attribution(row, 'public')
+      expect(result.fragmentParent).toEqual({ id, name: parent, kind: 'spacecraft' })
+      expect(result.sources[0].url.endsWith(`HOOSF_16e.pdf#page=${page}`)).toBe(true)
+      if (agency) {
+        expect(result.organizationRole).toBe('parent')
+        expect(result.organization?.id).toBe(agency)
+      } else {
+        expect(result.organizationRole).toBeNull()
+        expect(result.organization).toBeNull()
+      }
+      const missing = attribution({ ...row, owner: null }, 'public')
+      expect(missing.fragmentParent).toEqual(result.fragmentParent)
+      expect(missing.country).toBeNull()
+      expect(attribution(row, 'import').evidence).toBe('unverified')
+      expect(attribution(row, 'demo').fragmentParent).toBeNull()
+      for (const conflicting of [
+        { id },
+        { owner: 'FR' },
+        { name: `${name} TEST` },
+        { designator: null },
+        { designator: `${launch}A` },
+        { designator: '2026-999B' },
+        { category: 'Rocket body' as const },
+      ])
+        expect(attribution({ ...row, ...conflicting }, 'public').fragmentParent).toBeNull()
+    },
+  )
+})
