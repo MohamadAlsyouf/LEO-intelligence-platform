@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { attribution, attributionIndex, type ObjectIdentity } from '../../src/attribution'
+import { associationName, isAssociated } from '../../src/core/entities'
 import { historicalISS } from '../../src/physics/historical'
 
 // Fabricated object numbers and names, apart from public historical identifiers.
@@ -100,6 +101,36 @@ describe('SATCAT attribution', () => {
     expect(publicRow({ owner, name, category: 'Unknown' }).country).toBeNull()
     expect(publicRow({ owner: null, name }).country).toBeNull()
   })
+
+  it.each([
+    ['JOR', 'JY1SAT', 'Jordan'],
+    ['KWT', 'KUWAITSAT-1', 'Kuwait'],
+    ['SVK', 'GRBBETA', 'Slovakia'],
+  ])(
+    'keeps the %s source label stable across mixed missions in either order',
+    (owner, name, country) => {
+      const known = sample({ owner, name })
+      const other = sample({ owner, id: '900000002' })
+      const codeGroup = { by: 'owner' as const, id: owner }
+      const countryGroup = { by: 'country' as const, id: owner }
+      const raw = { id: owner, name: `Unlisted code · ${owner}`, kind: 'unknown' }
+      for (const entries of [
+        [known, other],
+        [other, known],
+      ]) {
+        for (const kind of ['import', 'public'] as const) {
+          const index = attributionIndex(entries, kind)
+          expect(index.map((row) => row.owner)).toEqual([raw, raw])
+          expect(associationName(index, codeGroup)).toBe(raw.name)
+          expect(associationName(index, countryGroup)).toBe(country)
+          expect(index.every((row) => isAssociated(row, codeGroup))).toBe(true)
+          expect(entries.filter((_, i) => isAssociated(index[i], countryGroup))).toEqual([known])
+          expect(index[entries.indexOf(other)].organization).toBeNull()
+          if (kind === 'import') expect(index.every((row) => row.evidence === 'unverified')).toBe(true)
+        }
+      }
+    },
+  )
 
   it('requires compatible identity fields for the historic station, even when names match', () => {
     const iss = historicalISS()

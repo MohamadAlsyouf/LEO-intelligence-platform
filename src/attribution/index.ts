@@ -105,7 +105,9 @@ export function attribution(entry: ObjectIdentity, kind: SourceKind): Attributio
   const isImport = kind === 'import'
   if (owner?.kind === 'unknown' && entry.category === 'Payload') {
     const documented = corroborate(code, name)
-    if (documented) return associated(documented, documented.source, documented.source, isImport)
+    // The country is supported for this payload only. Keep a single source
+    // label for all occurrences of the code, regardless of catalog order.
+    if (documented) return associated(documented, owner, documented.country, isImport)
   }
   const link = mission(entry, name, code) ?? lineage(entry, name, code)
   if (link) return associated(link, owner, country, isImport)

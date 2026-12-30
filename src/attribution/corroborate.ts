@@ -4,7 +4,7 @@ import type { Association, Entity, Organization } from './types'
 // Restrict these to named payloads for which mission documentation corroborates
 // the ISO code. Never fall back to interpreting an arbitrary source as ISO.
 interface DocumentedSource extends Association {
-  source: Entity
+  country: Entity
   pattern: RegExp
 }
 
@@ -28,7 +28,7 @@ function documented(
   url: string,
 ): DocumentedSource {
   return {
-    source: { id: code, name: country, kind: 'country' },
+    country: { id: code, name: country, kind: 'country' },
     pattern,
     organization,
     organizationRole: 'mission',
@@ -83,5 +83,5 @@ const exceptions = [
 ]
 
 export function corroborate(code: string, name: string) {
-  return exceptions.find((item) => item.source.id === code && item.pattern.test(name))
+  return exceptions.find((item) => item.country.id === code && item.pattern.test(name))
 }

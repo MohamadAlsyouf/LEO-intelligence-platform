@@ -162,7 +162,7 @@ register('company', {
 
 export function catalogSource(code: string): Entity | null {
   if (!code || /^(?:UNKNOWN|UNK|TBD|NONE|N\/A|\?|-)$/.test(code)) return null
-  return entities.get(code) ?? { id: code, name: `Unrecognized code · ${code}`, kind: 'unknown' }
+  return entities.get(code) ?? { id: code, name: `Unlisted code · ${code}`, kind: 'unknown' }
 }
 
 export function catalogOrganization(code: string): Organization | undefined {
