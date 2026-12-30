@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+.DS_Store
+apse-brief/START.txt

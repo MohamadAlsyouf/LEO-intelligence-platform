@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+
+# Preserve the upstream SGP4 verification files byte for byte.
+tests/physics/SGP4-VER.TLE -text
+tests/physics/tcppver.out -text
