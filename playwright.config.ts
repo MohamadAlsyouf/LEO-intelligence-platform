@@ -15,10 +15,15 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     actionTimeout: 8000,
   },
-  timeout: 45000,
+  // CPU rendering on hosted runners can take longer than a local GPU.
+  timeout: process.env.CI ? 90000 : 45000,
   expect: { timeout: 8000 },
   workers: 1,
-  reporter: [['list'], ['json', { outputFile: 'test-results/browser.json' }]],
+  reporter: [
+    ['list'],
+    ['json', { outputFile: 'test-results/browser.json' }],
+    ...(process.env.GITHUB_ACTIONS ? [['github'] as ['github']] : []),
+  ],
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', channel: 'chromium' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
