@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -26,6 +26,19 @@ afterEach(async () => {
 })
 
 const fakePid = process.pid === 4242 ? 4243 : 4242
+async function abandon(dir: string, format: 'legacy' | 'directory' = 'legacy') {
+  const path = join(dir, 'ingest.lock')
+  if (format === 'legacy') await writeFile(path, String(fakePid))
+  else {
+    await mkdir(path)
+    await writeFile(join(path, `${fakePid}.0e1328ee-b136-47d5-9fbf-911c3f694ed7`), '')
+  }
+  return vi.spyOn(process, 'kill').mockImplementation((pid, signal) => {
+    if (pid === fakePid && signal === 0) throw Object.assign(new Error('Stopped'), { code: 'ESRCH' })
+    return true
+  })
+}
+
 async function setup(debrisEnabled = false, satcat = false) {
   const cacheDir = await mkdtemp(join(tmpdir(), 'apse-test-'))
   temporary.push(cacheDir)
@@ -277,8 +290,10 @@ describe('durable public ingestion with an injected transport', () => {
         clock.t++
       }
       clock.t += 24 * hour
+      await abandon(cacheDir)
       await restart().check()
       expect(await restart().status()).toContain(`HTTP ${status}`)
+      expect(await readdir(cacheDir)).not.toContain('ingest.lock')
       expect(calls).toHaveLength(2)
       raw['gp-active'] = () => new Response(csv)
       await restart().resume()
@@ -355,6 +370,150 @@ describe('durable public ingestion with an injected transport', () => {
     await restart().check()
     expect(calls).toHaveLength(callCount)
     expect(await current()).toEqual(original)
+  })
+
+  it('detects interrupted work, enforces a recovery interval and avoids replaying the same dataset', async () => {
+    const { provider, raw, clock, cacheDir, calls, restart, advance } = await setup()
+    raw['gp-active'] = () => new Response('Overloaded', { status: 503 })
+    await provider.check()
+    const path = join(cacheDir, 'updates.json')
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    delete ledger.pause
+    ledger.pending = 'gp-active'
+    await writeFile(path, JSON.stringify(ledger))
+    await restart().check()
+    expect(await restart().status()).toContain('interrupted')
+    await expect(restart().resume()).rejects.toThrow('Do not resume')
+    clock.t += 16 * 60_000
+    await restart().check()
+    expect(calls).toHaveLength(2)
+    expect(await restart().status()).toContain('Waiting')
+    clock.t += 2 * hour
+    await restart().check()
+    expect(calls).toEqual(['gp', 'gp-active', 'gp'])
+    advance()
+    raw['gp-active'] = () => new Response(csv)
+    await restart().check()
+    expect(await restart().manifest()).not.toBeNull()
+  })
+
+  it('persists an HTTP stop even when canceling the body stalls', async () => {
+    const { raw, provider, restart } = await setup()
+    raw.gp = () =>
+      new Response(new ReadableStream({ cancel: () => new Promise<void>(() => {}) }), { status: 503 })
+    await provider.check()
+    expect(await restart().status()).toContain('HTTP 503')
+  })
+
+  it('recovers a stopped directory request at startup, retaining its timeout and GP cadence', async () => {
+    const { provider, restart, current, calls, advance, cacheDir, clock } = await setup()
+    await provider.check()
+    const first = await current()
+    advance()
+    const at = clock.t
+    const path = join(cacheDir, 'updates.json')
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    ledger.pending = 'gp'
+    ledger.attempts.gp = { at }
+    await writeFile(path, JSON.stringify(ledger))
+    const probe = await abandon(cacheDir)
+    clock.t += 16 * 60_000 - 1
+    expect(await restart().check()).toBe(at + 16 * 60_000)
+    expect(probe).toHaveBeenCalledWith(fakePid, 0)
+    expect(await restart().status()).toContain('Automatic recovery')
+    expect(JSON.parse(await readFile(path, 'utf8')).pending).toBe('gp')
+    expect(await readdir(cacheDir)).not.toContain('ingest.lock')
+    expect(await current()).toEqual(first)
+    clock.t++
+    expect(await restart().check()).toBe(at + 2 * hour)
+    const after = JSON.parse(await readFile(path, 'utf8'))
+    expect(after.pending).toBeUndefined()
+    expect(after.attempts.gp).toEqual({ at })
+    clock.t = at + 2 * hour - 1
+    await restart().check()
+    expect(calls).toEqual(['gp', 'gp-active'])
+    clock.t++
+    await restart().check()
+    expect(calls).toEqual(['gp', 'gp-active', 'gp', 'gp-active'])
+    expect((await current()).manifest.id).not.toBe(first.manifest.id)
+    expect(await restart().read(first.manifest.id)).toEqual(first.bytes)
+  })
+
+  it.each(['legacy', 'directory'] as const)(
+    'allows exactly one new writer after a dead %s lock',
+    async (format) => {
+      const { provider, restart, current, calls, advance, cacheDir, raw, clock } = await setup()
+      await provider.check()
+      const first = await current()
+      const path = join(cacheDir, 'updates.json')
+      const ledger = JSON.parse(await readFile(path, 'utf8'))
+      ledger.pending = 'gp'
+      ledger.attempts.gp = { at: clock.t }
+      await writeFile(path, JSON.stringify(ledger))
+      advance()
+      await abandon(cacheDir, format)
+      let unblock = () => {}
+      const gate = new Promise<void>((resolve) => {
+        unblock = resolve
+      })
+      raw['gp-active'] = async () => {
+        await gate
+        return new Response(csv)
+      }
+      let completed = 0
+      const results = Promise.allSettled(
+        Array.from({ length: 12 }, () =>
+          restart()
+            .check()
+            .finally(() => {
+              completed++
+            }),
+        ),
+      )
+      try {
+        await vi.waitFor(
+          () => {
+            expect(completed).toBe(11)
+            expect(calls).toEqual(['gp', 'gp-active', 'gp', 'gp-active'])
+          },
+          { timeout: 3000 },
+        )
+        await restart().check()
+        expect(await restart().status()).toContain('in progress')
+        await restart().check()
+        await expect(restart().resume()).rejects.toThrow('lock owner')
+        expect(await current()).toEqual(first)
+      } finally {
+        unblock()
+        await results
+      }
+      expect((await results).filter((r) => r.status === 'rejected')).toEqual([])
+      expect(await restart().status()).toBe('CelesTrak snapshot available')
+      expect(await restart().read(first.manifest.id)).toEqual(first.bytes)
+      expect((await readdir(cacheDir)).filter((x) => x.includes('ingest'))).toEqual([])
+    },
+  )
+
+  it('cleans up a release interrupted after unlink without repeating a fresh update', async () => {
+    const { provider, cacheDir, calls, restart } = await setup()
+    const expected = await provider.check()
+    await mkdir(join(cacheDir, 'ingest.lock'))
+    expect(await restart().check()).toEqual(expected)
+    expect(await readdir(cacheDir)).not.toContain('ingest.lock')
+    await abandon(cacheDir)
+    expect(await restart().check()).toEqual(expected)
+    expect(calls).toEqual(['gp', 'gp-active'])
+  })
+
+  it('preserves an unrecognized lock directory', async () => {
+    const { cacheDir, calls, restart } = await setup()
+    const path = join(cacheDir, 'ingest.lock')
+    await mkdir(path)
+    await writeFile(join(path, 'note'), 'unknown')
+    await restart().check()
+    await expect(restart().resume()).rejects.toThrow('lock owner')
+    expect(await readFile(join(path, 'note'), 'utf8')).toBe('unknown')
+    expect(calls).toEqual([])
   })
 
   it('cannot remove a live, inaccessible or malformed lock even on manual resume', async () => {

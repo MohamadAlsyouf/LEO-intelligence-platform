@@ -18,6 +18,13 @@ const cooldown = 15 * 60_000
 const timeout = 60_000
 const cadence: Record<Family, number> = { gp: 2 * hour, satcat: 12 * hour }
 
+// A process may have exited with the provider's response still unknown.
+// Include the full request timeout before counting the recovery period.
+function interruptedUntil(ledger: Ledger) {
+  const attempt = ledger.pending && ledger.attempts[ledger.pending]
+  return attempt ? attempt.at + timeout + cooldown : 0
+}
+
 interface Options {
   cacheDir: string
   debris: boolean
@@ -28,7 +35,8 @@ interface Options {
 
 export interface CatalogProvider {
   readonly access: Access
-  check(): Promise<void>
+  /** Earliest next scheduled check in UTC milliseconds, when known. */
+  check(): Promise<number | undefined>
   manifest(): Promise<Manifest | null>
   retains(id: string): Promise<boolean>
   read(id: string): Promise<Uint8Array | null>
@@ -39,7 +47,7 @@ export interface CatalogProvider {
 async function boundedBody(response: Response, limit: number): Promise<Buffer> {
   const size = response.headers.get('content-length')
   if (!response.body || (size && Number(size) > limit)) {
-    await response.body?.cancel()
+    void response.body?.cancel().catch(() => {})
     throw new ProviderError('invalid', 'Empty or oversized response')
   }
   const stream = response.body.getReader()
@@ -50,7 +58,7 @@ async function boundedBody(response: Response, limit: number): Promise<Buffer> {
     if (done) break
     length += value.byteLength
     if (length > limit) {
-      await stream.cancel()
+      void stream.cancel().catch(() => {})
       throw new ProviderError('invalid', 'Response exceeded its size limit')
     }
     chunks.push(value)
@@ -69,7 +77,7 @@ export function createProvider(options: Options): CatalogProvider {
   const groups: Group[] = options.debris ? ['active', 'iridium-33-debris'] : ['active']
   const families: Family[] = options.satcat ? ['gp', 'satcat'] : ['gp']
   const disabled = Boolean(process.env.CI && !options.test)
-  let active: Promise<void> | undefined
+  let active: Promise<number | undefined> | undefined
 
   async function obtain(ledger: Ledger, family: Family, key: RequestKey, source?: DirectoryVersion) {
     const previous = ledger.attempts[key]
@@ -100,7 +108,8 @@ export function createProvider(options: Options): CatalogProvider {
       },
     })
     if (response.status !== 200) {
-      await response.body?.cancel().catch(() => {})
+      // Record a known HTTP refusal promptly even if body disposal stalls.
+      void response.body?.cancel().catch(() => {})
       throw new ProviderError('http', `HTTP ${response.status}`, response.status)
     }
     const bytes = await boundedBody(response, directory ? 1024 * 1024 : MAX_IMPORT_BYTES)
@@ -111,8 +120,18 @@ export function createProvider(options: Options): CatalogProvider {
   }
 
   async function ingest(ledger: Ledger) {
-    if (ledger.pause || ledger.pending) return
-    if (ledger.config === config && ledger.nextCheck && now() < ledger.nextCheck) return
+    // We own the exclusive writer lock. An outstanding request is from an
+    // interrupted job, whereas a durable stop always needs operator review.
+    if (ledger.pause) return
+    if (ledger.pending) {
+      const until = interruptedUntil(ledger)
+      if (now() < until) return until
+      // Keep every attempt, time and version marker. obtain() still enforces
+      // cadence and cannot replay a dataset with an unknown outcome.
+      delete ledger.pending
+      await cache.save(ledger)
+    }
+    if (ledger.config === config && ledger.nextCheck && now() < ledger.nextCheck) return ledger.nextCheck
     const staged = new StagedCatalog()
     let key: RequestKey = 'gp'
     let hasPrimary = false
@@ -160,7 +179,9 @@ export function createProvider(options: Options): CatalogProvider {
       delete ledger.pending
       if (failure?.code === 'paused' || ledger.attempts[key]?.reviewed) {
         ledger.waiting = true
-        ledger.nextCheck = now() + hour
+        const family = key.startsWith('gp') ? 'gp' : 'satcat'
+        const due = (ledger.attempts[key]?.at ?? 0) + cadence[family]
+        ledger.nextCheck = due > now() ? due : now() + hour
         ledger.config = config
       } else {
         // Never expose server exception strings, credentials, URL parameters
@@ -181,6 +202,7 @@ export function createProvider(options: Options): CatalogProvider {
         await cache.save(ledger)
       }
     }
+    return ledger.pause ? undefined : ledger.nextCheck
   }
 
   return {
@@ -192,10 +214,18 @@ export function createProvider(options: Options): CatalogProvider {
       permissions: { display: 'local', localCache: true, redistribute: false },
     },
     check() {
-      if (disabled) return Promise.resolve()
-      active ??= cache.locked(false, ingest).finally(() => {
-        active = undefined
-      })
+      if (disabled) return Promise.resolve(undefined)
+      active ??= cache
+        .locked(false, ingest)
+        .then(async (next) => {
+          // A second process may exit during its update. Inspect its state
+          // again soon without disturbing the writer or bypassing cadence.
+          if (next === undefined && (await cache.lockState()) === 'running') return now() + timeout
+          return next
+        })
+        .finally(() => {
+          active = undefined
+        })
       return active
     },
     async manifest() {
@@ -231,16 +261,18 @@ export function createProvider(options: Options): CatalogProvider {
           `CelesTrak paused. ${pause.message}.${abandoned} Operator review and manual resume required${when}.`,
         )
       }
-      if (lock === 'abandoned')
-        return report(
-          'CelesTrak paused. Abandoned cache lock. Review the interrupted job before using npm run resume.',
-        )
       if (lock === 'unverified')
         return report(
           'CelesTrak paused. Cannot verify the cache lock owner. Check the ingestion job and disk access.',
         )
-      if (pending || lock === 'running')
-        return report('CelesTrak update in progress or interrupted. Check the ingestion job.')
+      if (lock === 'running') return report('CelesTrak update in progress.')
+      if (pending) {
+        const until = interruptedUntil(ledger)
+        const when = now() < until ? ` after ${new Date(until).toISOString()}` : ''
+        return report(`CelesTrak update interrupted. Automatic recovery on the next check${when}.`)
+      }
+      if (lock === 'abandoned')
+        return report('Abandoned cache lock. Automatic recovery on the next CelesTrak check.')
       if (waiting) return report('Waiting for the next CelesTrak update')
       if (published.length) {
         if (!current) return 'No intact CelesTrak cache. Verify disk access and snapshot files.'
@@ -253,12 +285,10 @@ export function createProvider(options: Options): CatalogProvider {
     },
     resume() {
       return cache.locked(true, async (ledger) => {
-        // If the last response is unknown after a crash, conservatively allow
-        // the entire request timeout plus the upstream recovery interval.
         const key = ledger.pause?.key ?? ledger.pending
         if (!key) return
         const item = ledger.attempts[key]
-        const until = ledger.pause?.until ?? (item?.at ?? now()) + timeout + cooldown
+        const until = ledger.pause?.until ?? interruptedUntil(ledger)
         if (now() < until)
           throw new ProviderError('paused', `Do not resume before ${new Date(until).toISOString()}`)
         if (item) item.reviewed = true

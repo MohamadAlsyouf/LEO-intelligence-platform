@@ -214,10 +214,7 @@ async function start() {
   )
   server.listen(port, host, () => {
     console.log(`APSE  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
-    if (provider && !cacheOnly) {
-      void update()
-      setInterval(update, 3600000).unref()
-    }
+    if (provider && !cacheOnly) void update()
   })
 }
 
@@ -225,14 +222,22 @@ let updating = false
 async function update() {
   if (updating || !provider) return
   updating = true
+  let next: number | undefined
   try {
-    await provider.check()
+    next = await provider.check()
     console.log('Catalog', await provider.status())
   } catch {
     console.warn('Catalog check failed. Verify local cache access and provider status.')
     if (ingest) process.exitCode = 1
   } finally {
     updating = false
+    if (!ingest) {
+      // Recheck local state at least hourly. Wake sooner for the end of an
+      // interruption hold or a dataset due between hourly ticks.
+      const hour = 3_600_000
+      const delay = next ? Math.min(hour, Math.max(1000, next - Date.now())) : hour
+      setTimeout(update, delay).unref()
+    }
   }
 }
 if (ingest || resume) {

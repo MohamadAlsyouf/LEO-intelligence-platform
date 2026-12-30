@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, open, readFile, readdir, rename, stat, unlink } from 'node:fs/promises'
+import { open, readFile, readdir, rename, stat, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { PUBLIC_ID, PUBLIC_PREFIX, validateManifest } from '../../src/catalog/snapshot'
 import type { Manifest } from '../../src/shared'
 import { ProviderError } from './contracts'
 import { digest, endpoints, type RejectionCounts, type RequestKey } from './data'
+import { acquireLock, lockState } from './lock'
 
 export interface Attempt {
   at: number
@@ -74,7 +75,9 @@ export class DiskCache {
             (item.hash !== undefined && !hashPattern.test(item.hash)) ||
             (item.marker !== undefined && !hashPattern.test(item.marker)),
         ) ||
-        (value.pending !== undefined && !Object.hasOwn(value.attempts, value.pending)) ||
+        (value.nextCheck !== undefined && !Number.isSafeInteger(value.nextCheck)) ||
+        (value.pending !== undefined &&
+          (typeof value.pending !== 'string' || !Object.hasOwn(value.attempts, value.pending))) ||
         (value.pause !== undefined &&
           (!Number.isFinite(value.pause.until) ||
             typeof value.pause.message !== 'string' ||
@@ -193,59 +196,29 @@ export class DiskCache {
     return null
   }
 
-  async lockState(): Promise<'absent' | 'running' | 'abandoned' | 'unverified'> {
-    let pid: number
-    try {
-      const owner = await readFile(join(this.dir, 'ingest.lock'), 'utf8')
-      if (!/^[1-9]\d*$/.test(owner)) return 'unverified'
-      pid = Number(owner)
-    } catch (error) {
-      return hasCode(error, 'ENOENT') ? 'absent' : 'unverified'
-    }
-    if (!Number.isSafeInteger(pid) || pid <= 0) return 'unverified'
-    try {
-      // Signal zero only checks for a live process. Permission errors do not
-      // establish that the holder has exited and must never permit takeover.
-      process.kill(pid, 0)
-      return 'running'
-    } catch (error) {
-      return hasCode(error, 'ESRCH') ? 'abandoned' : 'unverified'
-    }
+  lockState() {
+    return lockState(this.dir)
   }
 
-  async locked(resume: boolean, work: (ledger: Ledger) => Promise<void>) {
-    await mkdir(this.dir, { recursive: true })
-    const path = join(this.dir, 'ingest.lock')
-    try {
-      await this.createLock(path)
-    } catch (error) {
-      if (!hasCode(error, 'EEXIST')) throw error
-      if (!resume) return
-      if ((await this.lockState()) !== 'abandoned')
+  async locked<T>(requireLock: boolean, work: (ledger: Ledger) => Promise<T>) {
+    const release = await acquireLock(this.dir)
+    if (!release) {
+      if (requireLock)
         throw new ProviderError('paused', 'Cannot confirm the cache lock owner has stopped')
-      await unlink(path)
-      await this.createLock(path)
+      return
     }
     try {
       const ledger = await this.load()
       const old = persistedNames(ledger)
-      await work(ledger)
+      const result = await work(ledger)
       const keep = persistedNames(ledger)
       // Delete only files this cache owned before and no longer references.
       for (const name of old) {
         if (!keep.has(name)) await unlink(join(this.dir, name)).catch(() => {})
       }
+      return result
     } finally {
-      await unlink(path)
-    }
-  }
-
-  private async createLock(path: string) {
-    const lock = await open(path, 'wx', 0o600)
-    try {
-      await lock.writeFile(String(process.pid))
-    } finally {
-      await lock.close()
+      await release()
     }
   }
 }
