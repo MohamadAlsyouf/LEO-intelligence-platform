@@ -1,9 +1,11 @@
 import { Traffic } from '../src/scene/traffic'
-import { displayReport, type VertexProbe } from '../tests/physics/display'
+import type { Snapshot } from '../src/shared'
+import { displayReport, publicDisplayReport, type VertexProbe } from '../tests/physics/display'
+export { validatePublicBytes } from '../src/catalog/snapshot'
 
 // Test-only. Capture vertex outputs before rasterization in a disposable WebGL2
 // context. Keep the actual material's interpolation, rotation and projection.
-export function measure() {
+export function measure(snapshot?: Snapshot) {
   const gl = document.createElement('canvas').getContext('webgl2')
   if (!gl) return { available: false as const }
   const extension = gl.getExtension('WEBGL_debug_renderer_info')
@@ -88,7 +90,7 @@ void main(){outColor=vec4(1.);}`
     if (error || !values.every(Number.isFinite)) throw Error(`Invalid transform feedback (${error})`)
     return values
   }
-  const report = displayReport(draw)
+  const report = snapshot ? publicDisplayReport(snapshot, draw) : displayReport(draw)
   for (const buffer of [first, last, output]) gl.deleteBuffer(buffer)
   gl.deleteProgram(program)
   traffic.dispose()
