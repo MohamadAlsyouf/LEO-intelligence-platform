@@ -1,0 +1,263 @@
+{
+  "source": "CelesTrak GP + SATCAT",
+  "coverage": "Active + IRIDIUM 33, COSMOS 2251 & FENGYUN 1C debris",
+  "snapshot": "ct-cabc167b8b91e89c424d4d36d75402c7",
+  "modeledAt": "2026-12-30T18:38:31.394Z",
+  "loaded": 19719,
+  "modeled": 19664,
+  "rejected": 0,
+  "types": {
+    "Payload": 17008,
+    "Rocket body": 2,
+    "Debris": 2682,
+    "Unknown": 27
+  },
+  "orbits": {
+    "LEO": {
+      "loaded": 18916,
+      "modeled": 18863
+    },
+    "MEO": {
+      "loaded": 187,
+      "modeled": 187
+    },
+    "GEO": {
+      "loaded": 328,
+      "modeled": 328
+    },
+    "GSO": {
+      "loaded": 539,
+      "modeled": 537
+    },
+    "Molniya": {
+      "loaded": 18,
+      "modeled": 18
+    },
+    "GTO": {
+      "loaded": 2,
+      "modeled": 2
+    },
+    "HEO": {
+      "loaded": 41,
+      "modeled": 41
+    },
+    "High": {
+      "loaded": 25,
+      "modeled": 25
+    },
+    "Crossing": {
+      "loaded": 52,
+      "modeled": 52
+    },
+    "SSO": {
+      "loaded": 3721,
+      "modeled": 3712
+    },
+    "Polar": {
+      "loaded": 7153,
+      "modeled": 7108
+    },
+    "Retrograde": {
+      "loaded": 5761,
+      "modeled": 5713
+    },
+    "Unknown": {
+      "loaded": 0,
+      "modeled": 0
+    }
+  },
+  "note": "Orbit tags can overlap. Catalog associations describe evidence for each selected dimension. Model availability is evaluated at the publication time or the synthetic epoch.",
+  "breakdown": {
+    "country": {
+      "groups": 77,
+      "assigned": 19282,
+      "unmatched": 437,
+      "leading": [
+        {
+          "label": "United States",
+          "total": 12755,
+          "rank": 1
+        },
+        {
+          "label": "China",
+          "total": 3657,
+          "rank": 2
+        },
+        {
+          "label": "CIS / former USSR",
+          "total": 990,
+          "rank": 3
+        },
+        {
+          "label": "United Kingdom",
+          "total": 731,
+          "rank": 4
+        },
+        {
+          "label": "Japan",
+          "total": 133,
+          "rank": 5
+        }
+      ]
+    },
+    "parent": {
+      "groups": 3,
+      "assigned": 2682,
+      "unmatched": 0,
+      "leading": [
+        {
+          "label": "Fengyun 1C",
+          "total": 1995,
+          "rank": 1
+        },
+        {
+          "label": "Cosmos 2251",
+          "total": 579,
+          "rank": 2
+        },
+        {
+          "label": "Iridium 33",
+          "total": 108,
+          "rank": 3
+        }
+      ]
+    },
+    "company": {
+      "groups": 50,
+      "assigned": 14048,
+      "unmatched": 5671,
+      "leading": [
+        {
+          "label": "SpaceX",
+          "total": 11141,
+          "rank": 1
+        },
+        {
+          "label": "Eutelsat",
+          "total": 711,
+          "rank": 2
+        },
+        {
+          "label": "Amazon",
+          "total": 451,
+          "rank": 3
+        },
+        {
+          "label": "China SatNet",
+          "total": 267,
+          "rank": 4
+        },
+        {
+          "label": "Shanghai SpaceSail",
+          "total": 248,
+          "rank": 5
+        }
+      ]
+    },
+    "agency": {
+      "groups": 12,
+      "assigned": 391,
+      "unmatched": 19328,
+      "leading": [
+        {
+          "label": "Space Development Agency",
+          "total": 103,
+          "rank": 1
+        },
+        {
+          "label": "European Space Agency",
+          "total": 68,
+          "rank": 2
+        },
+        {
+          "label": "U.S. Space Force",
+          "total": 56,
+          "rank": 3
+        },
+        {
+          "label": "China Satellite Navigation Office",
+          "total": 39,
+          "rank": 4
+        },
+        {
+          "label": "Italian Space Agency",
+          "total": 39,
+          "rank": 4
+        }
+      ]
+    },
+    "organization": {
+      "groups": 19,
+      "assigned": 120,
+      "unmatched": 19599,
+      "leading": [
+        {
+          "label": "Intelsat (catalog)",
+          "total": 36,
+          "rank": 1
+        },
+        {
+          "label": "Inmarsat (catalog)",
+          "total": 14,
+          "rank": 2
+        },
+        {
+          "label": "KACST",
+          "total": 13,
+          "rank": 3
+        },
+        {
+          "label": "The Aerospace Corporation",
+          "total": 10,
+          "rank": 4
+        },
+        {
+          "label": "Arabsat",
+          "total": 9,
+          "rank": 5
+        }
+      ]
+    },
+    "owner": {
+      "groups": 97,
+      "assigned": 19579,
+      "unmatched": 140,
+      "leading": [
+        {
+          "label": "United States",
+          "total": 12755,
+          "rank": 1
+        },
+        {
+          "label": "China",
+          "total": 3657,
+          "rank": 2
+        },
+        {
+          "label": "CIS / former USSR",
+          "total": 990,
+          "rank": 3
+        },
+        {
+          "label": "United Kingdom",
+          "total": 731,
+          "rank": 4
+        },
+        {
+          "label": "Japan",
+          "total": 133,
+          "rank": 5
+        }
+      ]
+    }
+  },
+  "institutions": 14559,
+  "debrisWithParent": 2682,
+  "recordChecks": 840,
+  "leadingGroupChecks": 197,
+  "study": {
+    "chapters": 6,
+    "lessons": 24,
+    "terms": 70
+  }
+}

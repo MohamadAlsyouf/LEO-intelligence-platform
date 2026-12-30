@@ -1,11 +1,18 @@
 # Reading the APSE rankings
 
-Each row represents a tracked object in the loaded snapshot. The [default provider](providers.md) combines the Active and Iridium 33 debris groups. This limits what a ranking can tell you. For example, a large U.S. share of fragments in this sample says very little about the distribution of debris worldwide.
+Each row counts objects linked to a single group in the chosen scope. The [Parents view](gallery/parents.webp) compares counts by original spacecraft within Debris. The [default provider](providers.md) combines Active with three published debris groups. It does not cover every launch or breakup. Counts by country describe this sample only.
+
+To inspect a group, open **Rankings**, choose a type, then select a country, company, agency, organization or source code. **Browse objects** opens the underlying entries. **Show on atlas** applies that group to the globe and map. The details for each object give the evidence behind its links. A mission or launcher match cannot establish ownership or responsibility for an event.
+
+**Loaded catalog** includes entries whose current positions cannot be estimated. **Globe matches** uses the active filters and instant, including a pending altitude preview. The coverage percentage divides the number matched to a group by the full count in the selected scope, orbit and category. Unassigned records are accessible below the ranked list. Ranks follow competition scoring. Two groups tied in first place are followed by third place.
+
+Run `npm run verify:catalog` to audit the local publication. With no cache or with `-- --demo` the same checks use the synthetic catalog. The [audit](../scripts/catalog-check.ts) checks 840 combinations of scope, type, orbit and grouping. It compares exact object indices and tied ranks with a separate grouping pass, then hands the largest available group in each modeled query to the display filter. [Public results](results/catalog.json) and [demo results](results/catalog-demo.json) include totals and no raw orbital elements.
 
 ## What each group measures
 
 | View | Evidence | Interpretation |
 | --- | --- | --- |
+| Parents | A matching fragment name and launch designator, with no conflicting source | Ranks original spacecraft by identified pieces. The denominator includes debris with unknown parents and excludes all other object types. |
 | Source codes | The original [SATCAT owner field](https://celestrak.org/satcat/satcat-format.php) | A code can identify a country, an organization, multiple parties or a historical grouping. |
 | Countries | A single geographic or explicitly historical [catalog source](https://celestrak.org/satcat/sources.php) | The code does not establish the launch site, launching state, state of registry or operator’s nationality. CIS includes former Soviet records. CZCH includes former Czechoslovak records. |
 | Companies | A documented spacecraft family, named launch vehicle, parent mission or company source code | Includes commercial and state-owned companies. A platform can be sold, leased or used by different customers. |
@@ -25,11 +32,13 @@ An object can contribute to both country and company counts. Within the organiza
 
 The [SATCAT boxscore](https://celestrak.org/satcat/boxscore.php) includes three codes absent from the separate source key in the edition reviewed. APSE recognizes them only when the exact payload name, code and independent mission evidence agree with the [UN country-code list](https://unstats.un.org/unsd/methodology/m49). These exceptions cover JOR for [JY1Sat](https://www.amsat.org/two-way-satellites/jo-97/), KWT for [KuwaitSat-1](https://www.ku.edu.kw/media-center/news/announcements/kuw290561) and [QMR-KWT-2](https://www.orbital-space.com/missions.html), and SVK for [GRBBeta](https://grbbeta.tuke.sk/) and [MARINA](https://spacemanic.com/announcing-marina-the-5th-slovak-satellite/). The object note states the exception. The source field has no general ISO fallback.
 
+The Source codes tab keeps these labels stable across all records. For example, if a file contains KuwaitSat-1 and an unidentified object both coded KWT, both count under **Unlisted code · KWT**. Only KuwaitSat-1 contributes to Kuwait in the Countries tab. Both remain unverified file records.
+
 ## How to read a debris label
 
 On 10 February 2009, Iridium 33 and Cosmos 2251 collided. NASA describes the two parents in its [fragmentation history, p. 456 of the PDF](https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=456). APSE requires a debris category, an explicit fragment name and a matching launch designator. A conflicting owner, a parent identifier or an unrelated launch prevents a match. This avoids assigning every object from a shared launch to the same spacecraft.
 
-An Iridium 33 fragment counts under Iridium as a **parent mission**. This identifies the original spacecraft and makes no judgment about liability or fault. A Cosmos 2251 fragment can have a known parent with no organization assigned. The same check supports [Cosmos 1408](https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=244) and [Fengyun 1C](https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=472). Other debris keeps its catalog source when available.
+An Iridium 33 fragment appears under **Iridium 33** (NORAD 24946) in Parents and under **Iridium** in Companies. A Cosmos 2251 fragment can have a known parent (NORAD 22675) with no organization assigned. Keeping these relationships separate avoids assigning the fragments of both spacecraft to one company. Neither establishes liability or fault. The same check supports [Cosmos 1408](https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=244) and [Fengyun 1C](https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf#page=472). Other debris keeps its catalog source when available.
 
 ## Local implementation and checks
 
@@ -37,18 +46,32 @@ The [attribution index](../src/attribution/index.ts) follows the original order 
 
 Run `npm test -- tests/catalog/attribution.test.ts` for the [focused tests](../tests/catalog/attribution.test.ts). When extending a rule, include a reference that connects the named family to its organization and a counterexample for a conflicting source, category or identity.
 
-The local check on 30 December 2026 UTC used 17,125 records. These are aggregate observations for that snapshot. Live counts change as the catalog refreshes.
+The [publication at 09:25 UTC on 30 December 2026](results/catalog.json) has 19,701 entries and 19,646 modeled positions at publication. The table describes the full catalog. The 81 identified entities include 50 companies, 12 agencies and 19 other or joint institutions. Live counts change as the catalog refreshes.
 
 | Measure | Count |
 | --- | ---: |
-| Resolved catalog sources | 17,012 across 97 codes |
+| Source code supplied | 19,588 across 97 codes |
+| Code listed in the SATCAT source key | 19,583 across 94 codes |
+| Unlisted code with a corroborated country | 5 across 3 codes |
 | No source supplied | 113 |
-| Single-country or historical groups | 16,715 across 77 groups |
+| Single-country or historical groups | 19,291 across 77 groups |
 | Any organization association | 14,565 across 81 entities |
 | Company, agency, other institution, joint | 14,054 / 391 / 94 / 26 |
-| Payloads with an organization | 14,455 of 17,015 |
-| Debris with a parent | 108 of 108 |
+| Payloads with an organization | 14,455 of 17,017 |
+| Debris with a parent | 2,682 of 2,682 |
 | Rocket bodies with a vehicle family | 2 of 2 |
-| No organization match | 2,560 |
+| No organization match | 5,136 |
 
-The sample contained no unclassified objects. Tests exercise the Unknown category independently. No private snapshot or provider record is needed by the tests.
+Three original spacecraft account for the fragments in this sample. The [desktop and phone checks](results/parent-views.json) verified the counts in the ranking, opened a fragment and its study example, returned to the parent, then checked every modeled match on the atlas. The sample draws from selected breakup groups, so these percentages cannot describe the global debris population.
+
+| Parent | NORAD ID | Fragments | Share of sampled debris | Shown at the test time |
+| --- | ---: | ---: | ---: | ---: |
+| Fengyun 1C | 25730 | 1,995 | 74.4% | 1,953 |
+| Cosmos 2251 | 22675 | 579 | 21.6% | 575 |
+| Iridium 33 | 24946 | 108 | 4.0% | 107 |
+
+The 09:25 UTC sample had no unclassified objects. By 14:00 UTC, [27 new Active records](results/expanded-refresh.json) had arrived in GP ahead of the cached SATCAT file. The [18:38 UTC audit](results/catalog-refresh.json) still found 27 objects without a catalog type. On [desktop and phone](results/latest-parents.json), each remained available under **Unknown** and **No source code**. None counted toward a country. The same checks verified the three parent rankings and red markers after the update. The automated suite uses local fixtures and needs no private records.
+
+At 18:58 UTC, [the next metadata check](results/metadata-schedule.json) supplied a payload classification and owner code for all 27. The [new rankings](results/metadata-refresh.json) contained 17,035 payloads, two rocket bodies and 2,682 fragments. There were still 113 objects without a source code. The number of records with a supported company, agency or other organizational link rose from 14,559 to 14,586. The ranking denominator stayed at 19,719 throughout.
+
+**Why did the company count change when the number of objects stayed the same?** The 27 entries already had Starlink names. The updated SATCAT records supplied the supporting US code and payload type. The United States row increased from 12,755 to 12,782, and SpaceX rose from 11,141 to 11,168. These are the same 27 spacecraft counted along two dimensions. [Desktop and phone checks](results/refreshed-rankings.json) confirmed each new association, followed an inspector link into the company ranking and verified the leading row and group count in all five general rankings.

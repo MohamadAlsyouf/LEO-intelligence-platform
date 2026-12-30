@@ -1,0 +1,204 @@
+{
+  "time": "2026-12-30T18:46:24.962Z",
+  "edition": "ct-cabc167b8b91e89c424d4d36d75402c7",
+  "engine": "161.0.8219.4",
+  "observations": [
+    {
+      "width": 1440,
+      "height": 900,
+      "label": "Fengyun 1C",
+      "rank": 1,
+      "parentId": "25730",
+      "total": 1995,
+      "selectedFragment": "29733",
+      "verifiedLessonAndReturn": true,
+      "shown": 1950,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "25730"
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "label": "Cosmos 2251",
+      "rank": 2,
+      "parentId": "22675",
+      "total": 579,
+      "selectedFragment": "33757",
+      "verifiedLessonAndReturn": true,
+      "shown": 575,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "22675"
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "label": "Iridium 33",
+      "rank": 3,
+      "parentId": "24946",
+      "total": 108,
+      "selectedFragment": "33773",
+      "verifiedLessonAndReturn": true,
+      "shown": 107,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "24946"
+          }
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "Fengyun 1C",
+      "rank": 1,
+      "parentId": "25730",
+      "total": 1995,
+      "selectedFragment": "29733",
+      "verifiedLessonAndReturn": true,
+      "shown": 1950,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "25730"
+          }
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "Cosmos 2251",
+      "rank": 2,
+      "parentId": "22675",
+      "total": 579,
+      "selectedFragment": "33757",
+      "verifiedLessonAndReturn": true,
+      "shown": 575,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "22675"
+          }
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "Iridium 33",
+      "rank": 3,
+      "parentId": "24946",
+      "total": 108,
+      "selectedFragment": "33773",
+      "verifiedLessonAndReturn": true,
+      "shown": 107,
+      "wrong": 0,
+      "wrongColor": 0,
+      "wrongMask": 0,
+      "active": {
+        "scope": "all",
+        "categories": [
+          "Debris"
+        ],
+        "associations": [
+          {
+            "by": "parent",
+            "id": "24946"
+          }
+        ]
+      }
+    }
+  ],
+  "unknown": [
+    {
+      "width": 1440,
+      "height": 900,
+      "unknown": 27,
+      "by": [
+        {
+          "dimension": "Countries",
+          "assigned": 0,
+          "unassigned": 27
+        },
+        {
+          "dimension": "Source codes",
+          "assigned": 0,
+          "unassigned": 27
+        }
+      ],
+      "firstPage": 24,
+      "unknownSelectionVerified": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "unknown": 27,
+      "by": [
+        {
+          "dimension": "Countries",
+          "assigned": 0,
+          "unassigned": 27
+        },
+        {
+          "dimension": "Source codes",
+          "assigned": 0,
+          "unassigned": 27
+        }
+      ],
+      "firstPage": 24,
+      "unknownSelectionVerified": true
+    }
+  ],
+  "issues": []
+}

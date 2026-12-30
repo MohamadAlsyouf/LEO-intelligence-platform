@@ -1,0 +1,54 @@
+{
+  "source": "Local APSE server and retained public snapshots. Publication times reflect actual checks, including gaps where the host clock advanced past the deadline.",
+  "editions": [
+    {
+      "id": "ct-b4343cd365137819668a0d06405eeabf",
+      "generated": "2026-12-30T09:25:00.427Z",
+      "gpUpdated": "2026-12-30T08:05:26.000Z",
+      "metadataUpdated": "2026-12-29T20:33:09.000Z",
+      "valid": 19701,
+      "rejected": 0,
+      "unknown": 0,
+      "unknownMissingFromActiveSATCAT": 0,
+      "firstSeenUnknown": 0
+    },
+    {
+      "id": "ct-37d962df6b386386b7dd64afff48eb66",
+      "generated": "2026-12-30T14:00:54.904Z",
+      "gpUpdated": "2026-12-30T12:05:26.000Z",
+      "metadataUpdated": "2026-12-29T20:33:09.000Z",
+      "valid": 19724,
+      "rejected": 0,
+      "unknown": 27,
+      "unknownMissingFromActiveSATCAT": 27,
+      "firstSeenUnknown": 27
+    },
+    {
+      "id": "ct-cabc167b8b91e89c424d4d36d75402c7",
+      "generated": "2026-12-30T18:38:31.394Z",
+      "gpUpdated": "2026-12-30T18:05:26.000Z",
+      "metadataUpdated": "2026-12-29T20:33:09.000Z",
+      "valid": 19719,
+      "rejected": 0,
+      "unknown": 27,
+      "unknownMissingFromActiveSATCAT": 27,
+      "firstSeenUnknown": 0
+    }
+  ],
+  "updated": [
+    "gp",
+    "gp-active",
+    "gp-iridium-33-debris",
+    "gp-cosmos-2251-debris",
+    "gp-fengyun-1c-debris"
+  ],
+  "reused": [
+    "satcat",
+    "satcat-active",
+    "satcat-iridium-33-debris",
+    "satcat-cosmos-2251-debris",
+    "satcat-fengyun-1c-debris"
+  ],
+  "activeMetadataFetched": "2026-12-30T06:58:15.850Z",
+  "lockReleased": true
+}

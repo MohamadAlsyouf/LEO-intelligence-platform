@@ -1,0 +1,100 @@
+{
+  "time": "2026-12-30T19:02:09.503Z",
+  "edition": "ct-e981cdfffa094add904e51dd2404637f",
+  "engine": "161.0.8219.4",
+  "observations": [
+    {
+      "width": 1440,
+      "height": 900,
+      "changed": {
+        "count": 27,
+        "mismatches": 0
+      },
+      "selectionLinked": true,
+      "rankings": {
+        "country": {
+          "groups": 77,
+          "assigned": 19309,
+          "leader": "United States",
+          "total": 12782,
+          "difference": 27
+        },
+        "company": {
+          "groups": 50,
+          "assigned": 14075,
+          "leader": "SpaceX",
+          "total": 11168,
+          "difference": 27
+        },
+        "agency": {
+          "groups": 12,
+          "assigned": 391,
+          "leader": "Space Development Agency",
+          "total": 103,
+          "difference": 0
+        },
+        "organization": {
+          "groups": 19,
+          "assigned": 120,
+          "leader": "Intelsat (catalog)",
+          "total": 36,
+          "difference": 0
+        },
+        "owner": {
+          "groups": 97,
+          "assigned": 19606,
+          "leader": "United States",
+          "total": 12782,
+          "difference": 27
+        }
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "changed": {
+        "count": 27,
+        "mismatches": 0
+      },
+      "selectionLinked": true,
+      "rankings": {
+        "country": {
+          "groups": 77,
+          "assigned": 19309,
+          "leader": "United States",
+          "total": 12782,
+          "difference": 27
+        },
+        "company": {
+          "groups": 50,
+          "assigned": 14075,
+          "leader": "SpaceX",
+          "total": 11168,
+          "difference": 27
+        },
+        "agency": {
+          "groups": 12,
+          "assigned": 391,
+          "leader": "Space Development Agency",
+          "total": 103,
+          "difference": 0
+        },
+        "organization": {
+          "groups": 19,
+          "assigned": 120,
+          "leader": "Intelsat (catalog)",
+          "total": 36,
+          "difference": 0
+        },
+        "owner": {
+          "groups": 97,
+          "assigned": 19606,
+          "leader": "United States",
+          "total": 12782,
+          "difference": 27
+        }
+      }
+    }
+  ],
+  "issues": []
+}
