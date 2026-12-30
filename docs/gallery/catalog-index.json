@@ -1,0 +1,357 @@
+{
+  "scenes": [
+    {
+      "name": "catalog-stages",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:38.208Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 28438,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 1
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-unplaced",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:39.265Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 28438,
+      "workspace": {
+        "page": "directory",
+        "unplaced": {
+          "category": "Rocket body"
+        }
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 1
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-orbits",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:40.868Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-inactive",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:41.811Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-parents",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:42.536Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-fragment",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:43.202Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-directory",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:44.052Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "directory"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-history",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:44.793Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "directory"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        1440,
+        900
+      ],
+      "sheet": null,
+      "dpr": 1
+    },
+    {
+      "name": "catalog-phone-stages",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:36.759Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 28438,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 1
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-unplaced",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:37.635Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 28438,
+      "workspace": {
+        "page": "directory",
+        "unplaced": {
+          "category": "Rocket body"
+        }
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 1
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-orbits",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:38.969Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-inactive",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:39.645Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-parents",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:40.230Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-fragment",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:40.754Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "rankings"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-directory",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:41.334Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "directory"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    },
+    {
+      "name": "catalog-phone-history",
+      "at": "2026-12-30T21:09:31.362Z",
+      "wall": "2026-12-30T21:09:41.977Z",
+      "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "count": 2227,
+      "workspace": {
+        "page": "directory"
+      },
+      "context": "globe",
+      "camera": {
+        "lon": -1.321404077057954,
+        "lat": 0.4014257279586958,
+        "zoom": 0.17053206002728513
+      },
+      "view": [
+        360,
+        800
+      ],
+      "sheet": null,
+      "dpr": 2
+    }
+  ],
+  "errors": []
+}

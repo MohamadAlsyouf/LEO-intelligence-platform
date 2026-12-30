@@ -265,6 +265,19 @@ async function catalogScenes(width: number, height: number) {
   await rankings()
   await button(/^Rocket/).click()
   await record('stages')
+  const additional = dialog.locator('.rank-availability').getByRole('button', { name: /unplaced/ })
+  if (await additional.count()) {
+    await additional.click()
+    const first = dialog.locator('.dir-record').first()
+    await first.waitFor()
+    if (width >= 760) {
+      await first.click()
+      await dialog.locator('.dir-facts').waitFor()
+    }
+    await record('unplaced')
+    await dialog.locator('nav').getByRole('button', { name: 'Rankings' }).click()
+    await button(/^Rocket/).click()
+  }
   await button(/^View rocket bodies on atlas/).click()
   await settled(page)
   await record('orbits')

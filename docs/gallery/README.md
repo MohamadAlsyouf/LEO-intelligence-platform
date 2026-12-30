@@ -1,6 +1,20 @@
-# Inside APSE
+# Inside LEO to GEO
 
-These 29 scenes come from the production build. The public views use the [09:25 UTC publication](../results/catalog.json) on 30 December 2026. Run `npm run capture` after building to replace the WebPs and [scene log](index.json). Chromium used CSS pixels at desktop DPR 1 and emulated phone DPR 2. The log identifies the exact edition in each scene. The capture clock starts at publication and advances, with explicit simulation seeks for comparisons. The stale case offsets the wall clock by eight hours. No external service is contacted. Without a public cache the script uses the installed demo and skips the delayed public transfer.
+The [scene log](index.json) records the catalog edition, simulation time and object count for each view. Run `npm run capture` after building to replace the production screenshots and log. Chromium captures CSS pixels at desktop DPR 1 and emulated phone DPR 2. The capture clock starts at publication and advances, with explicit simulation seeks for comparisons. The stale case offsets the wall clock by eight hours. No external service is contacted. Without a public cache the script uses the installed demo and skips the delayed public transfer.
+
+## Follow one count from the catalog to the globe
+
+On 30 December 2026 the public feed contained 2,228 rocket bodies with orbital elements. At publication 2,227 had a valid modeled position. The directory listed 87 additional bodies with no usable elements. In Rankings, choose **Rocket bodies** and use either **View rocket bodies on atlas** or **+87 unplaced**. The count changes with the data.
+
+| [Tracked stages](catalog-stages.webp) | [Modeled at this time](catalog-orbits.webp) |
+|---|---|
+| ![Rankings showing tracked stages, the time limit and the link to unplaced records](catalog-stages.webp) | ![Modeled rocket bodies across all orbital heights](catalog-orbits.webp) |
+| [An inactive payload population](catalog-inactive.webp) | [A fragment and its parent stage](catalog-fragment.webp) |
+| ![Tracked payload counts by SATCAT activity](catalog-inactive.webp) | ![Evidence for assigning a fragment to a rocket stage](catalog-fragment.webp) |
+
+Compare the [directory](catalog-directory.webp), [unplaced records](catalog-unplaced.webp), [dated mission evidence](catalog-history.webp) and [debris parents](catalog-parents.webp). The 360 px phone views cover [stages](catalog-phone-stages.webp), [atlas](catalog-phone-orbits.webp), [unplaced](catalog-phone-unplaced.webp), [inactive](catalog-phone-inactive.webp), [debris](catalog-phone-parents.webp), [parent stage](catalog-phone-fragment.webp), [directory](catalog-phone-directory.webp) and [history](catalog-phone-history.webp).
+
+Run `npm run capture -- --catalog` with the production build and a verified public cache to recreate this section and its [scene log](catalog-index.json). The log's `count` is the underlying atlas selection, which stays in place while you browse a different group in Rankings or Directory. See the [catalog totals](../results/world-catalog.json) for the full population. That command leaves the earlier gallery intact. No provider calls are made during capture.
 
 ## Explore a fleet or study a mission
 
@@ -12,7 +26,7 @@ These 29 scenes come from the production build. The public views use the [09:25 
 |---|---|---|
 | ![Study orbit families](study.webp) | ![Select satellite components](hardware.webp) | ![Compare range and elevation](link.webp) |
 
-Compare [fragments by original spacecraft](parents.webp) on desktop or [on a phone](phone-parents.webp). The [debris inspector](debris.webp) shows both LEO and Polar for fragment 33773 from Iridium 33. Expand the source line to see how APSE identified the parent. Compare that example with [the association rules](../attribution.md) and the [study guide](../study.md).
+Compare [fragments by original spacecraft](parents.webp) on desktop or [on a phone](phone-parents.webp). The [debris inspector](debris.webp) shows the selected fragment’s orbit tags. Expand the source line to see what LEO to GEO knows about its parent. Compare that example with [the association rules](../attribution.md) and the [study guide](../study.md).
 
 | [Phone rankings](phone-rankings.webp) | [Phone study](phone-study.webp) | [Phone debris](phone-debris.webp) |
 |---|---|---|
@@ -20,7 +34,7 @@ Compare [fragments by original spacecraft](parents.webp) on desktop or [on a pho
 
 ## Find the ISS
 
-![APSE at 16:02 UTC with the station over the Indian Ocean, altitude plot at right and a time ruler below](iss.webp)
+![LEO to GEO at 16:02 UTC with the station over the Indian Ocean, altitude plot at right and a time ruler below](iss.webp)
 
 At 1440 × 900, compare the [overview](overview.webp), [station](iss.webp), [ground trace](track.webp) and [synthetic offline view](demo.webp). The thin blue edge is brightest on the illuminated side. The Nile and Arabian Peninsula remain recognizable after dark. The cloud and city images are [dated composites](../credits.md). The solar direction changes with simulation time. A [frozen comparison](../results/browsers.json) of the asynchronous bitmap path with the fallback image loader checked 780,300 color channels per engine. None differed by more than 12 out of 255.
 
@@ -36,7 +50,7 @@ In a live local check of the cached public snapshot during development, a pointe
 |---|---|---|
 | ![LEO scope](overview.webp) | ![Altitude histogram with the selected band highlighted](altitude.webp) | ![Filtered globe with the context removed](isolated.webp) |
 
-At 13:23 UTC on 30 December 2026 the public scene has 1,560 matches among 18,844 modeled LEO objects. At 06:26 UTC on the same day the count is 1,522 out of 18,848. These are instantaneous WGS84 heights. The draft view keeps other objects faint. Committing removes them from picks and the list. Earlier captures showed the highlighted population fading over bright land and two axis labels colliding. The revised point emphasis retains the category colors, and the unit now sits in the heading.
+The desktop and phone views apply the same 500–600 km filter at 13:23 and 06:26 UTC respectively. The totals can differ as objects move into and out of the band. Compare `overview` with `altitude` and `phone` with `phone-altitude` in the [scene log](index.json) for the exact counts. The filter uses instantaneous WGS84 heights. The draft view keeps other objects faint. Committing removes them from picks and the list. Earlier captures showed the highlighted population fading over bright land and two axis labels colliding. The revised point emphasis retains the category colors, and the unit now sits in the heading.
 
 ## Use a phone
 
@@ -44,7 +58,7 @@ At 13:23 UTC on 30 December 2026 the public scene has 1,560 matches among 18,844
 |---|---|---|
 | ![Phone altitude bounds and matching objects](phone-altitude.webp) | ![Phone showing the ISS above its inspector](phone-iss.webp) | ![Expanded details and chart above time strip](phone-expanded.webp) |
 
-The [mobile overview](phone.webp) leaves the whole shell visible. The half sheet reserves more room than the mobile illustration for source age, the sample instant, keyboard input and a 44 px action row. The chart stays reachable in the expanded sheet. An [earlier capture](../results/experiments/phone-reveal-before.webp) showed a recenter button covering the marker. When the selected ring reaches the edge, **Reveal object** now appears in the inspector header. It keeps the clock, selected ID and Follow setting intact. The label flips sides to clear the edge. In full-height and large-text panels the source summary also appears in the scrollable content. On short landscape screens the inspector becomes a side drawer.
+The [mobile overview](phone.webp) leaves the whole shell visible. The half sheet reserves room for source age, the sample instant, keyboard input and a 44 px action row. The chart stays reachable in the expanded sheet. An [archived capture](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/blob/705eda69c57f14748817b49b8e3da4409de45496/docs/results/experiments/phone-reveal-before.webp) shows a recenter button covering the marker. When the selected ring reaches the edge, **Reveal object** now appears in the inspector header. It keeps the clock, selected ID and Follow setting intact. The label flips sides to clear the edge. In full-height and large-text panels the source summary also appears in the scrollable content. On short landscape screens the inspector becomes a side drawer.
 
 Review covered 200% text, the 720 × 450 viewport equivalent to 200% zoom on a 1440 × 900 display, and rotation to 800 × 360. Fixes included measuring virtual rows, keeping browser zoom shortcuts available, sizing landscape controls for touch and giving the path a consistent CSS thickness across pixel ratios. Touch emulation cannot establish comfort, thermal behavior or GPU capacity on a physical phone.
 
@@ -58,7 +72,7 @@ The [axe scans](../results/browsers.json) left contrast over dynamic graphics fo
 
 ![Six views during a search selection with a hidden station, from Enter to a stationary camera](motion.webp)
 
-The contact sheet reads left to right, then down. The 1280 × 720 source frames started at about 62, 204, 354, 526, 685 and 836 ms after the search command. The inspector opens immediately. The station stays depth-hidden until it clears the horizon, is visible in the second frame and has settled by the fourth. [Follow](follow.webp) centers the subject. This is a visual sequence, separate from the [frame timing measurements](../performance.md).
+Read the contact sheet left to right, then down. The inspector opens immediately. The station stays hidden behind Earth until it clears the horizon. The `motion` entry in the [scene log](index.json) gives each frame’s start time in milliseconds after the search command and records whether the camera was moving. [Follow](follow.webp) centers the subject. See the [frame timing measurements](../performance.md) for the separate performance benchmark.
 
 - [Sky plot](sky.webp) and [two geometric passes](passes.webp) show the historical ISS at its first peak over the Skyfield example observer. A hollow cyan ring keeps the observer visible beside the illustrated station. The model puts the ISS in eclipse.
 - [Loading](loading.webp) continues the dated synthetic scene while a delayed local public response arrives. [Stale](stale.webp) marks the snapshot age independently of playback. Tighter spacing now keeps both the source line and the element epoch in view at 1280 × 720 with the age warning.
