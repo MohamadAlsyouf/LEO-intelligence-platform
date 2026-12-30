@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { type PointerEvent, useLayoutEffect, useRef, useState } from 'react'
 import type { Bucket } from '../core/rank'
 import { palettes } from '../core/filters'
 import { categories } from '../shared'
@@ -10,7 +10,7 @@ import type { WorkProps } from './Workspace'
 export function Distribution({ s, group }: Pick<WorkProps, 's'> & { group: Bucket }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const positions = useRef<Float32Array>(new Float32Array())
-  const [active, setActive] = useState(-1)
+  const [active, setActive] = useState<{ index: number; x: number; y: number }>()
   const { entries, prefs } = s
   const miles = prefs.units === 'imperial'
   const f = miles ? 0.621371 : 1
@@ -89,47 +89,57 @@ export function Distribution({ s, group }: Pick<WorkProps, 's'> & { group: Bucke
       }
       links.forEach(paint)
       g.globalAlpha = 1
-      if (active >= 0 && active < links.length) {
-        g.strokeStyle = '#ff884f'
-        g.lineWidth = 1.75
-        g.beginPath()
-        g.arc(points[2 * active], points[2 * active + 1], 6, 0, Math.PI * 2)
-        g.stroke()
-      }
     }
-    draw(el, ctx)
-    const observer = new ResizeObserver(() => draw(el, ctx))
+    // Keep one backing store for the entire population. Moving a crosshair
+    // updates only the small HTML overlay, even for a 100k catalog.
+    const observer = new ResizeObserver(() => {
+      setActive(undefined)
+      draw(el, ctx)
+    })
     observer.observe(el)
     return () => observer.disconnect()
-  }, [entries, group, active, miles, f, prefs.palette])
-  const hover = s.entries[group.indices[active]]
+  }, [entries, group, miles, f, prefs.palette])
+  const hover = active && s.entries[group.indices[active.index]]
+  function probe(event: PointerEvent<HTMLCanvasElement>) {
+    const r = event.currentTarget.getBoundingClientRect()
+    const px = event.clientX - r.left,
+      py = event.clientY - r.top
+    const v = positions.current
+    let nearest = -1,
+      d2 = event.pointerType === 'touch' ? 22 ** 2 : 12 ** 2
+    for (let i = 0; i < v.length; i += 2) {
+      const q = (v[i] - px) ** 2 + (v[i + 1] - py) ** 2
+      if (q < d2) {
+        d2 = q
+        nearest = i
+      }
+    }
+    if (nearest < 0) setActive(undefined)
+    else if (active?.index !== nearest / 2)
+      setActive({ index: nearest / 2, x: v[nearest], y: v[nearest + 1] })
+  }
   return (
     <figure className="orbit-distribution">
       <figcaption>Orbit distribution</figcaption>
       <span className="small">Mean altitude ({unit}, log) by inclination</span>
-      <canvas
-        ref={canvas}
-        onPointerMove={(event) => {
-          const r = event.currentTarget.getBoundingClientRect()
-          const px = event.clientX - r.left,
-            py = event.clientY - r.top
-          const v = positions.current
-          let nearest = -1,
-            d2 = 121
-          for (let i = 0; i < v.length; i += 2) {
-            const q = (v[i] - px) ** 2 + (v[i + 1] - py) ** 2
-            if (q < d2) {
-              d2 = q
-              nearest = i / 2
-            }
-          }
-          setActive(nearest)
-        }}
-        onPointerLeave={() => setActive(-1)}
-        aria-label={`Mean orbital altitude and inclination for ${count(group.total)} objects. Individual objects are listed below.`}
-      />
+      <div className="distribution-plot">
+        <canvas
+          ref={canvas}
+          role="img"
+          onPointerDown={probe}
+          onPointerMove={probe}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== 'touch') setActive(undefined)
+          }}
+          onPointerCancel={() => setActive(undefined)}
+          aria-label={`Mean orbital altitude and inclination for ${count(group.total)} objects. Use Browse objects for individual values.`}
+        />
+        {hover && active && (
+          <span aria-hidden="true" className="plot-point" style={{ left: active.x, top: active.y }} />
+        )}
+      </div>
       {hover && (
-        <output>
+        <output aria-live="off">
           <b>{hover.name}</b> · {count(Math.round((hover.perigee + hover.apogee) * 0.5 * f))} {unit} ·{' '}
           {hover.inclination.toFixed(1)}°
         </output>
