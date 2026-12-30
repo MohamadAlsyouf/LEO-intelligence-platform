@@ -25,7 +25,7 @@ let storeAfterIndex: Uint8Array | undefined
 async function load(source: Source): Promise<Snapshot> {
   switch (source.kind) {
     case 'demo':
-      return generated()
+      return generated(4800, false, true, source.original)
     case 'historical':
       return historySample()
     case 'benchmark': {

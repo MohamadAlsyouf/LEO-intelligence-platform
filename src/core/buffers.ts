@@ -2,7 +2,8 @@ import type { Entry, Manifest } from '../shared'
 import type { CatalogIndex } from './catalog-index'
 
 export type Source =
-  | { kind: 'demo' | 'historical' }
+  | { kind: 'demo'; original?: boolean }
+  | { kind: 'historical' }
   | { kind: 'public'; id: string; cached?: boolean }
   | { kind: 'import'; file: File }
   | { kind: 'benchmark'; count: 30_000 | 100_000; wire?: boolean }

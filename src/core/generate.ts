@@ -3,7 +3,8 @@ import type { Category, GPRecord, Manifest, Snapshot } from '../shared'
 
 export const DEMO_UTC = Date.UTC(2026, 6, 12, 14, 36)
 export const HISTORICAL_UTC = Date.UTC(2014, 0, 23)
-export const DEMO_ID = 'demo-20260712-v1'
+export const ORIGINAL_DEMO_ID = 'demo-20260712-v1'
+export const DEMO_ID = 'demo-20260712-v2'
 export const HISTORY_ID = 'iss-20140123-v1'
 export const BENCH_SEED = 0xa94e93
 
@@ -57,7 +58,7 @@ export function historySample() {
 
 // Deliberately separate from all received catalogs. These are seeded illustrative
 // elements including an ISS analogue, never corrections or additions to public data.
-export function generated(n = 4800, benchmark = false, mixed = !benchmark): Snapshot {
+export function generated(n = 4800, benchmark = false, mixed = !benchmark, original = false): Snapshot {
   const rng = randomSource(benchmark ? BENCH_SEED : 254938)
   const epoch = DEMO_UTC
   const stamp = new Date(epoch).toISOString().slice(0, -1)
@@ -71,10 +72,29 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark): Snap
     const transfer = deep && i % 7 === 0
     const shell = shells[Math.floor(rng() * shells.length)]
     const train = !deep && i % 5 < 2
-    const high = transfer ? 20500 : i % 3 === 0 ? 35786 : 20200
+    // Preserve v1 shared links and both benchmark distributions. The old
+    // every-24th-object branch always had i % 3 === 0.
+    const teaching = deep && !benchmark && !original
+    const band = teaching ? (i / 24) % 3 : i % 3
+    const stationary = teaching && !transfer && band === 1
+    const high = transfer ? 20500 : band === 0 || stationary ? 35786 : 20200
     const h = deep ? high : (train ? 550 : shell) + (rng() + rng() - 1) * (train ? 16 : 85)
-    const ecc = station ? 0.00039 : transfer ? 0.708 : rng() * (train ? 0.0009 : 0.003)
-    const inc = station ? 51.64 : deep ? (i % 3 === 0 ? 1.2 : 55.2) : train ? 53.1 : 12 + rng() * 100
+    const ecc = station
+      ? 0.00039
+      : transfer
+        ? 0.708
+        : rng() * (stationary ? 0.0006 : train ? 0.0009 : 0.003)
+    const inc = station
+      ? 51.64
+      : deep
+        ? stationary
+          ? 0.08
+          : band === 0
+            ? 1.2
+            : 55.2
+        : train
+          ? 53.1
+          : 12 + rng() * 100
     const raan = station
       ? ((gmst(epoch) * 180) / Math.PI + 30) % 360
       : train
@@ -136,7 +156,7 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark): Snap
   }
   return fromRecords(records, {
     kind: benchmark ? 'benchmark' : 'demo',
-    id: benchmark ? `bench-${n}-${BENCH_SEED}` : DEMO_ID,
+    id: benchmark ? `bench-${n}-${BENCH_SEED}` : original ? ORIGINAL_DEMO_ID : DEMO_ID,
     source: benchmark ? 'Synthetic benchmark' : 'Synthetic demo',
     coverage: 'Simulated populations · includes an ISS analogue',
     fetched: epoch,

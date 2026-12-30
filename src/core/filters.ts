@@ -1,4 +1,7 @@
 import { altitude } from '../physics'
+import type { Attribution } from '../attribution'
+import { hasOrbitTag, isLeo, type OrbitCode } from '../physics/regimes'
+import { type Association, isAssociated } from './entities'
 import { categories, type Category, type Entry } from '../shared'
 import { coefficients, component, type Pair } from './buffers'
 import { inSpan, SPAN } from './policy'
@@ -10,6 +13,8 @@ export type ColorBy = 'category' | Numeric | 'owner' | 'group'
 export interface Filters {
   scope: 'leo' | 'all'
   categories: Category[]
+  orbit?: OrbitCode
+  associations?: Association[]
   owner?: string
   group?: string
   altitude?: Range
@@ -21,15 +26,24 @@ export const clean = (scope: Filters['scope'] = 'leo'): Filters => ({
   scope,
   categories: [...categories],
 })
-export const leo = (e: Entry) => e.perigee > 0 && e.apogee <= 2000
+export const leo = isLeo
 export const between = (v: number, bounds?: Range) => !bounds || (v >= bounds[0] && v <= bounds[1])
 export const activeFilters = (f: Filters) =>
   f.categories.length < categories.length ||
-  Boolean(f.owner || f.group || f.altitude || f.perigee || f.period || f.inclination)
+  Boolean(
+    f.orbit ||
+      f.associations?.length ||
+      f.owner ||
+      f.group ||
+      f.altitude ||
+      f.perigee ||
+      f.period ||
+      f.inclination,
+  )
 
 export const palettes = {
-  normal: ['#fff8e9', '#98ceff', '#ffd389', '#889ab1'],
-  safe: ['#ffffff', '#74dbff', '#ffae41', '#c695e2'],
+  normal: ['#fff8e9', '#98ceff', '#ff404b', '#889ab1'],
+  safe: ['#ffffff', '#74dbff', '#ff7277', '#c695e2'],
 }
 export const ramp = ['#6f91c3', '#9ad9f5', '#fff0c1', '#ff915c']
 const categorical = [
@@ -125,6 +139,7 @@ export function membership(
   safe = false,
   preview?: Range | null,
   names?: Map<string, string>,
+  affiliations?: readonly Attribution[],
 ): Membership {
   const mask = new Uint8Array(entries.length)
   const matches: number[] = []
@@ -153,6 +168,9 @@ export function membership(
     }
     scopeCount++
     if (
+      (f.orbit && !hasOrbitTag(e, f.orbit)) ||
+      (f.associations?.length &&
+        (!affiliations || !f.associations.every((g) => isAssociated(affiliations[i], g)))) ||
       (f.owner && (e.owner ?? 'Unknown') !== f.owner) ||
       (f.group && !e.groups.includes(f.group)) ||
       !between(e.perigee, f.perigee) ||

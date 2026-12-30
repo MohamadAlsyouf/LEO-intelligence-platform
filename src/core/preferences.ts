@@ -1,6 +1,8 @@
 import { categories, type Units } from '../shared'
 import { type ColorBy, type Filters, numeric, type Range, clean } from './filters'
-import { DEMO_ID, HISTORY_ID } from './generate'
+import { DEMO_ID, ORIGINAL_DEMO_ID, HISTORY_ID } from './generate'
+import { dimensions } from './entities'
+import { orbitCodes } from '../physics/regimes'
 
 export type Motion = 'system' | 'reduced' | 'full'
 export type Quality = 'auto' | 'battery' | 'quality'
@@ -105,11 +107,20 @@ function id(v: unknown) {
   return v
 }
 export function filtersFrom(input: unknown) {
-  const x = obj(input, ['scope', 'categories', 'group', 'owner', ...numeric])
+  const x = obj(input, ['scope', 'categories', 'group', 'owner', 'orbit', 'associations', ...numeric])
   const f = clean(oneOf(x.scope, ['leo', 'all']))
   f.categories = [...new Set(list(x.categories, 4, (s) => oneOf(s, categories)))]
   if (x.group !== undefined) f.group = label(x.group)
   if (x.owner !== undefined) f.owner = label(x.owner)
+  if (x.orbit !== undefined) f.orbit = oneOf(x.orbit, orbitCodes)
+  if (x.associations !== undefined) {
+    const groups = list(x.associations, dimensions.length, (item) => {
+      const group = obj(item, ['by', 'id'])
+      return { by: oneOf(group.by, dimensions), id: group.id === null ? null : label(group.id) }
+    })
+    if (groups.length !== new Set(groups.map((g) => g.by)).size) throw invalid()
+    if (groups.length) f.associations = groups
+  }
   for (const key of numeric) {
     if (x[key] === undefined) continue
     const a = list(x[key], 2, (s) => number(s, -6400, 1e8))
@@ -133,7 +144,10 @@ export function sceneFrom(input: unknown): SceneSpec {
   if (
     x.v !== 1 ||
     typeof x.snapshot !== 'string' ||
-    !([DEMO_ID, HISTORY_ID].includes(x.snapshot) || /^ct-[0-9a-f]{32}$/.test(x.snapshot))
+    !(
+      [DEMO_ID, ORIGINAL_DEMO_ID, HISTORY_ID].includes(x.snapshot) ||
+      /^ct-[0-9a-f]{32}$/.test(x.snapshot)
+    )
   )
     throw invalid()
   const l = obj(x.layers, Object.keys(defaultLayers()))

@@ -1,3 +1,6 @@
+import { attributionIndex } from '../attribution'
+import { hasOrbitTag } from '../physics/regimes'
+import { associationName, isAssociated, type Association } from './entities'
 import { validateManifest } from '../catalog'
 import { type SatRec, createOrbit, sampleAt } from '../physics'
 import { Rig } from '../scene/rig'
@@ -17,7 +20,7 @@ import {
   type Range,
   resampleStatic,
 } from './filters'
-import { DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID } from './generate'
+import { DEMO_ID, ORIGINAL_DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID } from './generate'
 import { DAY, inSpan, stale } from './policy'
 import { Population } from './population'
 import {
@@ -47,7 +50,10 @@ export class Signal<T> {
     for (const listener of this.listeners) listener()
   }
 }
+export type Workspace =
+  { page: 'guide'; lesson?: string } | { page: 'rankings'; association?: Association }
 export type Model = {
+  workspace?: Workspace
   entries: Entry[]
   members: Membership
   legend?: Map<string, string>
@@ -494,9 +500,17 @@ export class Atlas {
       this.switchSource({ kind: 'public', id: this.s.latest.id, cached: this.latestCached })
   }
   private overviewZoom() {
-    if (this.s.filters.scope === 'leo') return 1
+    const { filters: f, entries } = this.s
+    if (f.scope === 'leo') return 1
+    const links = f.associations?.length ? this.affiliations : undefined
     let max = 2000
-    for (const e of this.s.entries) if (e.apogee > max) max = e.apogee
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i]
+      if (e.apogee <= max || (f.orbit && !hasOrbitTag(e, f.orbit))) continue
+      if (f.associations && links && !f.associations.every((g) => isAssociated(links[i], g))) continue
+      if ((f.orbit || f.associations?.length) && !f.categories.includes(e.category)) continue
+      max = e.apogee
+    }
     return Math.max(0.006, 8250 / (6378 + max))
   }
   private tickUi(now: number) {
@@ -574,6 +588,7 @@ export class Atlas {
         safe,
         preview,
         legend,
+        filters.associations?.length ? this.affiliations : undefined,
       )
     } else if (this.dirtyColors || color === 'altitude') {
       m = colorMembers(entries, m, color, safe, legend)
@@ -615,6 +630,19 @@ export class Atlas {
         this.pendingSeek = false
       }
     }
+  }
+  get affiliations() {
+    return attributionIndex(this.s.entries, this.s.manifest?.kind ?? 'demo')
+  }
+  workspace = (target?: Workspace) => {
+    this.touch()
+    this.patch({ workspace: target })
+  }
+  showPopulation = (filters: Filters) => {
+    this.workspace()
+    this.cancelPreview()
+    this.filter(filters)
+    this.home()
   }
   open = (panel: Panel) => {
     this.touch()
@@ -815,7 +843,10 @@ export class Atlas {
   }
   filter = (filters: Filters, preview?: Range | null) => {
     this.touch()
-    const changed = this.s.filters.scope !== filters.scope
+    const changed =
+      this.s.filters.scope !== filters.scope ||
+      this.s.filters.orbit !== filters.orbit ||
+      this.s.filters.associations !== filters.associations
     this.dirtyMask = true
     if (filters.altitude && preview === undefined) this.dirtyHeights = true
     this.patch({ filters, preview })
@@ -907,6 +938,10 @@ export class Atlas {
     if (safe.owner && !this.s.entries.some((e) => (e.owner ?? 'Unknown') === safe.owner))
       delete safe.owner
     if (safe.group && !this.s.entries.some((e) => e.groups.includes(safe.group ?? ''))) delete safe.group
+    if (safe.associations) {
+      safe.associations = safe.associations.filter((g) => associationName(this.affiliations, g))
+      if (!safe.associations.length) delete safe.associations
+    }
     return safe
   }
   scene(): SceneSpec {
@@ -931,7 +966,7 @@ export class Atlas {
     this.restored = true
     this.pendingPublic = undefined
     this.cancelSource()
-    this.patch({ sourceMessage: '', busy: '' })
+    this.patch({ sourceMessage: '', busy: '', workspace: undefined })
     if (scene.snapshot === this.s.manifest?.id) {
       this.applyScene(scene)
       return
@@ -939,8 +974,8 @@ export class Atlas {
     const source: Source =
       scene.snapshot === HISTORY_ID
         ? { kind: 'historical' }
-        : scene.snapshot === DEMO_ID
-          ? { kind: 'demo' }
+        : scene.snapshot === DEMO_ID || scene.snapshot === ORIGINAL_DEMO_ID
+          ? { kind: 'demo', original: scene.snapshot === ORIGINAL_DEMO_ID }
           : { kind: 'public', id: scene.snapshot }
     this.load({ source, scene })
   }
