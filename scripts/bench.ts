@@ -26,7 +26,13 @@ const phase = args.includes('--baseline')
 const has = (s: string) => !set || set.includes(s)
 const markPrefix = phase === 'baseline' ? legacyPrefix : 'leo-to-geo'
 const service = await server(4197, phase === 'baseline')
-const folder = phase === 'trial' ? '.cache/trial' : `docs/results/${phase}`
+// Keep the dated four-group benchmark intact when measuring the wider catalog.
+const folder =
+  phase === 'trial'
+    ? '.cache/trial'
+    : phase === 'final' && args.includes('--catalog')
+      ? 'docs/results/public-run'
+      : `docs/results/${phase}`
 const html = phase === 'baseline' ? '.cache/baseline' : 'dist'
 const url = service.url
 const options = {
@@ -196,10 +202,9 @@ async function cold(browser: Browser, mode = '30000') {
         const worker = await Promise.all(workerSizes)
         const result = await page.evaluate((markPrefix) => {
           const marks = Object.fromEntries(
-            performance.getEntriesByType('mark').map((e) => [
-              e.name.replace(`${markPrefix}.`, 'leo-to-geo.'),
-              e.startTime,
-            ]),
+            performance
+              .getEntriesByType('mark')
+              .map((e) => [e.name.replace(`${markPrefix}.`, 'leo-to-geo.'), e.startTime]),
           )
           const entries = [
             ...performance.getEntriesByType('navigation'),

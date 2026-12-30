@@ -2,7 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 // Summarize only workloads that completed together. Old CelesTrak files
 // from a different machine must not fill gaps in a cache-free replay.
-const read = async (name) => JSON.parse(await readFile(`docs/results/${name}.json`, 'utf8'))
+const expanded = process.argv.includes('--catalog')
+const read = async (name) => {
+  const path = expanded ? name.replace(/^final\//, 'public-run/') : name
+  return JSON.parse(await readFile(`docs/results/${path}.json`, 'utf8'))
+}
 const manifest = await read('final/run')
 if (!manifest.completed) throw Error('Finish npm run bench before creating the report.')
 function load(phase, test) {
@@ -316,7 +320,7 @@ const summary = {
   },
 }
 await writeFile(
-  'docs/results/summary.json',
+  expanded ? 'docs/results/public-bench.json' : 'docs/results/summary.json',
   `${JSON.stringify(summary, (_, n) => (typeof n === 'number' && Math.abs(n) < 1e9 ? Math.round(n * 1000) / 1000 : n), 2)}\n`,
 )
 console.table(measured)
