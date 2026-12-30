@@ -1,9 +1,10 @@
-import { BookOpen, ChartNoAxesColumn, Globe2, X } from 'lucide-react'
+import { BookOpen, ChartNoAxesColumn, Globe2, List, X } from 'lucide-react'
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
 import './workbench.css'
 
 const Rankings = lazy(() => import('./Rankings'))
+const Directory = lazy(() => import('./Directory').then(({ Directory }) => ({ default: Directory })))
 const Guide = lazy(() => import('../study/Guide'))
 export type WorkProps = { a: Atlas; s: Model }
 export default function Workspace({ a, s, target }: WorkProps & { target: Target }) {
@@ -15,15 +16,19 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
     dialog.showModal()
     // When an already loaded page mounts with its dialog the descendants
     // could not receive focus until showModal made the dialog interactive.
-    dialog.querySelector<HTMLElement>('.guide-main, .rank-top h1')?.focus({ preventScroll: true })
+    dialog
+      .querySelector<HTMLElement>('.guide-main, .rank-top h1, .directory h1')
+      ?.focus({ preventScroll: true })
     return () => dialog.close()
   }, [])
   const guide = target.page === 'guide'
+  const directory = target.page === 'directory'
+  const label = guide ? 'Field guide' : directory ? 'Object directory' : 'Rankings'
   return (
     <dialog
       className="workspace"
       ref={root}
-      aria-label={guide ? 'Field guide' : 'Rankings'}
+      aria-label={label}
       onCancel={(event) => {
         event.preventDefault()
         close()
@@ -39,16 +44,27 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
           <img alt="" src="/apse.svg" />
           <span>APSE</span>
         </button>
-        <nav aria-label="Workspace">
+        <nav aria-label="Workspace" data-wide={!!s.manifest?.catalog}>
           <button
             type="button"
             className="icon"
-            aria-current={!guide ? 'page' : undefined}
+            aria-current={target.page === 'rankings' ? 'page' : undefined}
             onClick={() => a.workspace({ page: 'rankings' })}
           >
             <ChartNoAxesColumn size={18} />
             Rankings
           </button>
+          {s.manifest?.catalog && (
+            <button
+              type="button"
+              className="icon"
+              aria-current={directory ? 'page' : undefined}
+              onClick={() => a.workspace({ page: 'directory' })}
+            >
+              <List size={18} />
+              Directory
+            </button>
+          )}
           <button
             type="button"
             className="icon"
@@ -68,12 +84,14 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
       <Suspense
         fallback={
           <p className="work-loading" role="status">
-            Opening {guide ? 'field guide' : 'rankings'}…
+            Opening {label.toLowerCase()}…
           </p>
         }
       >
         {target.page === 'guide' ? (
           <Guide key={target.lesson} a={a} s={s} lesson={target.lesson} />
+        ) : target.page === 'directory' ? (
+          <Directory a={a} s={s} initialQuery={target.query} key={s.revision} />
         ) : (
           <Rankings
             key={JSON.stringify([s.revision, target.association])}

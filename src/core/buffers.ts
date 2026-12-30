@@ -1,4 +1,4 @@
-import type { Entry, Manifest } from '../shared'
+import type { CatalogListing, Entry, Manifest } from '../shared'
 import type { CatalogIndex } from './catalog-index'
 
 export type Source =
@@ -15,7 +15,14 @@ export type WorkerRequest =
   | { type: 'cancel'; seek: number }
 export type WorkerReply =
   | { type: 'entries'; catalog: number; entries: Entry[] }
-  | { type: 'ready'; catalog: number; manifest: Manifest; issues: string[]; index: CatalogIndex }
+  | {
+      type: 'ready'
+      catalog: number
+      manifest: Manifest
+      issues: string[]
+      index: CatalogIndex
+      directory?: CatalogListing[]
+    }
   | { type: 'error'; catalog: number; message: string }
   | Pair
 

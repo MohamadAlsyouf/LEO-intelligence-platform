@@ -216,6 +216,28 @@
     padding-inline: 5px;
   }
 }
+@container work (width <= 28rem) {
+  .work-header nav[data-wide="true"] {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: space-evenly;
+  }
+  .work-header nav[data-wide="true"] .icon {
+    padding-inline: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .work-header nav[data-wide="true"] svg {
+    display: none;
+  }
+}
+@container work (width < 23rem) {
+  .work-header:has(nav[data-wide="true"]) .work-brand {
+    display: none;
+  }
+}
 @media (max-height: 470px) and (orientation: landscape) {
   .workspace {
     --header: calc(47px + env(safe-area-inset-top));

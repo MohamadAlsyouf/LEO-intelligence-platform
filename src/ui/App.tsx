@@ -163,7 +163,7 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
   const m = s.manifest
   const publicData = m?.kind === 'public'
   const isStale = Boolean(publicData && stale(m.fetched))
-  const source = publicData ? 'CelesTrak' : m?.source
+  const source = publicData ? (m.catalog?.satTrack ? 'Public GP' : 'CelesTrak') : m?.source
   const age = publicData ? (isStale ? 'Stale · ' : '') + ago(m.fetched) : m && date(m.fetched)
   if (embedded)
     return (
@@ -528,6 +528,9 @@ export function App() {
         visible={atlas.visible}
         onSelect={atlas.select}
         onOpen={atlas.open}
+        onDirectory={
+          s.manifest?.catalog ? (query) => atlas.workspace({ page: 'directory', query }) : undefined
+        }
         onHome={atlas.home}
         onWorkspace={(page) => atlas.workspace({ page })}
         onSearchChange={atlas.searchOpened}
@@ -560,7 +563,7 @@ export function App() {
         <Suspense
           fallback={
             <div role="status" className="toast">
-              Opening {s.workspace.page === 'guide' ? 'field guide' : 'rankings'}…
+              Opening {s.workspace.page === 'guide' ? 'field guide' : s.workspace.page}…
             </div>
           }
         >

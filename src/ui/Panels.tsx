@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, FileUp, RefreshCcw } from 'lucide-react'
 import type { Atlas, Model } from '../core/atlas'
-import { ago, count, stale, utc } from '../core/policy'
+import { ago, count, inSpan, stale, utc } from '../core/policy'
 import { orbitTags } from '../physics/regimes'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import type { Panel } from '../shared'
@@ -12,7 +12,88 @@ import './panels.css'
 
 export type BodyProps = { a: Atlas; s: Model; panel: Panel }
 
-function Sources({ a, s }: BodyProps) {
+function Coverage({ a, s }: BodyProps) {
+  const m = s.manifest,
+    c = m?.catalog
+  if (!m || !c) return null
+  const { instant, heights } = s.members
+  let outside = 0,
+    valid = 0
+  for (let i = 0; i < s.entries.length; i++) {
+    if (!inSpan(s.entries[i].epoch, instant)) outside++
+    else if (heights[i] > 0 && Number.isFinite(heights[i])) valid++
+  }
+  const failed = m.valid - outside - valid
+  const loading = heights.length !== s.entries.length
+  const row = (name: string, n: number) => (
+    <div>
+      <dt>{name}</dt>
+      <dd>{count(n)}</dd>
+    </div>
+  )
+  return (
+    <>
+      <dl className="coverage-totals">
+        {row('With orbital elements', m.valid)}
+        {!loading && (
+          <>
+            {row('Modeled at selected UTC', valid)}
+            {row('Outside ±14 days', outside)}
+            {failed > 0 && row('Unavailable in SGP4', failed)}
+          </>
+        )}
+        {!!c.satcatRows && (
+          <>
+            {row('Earth orbit without elements', c.unplaced)}
+            {row('Reentered', c.decayed)}
+            {row('Other records', c.other)}
+          </>
+        )}
+      </dl>
+      <button type="button" onClick={() => a.workspace({ page: 'directory' })}>
+        Object directory · {count(s.entries.length + s.directory.length)} <ArrowUpRight size={15} />
+      </button>
+      <p>
+        Counts cover all loaded orbits before globe filters. {count(c.merged)} overlapping element
+        records were combined by NORAD ID.{' '}
+        {c.satcatRows ? (
+          <>
+            Of {count(c.satcatRows)} SATCAT entries, {count(c.retired)} with elements were set aside as
+            historical or outside independent Earth orbit.{' '}
+          </>
+        ) : (
+          'The full SATCAT is unavailable. Source codes and payload status may be missing. '
+        )}
+        Some orbits are withheld, lost or unpublished. Smaller debris can escape detection.
+      </p>
+      {c.gpFetched && <p>CelesTrak GP retrieved {utc(c.gpFetched)}</p>}
+      {c.satTrack && (
+        <>
+          <p className={stale(c.satTrack.fetched) ? 'warn' : ''}>
+            SatTrack · {count(c.satTrack.rows)} records
+            <br />
+            Published {utc(c.satTrack.published)}
+            <br />
+            Retrieved {utc(c.satTrack.fetched)}
+          </p>
+          <p>
+            Orbital data from USSPACECOM via Space-Track.org. SatTrack objects release{' '}
+            <code>{c.satTrack.run}</code>. For education only. Do not use public elements for conjunction
+            assessment.
+          </p>
+          <a href="https://www.sattrackapp.com/data/api" target="_blank" rel="noreferrer">
+            SatTrack release notes <ArrowUpRight size={14} />
+          </a>
+        </>
+      )}
+      <a href="https://celestrak.org/satcat/" target="_blank" rel="noreferrer">
+        CelesTrak satellite catalog <ArrowUpRight size={14} />
+      </a>
+    </>
+  )
+}
+
+function Sources({ a, s, panel }: BodyProps) {
   const { manifest: m, latest } = s
   return (
     <div className="stack">
@@ -21,13 +102,15 @@ function Sources({ a, s }: BodyProps) {
           <h3>{m.source}</h3>
           <p>
             {m.coverage}. {count(m.valid)} valid records, {count(m.rejected)} rejected.
-            {m.kind === 'public' && ' This subset does not include every tracked object.'}
+            {m.kind === 'public' && !m.catalog && ' This subset does not include every tracked object.'}
           </p>
           {m.kind === 'public' && (
             <>
               <p className={stale(m.fetched) ? 'warn' : ''}>
-                Snapshot fetched {ago(m.fetched)} · {utc(m.fetched)}
+                {m.catalog ? 'Oldest GP retrieval' : 'Snapshot fetched'} {ago(m.fetched)} ·{' '}
+                {utc(m.fetched)}
               </p>
+              <Coverage a={a} s={s} panel={panel} />
               {m.gpUpdated && <p>GP file updated {utc(m.gpUpdated)}</p>}
               {m.metadataTime && <p>SATCAT fetched {utc(m.metadataTime)}</p>}
               {m.metadataUpdated && <p>SATCAT updated {utc(m.metadataUpdated)}</p>}
@@ -61,7 +144,7 @@ function Sources({ a, s }: BodyProps) {
       <p>{s.status}</p>
       {latest && latest.id !== m?.id && (
         <button type="button" className="primary full" onClick={a.current}>
-          Load CelesTrak · {ago(latest.fetched)}
+          Load {latest.catalog?.satTrack ? 'public catalog' : 'CelesTrak'} · {ago(latest.fetched)}
         </button>
       )}
       <button type="button" onClick={() => void a.refresh(true)}>

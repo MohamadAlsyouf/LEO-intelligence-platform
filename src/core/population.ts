@@ -1,4 +1,4 @@
-import type { Entry, Manifest } from '../shared'
+import type { CatalogListing, Entry, Manifest } from '../shared'
 import type { CatalogIndex } from './catalog-index'
 import {
   current,
@@ -15,6 +15,7 @@ export class Population {
   readonly catalog = ++next
   seek = 0
   readonly entries: Entry[] = []
+  directory: CatalogListing[] = []
   readonly indices = new Map<string, number>()
   index?: CatalogIndex
   readonly worker = new Worker(new URL('./population.worker.ts', import.meta.url), { type: 'module' })
@@ -57,6 +58,7 @@ export class Population {
             return
           }
           this.index = data.index
+          this.directory = data.directory ?? []
           this.interval = pairInterval(this.entries.length)
           this.ready = true
           commit(data.manifest, data.issues)
@@ -140,8 +142,7 @@ export class Population {
     if (inside(this.pair, t)) {
       this.latePairs = 0
       const desired = rate < 0 ? this.pair.start - this.interval : this.pair.end
-      if (rate && this.request === null && this.neighbor?.start !== desired)
-        this.advance(desired, rate)
+      if (rate && this.request === null && this.neighbor?.start !== desired) this.advance(desired, rate)
       return this.pair
     }
     if (this.request === null) {

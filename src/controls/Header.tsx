@@ -37,7 +37,7 @@ function Wordmark() {
   )
 }
 
-function ObjectSearch({ entries, visible, onSelect, onOpen, onSearchChange }: HeaderProps) {
+function ObjectSearch({ entries, visible, onSelect, onOpen, onDirectory, onSearchChange }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -129,7 +129,15 @@ function ObjectSearch({ entries, visible, onSelect, onOpen, onSearchChange }: He
       else dismiss(true)
       return
     }
-    if (e.target !== field.current || !options.length) return
+    if (e.target !== field.current) return
+    if (!options.length) {
+      if (e.key === 'Enter' && onDirectory) {
+        e.preventDefault()
+        dismiss()
+        onDirectory(query)
+      }
+      return
+    }
     if (e.key === 'Enter') {
       e.preventDefault()
       choose(cursor)
@@ -203,19 +211,22 @@ function ObjectSearch({ entries, visible, onSelect, onOpen, onSearchChange }: He
                 {!query.trim()
                   ? 'Try a name, international designator or NORAD ID.'
                   : options.length === 0
-                    ? 'No objects match in the loaded catalog.'
+                    ? onDirectory
+                      ? 'No matching orbits. Search all records, including history.'
+                      : 'No objects match in the loaded catalog.'
                     : `Showing ${options.length}${options.length === 1 ? ' result.' : ' results.'}`}
               </div>
-              {!options.length && (
+              {(!options.length || onDirectory) && (
                 <button
                   type="button"
                   className="icon ap-browse"
                   onClick={() => {
                     dismiss()
-                    onOpen('catalog')
+                    if (onDirectory) onDirectory(query)
+                    else onOpen('catalog')
                   }}
                 >
-                  Browse catalog <ChevronRight size={16} />
+                  {onDirectory ? 'Search full directory' : 'Browse catalog'} <ChevronRight size={16} />
                 </button>
               )}
               {options.length > 0 && (

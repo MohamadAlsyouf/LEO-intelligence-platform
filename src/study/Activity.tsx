@@ -124,7 +124,7 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
           <strong>{count(match.total)}</strong> {label}
         </div>
         <p className="small">
-          {manifest?.kind === 'public' ? 'CelesTrak' : manifest?.source} ·{' '}
+          {manifest?.source} ·{' '}
           {type || category ? `${count(entries.length)} loaded` : manifest?.coverage}
         </p>
         {type && <p>{orbitInfo[type].summary}</p>}

@@ -1,3 +1,4 @@
+import { elementFetch } from '../catalog/origins'
 import { operationOf } from '../catalog/operations'
 import { attributionIndex } from '../attribution'
 import { hasOrbitTag } from '../physics/regimes'
@@ -5,7 +6,16 @@ import { associationName, isAssociated, type Association } from './entities'
 import { validateManifest } from '../catalog'
 import { type SatRec, createOrbit, sampleAt } from '../physics'
 import { Rig } from '../scene/rig'
-import type { Entry, Manifest, Observer, Panel, Sample, Selection, SheetSize } from '../shared'
+import type {
+  CatalogListing,
+  Entry,
+  Manifest,
+  Observer,
+  Panel,
+  Sample,
+  Selection,
+  SheetSize,
+} from '../shared'
 import { Analysis } from './analysis'
 import { largeCatalog, type Pair, type Source } from './buffers'
 import { cachedManifest } from './cache'
@@ -53,11 +63,13 @@ export class Signal<T> {
   }
 }
 export type Workspace =
+  | { page: 'directory'; query?: string }
   | { page: 'guide'; lesson?: string; comparison?: 'GSO' | 'GEO'; fragmentId?: string }
   | { page: 'rankings'; association?: Association }
 export type Model = {
   workspace?: Workspace
   entries: Entry[]
+  directory: CatalogListing[]
   members: Membership
   legend?: Map<string, string>
   manifest: Manifest | null
@@ -170,6 +182,7 @@ export class Atlas {
     const { prefs, warning } = readPreferences()
     this.model = new Signal<Model>({
       entries: [],
+      directory: [],
       members: initialMembers,
       manifest: null,
       latest: null,
@@ -514,6 +527,7 @@ export class Atlas {
     this.privateCamera = false
     this.patch({
       entries: pop.entries,
+      directory: pop.directory,
       manifest,
       issues,
       busy: '',
@@ -1087,7 +1101,8 @@ export class Atlas {
     if (!this.sample) return 'SGP4 cannot model this object at the selected UTC.'
     if (Math.abs(selected.epoch - this.t) > 3 * DAY)
       return 'More than 3 days from epoch. Uncertainty increases over time and after maneuvers.'
-    if (manifest.kind === 'public' && stale(manifest.fetched)) return 'Snapshot is over 6 hours old.'
+    if (manifest.kind === 'public' && stale(elementFetch(selected, manifest)))
+      return 'Snapshot is over 6 hours old.'
     return undefined
   }
   dispose() {

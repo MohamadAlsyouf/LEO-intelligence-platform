@@ -99,7 +99,7 @@ async function load(source: Source): Promise<Snapshot> {
 }
 
 async function index(source: Source) {
-  const { manifest, records } = await load(source)
+  const { manifest, records, directory } = await load(source)
   const entries: Entry[] = []
   let sent = 0
   for (const record of records) {
@@ -128,7 +128,7 @@ async function index(source: Source) {
     )
     storeAfterIndex = undefined
   }
-  send({ type: 'ready', catalog, manifest, issues, index }, [index.byName.buffer])
+  send({ type: 'ready', catalog, manifest, issues, index, directory }, [index.byName.buffer])
 }
 
 const acquire = () => pool.pop() ?? new Float32Array(satellites.length * 6)

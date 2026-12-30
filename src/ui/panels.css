@@ -633,3 +633,30 @@
     font-size: 0.7rem;
   }
 }
+.coverage-totals {
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0e1620;
+}
+.coverage-totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #becada;
+  padding: 7px 0;
+}
+.coverage-totals > div + div {
+  border-top: 1px solid #ffffff0f;
+}
+.coverage-totals dd {
+  margin: 0;
+  font: 510 0.84rem var(--mono);
+  color: var(--text);
+}
+.coverage-totals > div:nth-child(2) dd {
+  color: #9de1c8;
+}

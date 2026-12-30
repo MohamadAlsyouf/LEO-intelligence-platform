@@ -15,14 +15,17 @@ function storage<T>(mode: IDBTransactionMode, action: string | ((store: IDBObjec
       if (error) reject(error)
       else resolve(value)
     }
-    const timer = setTimeout(() => {
-      finish(Error('Storage timeout'))
-      try {
-        tx?.abort()
-      } catch {
-        /* Already closed. */
-      }
-    }, 1800)
+    const timer = setTimeout(
+      () => {
+        finish(Error('Storage timeout'))
+        try {
+          tx?.abort()
+        } catch {
+          /* Already closed. */
+        }
+      },
+      action === 'meta' ? 1800 : 10_000,
+    )
     req.onupgradeneeded = () => req.result.createObjectStore('snapshot')
     req.onerror = () => finish(req.error || Error('Storage unavailable'))
     req.onblocked = () => finish(new Error('Storage unavailable'))

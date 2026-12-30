@@ -1,3 +1,4 @@
+import { elementFetch, elementSources } from '../catalog/origins'
 import { Bookmark, ChevronDown, Orbit, Telescope } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { hardwareImage, hardwareKind, hardwareLabel } from '../scene/hardware'
@@ -154,7 +155,11 @@ function Details({ entry, sample, manifest, units, sourceAge, onSource }: Inspec
         )}
       </dl>
       {manifest.kind === 'public' && (
-        <p>Snapshot fetched {formatUTC(manifest.fetched)}. The owner code comes from SATCAT.</p>
+        <p>
+          {entry.elementSource ? elementSources[entry.elementSource] : 'Snapshot'} fetched{' '}
+          {formatUTC(elementFetch(entry, manifest))}.
+          {entry.owner && ' The source code comes from SATCAT.'}
+        </p>
       )}
       {manifest.kind === 'demo' && (
         <p>This synthetic population illustrates orbital motion and uses simulated metadata.</p>

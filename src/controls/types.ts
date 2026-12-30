@@ -10,6 +10,7 @@ export interface HeaderProps {
   panel?: Panel | null
   onHome?: () => void
   onWorkspace?: (page: 'rankings' | 'guide') => void
+  onDirectory?: (query: string) => void
   onSearchChange?: (open: boolean) => void
 }
 

@@ -380,6 +380,7 @@ export function Catalog({ a, s }: BodyProps) {
         model.mask[i] === 2 &&
         (!q ||
           entries[i].name.toUpperCase().includes(q) ||
+          entries[i].alternateName?.toUpperCase().includes(q) ||
           entries[i].id.includes(q) ||
           entries[i].designator?.toUpperCase().includes(q)),
     )
@@ -413,8 +414,21 @@ export function Catalog({ a, s }: BodyProps) {
   const imperial = s.prefs.units === 'imperial'
   return (
     <div className="stack catalog">
+      {s.manifest?.catalog && (
+        <button
+          type="button"
+          className="full"
+          onClick={() => a.workspace({ page: 'directory', query: query.trim() || undefined })}
+        >
+          {query.trim()
+            ? 'Search entire directory'
+            : `Object directory · ${count(entries.length + s.directory.length)}`}
+        </button>
+      )}
       <div className="row">
-        <strong>{count(total)} objects</strong>
+        <strong>
+          {count(total)} {s.manifest?.catalog ? 'on atlas' : 'objects'}
+        </strong>
         <button
           type="button"
           className="icon text-action"
