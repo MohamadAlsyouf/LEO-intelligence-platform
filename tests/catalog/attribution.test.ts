@@ -153,6 +153,7 @@ describe('SATCAT attribution', () => {
           organization: null,
           country: null,
           organizationRole: null,
+          fragmentParent: null,
           sources: [],
         })
         if (row.owner) expect(row.owner.kind).toBe('synthetic')
@@ -246,12 +247,14 @@ describe('mission and vehicle evidence', () => {
     expect(row.evidence).toBe('lineage')
     expect(row.organizationRole).toBe('parent')
     expect(row.organization?.id).toBe('iridium')
+    expect(row.fragmentParent).toEqual({ id: '24946', name: 'Iridium 33', kind: 'spacecraft' })
     expect(row.lineage).toContain('Iridium 33')
     expect(row.note).toContain('10 February 2009')
     expect(row.sources[0].label).toContain('NASA')
     for (const mismatch of [
       { name: 'IRIDIUM 34 DEB' },
       { id: '24946' },
+      { id: '22675' },
       { owner: 'CIS' },
       { designator: '1997-051C' },
       { designator: '1997-052A' },
@@ -259,27 +262,117 @@ describe('mission and vehicle evidence', () => {
       { designator: null },
       { category: 'Payload' },
     ] as const) {
-      expect(publicRow({ ...fragment, ...mismatch }).lineage).toBeNull()
+      expect(publicRow({ ...fragment, ...mismatch })).toMatchObject({
+        lineage: null,
+        fragmentParent: null,
+      })
     }
     const imported = attribution({ ...fragment, owner: null }, 'import')
     expect(imported.lineage).toBe(row.lineage)
+    expect(imported.fragmentParent).toEqual(row.fragmentParent)
     expect(imported.country).toBeNull()
     expect(imported.evidence).toBe('unverified')
   })
 
   it.each([
-    ['COSMOS 2251 DEB', '1993-036ZZZ', 'CIS', 'Cosmos 2251'],
-    ['COSMOS 1408 DEB', '1982-092ZZZ', 'CIS', 'Cosmos 1408'],
-    ['FENGYUN 1C DEB', '1999-025ZZZ', 'PRC', 'Fengyun 1C'],
+    ['COSMOS 2251 DEB', '1993-036ZZZ', 'CIS', 'Cosmos 2251', '22675'],
+    ['KOSMOS 2251 DEBRIS', '1993-036ZZ', 'CIS', 'Cosmos 2251', '22675'],
+    ['COSMOS 1408 DEB', '1982-092ZZZ', 'CIS', 'Cosmos 1408', '13552'],
+    ['FENGYUN 1C DEB', '1999-025ZZZ', 'PRC', 'Fengyun 1C', '25730'],
+    ['FENGYUN-1C DEBRIS', '1999-025ZZ', 'PRC', 'Fengyun 1C', '25730'],
+    [' fy-1c deb ', '1999-025z', 'PRC', 'Fengyun 1C', '25730'],
+    ['FY1C DEB', '1999-025ZZ', 'PRC', 'Fengyun 1C', '25730'],
   ])(
     'preserves the parent without inventing its operating agency for %s',
-    (name, designator, owner, parent) => {
+    (name, designator, owner, parent, id) => {
       const row = publicRow({ category: 'Debris', name, designator, owner })
+      expect(row.fragmentParent).toEqual({ id, name: parent, kind: 'spacecraft' })
+      expect(row.country?.id).toBe(owner)
       expect(row.lineage?.startsWith(parent)).toBe(true)
       expect(row.organization).toBeNull()
       expect(row.organizationRole).toBeNull()
     },
   )
+
+  it('keeps the two collision parents separate even when a source code is missing', () => {
+    const rows = [
+      sample({ category: 'Debris', name: 'IRIDIUM 33 DEB', designator: '1997-051ZZZ' }),
+      sample({
+        id: '900000002',
+        category: 'Debris',
+        name: 'COSMOS 2251 DEB',
+        designator: '1993-036ZZZ',
+        owner: null,
+      }),
+    ]
+    const index = attributionIndex(rows, 'public')
+    expect(index.map((row) => row.fragmentParent?.id)).toEqual(['24946', '22675'])
+    expect(index[1]).toMatchObject({ country: null, owner: null, organization: null })
+    expect(index[1].sources[0].label).toContain('NASA')
+    const local = attributionIndex(rows, 'import')
+    expect(local[1].fragmentParent).toEqual(index[1].fragmentParent)
+    expect(local[1].evidence).toBe('unverified')
+    expect(local[1].note).toContain('local import')
+    for (const kind of ['demo', 'benchmark'] as const) {
+      for (const row of attributionIndex(rows, kind)) {
+        expect(row).toMatchObject({ fragmentParent: null, lineage: null, sources: [] })
+      }
+    }
+  })
+
+  it('matches a documented parent without manufacturing a missing country or organization', () => {
+    for (const owner of [null, '', 'TBD', 'UNK']) {
+      const row = publicRow({ name: 'FY-1C DEB', category: 'Debris', designator: '1999-025ZZ', owner })
+      expect(row).toMatchObject({
+        fragmentParent: { id: '25730', name: 'Fengyun 1C' },
+        country: null,
+        owner: null,
+        organization: null,
+        organizationRole: null,
+        evidence: 'lineage',
+      })
+    }
+  })
+
+  it('rejects similar names, conflict with the launch or source, and parent records', () => {
+    const cosmos = sample({
+      category: 'Debris',
+      name: 'COSMOS 2251 DEB',
+      designator: '1993-036ZZZ',
+      owner: 'CIS',
+    })
+    const fengyun = sample({
+      category: 'Debris',
+      name: 'FENGYUN 1C DEB',
+      designator: '1999-025ZZZ',
+      owner: 'PRC',
+    })
+    for (const candidate of [
+      { ...cosmos, name: 'COSMOS 2251' },
+      { ...cosmos, name: 'COSMOS 2251 DEB TEST' },
+      { ...cosmos, name: 'COSMOS 22510 DEB' },
+      { ...cosmos, name: 'COSMOS 1408 DEB' },
+      { ...cosmos, id: '22675' },
+      { ...cosmos, designator: '1993-036A' },
+      { ...cosmos, designator: '1997-051ZZ' },
+      { ...cosmos, owner: 'US' },
+      { ...fengyun, name: 'FENGYUN 1D DEB' },
+      { ...fengyun, name: 'FENGYUN 1C R/B DEB' },
+      { ...fengyun, name: 'FY-1C DEBRIS TEST' },
+      { ...fengyun, id: '25730' },
+      { ...fengyun, designator: '1999-025A' },
+      { ...fengyun, designator: '1999-025Z2' },
+      { ...fengyun, designator: '1999-025' },
+      { ...fengyun, designator: null },
+      { ...fengyun, owner: 'CIS' },
+      { ...fengyun, category: 'Unknown' },
+      { ...fengyun, category: 'Payload' },
+      { ...fengyun, category: 'Rocket body' },
+    ] as const) {
+      expect(publicRow(candidate)).toMatchObject({ fragmentParent: null, lineage: null })
+    }
+    expect(publicRow({ name: 'IRIDIUM 33' }).fragmentParent).toBeNull()
+  })
 
   it.each([
     ['MINOTAUR 4 R/B', 'US', 'northrop-grumman'],
@@ -289,6 +382,7 @@ describe('mission and vehicle evidence', () => {
     const row = publicRow({ name, owner, category: 'Rocket body' })
     expect(row.organization?.id).toBe(organization)
     expect(row.organizationRole).toBe('vehicle')
+    expect(row.fragmentParent).toBeNull()
     expect(publicRow({ name, owner: 'PRC', category: 'Rocket body' }).lineage).toBeNull()
   })
 

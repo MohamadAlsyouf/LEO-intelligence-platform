@@ -1,4 +1,4 @@
-import type { Association, ObjectIdentity, Organization } from './types'
+import type { Association, Entity, ObjectIdentity, Organization } from './types'
 
 export const iridium: Organization = { id: 'iridium', name: 'Iridium', kind: 'company' }
 export const spacex: Organization = { id: 'spacex', name: 'SpaceX', kind: 'company' }
@@ -13,8 +13,8 @@ const collisionNote =
 interface Fragment extends Association {
   name: RegExp
   code: string
-  parent: string
-  parentId: string
+  parentDesignator: string
+  readonly fragmentParent: Entity & { readonly kind: 'spacecraft' }
 }
 
 // Require BOTH the catalog fragment name and its parent launch. Thousands of
@@ -23,8 +23,8 @@ const fragments: Fragment[] = [
   {
     name: /^IRIDIUM 33 DEB(?:RIS)?$/,
     code: 'US',
-    parent: '1997-051C',
-    parentId: '24946',
+    parentDesignator: '1997-051C',
+    fragmentParent: { id: '24946', name: 'Iridium 33', kind: 'spacecraft' },
     lineage: 'Iridium 33 · 2009 collision with Cosmos 2251',
     organization: iridium,
     organizationRole: 'parent',
@@ -35,8 +35,8 @@ const fragments: Fragment[] = [
   {
     name: /^(?:COSMOS|KOSMOS) 2251 DEB(?:RIS)?$/,
     code: 'CIS',
-    parent: '1993-036A',
-    parentId: '22675',
+    parentDesignator: '1993-036A',
+    fragmentParent: { id: '22675', name: 'Cosmos 2251', kind: 'spacecraft' },
     lineage: 'Cosmos 2251 · 2009 collision with Iridium 33',
     organization: null,
     organizationRole: null,
@@ -47,8 +47,8 @@ const fragments: Fragment[] = [
   {
     name: /^(?:COSMOS|KOSMOS) 1408 DEB(?:RIS)?$/,
     code: 'CIS',
-    parent: '1982-092A',
-    parentId: '13552',
+    parentDesignator: '1982-092A',
+    fragmentParent: { id: '13552', name: 'Cosmos 1408', kind: 'spacecraft' },
     lineage: 'Cosmos 1408 · 2021 breakup',
     organization: null,
     organizationRole: null,
@@ -64,8 +64,8 @@ const fragments: Fragment[] = [
   {
     name: /^(?:FENGYUN|FY)[ -]?1C DEB(?:RIS)?$/,
     code: 'PRC',
-    parent: '1999-025A',
-    parentId: '25730',
+    parentDesignator: '1999-025A',
+    fragmentParent: { id: '25730', name: 'Fengyun 1C', kind: 'spacecraft' },
     lineage: 'Fengyun 1C · 2007 breakup',
     organization: null,
     organizationRole: null,
@@ -143,12 +143,13 @@ export function lineage(entry: ObjectIdentity, name: string, code: string): Asso
   if (entry.category !== 'Debris') return
   const piece = entry.designator?.trim().toUpperCase()
   if (!piece || !/^\d{4}-\d{3}[A-Z]{1,3}$/.test(piece)) return
+  // Neither participant in a collision can also be a cataloged fragment.
+  if (fragments.some((fragment) => entry.id === fragment.fragmentParent.id)) return
   return fragments.find(
     (fragment) =>
       (!code || code === fragment.code) &&
       fragment.name.test(name) &&
-      entry.id !== fragment.parentId &&
-      piece !== fragment.parent &&
-      piece.slice(0, 8) === fragment.parent.slice(0, 8),
+      piece !== fragment.parentDesignator &&
+      piece.slice(0, 8) === fragment.parentDesignator.slice(0, 8),
   )
 }
