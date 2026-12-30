@@ -17,6 +17,38 @@ function sample(fields: Partial<ObjectIdentity> = {}): ObjectIdentity {
 const publicRow = (fields: Partial<ObjectIdentity>) => attribution(sample(fields), 'public')
 
 describe('SATCAT attribution', () => {
+  it('preserves direct catalog source links alongside stage identity and unclear parentage', () => {
+    const stage = publicRow({
+      owner: 'SEAL',
+      category: 'Rocket body',
+      evidence: { kind: 'vehicle', name: 'Sample stage' },
+    })
+    expect(stage).toMatchObject({
+      lineage: 'Sample stage',
+      organization: { id: 'sea-launch', kind: 'company' },
+      organizationRole: 'catalog',
+      country: null,
+    })
+    const debris = publicRow({
+      owner: 'ITSO',
+      category: 'Debris',
+      evidence: { kind: 'spacecraft', id: '3', designator: '2026-999B', name: 'Sample parent' },
+    })
+    expect(debris).toMatchObject({
+      fragmentParent: { kind: 'spacecraft', id: '3' },
+      organization: { id: 'itso' },
+      organizationRole: 'catalog',
+    })
+    expect(debris.note).toContain('catalog source code alone')
+    const caution = publicRow({ owner: 'GLOB', category: 'Debris', evidence: { kind: 'uncertain' } })
+    expect(caution).toMatchObject({
+      fragmentParent: null,
+      evidence: 'unverified',
+      organization: { id: 'globalstar' },
+      organizationRole: 'catalog',
+    })
+  })
+
   it('uses the object source code independently of the launch or operating organization', () => {
     const row = publicRow({ owner: ' uk ', name: 'OneWeb-987654' })
     expect(row.country).toEqual({ id: 'UK', name: 'United Kingdom', kind: 'country' })

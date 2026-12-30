@@ -5,7 +5,7 @@ import { DiskCache } from '../server/providers/cache'
 import { validatePublicBytes } from '../src/catalog'
 import { historySource, missionHistory } from '../src/catalog/missionHistory'
 import { provisional } from '../src/catalog/origins'
-import { attributionIndex } from '../src/attribution'
+import { attribution, attributionIndex } from '../src/attribution'
 import { dimensions, entityFor } from '../src/core/entities'
 import { clean, membership, operationChoices } from '../src/core/filters'
 import { DEMO_UTC, generated } from '../src/core/generate'
@@ -186,9 +186,21 @@ const expanded =
       identifiedStages: count((i) => entries[i].category === 'Rocket body' && !!links[i].lineage),
       spacecraftParents: count((i) => links[i].fragmentParent?.kind === 'spacecraft'),
       rocketParents: count((i) => links[i].fragmentParent?.kind === 'stage'),
-      withheldDebrisLinks: count((i) => entries[i].evidence?.kind === 'uncertain'),
+      spacecraftLinksGCAT: count((i) => entries[i].evidence?.kind === 'spacecraft'),
+      stageLinksGCAT: count((i) => entries[i].evidence?.kind === 'stage'),
+      debrisCautions: count((i) => entries[i].evidence?.kind === 'uncertain'),
+      withheldDebrisLinks: count(
+        (i) =>
+          entries[i].evidence?.kind === 'uncertain' &&
+          !links[i].fragmentParent &&
+          !!attribution({ ...entries[i], evidence: undefined }, manifest.kind).fragmentParent,
+      ),
       namedStagesGCAT: count((i) => entries[i].evidence?.kind === 'vehicle'),
-      stageOrganizations: count(
+      stageOrganizations: count((i) => entries[i].category === 'Rocket body' && !!links[i].organization),
+      stageCatalogOrganizations: count(
+        (i) => entries[i].category === 'Rocket body' && links[i].organizationRole === 'catalog',
+      ),
+      stageVehicleOrganizations: count(
         (i) => entries[i].category === 'Rocket body' && links[i].organizationRole === 'vehicle',
       ),
       missionHistory: {

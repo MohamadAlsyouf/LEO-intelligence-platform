@@ -80,15 +80,22 @@ function associated(
   const key = (isImport ? 'import-' : '') + (owner?.id ?? '')
   let result = variants.get(key)
   if (!result) {
+    // A historical link can identify a stage or a fragment without naming
+    // its operator. Preserve the object's own institutional source in that
+    // case. Never copy the institution of a parent or another launch piece.
+    const listed = !link.organization && owner && catalogOrganization(owner.id)
     result = {
       country,
       owner,
-      organization: link.organization,
-      organizationRole: link.organizationRole,
+      organization: listed || link.organization,
+      organizationRole: listed ? 'catalog' : link.organizationRole,
       fragmentParent: link.fragmentParent ?? null,
       evidence: isImport ? 'unverified' : link.evidence,
       lineage: link.lineage,
-      note: isImport ? imported + link.note : link.note,
+      note:
+        (isImport ? imported : '') +
+        link.note +
+        (listed ? ' The organization comes from this object’s catalog source code alone.' : ''),
       sources: owner ? [...link.sources, sourceCodes] : link.sources,
     }
     variants.set(key, result)
