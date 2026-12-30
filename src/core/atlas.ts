@@ -52,7 +52,8 @@ export class Signal<T> {
   }
 }
 export type Workspace =
-  { page: 'guide'; lesson?: string } | { page: 'rankings'; association?: Association }
+  | { page: 'guide'; lesson?: string; comparison?: 'GSO' | 'GEO'; fragmentId?: string }
+  | { page: 'rankings'; association?: Association }
 export type Model = {
   workspace?: Workspace
   entries: Entry[]
@@ -559,7 +560,8 @@ export class Atlas {
     for (let i = 0; i < entries.length; i++) {
       const e = entries[i]
       if (e.apogee <= max || (f.orbit && !hasOrbitTag(e, f.orbit))) continue
-      if (f.associations && links && !f.associations.every((g) => isAssociated(links[i], g))) continue
+      if (f.associations && links && !f.associations.every((g) => isAssociated(links[i], g, e.category)))
+        continue
       if ((f.orbit || f.associations?.length) && !f.categories.includes(e.category)) continue
       max = e.apogee
     }

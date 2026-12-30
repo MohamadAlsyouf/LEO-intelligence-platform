@@ -85,6 +85,50 @@ const globe = (filters: Filters) =>
   membership(entries, heights, DEMO_UTC, filters, 'category', false, undefined, undefined, index)
 
 describe('Catalog rankings and coverage', () => {
+  it('ranks spacecraft independently of operator codes, preserves ties and separates both sides of a collision', () => {
+    const fragment = (id: string, name: string, designator: string, owner: string) => ({
+      ...entries[2],
+      id,
+      name,
+      designator,
+      owner,
+    })
+    const objects = [
+      entries[0],
+      entries[2],
+      entries[3],
+      entries[5],
+      fragment('80061', 'FENGYUN 1C DEB', '1999-025ZZ', 'PRC'),
+      fragment('80062', 'FENGYUN 1C DEB', '1999-025ZY', 'PRC'),
+      fragment('80063', 'COSMOS 2251 DEB', '1993-036BY', 'CIS'),
+    ]
+    const links = attributionIndex(objects, 'public')
+    const result = aggregate(objects, links, { by: 'parent' })
+    expect([result.total, result.assigned]).toEqual([5, 4])
+    expect(result.rows.map((g) => [g.entity?.name, g.entity?.id, g.rank, g.total])).toEqual([
+      ['Fengyun 1C', '25730', 1, 2],
+      ['Cosmos 2251', '22675', 2, 1],
+      ['Iridium 33', '24946', 2, 1],
+    ])
+    expect(result.other.indices).toEqual([3])
+    expect(result.counts).toEqual([1, 1, 5, 0])
+    expect(result.other.counts).toEqual([0, 0, 1, 0])
+    expect(links[4].organization).toBeNull()
+    expect(links[6].organization).toBeNull()
+    expect(links[1].organization?.name).toBe('Iridium')
+    expect(aggregate(objects, links, { by: 'parent', category: 'Payload' }).total).toBe(0)
+  })
+
+  it('keeps unknown parents restricted to real fragments even after changing the type filter', () => {
+    const group = filtersForGroup({ by: 'parent' }, null, clean())
+    expect(group.categories).toEqual(['Debris'])
+    expect(globe(group).matches).toEqual([5])
+    expect(globe({ ...group, categories: [...categories] }).matches).toEqual([5])
+    expect(globe({ ...group, categories: ['Payload'] }).matches).toEqual([])
+    const identified = filtersForGroup({ by: 'parent' }, '24946', clean())
+    expect(globe(filtersFrom(identified)).matches).toEqual([2])
+  })
+
   it('orders tied countries by name, shares competition ranks and leaves joint sources unranked', () => {
     const { rows, other, total, assigned, counts } = rank({ by: 'country' })
     expect(rows.map((g) => [g.entity?.id, g.rank, g.total])).toEqual([
@@ -297,7 +341,11 @@ describe('Rankings and the modeled globe', () => {
       for (const category of [undefined, ...categories]) {
         const query: Query = { by, category, matches }
         const { rows, other, total, assigned } = rank(query)
-        const wanted = matches.filter((i) => !category || entries[i].category === category)
+        const wanted = matches.filter(
+          (i) =>
+            (by !== 'parent' || entries[i].category === 'Debris') &&
+            (!category || entries[i].category === category),
+        )
         const groups = [...rows, other]
         expect(total).toBe(wanted.length)
         expect(assigned + other.total).toBe(total)

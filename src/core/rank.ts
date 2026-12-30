@@ -34,14 +34,15 @@ export function aggregate(entries: readonly Entry[], index: readonly Attribution
     const i = query.matches?.[k] ?? k
     const entry = entries[i]
     if (query.orbit && !hasOrbitTag(entry, query.orbit)) continue
+    const j = categories.indexOf(entry.category)
+    counts[j]++
+    if (query.by === 'parent' && entry.category !== 'Debris') continue
     const entity = entityFor(index[i], query.by)
     let group = entity ? groups.get(entity.id) : other
     if (!group) {
       group = bucket(entity)
       if (entity) groups.set(entity.id, group)
     }
-    const j = categories.indexOf(entry.category)
-    counts[j]++
     group.counts[j]++
     if (query.category && entry.category !== query.category) continue
     group.indices.push(i)
@@ -67,7 +68,7 @@ export function filtersForGroup(query: Query, id: string | null, current: Filter
   return {
     ...base,
     orbit: query.orbit ?? base.orbit,
-    categories: query.category ? [query.category] : base.categories,
+    categories: query.category ? [query.category] : query.by === 'parent' ? ['Debris'] : base.categories,
     associations: [...(base.associations ?? []).filter((item) => item.by !== group.by), group],
   }
 }

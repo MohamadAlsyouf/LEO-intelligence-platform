@@ -187,7 +187,7 @@ test('public association ranks, exact category counts, red debris, object lineag
   await page.locator('.origin-facts summary').click()
   await expect(page.locator('.origin-facts')).toContainText('2009 collision')
   await expect(page.locator('.origin-facts a').first()).toHaveAttribute('href', /^https:\/\//)
-  await page.locator('.origin-facts button').filter({ hasText: 'Parent mission' }).click()
+  await page.locator('.origin-facts button').filter({ hasText: 'Mission association' }).click()
   await expect(desk(page).locator('.detail-heading h2')).toHaveText('Iridium')
   await action(page, 'Browse objects').click()
   await desk(page).locator('.roster-rows button').first().click()

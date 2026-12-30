@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { attribution, type Entity } from '../attribution'
 import type { Atlas } from '../core/atlas'
 import type { Dimension } from '../core/entities'
-import { orbitEvidence, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
+import { orbitEvidence, orbitInfo, orbitRule, orbitTags, type OrbitCode } from '../physics/regimes'
 import type { Entry, Manifest, Units } from '../shared'
 
 const lessonFor: Record<OrbitCode, string> = {
@@ -30,7 +30,7 @@ function brief(code: OrbitCode, imperial: boolean) {
     MEO: 'Medium Earth orbit · Between low and geostationary orbits.',
     GSO: 'Geosynchronous · One orbit per rotation of Earth.',
     GEO: 'Geostationary · Nearly fixed above the equator.',
-    SSO: 'Sun-synchronous candidate · Similar local solar time on each pass.',
+    SSO: 'Sun-synchronous candidate · Similar solar time on passes in the same direction.',
     HEO: 'Highly elliptical · Spends longer near its highest point.',
     GTO: 'Transfer-like · Its high point reaches the geostationary region.',
     Molniya: 'Molniya-like · A long dwell over high northern latitudes.',
@@ -54,7 +54,15 @@ export function Dossier({
 }) {
   const tags = useMemo(() => orbitTags(entry), [entry])
   const data = useMemo(() => attribution(entry, manifest.kind), [entry, manifest.kind])
-  const { owner, country, organization: org, lineage, organizationRole: role } = data
+  const { owner, country, organization: org, lineage, fragmentParent, organizationRole: role } = data
+  const basis = {
+    catalog: 'Catalog source code',
+    family: 'Spacecraft family and catalog code',
+    identity: 'Matched mission record',
+    lineage: role === 'vehicle' ? 'Launch vehicle evidence' : 'Parent spacecraft evidence',
+    synthetic: 'Simulated record',
+    unverified: manifest.kind === 'import' ? 'Unverified file' : 'Unverified association',
+  }[data.evidence]
   const imported = manifest.kind === 'import'
   const debris = entry.category === 'Debris'
   const synthetic = data.evidence === 'synthetic'
@@ -62,7 +70,7 @@ export function Dossier({
     .filter(Boolean)
     .join(' · ')
   const origin = debris
-    ? (lineage ? `From ${lineage.split(' · ')[0]}` : 'Parent unknown') +
+    ? (fragmentParent ? `From ${fragmentParent.name}` : 'Parent unknown') +
       (owner ? ` · ${owner.name}` : '')
     : lineage?.split(' · ')[0] || association || (synthetic ? 'Simulated object' : 'Source unknown')
   function row(by: Dimension, label: string, entity: Entity) {
@@ -100,13 +108,20 @@ export function Dossier({
             <h4>{orbitInfo[code].name}</h4>
             <p>{orbitInfo[code].summary}</p>
             <span className="evidence">{orbitEvidence(entry, code, units)}</span>
+            {lessonFor[code] === 'orbit' && <p>{orbitRule(code, units)}</p>}
             <button
               type="button"
               className="icon"
-              onClick={() => a.workspace({ page: 'guide', lesson: lessonFor[code] })}
+              onClick={() =>
+                a.workspace({
+                  page: 'guide',
+                  lesson: lessonFor[code],
+                  comparison: code === 'GSO' || code === 'GEO' ? code : undefined,
+                })
+              }
             >
               <BookOpen size={15} />
-              Study {code}
+              Study {lessonFor[code] === 'orbit' ? 'orbit basics' : code}
               <ArrowUpRight size={13} />
             </button>
           </section>
@@ -123,7 +138,9 @@ export function Dossier({
           <ChevronDown size={15} />
         </summary>
         {lineage && <h4>{lineage}</h4>}
+        <span className="evidence">{basis}</span>
         <p>{data.note}</p>
+        {fragmentParent && row('parent', 'Parent spacecraft', fragmentParent)}
         {owner && row('owner', synthetic ? 'Simulated code' : `Code ${entry.owner}`, owner)}
         {country &&
           row('country', country.kind === 'historical' ? 'Historical group' : 'Country', country)}
@@ -131,7 +148,7 @@ export function Dossier({
           row(
             org.kind === 'joint' ? 'organization' : org.kind,
             role === 'parent'
-              ? 'Parent mission'
+              ? 'Mission association'
               : role === 'vehicle'
                 ? 'Vehicle'
                 : role === 'mission'

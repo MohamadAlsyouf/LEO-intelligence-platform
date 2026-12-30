@@ -170,7 +170,7 @@ export function membership(
     if (
       (f.orbit && !hasOrbitTag(e, f.orbit)) ||
       (f.associations?.length &&
-        (!affiliations || !f.associations.every((g) => isAssociated(affiliations[i], g)))) ||
+        (!affiliations || !f.associations.every((g) => isAssociated(affiliations[i], g, e.category)))) ||
       (f.owner && (e.owner ?? 'Unknown') !== f.owner) ||
       (f.group && !e.groups.includes(f.group)) ||
       !between(e.perigee, f.perigee) ||

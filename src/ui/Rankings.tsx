@@ -14,6 +14,7 @@ import {
   List,
   Network,
   Orbit,
+  Satellite,
   Search,
 } from 'lucide-react'
 import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -36,6 +37,7 @@ import './rankings.css'
 
 const icons = {
   country: Flag,
+  parent: Satellite,
   company: Building2,
   agency: Landmark,
   organization: Network,
@@ -49,6 +51,8 @@ const objectLabels: Record<Category, string> = {
 }
 const dimensionDescription: Record<Dimension, string> = {
   country: 'Catalog countries and historical groups. Multinational sources stay separate.',
+  parent:
+    'Fragment names and launch designators identify the parent spacecraft. Pieces from the same collision can have different parents.',
   company:
     'Company associations from identified spacecraft, parent missions, vehicles and catalog codes.',
   agency: 'Civil and government agencies linked to a mission or catalog source.',
@@ -213,6 +217,7 @@ function GroupDetail({
     ? `Rank ${String(group.rank).padStart(2, '0')} / ${dimensionLabels[by]}`
     : 'Outside the ranking'
   const objectCount = totalOf(group)
+  const fragment = by === 'parent' && group.entity ? a.affiliations[group.indices[0]] : null
   return (
     <aside className="rank-detail" aria-label="Group detail">
       <button type="button" className="flat-link detail-back" onClick={onBack}>
@@ -231,16 +236,29 @@ function GroupDetail({
         <Roster a={a} s={s} group={group} query={query} back={() => setRoster(false)} />
       ) : (
         <>
-          <div className="detail-breakdown">
-            {categories.map((c, i) => (
-              <div key={c} data-active={!query.category || query.category === c}>
-                <i style={{ background: colors[i] }} />
-                <span>{objectLabels[c]}</span>
-                <strong>{count(group.counts[i])}</strong>
-              </div>
-            ))}
-          </div>
-          {query.category && (
+          {by === 'parent' ? (
+            <div className="fragment-event">
+              {fragment ? (
+                <>
+                  <span className="micro">Parent spacecraft · NORAD {group.entity?.id}</span>
+                  <p>{fragment.lineage}</p>
+                </>
+              ) : (
+                <p>The available records do not identify a parent spacecraft with confidence.</p>
+              )}
+            </div>
+          ) : (
+            <div className="detail-breakdown">
+              {categories.map((c, i) => (
+                <div key={c} data-active={!query.category || query.category === c}>
+                  <i style={{ background: colors[i] }} />
+                  <span>{objectLabels[c]}</span>
+                  <strong>{count(group.counts[i])}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+          {query.category && by !== 'parent' && (
             <p className="small">
               Breakdown covers all {count(objectCount)} objects in the group. The plot and actions use
               the selected type.
@@ -284,12 +302,21 @@ function GroupDetail({
             onClick={() =>
               a.workspace({
                 page: 'guide',
-                lesson: by === 'country' ? 'partners' : by === 'agency' ? 'agencies' : 'sectors',
+                fragmentId: by === 'parent' ? s.entries[group.indices[0]]?.id : undefined,
+                lesson:
+                  by === 'parent'
+                    ? 'debris'
+                    : by === 'country'
+                      ? 'partners'
+                      : by === 'agency'
+                        ? 'agencies'
+                        : 'sectors',
               })
             }
           >
             <BookOpen size={15} />
-            Explore space programs <ArrowUpRight size={14} />
+            {by === 'parent' ? 'Study space debris' : 'Explore space programs'}{' '}
+            <ArrowUpRight size={14} />
           </button>
         </>
       )}
@@ -310,6 +337,12 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
       {m && (
         <p>
           {m.source} · {m.coverage}. {count(m.valid)} accepted, {count(m.rejected)} rejected.{' '}
+          {m.valid !== s.entries.length && (
+            <>
+              {count(s.entries.length)} loaded. {count(m.valid - s.entries.length)} could not be
+              initialized.{' '}
+            </>
+          )}
           {m.kind === 'public' && (
             <>
               GP fetched {utc(m.fetched)}.{' '}
@@ -330,6 +363,11 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
         catalog sources and keeps historical codes together. Company and agency names use documented
         associations where possible. A role can be a mission, a launcher or a debris parent. It cannot
         establish ownership today or responsibility for a breakup.
+      </p>
+      <p>
+        Select Debris and then Parents to compare fragments by original spacecraft. A fragment can have a
+        known parent but no documented company or agency. The denominator includes only debris in your
+        current scope, including unidentified fragments.
       </p>
       <p>
         Ranks use counts. Equal totals share a rank. Percentages use every object in your chosen scope,
@@ -359,7 +397,9 @@ function Method({ a, s, close }: WorkProps & { close: () => void }) {
 export default function Rankings({ a, s, initial }: WorkProps & { initial?: Association }) {
   const simulated = s.manifest?.kind === 'demo' || s.manifest?.kind === 'benchmark'
   const [by, setBy] = useState<Dimension>(initial?.by ?? (simulated ? 'owner' : 'country'))
-  const [category, setType] = useState<Category>()
+  const [category, setType] = useState<Category | undefined>(
+    initial?.by === 'parent' ? 'Debris' : undefined,
+  )
   const [orbit, setOrbit] = useState<OrbitCode>()
   const [inView, setView] = useState(false)
   const [term, search] = useState('')
@@ -392,6 +432,10 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
   const amount = counts.reduce((sum, n) => sum + n, 0)
   const selectedName = category ? objectLabels[category] : 'All objects'
   const base = matches?.length ?? s.entries.length
+  function changeType(type?: Category) {
+    if (by === 'parent' && type !== 'Debris') setBy(simulated ? 'owner' : 'country')
+    setType(type)
+  }
   function reset() {
     search('')
     select(undefined)
@@ -483,7 +527,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
               aria-pressed={c === category}
               onClick={() => {
                 reset()
-                setType(c)
+                changeType(c)
               }}
               style={{ '--ink': c ? colors[i - 1] : 'var(--orange)' } as CSSProperties}
             >
@@ -529,8 +573,13 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
       )}
       <div className="rank-columns">
         <section className="rank-main" aria-label="Ranked groups">
-          <fieldset className="rank-tabs" aria-label="Group objects by">
+          <fieldset
+            className="rank-tabs"
+            aria-label="Group objects by"
+            data-parents={category === 'Debris'}
+          >
             {dimensions.map((field) => {
+              if (field === 'parent' && category !== 'Debris') return null
               const Icon = icons[field]
               return (
                 <button
@@ -618,7 +667,9 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                   {q
                     ? 'Try a different name or code.'
                     : total
-                      ? 'See source codes or inspect the unmatched records below.'
+                      ? by === 'owner'
+                        ? 'These objects have no source code. Browse their individual records.'
+                        : 'See source codes or inspect the unmatched records below.'
                       : 'Choose another type or clear the orbit and scope filters.'}
                 </p>
                 <button
@@ -626,16 +677,23 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                   onClick={() => {
                     reset()
                     if (!q) {
-                      if (total) setBy('owner')
+                      if (total && by === 'owner') show(other)
+                      else if (total) setBy('owner')
                       else {
-                        setType(undefined)
+                        changeType()
                         setOrbit(undefined)
                         setView(false)
                       }
                     }
                   }}
                 >
-                  {q ? 'Clear search' : total ? 'View source codes' : 'Show full catalog'}
+                  {q
+                    ? 'Clear search'
+                    : total
+                      ? by === 'owner'
+                        ? 'View unassigned objects'
+                        : 'View source codes'
+                      : 'Show full catalog'}
                 </button>
               </div>
             )}

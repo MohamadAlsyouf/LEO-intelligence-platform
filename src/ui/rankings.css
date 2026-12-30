@@ -147,6 +147,19 @@
   justify-content: space-between;
   min-height: 54px;
 }
+.fragment-event {
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+}
+.fragment-event .micro {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.fragment-event p {
+  font-size: 0.9rem;
+  color: var(--text);
+}
 .rank-tabs button.icon {
   flex: none;
   position: relative;
@@ -844,7 +857,13 @@ button.rank-result[aria-current="true"] {
     height: 185px;
   }
 }
-@media (max-width: 430px) {
+@container work (width > 26.875rem) and (width <= 33rem) {
+  .rank-tabs[data-parents="true"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container work (width <= 26.875rem) {
   .rank-tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -865,7 +884,7 @@ button.rank-result[aria-current="true"] {
   .rank-tabs button[aria-pressed="true"]::after {
     display: none;
   }
-  .rank-tabs button.icon:nth-last-child(2) {
+  .rank-tabs[data-parents="false"] button.icon:nth-last-child(2) {
     grid-column: span 2;
   }
   .rank-columns {
