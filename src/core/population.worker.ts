@@ -2,7 +2,7 @@ import type { SatRec } from 'satellite.js'
 import { MAX_IMPORT_BYTES, MAX_SNAPSHOT_BYTES, parseGP, validatePublicBytes } from '../catalog'
 import { createOrbit, meanOrbit, stateInto } from '../physics'
 import type { Entry, Snapshot } from '../shared'
-import { INTERVAL, type Source, type WorkerReply, type WorkerRequest } from './buffers'
+import type { Source, WorkerReply, WorkerRequest } from './buffers'
 import { cachedSnapshot, saveSnapshot } from './cache'
 import { catalogIndex } from './catalog-index'
 import { BENCH_SEED, DEMO_UTC, fromRecords, generated, historySample } from './generate'
@@ -140,6 +140,7 @@ const yieldJob = () =>
 async function produce(job: Job) {
   const before = performance.now()
   const { start, end, reverse } = job
+  const limit = SPAN + (end - start)
   const a = acquire()
   const b = acquire()
   const reuseA = edge?.t === start
@@ -160,11 +161,11 @@ async function produce(job: Job) {
     // One guard interval supports Hermite pairs that straddle a model limit.
     // Only the actual display instant decides visibility, in membership().
     if (!reuseA) {
-      if (Math.abs(epochs[i] - start) <= SPAN + INTERVAL) stateInto(sat, start, a, at)
+      if (Math.abs(epochs[i] - start) <= limit) stateInto(sat, start, a, at)
       else a.fill(Number.NaN, at, at + 6)
     }
     if (!reuseB) {
-      if (Math.abs(epochs[i] - end) <= SPAN + INTERVAL) stateInto(sat, end, b, at)
+      if (Math.abs(epochs[i] - end) <= limit) stateInto(sat, end, b, at)
       else b.fill(Number.NaN, at, at + 6)
     }
   }

@@ -3,7 +3,7 @@ import type { CatalogIndex } from './catalog-index'
 import {
   current,
   inside,
-  INTERVAL,
+  pairInterval,
   type Pair,
   type Source,
   type WorkerReply,
@@ -21,10 +21,11 @@ export class Population {
   private pair: Pair | null = null
   private neighbor: Pair | null = null
   private unseenNeighbor = false
-  private request: number | null = null
+  private request: 'playing' | 'paused' | null = null
   private direction = 0
   private sentAt = 0
   private ready = false
+  private interval = pairInterval(0)
   private latePairs = 0
   private catchUpBudget = 0
   received = 0
@@ -56,6 +57,7 @@ export class Population {
             return
           }
           this.index = data.index
+          this.interval = pairInterval(this.entries.length)
           this.ready = true
           commit(data.manifest, data.issues)
           break
@@ -70,10 +72,12 @@ export class Population {
           this.received++
           this.lastCompute = data.ms
           this.lastLatency = performance.now() - this.sentAt
+          // A paused seek has no playback deadline. Its interval remains
+          // usable, but a missed edge is not evidence of a slow worker.
+          this.unseenNeighbor = this.request === 'playing'
           this.request = null
           this.release(this.neighbor)
           this.neighbor = data
-          this.unseenNeighbor = true
           this.onPair()
           break
       }
@@ -99,23 +103,27 @@ export class Population {
     this.post({ type: 'cancel', seek: this.seek })
   }
   // Invalidate the old prefetch before it can replace a useful previous
-  // interval. A pause keeps that history until playback actually resumes.
+  // interval. A frozen request can point away from either playback direction
+  // at a grid edge. Replace unfinished ones with a full interval on resume.
   setDirection(rate: number) {
-    if (!rate) return
+    if (!rate) {
+      this.latePairs = 0
+      return
+    }
     const sign = Math.sign(rate)
-    if (this.direction && sign !== this.direction) this.cancel()
+    if (this.request === 'paused' || (this.direction && sign !== this.direction)) this.cancel()
     this.direction = sign
   }
-  private advance(start: number, reverse: boolean) {
-    this.request = start
+  private advance(start: number, rate: number) {
+    this.request = rate ? 'playing' : 'paused'
     this.sentAt = performance.now()
     this.post({
       type: 'advance',
       catalog: this.catalog,
       seek: this.seek,
       start,
-      end: start + INTERVAL,
-      reverse,
+      end: start + this.interval,
+      reverse: rate < 0,
     })
   }
   // Never extrapolate. Hold at most one current and one adjacent pair, with
@@ -131,9 +139,9 @@ export class Population {
     }
     if (inside(this.pair, t)) {
       this.latePairs = 0
-      const desired = rate < 0 ? this.pair.start - INTERVAL : this.pair.end
+      const desired = rate < 0 ? this.pair.start - this.interval : this.pair.end
       if (rate && this.request === null && this.neighbor?.start !== desired)
-        this.advance(desired, rate < 0)
+        this.advance(desired, rate)
       return this.pair
     }
     if (this.request === null) {
@@ -146,14 +154,15 @@ export class Population {
       // UTC grid alignment can waste nearly the entire interval after a seek.
       // Retain a reusable boundary if at least half the interval is left.
       // Otherwise start a full interval at the current clock reading.
-      let start = reverse ? Math.ceil(t) - INTERVAL : Math.floor(t)
+      const span = this.interval
+      let start = reverse ? Math.ceil(t) - span : Math.floor(t)
       this.catchUpBudget = 0
-      if (!rate) start = Math.floor(t / INTERVAL) * INTERVAL
-      else if (this.unseenNeighbor && edge !== undefined && past > 0 && past <= INTERVAL / 2) {
-        start = reverse ? edge - INTERVAL : edge
-        this.catchUpBudget = INTERVAL - past
+      if (!rate) start = Math.floor(t / span) * span
+      else if (this.unseenNeighbor && edge !== undefined && past > 0 && past <= span / 2) {
+        start = reverse ? edge - span : edge
+        this.catchUpBudget = span - past
       }
-      this.advance(start, reverse)
+      this.advance(start, rate)
     }
     return null
   }
@@ -166,7 +175,7 @@ export class Population {
     if (this.latePairs === 2 && 1.25 * this.lastLatency * Math.abs(rate) < this.catchUpBudget)
       return rate
     this.latePairs = 0
-    const ceiling = INTERVAL / Math.max(1, 1.6 * this.lastLatency)
+    const ceiling = this.interval / Math.max(1, 1.6 * this.lastLatency)
     const next = [120, 60, 10].find((r) => r < Math.abs(rate) && r <= ceiling) ?? 1
     return Math.sign(rate) * next
   }

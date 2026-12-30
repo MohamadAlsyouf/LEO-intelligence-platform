@@ -3,7 +3,7 @@ import { type SatRec, createOrbit, sampleAt } from '../physics'
 import { Rig } from '../scene/rig'
 import type { Entry, Manifest, Observer, Panel, Sample, Selection, SheetSize } from '../shared'
 import { Analysis } from './analysis'
-import type { Pair, Source } from './buffers'
+import { largeCatalog, type Pair, type Source } from './buffers'
 import { cachedManifest } from './cache'
 import { OrbitClock } from './clock'
 import {
@@ -773,7 +773,7 @@ export class Atlas {
     this.invalidate()
   }
   rate = (rate: number) => {
-    if (Math.abs(rate) > 120 && this.s.entries.length > 60000) {
+    if (Math.abs(rate) > 120 && largeCatalog(this.s.entries.length)) {
       this.notice('This catalog uses a 120× playback limit to keep positions current.')
       rate = 120 * Math.sign(rate)
     }
