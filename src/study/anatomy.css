@@ -1,0 +1,194 @@
+.guide-anatomy {
+  container: anatomy / inline-size;
+  min-width: 0;
+  overflow: hidden;
+  background: #090f17;
+  color: #f6f8fa;
+  border-radius: 12px;
+  border: 1px solid #2b3644;
+  font-family: Geist, "Segoe UI", sans-serif;
+}
+
+.guide-anatomy figure {
+  display: grid;
+  margin: 0;
+}
+
+.guide-anatomy .ga-stage {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding: 14px 7px;
+}
+
+.guide-anatomy .ga-plate {
+  position: relative;
+  width: min(100%, 474px);
+  margin: 0 auto;
+}
+
+.guide-anatomy .ga-plate > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 260;
+}
+
+.guide-anatomy .ga-pin,
+.guide-anatomy .ga-pin[aria-pressed]:not(.primary) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #a6dafa;
+}
+
+.guide-anatomy .ga-pin span {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 5cqi, 28px);
+  aspect-ratio: 1;
+  color: inherit;
+  border-radius: 50%;
+  background: #132332;
+  border: 1px solid #82b4d3;
+  font: 600 0.8125rem / 1 var(--mono);
+}
+
+.guide-anatomy .ga-pin:hover span {
+  background: #244558;
+  border-color: #e2f5ff;
+  color: white;
+}
+
+.guide-anatomy .ga-pin[aria-pressed="true"] span {
+  border-color: #ff965c;
+  color: #140a06;
+  background: #ff783e;
+  box-shadow:
+    0 0 0 3px #090f17,
+    0 0 0 4px #ff783e88;
+}
+
+.guide-anatomy .ga-pin:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+.guide-anatomy figcaption {
+  position: relative;
+  display: grid;
+  align-content: start;
+  border-top: 1px solid #2b3644;
+  background: #101720;
+  padding: 12px 16px 15px;
+}
+
+.guide-anatomy .ga-description {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.guide-anatomy .ga-index {
+  font: 550 0.75rem / 1.35 var(--mono);
+  color: #ff965f;
+  white-space: nowrap;
+}
+
+.guide-anatomy .ga-description strong {
+  font-size: 1rem;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  color: #f6f8fa;
+}
+
+.guide-anatomy .ga-detail {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  line-height: 1.47;
+  color: #c6d3de;
+}
+
+.guide-anatomy .ga-step {
+  display: none;
+}
+
+.guide-anatomy .ga-step button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  background: #121f2c;
+  color: #a6dafa;
+}
+
+.guide-anatomy .ga-step button:hover {
+  background: #233648;
+  border-color: #759fbb;
+}
+
+@container anatomy (min-width: 420px) {
+  .guide-anatomy .ga-stage {
+    padding-block: 10px;
+  }
+
+  .guide-anatomy .ga-step {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    right: 12px;
+    top: 4px;
+  }
+
+  .guide-anatomy .ga-description strong {
+    min-height: 32px;
+    padding-right: 98px;
+  }
+}
+
+@container anatomy (min-width: 660px) {
+  .guide-anatomy figure {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 30cqi, 267px);
+    min-height: 280px;
+  }
+
+  .guide-anatomy .ga-stage {
+    padding: 13px;
+  }
+
+  .guide-anatomy .ga-plate {
+    width: 100%;
+  }
+
+  .guide-anatomy figcaption {
+    border-top: 0;
+    border-left: 1px solid #2b3644;
+    align-content: center;
+    gap: 18px;
+    padding: 16px 20px;
+  }
+
+  .guide-anatomy .ga-description {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .guide-anatomy .ga-description strong {
+    min-height: 0;
+    padding-right: 0;
+    font-size: 1.125rem;
+    line-height: 1.27;
+  }
+
+  .guide-anatomy .ga-step {
+    position: static;
+  }
+}
