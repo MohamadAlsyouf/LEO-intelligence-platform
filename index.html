@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <meta name="description" content="Explore Earth orbit with local SGP4 models, altitude filters and sky passes." />
+    <link rel="icon" href="/apse.svg" />
+    <link rel="preload" as="image" crossorigin href="/maps/day.webp" />
+    <link rel="preload" as="image" crossorigin href="/maps/night.webp" />
+    <link rel="preload" as="image" crossorigin href="/maps/clouds.webp" />
+    <title>APSE · Atlas of Earth orbit</title>
+  </head>
+  <body style="background:#05080d;color:#f3f5f7;margin:0">
+    <div id="root"></div>
+    <noscript>Enable JavaScript to calculate and explore satellite positions locally.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
