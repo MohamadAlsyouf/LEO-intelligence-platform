@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Unknown object</title>
+  <defs>
+    <linearGradient id="steel" x2=".45" y2="1">
+      <stop stop-color="#f1f8ff"/>
+      <stop offset=".5" stop-color="#adbed2"/>
+      <stop offset="1" stop-color="#768aa3"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 5 85 26V70L48 91 11 70V26Z" stroke="url(#steel)" fill="#111a26" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M35 36a13 12 0 1 1 20 10c-6 4-7 5-7 10" stroke="url(#steel)" fill="none" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="48" cy="70" r="4.8" fill="#dbe7f3"/>
+</svg>
