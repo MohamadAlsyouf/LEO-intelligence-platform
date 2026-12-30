@@ -1,5 +1,5 @@
 {
-  "verifiedUtc": "2026-12-26T23:18:22.472Z",
+  "verifiedUtc": "2026-12-30T19:05:24.926Z",
   "platform": "win32 x64",
   "cleanInstall": {
     "node": "22.24.0",
@@ -9,10 +9,16 @@
       "APSE_OFFLINE": true
     },
     "commands": [
-      "npm ci --no-fund --no-audit --prefer-offline",
+      "npm ci --offline --no-fund --no-audit",
       "npm run check",
       "npm run verify:dev",
-      "npm run test:browser"
+      "npm run verify:restart",
+      "npm test -- --reporter=json --outputFile=unit-raw.json",
+      "npm run test:browser",
+      "npm run report:browser",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run verify:catalog"
     ],
     "passedChecks": [
       "clean install",
@@ -21,7 +27,9 @@
       "unit and contracts",
       "production build and distribution scan",
       "development smoke check",
-      "browser suite"
+      "concurrent and interrupted server restart",
+      "browser suite",
+      "synthetic catalog totals and handoffs"
     ],
     "lockfileSha256": "21f1a0ab41b7e67e45562894628b61338972e59f56c4ef70864ea6136ed05efe",
     "unit": "unit.json",
@@ -29,10 +37,10 @@
   },
   "workspace": {
     "node": "v22.12.0",
-    "matchingInputFiles": 147,
-    "matchingDistributionFiles": 29
+    "matchingInputFiles": 200,
+    "matchingDistributionFiles": 40
   },
-  "comparison": "Compared each source, fixture, configuration and output file byte for byte, including the complete production file list. The directory for the clean install had its own node_modules and no provider cache.",
+  "comparison": "Source, fixture, configuration and distribution bytes and file lists matched. The isolated build had its own node_modules outside the repository and no public cache. A deferred keyboard focus transfer was corrected after a WebKit test failure. The isolated build, unit tests and entire browser suite were repeated after the correction.",
   "files": [
     {
       "file": "apse.svg",
@@ -40,9 +48,19 @@
       "sha256": "dba9845156e1b10950ac00a742400f85caa9de64ffdf1e43f9120f6d22134d4d"
     },
     {
-      "file": "assets/Panels-CkzmKOsP.js",
-      "bytes": 38946,
-      "sha256": "ad0e34df3759c49bebe11aa96cf5cf14675f2ecc650948f1e17f85cc83f58ece"
+      "file": "assets/Guide-CMDp7fHj.js",
+      "bytes": 112057,
+      "sha256": "d49bc92cdf6177e261c443423b9ad9637553bb388086b5f90a0de19ff74d3a91"
+    },
+    {
+      "file": "assets/Guide-CkdFFMsD.css",
+      "bytes": 23352,
+      "sha256": "06e137e9e62d165373880d5b6d37f0bf4022351db10d317d7e1b594c6f458e36"
+    },
+    {
+      "file": "assets/Panels-BeW_u68H.js",
+      "bytes": 40139,
+      "sha256": "6adbcc8c02af9b2ab6b0ef6d5eba8bb60708c2acee53706b6cc36d2d4b7bf2db"
     },
     {
       "file": "assets/Panels-rRQh3AZl.css",
@@ -50,9 +68,39 @@
       "sha256": "30bcbed7bf2c95e2abc552f3dc37d27f6fbbbc35f49f45470bb9ef1a0f93f9d6"
     },
     {
+      "file": "assets/Rankings-BfLzctZZ.css",
+      "bytes": 14959,
+      "sha256": "a2610febc1d1381f02b7fa30ea242ff8e7a9d318010114e17501f4b87e8d2b94"
+    },
+    {
+      "file": "assets/Rankings-YAMYdwPO.js",
+      "bytes": 20719,
+      "sha256": "2ba485367d1ee305e978c971979f4a2a7359f44116a6a32052ac1609362ad0e9"
+    },
+    {
+      "file": "assets/Workspace-BXa6BbJy.js",
+      "bytes": 2664,
+      "sha256": "6bf5f5c45d166d7a7500b2b17560fcb9eef9a42decf435d0a72671377e740418"
+    },
+    {
+      "file": "assets/Workspace-ctkty8Gq.css",
+      "bytes": 3804,
+      "sha256": "500b2dfc972828f81d34246664311f9369c1140217a3a8604a2586a5292f9926"
+    },
+    {
       "file": "assets/analysis.worker-DWoqBBL9.js",
       "bytes": 27819,
       "sha256": "d3e308c51c73b457ed35ff8bbd77527d8d90d8458bc473cc76c53ac7bfbc3463"
+    },
+    {
+      "file": "assets/check-BX8ZHqlD.js",
+      "bytes": 154,
+      "sha256": "bf6dee2119b2ffcd7ff189cf85fab7ff5dda0dbff4fa09a7b7dc18d71ac3c51a"
+    },
+    {
+      "file": "assets/chevron-left-DiuUbksR.js",
+      "bytes": 160,
+      "sha256": "a9b7ff67e4c9b982010ac4068e32325c3432f38e982a522ca8a793cc8ba57e80"
     },
     {
       "file": "assets/constellation-DSVFMbPZ.webp",
@@ -70,6 +118,11 @@
       "sha256": "a4cb4b263721bb87eb0a8a36719261eea9fe51447b65417385b4296f1f7df84e"
     },
     {
+      "file": "assets/filters-BK2aFnHF.js",
+      "bytes": 38837,
+      "sha256": "87602ffd1d5cb1a95f89e1629861932f5a98783da74181e5ee144e77c598ced0"
+    },
+    {
       "file": "assets/geist-latin-wght-normal-BQdwXu15.woff2",
       "bytes": 28384,
       "sha256": "d1be403247b5ee7cb136b88a600508b6a6f5ffd8076c26d34547624fb16818ee"
@@ -80,19 +133,24 @@
       "sha256": "c78bb3035ab0693ebba08f31d5eb6c98afd7aedc587a8d5d46f2d9d6e5d80c9c"
     },
     {
-      "file": "assets/index-42_jzuG0.js",
-      "bytes": 376624,
-      "sha256": "51260cb3f955160101a0edbdbc934e22f1fd951e5f4823a4150b11ac476da234"
+      "file": "assets/index-Dn6DQksD.js",
+      "bytes": 375486,
+      "sha256": "4522582857579aa9bfb33c27defdc2cdf7e67c6aef4b85eef749335f5d9bb12b"
     },
     {
-      "file": "assets/index-DG4wsF4J.css",
-      "bytes": 36430,
-      "sha256": "fd82cd5a0f59beb8448bee0eda9558d01542882431546caf77aef7a3d5e7b5bd"
+      "file": "assets/index-pvMxk_v3.css",
+      "bytes": 42449,
+      "sha256": "2355c635c83bce3f4af82286e9484dc6c3287fe3c9bed9409a8ccfeccd7c74f4"
     },
     {
-      "file": "assets/population.worker-5LX5irEl.js",
-      "bytes": 37603,
-      "sha256": "a3f9208ceda07e38c3aff0c9fe7bd572810234be7357e1cd78ef74be370028d9"
+      "file": "assets/jsx-runtime-C7vCqlvo.js",
+      "bytes": 11648,
+      "sha256": "0e0618998acb9dceaa57c4e48a8771a065ada03b8893393b8b2be31d98d27c03"
+    },
+    {
+      "file": "assets/population.worker-CE_NYPq6.js",
+      "bytes": 38284,
+      "sha256": "b5b1b48b2d410a5adcf7b2cbcf0e0b9aa34d89c4d05734d8bee3c87778569600"
     },
     {
       "file": "assets/rocket-BHMYUhOn.webp",
@@ -115,6 +173,11 @@
       "sha256": "9232f8c85f30b0fa612166454015128ca9598b605a711ae023d8e56dbbaeb20c"
     },
     {
+      "file": "assets/satellite-B_kVTVS7.js",
+      "bytes": 780,
+      "sha256": "a36945e2dd2d6a0cc0572625c4ac8275012806b77397ee1e244ce5eb9073184c"
+    },
+    {
       "file": "assets/station-DxCuDa4d.webp",
       "bytes": 43282,
       "sha256": "cc9e83b04bcea2b6b824afea311b76faaa5620cbee160b69b53196a877b2d9d4"
@@ -131,8 +194,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 1083,
-      "sha256": "9d17f26cb4eda49040a1207946fdf11608e292fbcd5331c176919cf43a083fe5"
+      "bytes": 1243,
+      "sha256": "cc3ec8e85c5b27d9df46214b0f0220a74674c3fa4a7d6d2c784175806c82240c"
     },
     {
       "file": "licenses/geist-mono.txt",

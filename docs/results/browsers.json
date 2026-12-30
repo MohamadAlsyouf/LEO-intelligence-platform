@@ -1,8 +1,8 @@
 {
   "stats": {
-    "startTime": "2026-12-26T23:09:16.170Z",
-    "duration": 534015.215,
-    "expected": 132,
+    "startTime": "2026-12-30T18:46:20.764Z",
+    "duration": 1079883.4170000001,
+    "expected": 174,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
@@ -24,7 +24,7 @@
       },
       {
         "name": "Inspector",
-        "passes": 29,
+        "passes": 30,
         "manual": [
           "color-contrast"
         ],
@@ -66,7 +66,7 @@
       },
       {
         "name": "Inspector",
-        "passes": 29,
+        "passes": 30,
         "manual": [
           "color-contrast"
         ],
@@ -108,7 +108,7 @@
       },
       {
         "name": "Inspector",
-        "passes": 29,
+        "passes": 30,
         "manual": [
           "color-contrast"
         ],
@@ -149,8 +149,8 @@
       ],
       "channels": 780300,
       "changedOver12": 0,
-      "light": 148953,
-      "dark": 249236
+      "light": 146228,
+      "dark": 250480
     },
     "firefox": {
       "decoded": [
@@ -160,8 +160,8 @@
       ],
       "channels": 780300,
       "changedOver12": 0,
-      "light": 149001,
-      "dark": 249226
+      "light": 146271,
+      "dark": 250469
     },
     "webkit": {
       "decoded": [
@@ -171,8 +171,8 @@
       ],
       "channels": 780300,
       "changedOver12": 0,
-      "light": 148966,
-      "dark": 249354
+      "light": 146235,
+      "dark": 250604
     }
   },
   "checks": [
@@ -181,924 +181,1218 @@
       "section": "accessibility.spec.ts",
       "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
       "status": "passed",
-      "ms": 2625
+      "ms": 5134
     },
     {
       "engine": "firefox",
       "section": "accessibility.spec.ts",
       "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
       "status": "passed",
-      "ms": 4861
+      "ms": 6323
     },
     {
       "engine": "webkit",
       "section": "accessibility.spec.ts",
       "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
       "status": "passed",
-      "ms": 3295
+      "ms": 5202
     },
     {
       "engine": "chromium",
       "section": "accessibility.spec.ts",
       "test": "altitude axes separate adjacent labels at full size and on narrow screens",
       "status": "passed",
-      "ms": 3885
+      "ms": 3773
     },
     {
       "engine": "firefox",
       "section": "accessibility.spec.ts",
       "test": "altitude axes separate adjacent labels at full size and on narrow screens",
       "status": "passed",
-      "ms": 3936
+      "ms": 4501
     },
     {
       "engine": "webkit",
       "section": "accessibility.spec.ts",
       "test": "altitude axes separate adjacent labels at full size and on narrow screens",
       "status": "passed",
-      "ms": 3611
+      "ms": 5201
     },
     {
       "engine": "chromium",
       "section": "accessibility.spec.ts",
       "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
       "status": "passed",
-      "ms": 7289
+      "ms": 9302
     },
     {
       "engine": "firefox",
       "section": "accessibility.spec.ts",
       "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
       "status": "passed",
-      "ms": 12014
+      "ms": 13911
     },
     {
       "engine": "webkit",
       "section": "accessibility.spec.ts",
       "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
       "status": "passed",
-      "ms": 17080
+      "ms": 24606
     },
     {
       "engine": "chromium",
       "section": "accessibility.spec.ts",
       "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
       "status": "passed",
-      "ms": 3483
+      "ms": 3784
     },
     {
       "engine": "firefox",
       "section": "accessibility.spec.ts",
       "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
       "status": "passed",
-      "ms": 4363
+      "ms": 5709
     },
     {
       "engine": "webkit",
       "section": "accessibility.spec.ts",
       "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
       "status": "passed",
-      "ms": 4250
+      "ms": 7656
     },
     {
       "engine": "chromium",
       "section": "accessibility.spec.ts / touch landscape",
       "test": "transport, search, inspector and header keep 44px targets after rotation",
       "status": "passed",
-      "ms": 3588
+      "ms": 4421
     },
     {
       "engine": "firefox",
       "section": "accessibility.spec.ts / touch landscape",
       "test": "transport, search, inspector and header keep 44px targets after rotation",
       "status": "passed",
-      "ms": 4195
+      "ms": 4760
     },
     {
       "engine": "webkit",
       "section": "accessibility.spec.ts / touch landscape",
       "test": "transport, search, inspector and header keep 44px targets after rotation",
       "status": "passed",
-      "ms": 3993
+      "ms": 5069
     },
     {
       "engine": "chromium",
       "section": "graphics.spec.ts",
       "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
       "status": "passed",
-      "ms": 3955
+      "ms": 4499
     },
     {
       "engine": "firefox",
       "section": "graphics.spec.ts",
       "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
       "status": "passed",
-      "ms": 5972
+      "ms": 8182
     },
     {
       "engine": "webkit",
       "section": "graphics.spec.ts",
       "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
       "status": "passed",
-      "ms": 6619
+      "ms": 10959
     },
     {
       "engine": "chromium",
       "section": "graphics.spec.ts",
       "test": "a far-side seek can reveal the subject without following or changing the instant",
       "status": "passed",
-      "ms": 3084
+      "ms": 3464
     },
     {
       "engine": "firefox",
       "section": "graphics.spec.ts",
       "test": "a far-side seek can reveal the subject without following or changing the instant",
       "status": "passed",
-      "ms": 4485
+      "ms": 5724
     },
     {
       "engine": "webkit",
       "section": "graphics.spec.ts",
       "test": "a far-side seek can reveal the subject without following or changing the instant",
       "status": "passed",
-      "ms": 4180
+      "ms": 6648
     },
     {
       "engine": "chromium",
       "section": "graphics.spec.ts",
       "test": "a partially clipped selection can be recentered without starting Follow",
       "status": "passed",
-      "ms": 2091
+      "ms": 2410
     },
     {
       "engine": "firefox",
       "section": "graphics.spec.ts",
       "test": "a partially clipped selection can be recentered without starting Follow",
       "status": "passed",
-      "ms": 3108
+      "ms": 4750
     },
     {
       "engine": "webkit",
       "section": "graphics.spec.ts",
       "test": "a partially clipped selection can be recentered without starting Follow",
       "status": "passed",
-      "ms": 3198
+      "ms": 5626
     },
     {
       "engine": "chromium",
       "section": "graphics.spec.ts",
       "test": "decoded detail textures match the image fallback in orientation, light and color",
       "status": "passed",
-      "ms": 2509
+      "ms": 2854
     },
     {
       "engine": "firefox",
       "section": "graphics.spec.ts",
       "test": "decoded detail textures match the image fallback in orientation, light and color",
       "status": "passed",
-      "ms": 3373
+      "ms": 6857
     },
     {
       "engine": "webkit",
       "section": "graphics.spec.ts",
       "test": "decoded detail textures match the image fallback in orientation, light and color",
       "status": "passed",
-      "ms": 3198
+      "ms": 5746
     },
     {
       "engine": "chromium",
       "section": "graphics.spec.ts",
       "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
       "status": "passed",
-      "ms": 2966
+      "ms": 3356
     },
     {
       "engine": "firefox",
       "section": "graphics.spec.ts",
       "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
       "status": "passed",
-      "ms": 4998
+      "ms": 5390
     },
     {
       "engine": "webkit",
       "section": "graphics.spec.ts",
       "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
       "status": "passed",
-      "ms": 4349
+      "ms": 12515
     },
     {
       "engine": "chromium",
-      "section": "graphics.spec.ts / DPR 1",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
       "status": "passed",
-      "ms": 3643
+      "ms": 2332
     },
     {
       "engine": "firefox",
-      "section": "graphics.spec.ts / DPR 1",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
-      "status": "passed",
-      "ms": 4537
-    },
-    {
-      "engine": "webkit",
-      "section": "graphics.spec.ts / DPR 1",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
-      "status": "passed",
-      "ms": 4577
-    },
-    {
-      "engine": "chromium",
-      "section": "graphics.spec.ts / DPR 2",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
-      "status": "passed",
-      "ms": 4109
-    },
-    {
-      "engine": "firefox",
-      "section": "graphics.spec.ts / DPR 2",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
-      "status": "passed",
-      "ms": 6311
-    },
-    {
-      "engine": "webkit",
-      "section": "graphics.spec.ts / DPR 2",
-      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
-      "status": "passed",
-      "ms": 6381
-    },
-    {
-      "engine": "chromium",
-      "section": "graphics.spec.ts / 390 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 5233
-    },
-    {
-      "engine": "firefox",
-      "section": "graphics.spec.ts / 390 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 6582
-    },
-    {
-      "engine": "webkit",
-      "section": "graphics.spec.ts / 390 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 8153
-    },
-    {
-      "engine": "chromium",
-      "section": "graphics.spec.ts / 360 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 5706
-    },
-    {
-      "engine": "firefox",
-      "section": "graphics.spec.ts / 360 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 6302
-    },
-    {
-      "engine": "webkit",
-      "section": "graphics.spec.ts / 360 px touch input",
-      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
-      "status": "passed",
-      "ms": 7467
-    },
-    {
-      "engine": "chromium",
-      "section": "journeys.spec.ts",
-      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
-      "status": "passed",
-      "ms": 8165
-    },
-    {
-      "engine": "firefox",
-      "section": "journeys.spec.ts",
-      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
-      "status": "passed",
-      "ms": 9898
-    },
-    {
-      "engine": "webkit",
-      "section": "journeys.spec.ts",
-      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
-      "status": "passed",
-      "ms": 9139
-    },
-    {
-      "engine": "chromium",
-      "section": "journeys.spec.ts",
-      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
-      "status": "passed",
-      "ms": 4532
-    },
-    {
-      "engine": "firefox",
-      "section": "journeys.spec.ts",
-      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
-      "status": "passed",
-      "ms": 5935
-    },
-    {
-      "engine": "webkit",
-      "section": "journeys.spec.ts",
-      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
-      "status": "passed",
-      "ms": 5911
-    },
-    {
-      "engine": "chromium",
-      "section": "journeys.spec.ts",
-      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
-      "status": "passed",
-      "ms": 3661
-    },
-    {
-      "engine": "firefox",
-      "section": "journeys.spec.ts",
-      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
-      "status": "passed",
-      "ms": 4905
-    },
-    {
-      "engine": "webkit",
-      "section": "journeys.spec.ts",
-      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
-      "status": "passed",
-      "ms": 4784
-    },
-    {
-      "engine": "chromium",
-      "section": "journeys.spec.ts",
-      "test": "private import, invalid data and delayed selection cannot leak into a scene",
-      "status": "passed",
-      "ms": 2713
-    },
-    {
-      "engine": "firefox",
-      "section": "journeys.spec.ts",
-      "test": "private import, invalid data and delayed selection cannot leak into a scene",
-      "status": "passed",
-      "ms": 3907
-    },
-    {
-      "engine": "webkit",
-      "section": "journeys.spec.ts",
-      "test": "private import, invalid data and delayed selection cannot leak into a scene",
-      "status": "passed",
-      "ms": 3787
-    },
-    {
-      "engine": "chromium",
-      "section": "journeys.spec.ts",
-      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
-      "status": "passed",
-      "ms": 3455
-    },
-    {
-      "engine": "firefox",
-      "section": "journeys.spec.ts",
-      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
-      "status": "passed",
-      "ms": 5768
-    },
-    {
-      "engine": "webkit",
-      "section": "journeys.spec.ts",
-      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
-      "status": "passed",
-      "ms": 4358
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts",
-      "test": "globe renders a visible station silhouette",
-      "status": "passed",
-      "ms": 1989
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts",
-      "test": "globe renders a visible station silhouette",
-      "status": "passed",
-      "ms": 2954
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts",
-      "test": "globe renders a visible station silhouette",
-      "status": "passed",
-      "ms": 2970
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts",
-      "test": "globe hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 2251
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts",
-      "test": "globe hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 2795
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts",
-      "test": "globe hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 2996
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts",
-      "test": "map renders a visible station silhouette",
-      "status": "passed",
-      "ms": 1688
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts",
-      "test": "map renders a visible station silhouette",
-      "status": "passed",
-      "ms": 2367
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts",
-      "test": "map renders a visible station silhouette",
-      "status": "passed",
-      "ms": 2320
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts",
-      "test": "map hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 1805
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts",
-      "test": "map hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 2531
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts",
-      "test": "map hover marks the object center and an off-center click selects it",
-      "status": "passed",
-      "ms": 2542
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts / globe touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 1865
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts / globe touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 2423
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts / globe touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 2588
-    },
-    {
-      "engine": "chromium",
-      "section": "markers.spec.ts / map touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 1816
-    },
-    {
-      "engine": "firefox",
-      "section": "markers.spec.ts / map touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 1845
-    },
-    {
-      "engine": "webkit",
-      "section": "markers.spec.ts / map touch picking",
-      "test": "a tap 20 CSS pixels from a marker selects the object",
-      "status": "passed",
-      "ms": 2064
-    },
-    {
-      "engine": "chromium",
-      "section": "precision.spec.ts",
-      "test": "resampling preserves static colors but updates filters and restored scenes",
-      "status": "passed",
-      "ms": 2092
-    },
-    {
-      "engine": "firefox",
-      "section": "precision.spec.ts",
-      "test": "resampling preserves static colors but updates filters and restored scenes",
-      "status": "passed",
-      "ms": 2557
-    },
-    {
-      "engine": "webkit",
-      "section": "precision.spec.ts",
-      "test": "resampling preserves static colors but updates filters and restored scenes",
-      "status": "passed",
-      "ms": 3384
-    },
-    {
-      "engine": "chromium",
-      "section": "precision.spec.ts",
-      "test": "both UTC cursors and the second readout match the direct marker at high rates",
-      "status": "passed",
-      "ms": 3854
-    },
-    {
-      "engine": "firefox",
-      "section": "precision.spec.ts",
-      "test": "both UTC cursors and the second readout match the direct marker at high rates",
-      "status": "passed",
-      "ms": 4665
-    },
-    {
-      "engine": "webkit",
-      "section": "precision.spec.ts",
-      "test": "both UTC cursors and the second readout match the direct marker at high rates",
-      "status": "passed",
-      "ms": 4800
-    },
-    {
-      "engine": "chromium",
-      "section": "precision.spec.ts",
-      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
-      "status": "passed",
-      "ms": 2479
-    },
-    {
-      "engine": "firefox",
-      "section": "precision.spec.ts",
-      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
-      "status": "passed",
-      "ms": 3994
-    },
-    {
-      "engine": "webkit",
-      "section": "precision.spec.ts",
-      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
-      "status": "passed",
-      "ms": 3337
-    },
-    {
-      "engine": "chromium",
-      "section": "precision.spec.ts",
-      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
-      "status": "passed",
-      "ms": 2695
-    },
-    {
-      "engine": "firefox",
-      "section": "precision.spec.ts",
-      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
-      "status": "passed",
-      "ms": 3350
-    },
-    {
-      "engine": "webkit",
-      "section": "precision.spec.ts",
-      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
-      "status": "passed",
-      "ms": 3426
-    },
-    {
-      "engine": "chromium",
-      "section": "precision.spec.ts / direct globe manipulation",
-      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
-      "status": "passed",
-      "ms": 2020
-    },
-    {
-      "engine": "firefox",
-      "section": "precision.spec.ts / direct globe manipulation",
-      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
-      "status": "passed",
-      "ms": 2240
-    },
-    {
-      "engine": "webkit",
-      "section": "precision.spec.ts / direct globe manipulation",
-      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
-      "status": "passed",
-      "ms": 2361
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
-      "status": "passed",
-      "ms": 2022
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
-      "status": "passed",
-      "ms": 2510
-    },
-    {
-      "engine": "webkit",
-      "section": "recovery.spec.ts",
-      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
-      "status": "passed",
-      "ms": 2989
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
-      "status": "passed",
-      "ms": 2931
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
-      "status": "passed",
-      "ms": 4016
-    },
-    {
-      "engine": "webkit",
-      "section": "recovery.spec.ts",
-      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
-      "status": "passed",
-      "ms": 4173
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "a later object selection supersedes an explicit source switch",
-      "status": "passed",
-      "ms": 2819
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "a later object selection supersedes an explicit source switch",
-      "status": "passed",
-      "ms": 3401
-    },
-    {
-      "engine": "webkit",
-      "section": "recovery.spec.ts",
-      "test": "a later object selection supersedes an explicit source switch",
-      "status": "passed",
-      "ms": 3420
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
-      "status": "passed",
-      "ms": 2430
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
-      "status": "passed",
-      "ms": 2801
-    },
-    {
-      "engine": "webkit",
-      "section": "recovery.spec.ts",
-      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
-      "status": "passed",
-      "ms": 3022
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
-      "status": "passed",
-      "ms": 2711
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
-      "status": "passed",
-      "ms": 3716
-    },
-    {
-      "engine": "webkit",
-      "section": "recovery.spec.ts",
-      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
-      "status": "passed",
-      "ms": 3580
-    },
-    {
-      "engine": "chromium",
-      "section": "recovery.spec.ts",
-      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
-      "status": "passed",
-      "ms": 2813
-    },
-    {
-      "engine": "firefox",
-      "section": "recovery.spec.ts",
-      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
       "status": "passed",
       "ms": 4097
     },
     {
       "engine": "webkit",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
+      "status": "passed",
+      "ms": 4670
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 4074
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 5511
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 8441
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 4521
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 5643
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 25541
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 6169
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8940
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 35144
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 5919
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 9084
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 10519
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 8754
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 16001
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 13742
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 4976
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 7671
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 8789
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 4017
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 7359
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 6984
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 3412
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 5939
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 5150
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 3902
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 4198
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 6723
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 2334
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 3337
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 4252
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 2813
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 4137
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 4080
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 2138
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 3073
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 4777
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 2185
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 3404
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 4826
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 2367
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3614
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3445
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 1805
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 2373
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3475
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 2274
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 3473
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 5018
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 4287
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 6036
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 7562
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 3089
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 4303
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 6041
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 3358
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 4372
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 5621
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 2426
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 2663
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 4009
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 2135
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 2932
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 4555
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and falls back to the service if its bytes are damaged",
+      "status": "passed",
+      "ms": 5387
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and falls back to the service if its bytes are damaged",
+      "status": "passed",
+      "ms": 7873
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and falls back to the service if its bytes are damaged",
+      "status": "passed",
+      "ms": 10849
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 3311
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 5007
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 6957
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 2927
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 4108
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 5060
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 2534
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 3729
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 4980
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 3061
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 5001
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 6907
+    },
+    {
+      "engine": "chromium",
       "section": "recovery.spec.ts",
       "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
       "status": "passed",
-      "ms": 3769
+      "ms": 3307
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "status": "passed",
+      "ms": 4908
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "status": "passed",
+      "ms": 7938
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
       "status": "passed",
-      "ms": 3265
+      "ms": 3848
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
       "status": "passed",
-      "ms": 5230
+      "ms": 6771
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
       "status": "passed",
-      "ms": 4582
+      "ms": 11006
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
       "status": "passed",
-      "ms": 3283
+      "ms": 4105
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
       "status": "passed",
-      "ms": 4467
+      "ms": 5695
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
       "status": "passed",
-      "ms": 4035
+      "ms": 8777
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
       "status": "passed",
-      "ms": 4679
+      "ms": 6666
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
       "status": "passed",
-      "ms": 6911
+      "ms": 9728
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
       "status": "passed",
-      "ms": 7444
+      "ms": 10449
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
       "status": "passed",
-      "ms": 4872
+      "ms": 5572
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
       "status": "passed",
-      "ms": 6004
+      "ms": 13598
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
       "status": "passed",
-      "ms": 6355
+      "ms": 9424
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "manual observer wins over a delayed device callback and Home protects the camera",
       "status": "passed",
-      "ms": 1969
+      "ms": 2898
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "manual observer wins over a delayed device callback and Home protects the camera",
       "status": "passed",
-      "ms": 3375
+      "ms": 6625
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "manual observer wins over a delayed device callback and Home protects the camera",
       "status": "passed",
-      "ms": 3229
+      "ms": 5483
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "restoring the active saved scene supersedes an explicit source request in flight",
       "status": "passed",
-      "ms": 2506
+      "ms": 2763
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "restoring the active saved scene supersedes an explicit source request in flight",
       "status": "passed",
-      "ms": 3441
+      "ms": 5334
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "restoring the active saved scene supersedes an explicit source request in flight",
       "status": "passed",
-      "ms": 3011
+      "ms": 5079
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
       "status": "passed",
-      "ms": 1443
+      "ms": 1790
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
       "status": "passed",
-      "ms": 2428
+      "ms": 3968
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
       "status": "passed",
-      "ms": 2247
+      "ms": 4343
     },
     {
       "engine": "chromium",
       "section": "resilience.spec.ts",
       "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
       "status": "passed",
-      "ms": 386
+      "ms": 515
     },
     {
       "engine": "firefox",
       "section": "resilience.spec.ts",
       "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
       "status": "passed",
-      "ms": 597
+      "ms": 1058
     },
     {
       "engine": "webkit",
       "section": "resilience.spec.ts",
       "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
       "status": "passed",
-      "ms": 329
+      "ms": 1023
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 5546
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 9551
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 10216
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 5466
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 9977
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 9193
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 6258
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 12253
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 7473
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 2913
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 6201
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 2904
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 3522
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 6012
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 3510
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 3620
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 7686
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 3478
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 3792
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 7205
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 3440
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 6584
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 10568
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 5336
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 2278
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 4324
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 1382
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 8406
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 12585
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 5094
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 6494
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 15307
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 14602
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 4350
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 7138
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 3668
     }
   ]
 }
