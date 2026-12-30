@@ -1,8 +1,6 @@
 import { elementFetch } from '../catalog/origins'
-import { operationOf } from '../catalog/operations'
 import { attributionIndex } from '../attribution'
-import { hasOrbitTag } from '../physics/regimes'
-import { associationName, isAssociated, type Association } from './entities'
+import { associationName, type Association } from './entities'
 import { validateManifest } from '../catalog'
 import { type SatRec, createOrbit, sampleAt } from '../physics'
 import { Rig } from '../scene/rig'
@@ -29,6 +27,7 @@ import {
   leo,
   type Membership,
   membership,
+  overviewScale,
   type Range,
   resampleStatic,
 } from './filters'
@@ -567,25 +566,16 @@ export class Atlas {
     if (this.s.latest)
       this.switchSource({ kind: 'public', id: this.s.latest.id, cached: this.latestCached })
   }
-  private overviewZoom() {
-    const { filters: f, entries } = this.s
-    if (f.scope === 'leo') return 1
-    const links = f.associations?.length ? this.affiliations : undefined
-    let max = 2000
-    for (let i = 0; i < entries.length; i++) {
-      const e = entries[i]
-      if (e.apogee <= max || (f.orbit && !hasOrbitTag(e, f.orbit))) continue
-      if (f.associations && links && !f.associations.every((g) => isAssociated(links[i], g, e.category)))
-        continue
-      if (
-        !f.categories.includes(e.category) ||
-        (f.operation && operationOf(e) !== f.operation) ||
-        !inSpan(e.epoch, this.t)
-      )
-        continue
-      max = e.apogee
-    }
-    return Math.max(0.006, 8250 / (6378 + max))
+  private overviewZoom(fitAll = false) {
+    const { filters: f, entries, manifest, members } = this.s
+    return overviewScale(
+      entries,
+      f,
+      this.t,
+      fitAll || !manifest?.catalog,
+      !this.s.computing && Math.abs(members.instant - this.t) < 1000 ? members.heights : undefined,
+      f.associations?.length ? this.affiliations : undefined,
+    )
   }
   private tickUi(now: number) {
     this.lastUi = now
@@ -849,7 +839,7 @@ export class Atlas {
     if (rotate && this.s.following) this.patch({ following: false })
     this.invalidate()
   }
-  frameView = (zoom = this.overviewZoom()) => {
+  frameView = (zoom = this.overviewZoom(true)) => {
     this.interrupt(false)
     this.rig.go({ ...this.rig.snapshot, zoom })
   }

@@ -160,6 +160,58 @@ export function resampleStatic(
   return { ...previous, heights, instant }
 }
 
+function matchesMetadata(e: Entry, f: Filters, link?: Attribution) {
+  return (
+    (!f.operation || operationOf(e) === f.operation) &&
+    (!f.orbit || hasOrbitTag(e, f.orbit)) &&
+    (!f.associations?.length ||
+      (link && f.associations.every((g) => isAssociated(link, g, e.category)))) &&
+    (!f.owner || (e.owner ?? 'Unknown') === f.owner) &&
+    (!f.group || e.groups.includes(f.group)) &&
+    between(e.perigee, f.perigee) &&
+    between(e.inclination, f.inclination) &&
+    between(e.period, f.period)
+  )
+}
+
+// The apogee of a single distant transfer can place almost the entire
+// catalog within a few pixels. A public overview frames a little past GEO
+// when that covers at least 95% of a large result. Fit all always uses the
+// furthest matching apogee. Neither view changes the membership or model.
+export function overviewScale(
+  entries: readonly Entry[],
+  f: Filters,
+  instant: number,
+  fitAll: boolean,
+  heights?: Float64Array,
+  affiliations?: readonly Attribution[],
+) {
+  if (f.scope === 'leo') return 1
+  let max = 2000,
+    near = 0,
+    count = 0
+  const haveHeights = heights?.length === entries.length
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i]
+    if (
+      !inSpan(e.epoch, instant) ||
+      !f.categories.includes(e.category) ||
+      !matchesMetadata(e, f, affiliations?.[i])
+    )
+      continue
+    if (
+      haveHeights &&
+      (!(heights[i] > 0) || !Number.isFinite(heights[i]) || !between(heights[i], f.altitude))
+    )
+      continue
+    count++
+    if (e.apogee <= 42000) near++
+    max = Math.max(max, e.apogee)
+  }
+  if (!fitAll && count >= 20 && near >= count * 0.95) max = Math.min(42000, max)
+  return Math.max(0.006, 8250 / (6378 + max))
+}
+
 export function membership(
   entries: Entry[],
   heights: Float64Array,
@@ -197,18 +249,7 @@ export function membership(
       continue
     }
     scopeCount++
-    if (
-      (f.operation && operationOf(e) !== f.operation) ||
-      (f.orbit && !hasOrbitTag(e, f.orbit)) ||
-      (f.associations?.length &&
-        (!affiliations || !f.associations.every((g) => isAssociated(affiliations[i], g, e.category)))) ||
-      (f.owner && (e.owner ?? 'Unknown') !== f.owner) ||
-      (f.group && !e.groups.includes(f.group)) ||
-      !between(e.perigee, f.perigee) ||
-      !between(e.inclination, f.inclination) ||
-      !between(e.period, f.period)
-    )
-      continue
+    if (!matchesMetadata(e, f, affiliations?.[i])) continue
     const type = categories.indexOf(e.category)
     const pass = between(h, bounds)
     if (pass) categoryCounts[type]++
