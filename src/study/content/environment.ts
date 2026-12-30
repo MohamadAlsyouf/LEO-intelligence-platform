@@ -74,11 +74,18 @@ export const environment: Lesson[] = [
       'conjunction',
       'mitigation',
       'passivation',
+      'Iridium 33',
+      'Cosmos 2251',
+      'Fengyun 1C',
     ],
     sections: [
       {
         title: 'Look beyond the debris filter',
         text: 'Defunct spacecraft, spent stages and fragments all contribute to space debris. A catalog may keep intact objects in their original classes. Many tiny fragments evade routine tracking. Draining stored energy in retired hardware can prevent new breakups.',
+      },
+      {
+        title: 'One collision, two parents',
+        text: 'Iridium 33 and Cosmos 2251 collided in 2009. Pieces from each spacecraft keep links to their own launch. Compare them with fragments of Fengyun 1C, a weather satellite destroyed in 2007. A count today depends on what survived, what can be tracked and which groups you loaded.',
       },
       {
         title: 'Do two tracks really meet?',
@@ -103,6 +110,10 @@ export const environment: Lesson[] = [
     },
     related: ['tracking', 'rocket', 'treaty'],
     sources: [
+      {
+        title: 'NASA · Sources of orbital debris',
+        url: 'https://orbitaldebris.jsc.nasa.gov/faq/',
+      },
       {
         title: 'ESA · Space debris questions',
         url: 'https://www.esa.int/articles/space-debris-faq-frequently-asked-questions',

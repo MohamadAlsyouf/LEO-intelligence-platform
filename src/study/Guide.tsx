@@ -223,7 +223,11 @@ function LessonPage({
   change,
   mode,
 }: WorkProps & StudyProps & { item: Lesson }) {
-  const [band, changeBand] = useState(() => exampleFor(item.id))
+  const [band, changeBand] = useState(() => {
+    if (item.id === 'geo' && s.workspace?.page === 'guide' && s.workspace.comparison)
+      return s.workspace.comparison
+    return exampleFor(item.id)
+  })
   const idx = lessons.indexOf(item)
   const group = chapterNumber(item)
   const pinned = progress.saved.includes(item.id)

@@ -47,6 +47,8 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
         ? 'Rocket body'
         : undefined
   const { entries, manifest } = s
+  const fragmentId =
+    target === 'debris' && s.workspace?.page === 'guide' ? s.workspace.fragmentId : undefined
   const match = useMemo(() => {
     let best = -1,
       score = Infinity,
@@ -56,14 +58,14 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
       if (category && entry.category !== category) return
       total++
       const importance = type ? preferred(entry, type) : 0
-      const next = importance + (entry === s.selected ? -50 : 0)
+      const next = importance + (entry.id === fragmentId ? -100 : entry === s.selected ? -50 : 0)
       if (next < score) {
         score = next
         best = i
       }
     })
     return { best, total }
-  }, [entries, type, category, s.selected])
+  }, [entries, type, category, s.selected, fragmentId])
   const sample = entries[match.best]
   const subject = sample && (category || type) ? sample : undefined
   const iss = a.population?.indices.get('25544')
@@ -104,10 +106,11 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
       a.open(target)
     } else if (types[target]) a.showPopulation(orbitView(types[target]))
   }
+  const required = types[target]
   const missing =
     (target === 'iss' && iss === undefined) ||
-    (target === 'debris' && !match.total) ||
-    (type === types[target] && type && !match.total)
+    ((target === 'debris' || (target === 'filters' && category)) && !match.total) ||
+    (required && (type === required ? !match.total : !entries.some((e) => hasOrbitTag(e, required))))
   const separate = type && type !== types[target]
   const kind = subject && hardwareKind(subject)
   const label = type ?? (category === 'Debris' ? 'debris' : category ? 'rocket bodies' : 'objects')
@@ -131,7 +134,7 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
             <span>
               <strong>{subject.name}</strong>
               <small>
-                {subject.id} · {orbitTags(subject).slice(0, 2).join(' · ')}
+                {subject.id} · {orbitTags(subject).join(' · ')}
               </small>
             </span>
             <ChevronRight size={16} />

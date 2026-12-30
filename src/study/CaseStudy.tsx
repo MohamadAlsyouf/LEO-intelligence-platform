@@ -56,9 +56,14 @@ function Perigees({ a, s }: WorkProps) {
     </section>
   )
 }
-function relevant(entries: Entry[], lesson: string) {
+function relevant(entries: Entry[], lesson: string, fragmentId?: string) {
   const payload = (name: RegExp) => entries.find((e) => e.category === 'Payload' && name.test(e.name))
-  if (lesson === 'debris') return entries.find((e) => e.category === 'Debris')
+  if (lesson === 'debris') {
+    const fragment = fragmentId
+      ? entries.find((e) => e.id === fragmentId && e.category === 'Debris')
+      : undefined
+    return fragment ?? entries.find((e) => e.category === 'Debris')
+  }
   if (lesson === 'vehicles') return entries.find((e) => e.category === 'Rocket body')
   if (lesson === 'agencies') return payload(/^GOES[- ]?(18|19)\b/i)
   if (lesson === 'policy') return payload(/^LANDSAT/i)
@@ -66,7 +71,8 @@ function relevant(entries: Entry[], lesson: string) {
   return entries.find((e) => e.id === '25544' && e.category === 'Payload') ?? entries[0]
 }
 export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
-  const entry = useMemo(() => relevant(s.entries, lesson), [s.entries, lesson])
+  const fragmentId = (s.workspace?.page === 'guide' && s.workspace.fragmentId) || s.selected?.id
+  const entry = useMemo(() => relevant(s.entries, lesson, fragmentId), [s.entries, lesson, fragmentId])
   const [field, explain] = useState(lesson === 'tracking' ? 2 : lesson === 'registration' ? 1 : 0)
   if (lesson === 'weather') return <Perigees a={a} s={s} />
   if (!entry || !s.manifest) return null
@@ -81,8 +87,18 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
       : 'The international designator normally links an object to its launch. The NORAD identifier follows this individual catalog entry.',
     'This element set describes the orbit at its epoch. A prediction at another time uses the propagation model. The fetch time describes when APSE received the data.',
   ]
+  const role = data.organizationRole
   const fields = [
-    ['Source', data.organization?.name ?? data.owner?.name ?? 'Unassigned'],
+    [
+      data.fragmentParent
+        ? 'Parent spacecraft'
+        : role === 'vehicle'
+          ? 'Launch vehicle'
+          : role === 'mission'
+            ? 'Mission'
+            : 'Source',
+      data.fragmentParent?.name ?? data.organization?.name ?? data.owner?.name ?? 'Unassigned',
+    ],
     ['Designator', code ?? 'Unavailable'],
     ['Epoch', utc(entry.epoch)],
   ]
@@ -125,6 +141,20 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
       >
         Reveal object <ArrowUpRight size={15} />
       </button>
+      {lesson === 'debris' && data.fragmentParent && (
+        <button
+          type="button"
+          className="flat-link"
+          onClick={() =>
+            a.workspace({
+              page: 'rankings',
+              association: { by: 'parent', id: data.fragmentParent?.id ?? null },
+            })
+          }
+        >
+          Compare parent spacecraft <ArrowUpRight size={15} />
+        </button>
+      )}
     </figure>
   )
 }

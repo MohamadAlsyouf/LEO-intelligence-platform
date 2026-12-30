@@ -1,5 +1,7 @@
 # Study Space 101 in APSE
 
+Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the PDF to the current catalog, including the offline demo. The lesson bookmark, most recent lesson and quiz answers stay in this browser. Practice shows missed questions and 70 glossary flashcards.
+
 Try one question before opening a lesson. **If a satellite circles Earth once a day, can I aim a dish at it and leave the dish alone?**
 
 Read **GSO and GEO**, then inspect a synchronous orbit. Check the period, inclination and eccentricity. One sidereal day gives the right period. A satellite also needs a circular, eastbound orbit over the equator to hold one spot in the sky. Compare your example with [NASA’s diagrams of Earth satellite orbits](https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/).
@@ -28,6 +30,39 @@ Each of the 24 lessons includes a question with feedback, a local activity, rela
 1. **Time a low orbit.** Open the ISS and find its period in minutes. Divide 1,440 by that number. After one lap the station returns near its starting point in space while Earth turns under it. Expect the ground track to shift. Compare your answer with the two daily laps of a [GPS satellite](https://www.gps.gov/space-segment).
 2. **Try to see a pass.** Keep the same observer and time window. Raise the minimum elevation from 10° to 30°. A peak at 24° now falls below the cutoff. Even a high pass needs good lighting for a bright sighting. [NASA’s observing guide](https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/) explains why twilight often helps.
 3. **Read a catalog critically.** Compare the download time with the range of element epochs. Check a debris entry, a rocket body and a payload. The debris count omits untracked fragments, and intact objects may keep their original class after retirement. [ESA’s debris guide](https://www.esa.int/articles/space-debris-faq-frequently-asked-questions) explains the limits of observation.
+
+## Use the diagrams
+
+- In the [orbit lab](gallery/study.webp), pick one of seven examples. Switch between space and ground track, move the time slider, and compare altitude, speed and inclination. The ideal orbit completes in 24 playback seconds. The readout uses simulated elapsed time. Scale and viewpoint adapt to the example. A hollow marker on a dashed arc can be behind Earth.
+- In [Inside a satellite](gallery/hardware.webp), choose a numbered part. Compare its job with a [launch vehicle](../src/study/Anatomy.tsx). The bus keeps the mission hardware powered, pointed and connected. These are annotated examples. The tracker has no data about deployed configuration or attitude.
+- In the [observer diagram](gallery/link.webp), leave the spacecraft’s height fixed and change the elevation angle. Compare altitude, straight-line distance to the observer and one-way light time. The geometric horizon assumes a spherical Earth without terrain, atmosphere or obstructions.
+- Try **Rankings → Debris → Parents**. Open **Cosmos 2251**, then **Browse objects**. Inspect a fragment and open **Study space debris**. Compare its original spacecraft with one from Iridium 33. [NASA describes the two breakups](https://orbitaldebris.jsc.nasa.gov/faq/) that produced the three debris groups. An identified parent can still lack a company match. [Attribution notes](attribution.md) describe those differences.
+
+## Seven objects to look up
+
+Press **/**, type a NORAD ID and choose the matching object. **Reveal** clears filters that hide it. Open the orbit tags in the inspector to see the measurements, then use a **Study** link to compare the object with an ideal orbit. The app keeps the selected object as its example when it fits the lesson. The [desktop and phone checks](results/orbit-study.json) followed all seven objects from search through the correct comparison, matched the lesson count to the catalog and reopened the same object.
+
+| Look up | Tags to compare | Question to answer |
+| --- | --- | --- |
+| ISS · 25544 | LEO | How far does Earth turn during the station’s 92.9-minute orbit? |
+| Landsat 8 · 39084 | LEO, SSO, Polar, Retrograde | How can one path fit four descriptions? |
+| Iridium 33 fragment · 35806 | LEO, Polar | It circles Earth about as quickly as Landsat 8. Does it keep similar local solar time? |
+| NAVSTAR 84 · 64202 | MEO | What fraction of a sidereal day does one orbit take? |
+| GOES 18 · 51850 | GEO, GSO | How much does the subpoint move north or south? |
+| QZS-1R · 49336 | GSO | What changes when a synchronous orbit is tilted by nearly 38°? |
+| Meridian 7 · 40296 | Molniya, HEO, Crossing | Its period is close to NAVSTAR 84’s. Where does it spend most of that time? |
+
+<details>
+<summary>Compare your observations with the 30 December 2026 sample</summary>
+
+- Earth turns roughly 23° during one ISS orbit. The orbit plane also drifts, so the ground track shifts on the next pass.
+- Landsat 8 and the fragment both pass close to the poles. The low altitude, near-polar tilt and westward motion of Landsat 8 describe three properties. Its estimated orbital plane drift of 0.987° east per day also follows the mean Sun closely. The fragment’s plane drifts 0.443° west per day. Only Landsat 8 qualifies as an SSO candidate.
+- Both synchronous examples take about 1,436 minutes. In this run, GOES 18 stayed within 0.09° of the equator. QZS-1R swept from 37.93° S to 37.92° N. Try the **GSO** and **GEO** ground tracks in turn. The ideal GEO point stays still.
+- NAVSTAR 84 and Meridian 7 each take nearly 718 minutes, half a sidereal day. The former stayed close to 3.87 km/s. Meridian 7 slowed from about 8.54 km/s near perigee to 1.76 km/s near apogee. It spends longer on the northern part of the orbit, where it is farther from Earth.
+
+These rounded observations use the [09:25 UTC edition](results/catalog.json). For each object the check sampled 1,441 evenly spaced SGP4 states across one mean period starting at publication. Speeds are inertial. Latitudes refer to the WGS84 subpoint. The [first-order plane drift](orbit-regimes.md) uses the mean elements at their epoch. New editions can change the values and availability of these examples.
+
+</details>
 
 ## How to interpret an example
 

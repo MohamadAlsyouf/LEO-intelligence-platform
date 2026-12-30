@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
-import { StagedCatalog } from '../../server/providers/data'
+import { publicGroups, StagedCatalog, type Group } from '../../server/providers/data'
 import { meanOrbit } from '../../src/physics'
 import { hasOrbitTag } from '../../src/physics/regimes'
 import { DEMO_ID, generated, ORIGINAL_DEMO_ID } from '../../src/core/generate'
@@ -21,7 +21,7 @@ import {
 
 // Tiny explicitly mocked catalog. Simulated elements are intentional.
 // Parent mission evidence requires both the catalog name and launch.
-async function loadKnown(page: Page) {
+async function loadKnown(page: Page, expanded = false) {
   const rows = [
     ['25544', 'ISS (ZARYA)', '1998-067A', 'ISS', 'PAY'],
     ['900001', 'STARLINK-3210', '2021-037C', 'US', 'PAY'],
@@ -31,10 +31,23 @@ async function loadKnown(page: Page) {
     ['900005', 'TEST UNRESOLVED', '2026-111A', '', 'UNK'],
     ['900006', 'TEST CHINA', '2026-142C', 'PRC', 'PAY'],
   ]
+  if (expanded)
+    rows.push(
+      ['900007', 'COSMOS 2251 DEB', '1993-036CG', 'CIS', 'DEB'],
+      ['900008', 'FENGYUN 1C DEB', '1999-025ZA', 'PRC', 'DEB'],
+      ['900009', 'FENGYUN 1C DEB', '1999-025ZB', 'PRC', 'DEB'],
+      ['900010', 'UNRESOLVED DEB', '2026-003B', '', 'DEB'],
+    )
   const result = new StagedCatalog()
-  const groups = ['active', 'iridium-33-debris'] as const
+  const groups = expanded ? publicGroups : publicGroups.slice(0, 2)
+  const groupOf = (r: string[]): Group => {
+    if (r[1].startsWith('IRIDIUM')) return 'iridium-33-debris'
+    if (r[1].startsWith('COSMOS')) return 'cosmos-2251-debris'
+    if (r[1].startsWith('FENGYUN')) return 'fengyun-1c-debris'
+    return 'active'
+  }
   for (const group of groups) {
-    const source = rows.filter((r) => (r[4] === 'DEB') === (group === 'iridium-33-debris'))
+    const source = rows.filter((r) => groupOf(r) === group)
     const raw = source.map(([id, name, d], i) => ({
       ...records[i].omm,
       NORAD_CAT_ID: id,
@@ -50,7 +63,7 @@ async function loadKnown(page: Page) {
     )
   }
   for (const group of groups) {
-    const source = rows.filter((r) => (r[4] === 'DEB') === (group === 'iridium-33-debris'))
+    const source = rows.filter((r) => groupOf(r) === group)
     result.add(
       'satcat',
       group,
@@ -129,6 +142,56 @@ test('orbit indicators, guided comparisons, Earth rotation and exact catalog fil
   await expect(desk(page).getByLabel('Rank by orbit type')).toBeDisabled()
   await action(page, 'Show on atlas').click()
   await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.filters.orbit)).toBe('SSO')
+})
+
+test('debris parent ranking separates fragments from the same event, with a direct return to the source', async ({
+  page,
+}) => {
+  await loadKnown(page, true)
+  await enter(page, 'Rankings')
+  await expect(action(page, 'Parents')).toHaveCount(0)
+  await action(page, 'Debris 5').click()
+  await action(page, 'Parents').click()
+  const rows = desk(page).locator('.rank-result')
+  await expect(rows).toHaveCount(3)
+  await expect(rows.first()).toContainText('Fengyun 1C')
+  await expect(rows.first().locator('strong')).toHaveText('2')
+  await expect(desk(page).locator('.rank-coverage')).toContainText('4 of 5 grouped')
+  await expect(desk(page).locator('.rank-foot')).toContainText('Unknown parent · 1')
+  await expect(desk(page).locator('.fragment-event')).toContainText('NORAD 25730')
+  await rows.filter({ hasText: 'Cosmos 2251' }).click()
+  await expect(desk(page).locator('.fragment-event')).toContainText('2009 collision with Iridium 33')
+  await action(page, 'Study space debris').click()
+  await expect(desk(page).locator('.catalog-case')).toContainText('COSMOS 2251 DEB')
+  await action(page, 'Compare parent spacecraft').click()
+  await expect(desk(page).locator('.detail-heading h2')).toHaveText('Cosmos 2251')
+  await action(page, 'Browse objects').click()
+  await desk(page).locator('.roster-rows button').first().click()
+  await expect(page.locator('.origin-facts')).toContainText('From Cosmos 2251')
+  await page.locator('.origin-facts summary').click()
+  await expect(page.locator('.origin-facts')).not.toContainText('Mission association')
+  await page.locator('.origin-row').filter({ hasText: 'Parent spacecraft' }).click()
+  await expect(desk(page).locator('.detail-heading h2')).toHaveText('Cosmos 2251')
+  await action(page, 'Payloads 4').click()
+  await expect(action(page, 'Parents')).toHaveCount(0)
+  await expect(action(page, 'Countries')).toHaveAttribute('aria-pressed', 'true')
+  await action(page, 'Debris 5').click()
+  await action(page, 'Parents').click()
+  await desk(page).locator('.rank-foot button').click()
+  await action(page, 'Show on atlas').click()
+  await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
+  const frozen = await page.evaluate(() => window.__apse.atlas.scene())
+  expect(frozen.filters.associations).toEqual([{ by: 'parent', id: null }])
+  await page.goto(`/?lab=1&replay=1${encodeScene(frozen)}`)
+  await ready(page, 'public')
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const a = window.__apse.atlas
+        return a.s.members.matches.map((i) => a.s.entries[i].id)
+      }),
+    )
+    .toEqual(['900010'])
 })
 
 test('public association ranks, exact category counts, red debris, object lineage and scene restoration', async ({
@@ -256,6 +319,38 @@ test('a saved organization search does not silently expand on a different source
   await expect(page.locator('[data-apse-panel="profile"]')).toBeVisible()
 })
 
+test('study links distinguish inclined GSO from GEO, account for missing rows and split the polar track', async ({
+  page,
+}) => {
+  await open(page)
+  await pause(page)
+  const example = generated().records.find((r) => {
+    const e = { ...r, ...meanOrbit(r) }
+    return hasOrbitTag(e, 'GSO') && !hasOrbitTag(e, 'GEO')
+  })
+  expect(example).toBeDefined()
+  await page.evaluate((id) => window.__apse.atlas.select({ id, reveal: true }), example?.id ?? '')
+  await page.locator('.orbit-facts summary').click()
+  await button(page, 'Study GSO').click()
+  await expect(action(page, 'GSO')).toHaveAttribute('aria-pressed', 'true')
+  await action(page, 'Polar').click()
+  await action(page, 'Example ground track').click()
+  const slider = desk(page).getByRole('slider')
+  await slider.evaluate((el) => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    setter?.call(el, '250')
+    el.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await expect(desk(page).locator('.lab-values')).toContainText('Undefined')
+  await page.keyboard.press('Escape')
+  await historical(page)
+  for (const lesson of ['rocket', 'geo']) {
+    await page.evaluate((lesson) => window.__apse.atlas.workspace({ page: 'guide', lesson }), lesson)
+    await expect(desk(page).locator('.activity-challenge')).toContainText('Choose a source')
+    await page.keyboard.press('Escape')
+  }
+})
+
 test('study guide links, glossary, answer feedback, bookmarks, and private local progress', async ({
   page,
 }) => {
@@ -362,6 +457,54 @@ test.describe('phone study and rankings', () => {
     }))
     expect(positions.bottom).toBeLessThanOrEqual(positions.deck ?? 0)
   })
+})
+
+test('large text and narrow workspaces keep counts, labels and lessons readable', async ({ page }) => {
+  await loadKnown(page, true)
+  await enter(page, 'Rankings')
+  await desk(page).locator('.rank-types').waitFor()
+  async function checkWidths() {
+    await page.evaluate(() => document.fonts.ready)
+    const clipped = await desk(page).evaluate((root) =>
+      [
+        ...root.querySelectorAll<HTMLElement>(
+          '.work-header,.work-header nav,.rank-tabs,.rank-types,.rank-types button,.rank-labels,.rank-rows,.ranking-root,.detail-breakdown,.guide-main,.guide-bar,.lab-toolbar,.lab-bands button',
+        ),
+      ]
+        .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2)
+        .map((el) => [el.className, el.scrollWidth - el.clientWidth]),
+    )
+    expect(clipped).toEqual([])
+  }
+  for (const [width, height, scale] of [
+    [320, 650, 100],
+    [390, 844, 100],
+    [480, 824, 100],
+    [720, 450, 100],
+    [910, 720, 100],
+    [1024, 768, 100],
+    [1240, 750, 100],
+    [1000, 800, 200],
+    [390, 844, 200],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(
+      (p) => document.documentElement.style.setProperty('font-size', `${p}%`, 'important'),
+      scale,
+    )
+    await checkWidths()
+    await action(page, 'Debris 5').click()
+    await action(page, 'Parents').click()
+    await checkWidths()
+    await action(page, 'All objects 11').click()
+  }
+  await action(page, 'Field guide').click()
+  await desk(page).locator('.orbit-lab').waitFor()
+  await checkWidths()
+  await action(page, 'Polar').click()
+  const views = await desk(page).locator('.lab-views').boundingBox()
+  const scene = await desk(page).locator('.lab-scene').boundingBox()
+  expect(views && scene && views.y + views.height <= scene.y + 1).toBe(true)
 })
 
 test('keyboard and WCAG inspection across desktop and mobile workspaces', async ({ page }) => {
