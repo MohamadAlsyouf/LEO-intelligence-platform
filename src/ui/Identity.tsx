@@ -323,7 +323,19 @@ export function Profile({ a, s }: BodyProps) {
             <button
               type="button"
               onClick={() => {
-                a.filter(a.publicFilters({ ...clean(), ...item.value }))
+                const target = { ...clean(), ...item.value }
+                const available = a.publicFilters(target)
+                if (
+                  available.owner !== target.owner ||
+                  available.group !== target.group ||
+                  (available.associations?.length ?? 0) !== (target.associations?.length ?? 0)
+                ) {
+                  a.notice(
+                    'A group in this saved search is unavailable in the current catalog. Filters unchanged.',
+                  )
+                  return
+                }
+                a.filter(available)
                 a.close()
               }}
             >

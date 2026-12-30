@@ -65,9 +65,15 @@ const totalOf = (g: Bucket) => g.counts.reduce((a, b) => a + b, 0)
 const keyOf = (group: Bucket) => group.entity?.id ?? null
 const nameMatch = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
 
-function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => void }) {
+function Roster({
+  a,
+  s,
+  group,
+  query,
+  back,
+}: WorkProps & { group: Bucket; query: Query; back: () => void }) {
   const [q, setQ] = useState('')
-  const [page, go] = useState(0)
+  const [requestedPage, go] = useState(0)
   const size = 24
   const list = useRef<HTMLDivElement>(null)
   const ids = useMemo(() => {
@@ -79,6 +85,8 @@ function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => 
     })
   }, [q, group, s.entries])
   const pages = Math.ceil(ids.length / size)
+  const page = Math.min(requestedPage, Math.max(0, pages - 1))
+  const usePreview = query.matches !== undefined && s.preview !== undefined
   const change = (n: number) => {
     go(n)
     if (list.current) list.current.scrollTop = 0
@@ -135,7 +143,7 @@ function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => 
         {ids.slice(page * size, (page + 1) * size).map((i) => {
           const entry = s.entries[i]
           const kind = hardwareKind(entry)
-          const hidden = !a.visible(entry, i)
+          const hidden = !usePreview && !a.visible(entry, i)
           return (
             <button
               type="button"
@@ -143,6 +151,11 @@ function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => 
               className="icon"
               onClick={() => {
                 a.workspace()
+                if (usePreview) {
+                  const altitude = s.preview ?? undefined
+                  a.cancelPreview()
+                  a.filter({ ...s.filters, altitude })
+                }
                 a.select({ id: entry.id, reveal: hidden })
               }}
             >
@@ -150,7 +163,20 @@ function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => 
               <span>
                 <strong>{entry.name}</strong>
                 <small>
-                  {entry.id} · {entry.category} · {orbitTags(entry)[0]}
+                  {entry.id} · {entry.category} · {query.orbit ?? orbitTags(entry)[0]}
+                  <span className="sr-only">
+                    {' '}
+                    · Mean altitude{' '}
+                    {count(
+                      Math.round(
+                        (entry.apogee + entry.perigee) *
+                          0.5 *
+                          (s.prefs.units === 'imperial' ? 0.621371 : 1),
+                      ),
+                    )}{' '}
+                    {s.prefs.units === 'imperial' ? 'mi' : 'km'} · Inclination{' '}
+                    {entry.inclination.toFixed(1)}°
+                  </span>
                 </small>
               </span>
               {hidden ? <em>Reveal</em> : <ArrowUpRight size={16} />}
@@ -159,6 +185,7 @@ function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => 
         })}
       </div>
       <p className="small">
+        {usePreview && 'Choosing a match applies the altitude preview. '}
         Reveal clears filters for an object outside the current view. Objects without a valid position
         can be inspected at their element epoch.
       </p>
@@ -201,7 +228,7 @@ function GroupDetail({
         </p>
       </div>
       {roster ? (
-        <Roster a={a} s={s} group={group} back={() => setRoster(false)} />
+        <Roster a={a} s={s} group={group} query={query} back={() => setRoster(false)} />
       ) : (
         <>
           <div className="detail-breakdown">

@@ -10,6 +10,7 @@ import { largeCatalog, type Pair, type Source } from './buffers'
 import { cachedManifest } from './cache'
 import { OrbitClock } from './clock'
 import {
+  between,
   clean,
   colorMembers,
   type Filters,
@@ -734,7 +735,14 @@ export class Atlas {
       this.open('candidates')
     }
   }
-  visible = (_: Entry, index: number) => this.s.members.mask[index] === 2
+  // Most selections leave the altitude editor without applying its preview.
+  // Mask 1 is the context outside that preview, still eligible at saved bounds.
+  visible = (_: Entry, index: number) => {
+    const { members, preview, filters } = this.s
+    return preview === undefined
+      ? members.mask[index] === 2
+      : Boolean(members.mask[index]) && between(members.heights[index], filters.altitude)
+  }
   home = () => {
     this.touch()
     this.clear(false)

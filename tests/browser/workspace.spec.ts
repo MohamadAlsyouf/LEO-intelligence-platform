@@ -4,7 +4,20 @@ import { StagedCatalog } from '../../server/providers/data'
 import { meanOrbit } from '../../src/physics'
 import { hasOrbitTag } from '../../src/physics/regimes'
 import { DEMO_ID, generated, ORIGINAL_DEMO_ID } from '../../src/core/generate'
-import { button, expect, open, pause, ready, records, station, test, wall } from './model'
+import { encodeScene } from '../../src/core/preferences'
+import {
+  button,
+  expect,
+  historical,
+  open,
+  pause,
+  ready,
+  records,
+  settle,
+  station,
+  test,
+  wall,
+} from './model'
 
 // Tiny explicitly mocked catalog. Simulated elements are intentional.
 // Parent mission evidence requires both the catalog name and launch.
@@ -159,6 +172,10 @@ test('public association ranks, exact category counts, red debris, object lineag
   expect(snapshot.id).toEqual('900004')
   expect(snapshot.rgba).toEqual([255, 64, 75, 255])
   expect(snapshot.spec.filters.associations).toEqual([{ by: 'company', id: 'iridium' }])
+  await page.goto(`/?lab=1&replay=1${encodeScene(snapshot.spec)}`)
+  await ready(page, 'public')
+  await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
+  expect(await page.evaluate(() => window.__apse.atlas.s.filters)).toEqual(snapshot.spec.filters)
   await page.evaluate((spec) => {
     const a = window.__apse.atlas
     a.home()
@@ -194,6 +211,49 @@ test('globe rankings carry an unapplied altitude window into the selected group'
   await action(page, 'Show on atlas').click()
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', String(total))
   expect(await page.evaluate(() => window.__apse.atlas.s.filters.altitude)).toEqual([500, 600])
+})
+
+test('a roster selection keeps the chosen preview instead of disappearing at the previous bounds', async ({
+  page,
+}) => {
+  await open(page)
+  await pause(page)
+  await page.evaluate(() => {
+    const a = window.__apse.atlas
+    a.filter({ ...a.s.filters, altitude: [500, 600] })
+  })
+  await settle(page)
+  await button(page, 'Altitude').click()
+  await page.getByLabel('Maximum altitude in km').fill('900')
+  await page.getByLabel('Minimum altitude in km').fill('800')
+  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.preview)).toEqual([800, 900])
+  await enter(page, 'Rankings')
+  await desk(page).getByLabel('Ranking scope').selectOption('globe')
+  await action(page, 'Browse objects').click()
+  await desk(page).locator('.roster-rows button').first().click()
+  await expect(page.locator('[data-object]')).toBeVisible()
+  await settle(page)
+  const result = await page.evaluate(() => {
+    const a = window.__apse.atlas
+    return [a.s.filters.altitude, a.s.members.mask[a.selectedIndex], a.s.selected?.id]
+  })
+  expect(result).toEqual([[800, 900], 2, expect.any(String)])
+})
+
+test('a saved organization search does not silently expand on a different source', async ({ page }) => {
+  await loadKnown(page)
+  await enter(page, 'Rankings')
+  await action(page, 'Companies').click()
+  await action(page, 'Show on atlas').click()
+  await button(page, 'Filters').click()
+  await page.getByPlaceholder('Search name', { exact: true }).fill('One space company')
+  await button(page, 'Save filters').click()
+  await page.keyboard.press('Escape')
+  await historical(page)
+  await button(page, 'Profile · Guest').click()
+  await button(page, 'One space company').click()
+  await expect(page.locator('.toast')).toContainText('unavailable in the current catalog')
+  await expect(page.locator('[data-apse-panel="profile"]')).toBeVisible()
 })
 
 test('study guide links, glossary, answer feedback, bookmarks, and private local progress', async ({
