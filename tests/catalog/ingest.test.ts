@@ -9,7 +9,36 @@ import { validateManifest, validatePublicBytes, validateSnapshot } from '../../s
 
 const csv = readFileSync('tests/fixtures/tiny.csv', 'utf8')
 const debris = csv.replace('900000001', '100000').replace('APSE, TEST', 'TEST DEB')
+const cosmos = csv
+  .replace('900000001', '100001')
+  .replace('APSE, TEST', 'COSMOS 2251 DEB')
+  .replace('2026-001A', '1993-036ZZZ')
+const fengyun = csv
+  .replace('900000001', '100002')
+  .replace('APSE, TEST', 'FENGYUN 1C DEB')
+  .replace('2026-001A', '1999-025ZZZ')
 const satHeader = 'OBJECT_NAME,NORAD_CAT_ID,OWNER,OBJECT_TYPE,PERIOD,LAUNCH_SITE'
+const expandedGroups = [
+  'active',
+  'iridium-33-debris',
+  'cosmos-2251-debris',
+  'fengyun-1c-debris',
+] as const
+const expandedCoverage = 'Active + IRIDIUM 33, COSMOS 2251 & FENGYUN 1C debris'
+const gpRequests: RequestKey[] = [
+  'gp',
+  'gp-active',
+  'gp-iridium-33-debris',
+  'gp-cosmos-2251-debris',
+  'gp-fengyun-1c-debris',
+]
+const metadataRequests: RequestKey[] = [
+  'satcat',
+  'satcat-active',
+  'satcat-iridium-33-debris',
+  'satcat-cosmos-2251-debris',
+  'satcat-fengyun-1c-debris',
+]
 const hour = 3_600_000
 const secret = 'APSE_TEST_PRIVATE_CANARY_49256'
 const temporary: string[] = []
@@ -39,7 +68,7 @@ async function abandon(dir: string, format: 'legacy' | 'directory' = 'legacy') {
   })
 }
 
-async function setup(debrisEnabled = false, satcat = false) {
+async function setup(debrisEnabled: boolean | 'iridium' = false, satcat = false) {
   const cacheDir = await mkdtemp(join(tmpdir(), 'apse-test-'))
   temporary.push(cacheDir)
   const clock = { t: Date.UTC(2026, 0, 3) }
@@ -49,10 +78,16 @@ async function setup(debrisEnabled = false, satcat = false) {
     satcat: () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: '2026-01-02 19:00:00 UTC' }]),
     'gp-active': () => new Response(csv),
     'gp-iridium-33-debris': () => new Response(debris),
+    'gp-cosmos-2251-debris': () => new Response(cosmos),
+    'gp-fengyun-1c-debris': () => new Response(fengyun),
     'satcat-active': () =>
       new Response([satHeader, '"A, B",900000001,ISS,PAY,123.456,OTHER'].join('\n')),
     'satcat-iridium-33-debris': () =>
       new Response([satHeader, 'DEB,100000,UNK,DEB,333,TEST'].join('\n')),
+    'satcat-cosmos-2251-debris': () =>
+      new Response([satHeader, 'DEB,100001,CIS,DEB,333,TEST'].join('\n')),
+    'satcat-fengyun-1c-debris': () =>
+      new Response([satHeader, 'DEB,100002,PRC,DEB,333,TEST'].join('\n')),
   }
   const requests: RequestInit[] = []
   const fetchMock: typeof fetch = async (url, init) => {
@@ -86,9 +121,246 @@ async function setup(debrisEnabled = false, satcat = false) {
   return { provider, raw, clock, advance, calls, restart, current, requests, cacheDir, options }
 }
 
+describe('expanded CelesTrak debris coverage', () => {
+  it('requests each group once and keeps GP and SATCAT on separate schedules', async () => {
+    const { provider, restart, calls, current, advance, clock, raw } = await setup(true, true)
+    for (const group of expandedGroups) {
+      expect(endpoints[`gp-${group}`]).toBe(
+        `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=CSV`,
+      )
+      expect(endpoints[`satcat-${group}`]).toBe(
+        `https://celestrak.org/satcat/records.php?GROUP=${group}&FORMAT=CSV`,
+      )
+    }
+    await Promise.all([provider.check(), provider.check(), restart().check()])
+    const first = await current()
+    expect(first.manifest).toMatchObject({ coverage: expandedCoverage, valid: 4, rejected: 0 })
+    expect(first.snapshot.records).toMatchObject([
+      { id: '900000001', groups: ['active'], owner: 'ISS', category: 'Payload' },
+      { id: '100000', groups: ['iridium-33-debris'], owner: null, category: 'Debris' },
+      { id: '100001', groups: ['cosmos-2251-debris'], owner: 'CIS', category: 'Debris' },
+      { id: '100002', groups: ['fengyun-1c-debris'], owner: 'PRC', category: 'Debris' },
+    ])
+    await restart().check()
+    expect(calls.splice(0)).toEqual([...gpRequests, ...metadataRequests])
+    advance()
+    await restart().check()
+    expect(calls.splice(0)).toEqual(gpRequests)
+    const changed = await current()
+    expect(changed.manifest.fetched).toBe(clock.t)
+    expect(changed.manifest.metadataTime).toBe(first.manifest.metadataTime)
+    clock.t += 10 * hour
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    await restart().check()
+    expect(calls).toEqual(['gp', ...metadataRequests])
+    const enriched = await current()
+    expect(enriched.manifest.metadataTime).toBe(clock.t)
+    expect(enriched.manifest.fetched).toBe(changed.manifest.fetched)
+    expect(enriched.manifest.id).not.toBe(changed.manifest.id)
+  })
+
+  it('upgrades a warm v1 ledger without replaying the old groups or losing the old edition', async () => {
+    const { provider, restart, cacheDir, current, clock, calls, options } = await setup('iridium', true)
+    await provider.check()
+    const previous = await current()
+    const path = join(cacheDir, 'updates.json')
+    const legacy = JSON.parse(await readFile(path, 'utf8'))
+    // Old versions stored two booleans. The next scheduled check is still an hour away.
+    legacy.config = JSON.stringify([true, true])
+    await writeFile(path, JSON.stringify(legacy))
+    clock.t += hour
+    expect(legacy.nextCheck).toBeGreaterThan(clock.t)
+    calls.length = 0
+    options.debris = true
+    await Promise.all([restart().check(), restart().check()])
+    expect(calls.splice(0)).toEqual([
+      'gp-cosmos-2251-debris',
+      'gp-fengyun-1c-debris',
+      'satcat-cosmos-2251-debris',
+      'satcat-fengyun-1c-debris',
+    ])
+    const upgraded = await current()
+    expect(upgraded.manifest).toMatchObject({
+      coverage: expandedCoverage,
+      valid: 4,
+      fetched: previous.manifest.fetched,
+      metadataTime: previous.manifest.metadataTime,
+      generated: clock.t,
+    })
+    expect(upgraded.manifest.id).not.toBe(previous.manifest.id)
+    expect(await restart().read(previous.manifest.id)).toEqual(previous.bytes)
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    expect(ledger.config).toBe(JSON.stringify([expandedGroups, true]))
+    expect(ledger.attempts).toMatchObject(legacy.attempts)
+    expect(ledger.counts).toMatchObject(legacy.counts)
+    expect(ledger.nextCheck).toBe(clock.t + 2 * hour)
+    for (const debrisMode of ['iridium', false, true] as const) {
+      options.debris = debrisMode
+      await restart().check()
+      expect((await current()).manifest.valid).toBe(debrisMode === 'iridium' ? 2 : debrisMode ? 4 : 1)
+    }
+    expect(calls).toEqual([])
+  })
+
+  it('merges shared IDs and uses metadata only from a matching GP group', async () => {
+    const { provider, raw, current } = await setup(true, true)
+    const row = (text: string) => text.trimEnd().split(/\r?\n/)[1]
+    const newer = row(cosmos).replace('2026-01-03', '2026-01-04').replace('COSMOS 2251 DEB', 'NEWER')
+    const tied = row(debris).replace('TEST DEB', 'TIED')
+    raw['gp-fengyun-1c-debris'] = () => new Response([fengyun.trimEnd(), newer, tied, ''].join('\n'))
+    // The second Active metadata row belongs only to Fengyun. It must not attach there.
+    raw['satcat-active'] = () =>
+      new Response([satHeader, 'A,900000001,ISS,PAY,1,X', 'B,100002,US,PAY,2,X'].join('\n'))
+    raw['satcat-cosmos-2251-debris'] = () => new Response([satHeader, 'C,100001,CIS,UNK,1,X'].join('\n'))
+    raw['satcat-fengyun-1c-debris'] = () =>
+      new Response(
+        [satHeader, 'D,100002,PRC,DEB,1,X', 'E,100001,PRC,DEB,1,X', 'F,100000,US,PAY,1,X'].join('\n'),
+      )
+    await provider.check()
+    const { manifest, snapshot } = await current()
+    expect(manifest).toMatchObject({ valid: 4, rejected: 2, coverage: expandedCoverage })
+    expect(snapshot.records).toMatchObject([
+      { id: '900000001', owner: 'ISS', category: 'Payload' },
+      {
+        id: '100000',
+        name: 'TEST DEB',
+        groups: ['iridium-33-debris', 'fengyun-1c-debris'],
+        owner: 'US',
+        category: 'Debris',
+      },
+      {
+        id: '100001',
+        name: 'NEWER',
+        groups: ['cosmos-2251-debris', 'fengyun-1c-debris'],
+        owner: 'CIS',
+        category: 'Debris',
+      },
+      { id: '100002', owner: 'PRC', category: 'Debris', groups: ['fengyun-1c-debris'] },
+    ])
+    expect(await provider.status()).toContain('2 × duplicate NORAD ID')
+  })
+
+  it('keeps the published edition when a metadata group contains only unrelated IDs', async () => {
+    const { provider, raw, current, calls, restart, clock } = await setup(true, true)
+    await provider.check()
+    const original = await current()
+    calls.length = 0
+    clock.t += 12 * hour
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    // Valid SATCAT schema and row count. The ID belongs to Active, never to Cosmos.
+    raw['satcat-cosmos-2251-debris'] = () =>
+      new Response([satHeader, 'X,900000001,CIS,DEB,1,X'].join('\n'))
+    await restart().check()
+    expect(await provider.status()).toContain('paused')
+    expect(await provider.status()).toContain('satcat-cosmos-2251-debris')
+    expect(await current()).toEqual(original)
+    await restart().check()
+    expect(calls).toEqual(['gp', ...metadataRequests.slice(0, -1)])
+  })
+
+  it('publishes only the successful GP groups on a first run and keeps the stop across modes', async () => {
+    const { provider, raw, current, calls, restart, clock, options } = await setup(true, true)
+    raw['gp-fengyun-1c-debris'] = () => new Response('Unavailable', { status: 404 })
+    await provider.check()
+    expect(calls.splice(0)).toEqual(gpRequests)
+    const partial = await current()
+    expect(partial.manifest).toMatchObject({
+      source: 'CelesTrak GP',
+      coverage: 'Active + IRIDIUM 33 & COSMOS 2251 debris',
+      valid: 3,
+    })
+    expect(partial.manifest.metadataTime).toBeUndefined()
+    clock.t += 24 * hour
+    options.debris = 'iridium'
+    await restart().check()
+    expect(await restart().status()).toContain('gp-fengyun-1c-debris')
+    expect(await current()).toEqual(partial)
+    expect(calls).toEqual([])
+  })
+
+  it('labels partial SATCAT coverage and waits for a new marker after a stop', async () => {
+    const { provider, raw, current, calls, restart, clock } = await setup(true, true)
+    const valid = raw['satcat-cosmos-2251-debris']
+    raw['satcat-cosmos-2251-debris'] = () => new Response('Unavailable', { status: 503 })
+    await provider.check()
+    expect(calls.splice(0)).toEqual([...gpRequests, ...metadataRequests.slice(0, -1)])
+    const original = await current()
+    expect(original.manifest).toMatchObject({
+      valid: 4,
+      source: 'CelesTrak GP + SATCAT',
+      coverage: `${expandedCoverage} · SATCAT on Active + IRIDIUM 33 debris only`,
+    })
+    expect(original.snapshot.records).toMatchObject([
+      { id: '900000001', owner: 'ISS', category: 'Payload' },
+      { id: '100000', owner: null, category: 'Debris' },
+      { id: '100001', owner: null, category: 'Unknown' },
+      { id: '100002', owner: null, category: 'Unknown' },
+    ])
+    expect(await restart().status()).toContain('HTTP 503')
+    clock.t += 15 * 60_000 - 1
+    await expect(restart().resume()).rejects.toThrow('Do not resume')
+    clock.t++
+    await restart().check()
+    expect(await restart().status()).toContain('HTTP 503')
+    await restart().resume()
+    await restart().check()
+    expect(calls).toEqual([])
+    expect(await current()).toEqual(original)
+    expect(await restart().status()).toContain('Waiting')
+    clock.t += 12 * hour - 15 * 60_000
+    raw.satcat = () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: stamp(clock.t) }])
+    raw['satcat-cosmos-2251-debris'] = valid
+    await restart().check()
+    expect(calls).toEqual(['gp', ...metadataRequests])
+    const full = await current()
+    expect(full.manifest.coverage).toBe(expandedCoverage)
+    expect(full.snapshot.records.slice(2)).toMatchObject([
+      { owner: 'CIS', category: 'Debris' },
+      { owner: 'PRC', category: 'Debris' },
+    ])
+    expect(await restart().read(original.manifest.id)).toEqual(original.bytes)
+  })
+
+  it('recovers an interrupted final debris request without redownloading its marker', async () => {
+    const { provider, restart, advance, current, calls, clock, raw, cacheDir } = await setup(true)
+    await provider.check()
+    const original = await current()
+    advance()
+    const interrupted = clock.t
+    const key = 'gp-fengyun-1c-debris'
+    const valid = raw[key]
+    raw[key] = () => new Response('Interrupted', { status: 503 })
+    await provider.check()
+    expect(calls.splice(0)).toEqual([...gpRequests, ...gpRequests])
+    // Recreate the state immediately after persisting the final request, before any response.
+    const path = join(cacheDir, 'updates.json')
+    const ledger = JSON.parse(await readFile(path, 'utf8'))
+    expect(ledger.pause.key).toBe(key)
+    delete ledger.pause
+    ledger.pending = key
+    await writeFile(path, JSON.stringify(ledger))
+    await abandon(cacheDir, 'directory')
+    raw[key] = valid
+    clock.t += 16 * 60_000 - 1
+    expect(await restart().check()).toBe(interrupted + 16 * 60_000)
+    expect(await readdir(cacheDir)).not.toContain('ingest.lock')
+    clock.t++
+    expect(await restart().check()).toBe(interrupted + 2 * hour)
+    expect(calls).toEqual([])
+    clock.t = interrupted + 2 * hour
+    await restart().check()
+    expect(calls.splice(0)).toEqual(['gp'])
+    expect(await current()).toEqual(original)
+    advance()
+    await restart().check()
+    expect(calls).toEqual(gpRequests)
+    expect((await current()).manifest.gpUpdated).toBe(clock.t)
+  })
+})
+
 describe('durable public ingestion with an injected transport', () => {
   it('fetches each enabled dataset once across concurrent jobs and many readers', async () => {
-    const { provider, restart, calls, current, requests } = await setup(true, true)
+    const { provider, restart, calls, current, requests } = await setup('iridium', true)
     expect(await provider.manifest()).toBeNull()
     expect(calls).toEqual([])
     await Promise.all([...Array.from({ length: 20 }, () => provider.check()), restart().check()])
@@ -166,7 +438,7 @@ describe('durable public ingestion with an injected transport', () => {
   })
 
   it('reports bounded aggregate rejection reasons for the actual served version across restarts', async () => {
-    const { provider, restart, raw, current, advance, cacheDir } = await setup(true)
+    const { provider, restart, raw, current, advance, cacheDir } = await setup('iridium')
     const [header, row] = csv.trimEnd().split(/\r?\n/)
     const invalidEpoch = row.replace('2026-01-03', '2026-02-31')
     const invalidMotion = row.replace('15.06', secret)
@@ -276,7 +548,7 @@ describe('durable public ingestion with an injected transport', () => {
   it.each([301, 403, 404, 429, 500, 503])(
     'stops all datasets on HTTP %i, including across restarts',
     async (status) => {
-      const { provider, restart, calls, clock, raw, cacheDir, advance } = await setup(true, true)
+      const { provider, restart, calls, clock, raw, cacheDir, advance } = await setup('iridium', true)
       raw['gp-active'] = () =>
         new Response(secret, { status, headers: { Location: `https://example.invalid/${secret}` } })
       await provider.check()
@@ -622,7 +894,7 @@ describe('durable public ingestion with an injected transport', () => {
     const { provider, restart, calls, cacheDir, options } = await setup()
     await provider.check()
     expect(calls).toEqual(['gp', 'gp-active'])
-    options.debris = true
+    options.debris = 'iridium'
     options.satcat = true
     await restart().check()
     expect((await restart().manifest())?.valid).toBe(2)
@@ -630,7 +902,7 @@ describe('durable public ingestion with an injected transport', () => {
     options.satcat = false
     await restart().check()
     expect((await restart().manifest())?.valid).toBe(1)
-    options.debris = true
+    options.debris = 'iridium'
     options.satcat = true
     await restart().check()
     expect((await restart().manifest())?.valid).toBe(2)

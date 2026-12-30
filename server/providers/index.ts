@@ -6,7 +6,7 @@ import {
   type DirectoryVersion,
   endpoints,
   type Family,
-  type Group,
+  publicGroups,
   rejectionNote,
   type RequestKey,
   StagedCatalog,
@@ -27,7 +27,7 @@ function interruptedUntil(ledger: Ledger) {
 
 interface Options {
   cacheDir: string
-  debris: boolean
+  debris: boolean | 'iridium'
   satcat: boolean
   // Dependency injection is restricted to server-side tests.
   test?: { fetch: typeof fetch; now(): number; minimumRows?: number }
@@ -75,8 +75,10 @@ export function createProvider(options: Options): CatalogProvider {
   const cache = new DiskCache(options.cacheDir)
   const now = options.test?.now ?? Date.now
   const request = options.test?.fetch ?? fetch
-  const config = JSON.stringify([options.debris, options.satcat])
-  const groups: Group[] = options.debris ? ['active', 'iridium-33-debris'] : ['active']
+  const groups = publicGroups.slice(0, options.debris === 'iridium' ? 2 : options.debris ? undefined : 1)
+  // A new group can be missing from an otherwise fresh legacy cache. Reuse
+  // the existing directory and per-dataset attempts on configuration changes.
+  const config = JSON.stringify([groups, options.satcat])
   const families: Family[] = options.satcat ? ['gp', 'satcat'] : ['gp']
   const disabled = Boolean(process.env.CI && !options.test)
   let active: Promise<number | undefined> | undefined

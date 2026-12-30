@@ -5,9 +5,15 @@ import { PUBLIC_PREFIX, validatePublicBytes } from '../../src/catalog/snapshot'
 import type { Category, GPRecord, Manifest } from '../../src/shared'
 import { ProviderError } from './contracts'
 
-export type Group = 'active' | 'iridium-33-debris'
+export const publicGroups = [
+  'active',
+  'iridium-33-debris',
+  'cosmos-2251-debris',
+  'fengyun-1c-debris',
+] as const
+export type Group = (typeof publicGroups)[number]
 export type Family = 'gp' | 'satcat'
-export type Dataset = 'gp-active' | 'gp-iridium-33-debris' | 'satcat-active' | 'satcat-iridium-33-debris'
+export type Dataset = `${Family}-${Group}`
 export type RequestKey = Dataset | Family
 
 export function digest(content: string | Uint8Array): string {
@@ -22,8 +28,26 @@ export const endpoints: Record<RequestKey, string> = {
   satcat: `${satcat}jsonDir.php`,
   'gp-active': `${gp}gp.php?GROUP=active&FORMAT=CSV`,
   'gp-iridium-33-debris': `${gp}gp.php?GROUP=iridium-33-debris&FORMAT=CSV`,
+  'gp-cosmos-2251-debris': `${gp}gp.php?GROUP=cosmos-2251-debris&FORMAT=CSV`,
+  'gp-fengyun-1c-debris': `${gp}gp.php?GROUP=fengyun-1c-debris&FORMAT=CSV`,
   'satcat-active': `${satcat}records.php?GROUP=active&FORMAT=CSV`,
   'satcat-iridium-33-debris': `${satcat}records.php?GROUP=iridium-33-debris&FORMAT=CSV`,
+  'satcat-cosmos-2251-debris': `${satcat}records.php?GROUP=cosmos-2251-debris&FORMAT=CSV`,
+  'satcat-fengyun-1c-debris': `${satcat}records.php?GROUP=fengyun-1c-debris&FORMAT=CSV`,
+}
+
+function coverage(groups: Group[]) {
+  const fragments = groups
+    .filter((group) => group !== 'active')
+    .map((group) =>
+      group
+        .replace(/-debris$/, '')
+        .replace('-', ' ')
+        .toUpperCase(),
+    )
+  const last = fragments.pop()
+  const debris = last && `${fragments.length ? `${fragments.join(', ')} & ` : ''}${last} debris`
+  return [groups.includes('active') && 'Active', debris].filter(Boolean).join(' + ')
 }
 
 export interface DirectoryVersion {
@@ -121,6 +145,7 @@ function parseMetadata(csv: string): Map<string, Metadata> {
 
 export class StagedCatalog {
   private records = new Map<string, GPRecord>()
+  private joined = new Set<string>()
   private fetched = Number.POSITIVE_INFINITY
   private metadataTime = Number.POSITIVE_INFINITY
   private gpUpdated = Number.POSITIVE_INFINITY
@@ -171,16 +196,21 @@ export class StagedCatalog {
     const metadata = parseMetadata(csv)
     if (metadata.size < minimum || !metadata.size)
       throw new ProviderError('invalid', 'Incomplete SATCAT data')
+    // SATCAT also contains historical records. Check the intersection with
+    // this GP group and give repeated IDs the first known value per field.
+    let matches = 0
+    for (const [id, details] of metadata) {
+      const item = this.records.get(id)
+      if (!item?.groups.includes(group)) continue
+      matches++
+      if (!this.joined.has(id) || !item.owner) item.owner = details.owner
+      if (!this.joined.has(id) || item.category === 'Unknown') item.category = details.category
+      this.joined.add(id)
+    }
+    if (!matches) throw new ProviderError('invalid', 'No SATCAT records match the GP group')
     this.metadataTime = Math.min(this.metadataTime, fetched)
     if (updated !== undefined) this.metadataUpdated = Math.min(this.metadataUpdated, updated)
     this.enriched.push(group)
-    for (const [id, details] of metadata) {
-      const item = this.records.get(id)
-      if (item) {
-        item.owner = details.owner
-        item.category = details.category
-      }
-    }
     this.sources.push(`metadata-${group}`, String(fetched))
     return metadata.size
   }
@@ -196,7 +226,7 @@ export class StagedCatalog {
       version: 1,
       kind: 'public',
       source: Number.isFinite(this.metadataTime) ? 'CelesTrak GP + SATCAT' : 'CelesTrak GP',
-      coverage: this.groups.includes('iridium-33-debris') ? 'Active + IRIDIUM 33 debris' : 'Active',
+      coverage: coverage(this.groups),
       fetched: this.fetched,
       generated,
       epochs: [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY],
@@ -209,7 +239,7 @@ export class StagedCatalog {
     if (Number.isFinite(this.gpUpdated)) manifest.gpUpdated = this.gpUpdated
     if (Number.isFinite(this.metadataUpdated)) manifest.metadataUpdated = this.metadataUpdated
     if (this.enriched.length && this.enriched.length < this.groups.length) {
-      manifest.coverage += ' · SATCAT on Active only'
+      manifest.coverage += ` · SATCAT on ${coverage(this.enriched)} only`
     }
     for (const row of records) {
       manifest.epochs[0] = Math.min(manifest.epochs[0], row.epoch)

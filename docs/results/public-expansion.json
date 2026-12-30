@@ -1,0 +1,67 @@
+{
+  "check": "Upgrade of the existing local APSE cache on server startup, using the live provider and the same update ledger",
+  "previous": "ct-e76f4bc08410b8aa2f26a418ac0baf3c",
+  "publication": "ct-b4343cd365137819668a0d06405eeabf",
+  "generated": "2026-12-30T09:25:00.427Z",
+  "coverage": "Active + IRIDIUM 33, COSMOS 2251 & FENGYUN 1C debris",
+  "retained": true,
+  "unlocked": true,
+  "reused": [
+    "gp",
+    "gp-active",
+    "gp-iridium-33-debris",
+    "satcat",
+    "satcat-active",
+    "satcat-iridium-33-debris"
+  ],
+  "acquired": [
+    "gp-cosmos-2251-debris",
+    "gp-fengyun-1c-debris",
+    "satcat-cosmos-2251-debris",
+    "satcat-fengyun-1c-debris"
+  ],
+  "attempts": {
+    "gp": "2026-12-30T08:58:15.750Z",
+    "gp-active": "2026-12-30T08:58:16.346Z",
+    "gp-iridium-33-debris": "2026-12-30T08:58:18.504Z",
+    "satcat": "2026-12-30T06:58:15.789Z",
+    "satcat-active": "2026-12-30T06:58:15.850Z",
+    "satcat-iridium-33-debris": "2026-12-30T06:58:16.201Z",
+    "gp-cosmos-2251-debris": "2026-12-30T09:21:23.635Z",
+    "gp-fengyun-1c-debris": "2026-12-30T09:24:56.626Z",
+    "satcat-cosmos-2251-debris": "2026-12-30T09:24:59.120Z",
+    "satcat-fengyun-1c-debris": "2026-12-30T09:24:59.720Z"
+  },
+  "nextCheck": "2026-12-30T11:24:56.626Z",
+  "groups": {
+    "active": {
+      "total": 17016,
+      "Payload": 17014,
+      "Rocket body": 2
+    },
+    "iridium-33-debris": {
+      "total": 109,
+      "Payload": 1,
+      "Debris": 108
+    },
+    "cosmos-2251-debris": {
+      "total": 580,
+      "Payload": 1,
+      "Debris": 579
+    },
+    "fengyun-1c-debris": {
+      "total": 1996,
+      "Payload": 1,
+      "Debris": 1995
+    }
+  },
+  "valid": 19701,
+  "unique": 19701,
+  "rejected": 0,
+  "recovery": {
+    "pausedAfter": "gp-cosmos-2251-debris",
+    "directCheckRecords": 580,
+    "usedSameDownload": true,
+    "reason": "Complete HTTP 200 body and staged update ledger found. The cached CSV passed validation. Resumed after checking the incomplete local file replacement and adding bounded file retries."
+  }
+}

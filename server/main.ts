@@ -42,7 +42,7 @@ if (!disabled) {
   const { createProvider } = await import('./providers/index')
   provider = createProvider({
     cacheDir,
-    debris: process.env.APSE_DEBRIS !== '0',
+    debris: process.env.APSE_DEBRIS === 'iridium' ? 'iridium' : process.env.APSE_DEBRIS !== '0',
     satcat: process.env.APSE_SATCAT !== '0',
   })
 }
