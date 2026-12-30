@@ -1,0 +1,1708 @@
+{
+  "method": "Three isolated instrumented production diagnostics, same first two cycles of the ten-minute soak. 100,000 objects, 60x playback, 24 five-second stages. The timer around the main thread membership update and Array.sort retained calls over 2 ms only. Sort instrumentation monitored ordinary main thread arrays of 10,000+ entries. Long animation frames and long tasks are separate browser signals. Includes initial and final garbage collection. Timings in milliseconds. Use the uninstrumented production benchmark for acceptance.",
+  "before": {
+    "startUTC": "2026-12-26T20:38:44.918Z",
+    "browser": "161.0.8219.4",
+    "seed": 11095699,
+    "bundles": [
+      "analysis.worker-DWoqBBL9.js",
+      "index-8fiX4jxC.js",
+      "Panels-D8ItI0ru.js",
+      "population.worker-BhPHCiCL.js",
+      "three-KudXGKqi.js"
+    ],
+    "all": {
+      "n": 44,
+      "p50": 18.7,
+      "p95": 26.9,
+      "max": 43.2
+    },
+    "group": {
+      "n": 8,
+      "p50": 21.9,
+      "p95": 43.2,
+      "max": 43.2
+    },
+    "inclination": {
+      "n": 18,
+      "p50": 18.4,
+      "p95": 26.4,
+      "max": 26.4
+    },
+    "category": {
+      "n": 18,
+      "p50": 17.5,
+      "p95": 22.7,
+      "max": 22.7
+    },
+    "uiSort": {
+      "n": 2,
+      "p50": 18.4,
+      "p95": 21,
+      "max": 21
+    },
+    "longTasks": [],
+    "longAnimationFrames": [
+      {
+        "t": 6152.1,
+        "dt": 63.6,
+        "render": 6214.8,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 36437.2,
+        "dt": 64.4,
+        "render": 36475.6,
+        "blocking": 11.4,
+        "scripts": [
+          {
+            "begin": 36475.6,
+            "ms": 23.9,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": ""
+          }
+        ]
+      },
+      {
+        "t": 49437.5,
+        "dt": 51.9,
+        "render": 49443.2,
+        "blocking": 0,
+        "scripts": [
+          {
+            "begin": 49443.3,
+            "ms": 45,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": ""
+          }
+        ]
+      },
+      {
+        "t": 96437.2,
+        "dt": 61,
+        "render": 96468.6,
+        "blocking": 8.8,
+        "scripts": [
+          {
+            "begin": 96468.6,
+            "ms": 27.3,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": ""
+          }
+        ]
+      },
+      {
+        "t": 119732.1,
+        "dt": 63.6,
+        "render": 119793,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 126514.5,
+        "dt": 88.2,
+        "render": 126600.5,
+        "blocking": 0,
+        "scripts": []
+      }
+    ],
+    "positionWaits": [
+      {
+        "t": 11445.6,
+        "dt": 194.1,
+        "panel": "inspect"
+      },
+      {
+        "t": 31445.8,
+        "dt": 187.9,
+        "panel": "inspect"
+      },
+      {
+        "t": 51439.8,
+        "dt": 182,
+        "panel": "inspect"
+      },
+      {
+        "t": 71452.1,
+        "dt": 218.2,
+        "panel": "inspect"
+      },
+      {
+        "t": 71785.5,
+        "dt": 12,
+        "panel": "inspect"
+      },
+      {
+        "t": 91439.9,
+        "dt": 188,
+        "panel": "inspect"
+      },
+      {
+        "t": 111433.9,
+        "dt": 254.6,
+        "panel": "inspect"
+      },
+      {
+        "t": 111773.6,
+        "dt": 11.9,
+        "panel": "inspect"
+      }
+    ],
+    "controllerTimings": [
+      {
+        "name": "updateMembers",
+        "t": 9664.7,
+        "dt": 18.5,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 11640,
+        "dt": 17.5,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 16445.5,
+        "dt": 15.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 17342.9,
+        "dt": 15.9,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 18252.5,
+        "dt": 16.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 19155.6,
+        "dt": 15.8,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 20061.4,
+        "dt": 20.9,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 20964.4,
+        "dt": 17.8,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 21445.6,
+        "dt": 24.2,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 29433.8,
+        "dt": 21.3,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 31634.4,
+        "dt": 26.4,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "sort 10k+",
+        "t": 36444.8,
+        "dt": 21,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 36477.3,
+        "dt": 18.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 37343.5,
+        "dt": 17.1,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 38247.1,
+        "dt": 16.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 39153.4,
+        "dt": 16,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 40058.1,
+        "dt": 14.9,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 40966.6,
+        "dt": 15.9,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 41447.5,
+        "dt": 35.4,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 49443.4,
+        "dt": 43.2,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 51622.2,
+        "dt": 21.1,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 59625.4,
+        "dt": 20.1,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 61446.2,
+        "dt": 16.2,
+        "panel": null,
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 69446.5,
+        "dt": 22.7,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 71671.1,
+        "dt": 22.7,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 76463.8,
+        "dt": 19.3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 77355.8,
+        "dt": 16.9,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 78259,
+        "dt": 18.6,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 79161.5,
+        "dt": 17,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 80064.9,
+        "dt": 19.3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 80968,
+        "dt": 21.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 81451.9,
+        "dt": 23.1,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 89457.3,
+        "dt": 18.7,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 91628.2,
+        "dt": 19.7,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "sort 10k+",
+        "t": 96443.7,
+        "dt": 18.4,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 96469.4,
+        "dt": 22.5,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 97347.3,
+        "dt": 17.2,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 98247,
+        "dt": 18.4,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 99153.8,
+        "dt": 25.9,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 100052.4,
+        "dt": 16.2,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 100960.3,
+        "dt": 17.5,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 101442.4,
+        "dt": 26.9,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 109437.6,
+        "dt": 21,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 111688.9,
+        "dt": 25.9,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 119688.7,
+        "dt": 21.9,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 121447.6,
+        "dt": 17.3,
+        "panel": null,
+        "color": "category"
+      }
+    ],
+    "steps": [
+      {
+        "t": 6423.4,
+        "i": 0,
+        "step": 0
+      },
+      {
+        "t": 11443.9,
+        "i": 1,
+        "step": 1
+      },
+      {
+        "t": 16436.3,
+        "i": 2,
+        "step": 2
+      },
+      {
+        "t": 21433.4,
+        "i": 3,
+        "step": 3
+      },
+      {
+        "t": 26459.8,
+        "i": 4,
+        "step": 4
+      },
+      {
+        "t": 31445,
+        "i": 5,
+        "step": 5
+      },
+      {
+        "t": 36440.3,
+        "i": 6,
+        "step": 6
+      },
+      {
+        "t": 41440.6,
+        "i": 7,
+        "step": 7
+      },
+      {
+        "t": 46449.5,
+        "i": 8,
+        "step": 8
+      },
+      {
+        "t": 51443.5,
+        "i": 9,
+        "step": 9
+      },
+      {
+        "t": 56443.6,
+        "i": 10,
+        "step": 10
+      },
+      {
+        "t": 61438.1,
+        "i": 11,
+        "step": 11
+      },
+      {
+        "t": 66459.7,
+        "i": 12,
+        "step": 0
+      },
+      {
+        "t": 71450.7,
+        "i": 13,
+        "step": 1
+      },
+      {
+        "t": 76449.1,
+        "i": 14,
+        "step": 2
+      },
+      {
+        "t": 81442.5,
+        "i": 15,
+        "step": 3
+      },
+      {
+        "t": 86442.1,
+        "i": 16,
+        "step": 4
+      },
+      {
+        "t": 91439.5,
+        "i": 17,
+        "step": 5
+      },
+      {
+        "t": 96439.5,
+        "i": 18,
+        "step": 6
+      },
+      {
+        "t": 101437.1,
+        "i": 19,
+        "step": 7
+      },
+      {
+        "t": 106443.4,
+        "i": 20,
+        "step": 8
+      },
+      {
+        "t": 111434.1,
+        "i": 21,
+        "step": 9
+      },
+      {
+        "t": 116433.3,
+        "i": 22,
+        "step": 10
+      },
+      {
+        "t": 121441.9,
+        "i": 23,
+        "step": 11
+      }
+    ]
+  },
+  "staticReuse": {
+    "startUTC": "2026-12-26T20:47:13.098Z",
+    "browser": "161.0.8219.4",
+    "seed": 11095699,
+    "bundles": [
+      "analysis.worker-DWoqBBL9.js",
+      "index-EymVif3N.js",
+      "Panels-DEHIyxLp.js",
+      "population.worker-BhPHCiCL.js",
+      "three-KudXGKqi.js"
+    ],
+    "all": {
+      "n": 44,
+      "p50": 3.7,
+      "p95": 29.6,
+      "max": 56.2
+    },
+    "group": {
+      "n": 8,
+      "p50": 3.3,
+      "p95": 56.2,
+      "max": 56.2
+    },
+    "inclination": {
+      "n": 18,
+      "p50": 3.6,
+      "p95": 29.6,
+      "max": 29.6
+    },
+    "category": {
+      "n": 18,
+      "p50": 3.7,
+      "p95": 23.6,
+      "max": 23.6
+    },
+    "uiSort": {
+      "n": 1,
+      "p50": 24.6,
+      "p95": 24.6,
+      "max": 24.6
+    },
+    "longTasks": [
+      {
+        "t": 37132.5,
+        "dt": 51
+      },
+      {
+        "t": 42141.4,
+        "dt": 60
+      }
+    ],
+    "longAnimationFrames": [
+      {
+        "t": 6776.4,
+        "dt": 101.6,
+        "render": 6875.7,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 37131.8,
+        "dt": 70.1,
+        "render": 37183.6,
+        "blocking": 19.4,
+        "scripts": [
+          {
+            "begin": 37183.7,
+            "ms": 12.7,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": ""
+          }
+        ]
+      },
+      {
+        "t": 42131.9,
+        "dt": 69.6,
+        "render": 42141.4,
+        "blocking": 16.7,
+        "scripts": [
+          {
+            "begin": 42141.5,
+            "ms": 59.3,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": ""
+          }
+        ]
+      },
+      {
+        "t": 119582.3,
+        "dt": 73.9,
+        "render": 119654.5,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 127206.5,
+        "dt": 99.2,
+        "render": 127305,
+        "blocking": 0,
+        "scripts": []
+      }
+    ],
+    "positionWaits": [
+      {
+        "t": 12136.1,
+        "dt": 218.2,
+        "panel": "inspect"
+      },
+      {
+        "t": 32130.1,
+        "dt": 187.9,
+        "panel": "inspect"
+      },
+      {
+        "t": 52148.4,
+        "dt": 200,
+        "panel": "inspect"
+      },
+      {
+        "t": 72142.4,
+        "dt": 212.2,
+        "panel": "inspect"
+      },
+      {
+        "t": 92136.3,
+        "dt": 182,
+        "panel": "inspect"
+      },
+      {
+        "t": 112136.6,
+        "dt": 200,
+        "panel": "inspect"
+      }
+    ],
+    "controllerTimings": [
+      {
+        "name": "updateMembers",
+        "t": 10227.4,
+        "dt": 5.7,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 12354.8,
+        "dt": 4.5,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 17154.3,
+        "dt": 7.5,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 18050,
+        "dt": 3.4,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 18952.5,
+        "dt": 4,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 19857.9,
+        "dt": 3.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 20762.2,
+        "dt": 3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 21667.5,
+        "dt": 3.1,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 22146.3,
+        "dt": 28.1,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 30137.1,
+        "dt": 6.5,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 32318.8,
+        "dt": 3.6,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "sort 10k+",
+        "t": 37139.4,
+        "dt": 24.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 37187.1,
+        "dt": 4.1,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 38045.9,
+        "dt": 3.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 38953.9,
+        "dt": 6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 39854.1,
+        "dt": 2.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 40760.8,
+        "dt": 2.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 41668.4,
+        "dt": 3.9,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 42141.6,
+        "dt": 56.2,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 50139.2,
+        "dt": 2.7,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 52349.1,
+        "dt": 6.8,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 60349,
+        "dt": 3.3,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 62140.9,
+        "dt": 16.3,
+        "panel": null,
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 70130.6,
+        "dt": 6.6,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 72355.7,
+        "dt": 5.4,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 77161.3,
+        "dt": 9.5,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 78046.5,
+        "dt": 3.4,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 78949,
+        "dt": 3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 79851.9,
+        "dt": 2.8,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 80755.4,
+        "dt": 3.3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 81658,
+        "dt": 3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 82161.2,
+        "dt": 29.6,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 90157.2,
+        "dt": 5.2,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 92318.8,
+        "dt": 3.4,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 97134.3,
+        "dt": 2.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 98033.2,
+        "dt": 5.7,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 98935.1,
+        "dt": 4,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 99837.4,
+        "dt": 3.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 100737.1,
+        "dt": 2.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 101640.2,
+        "dt": 2.7,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 102136.2,
+        "dt": 32.1,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 110132.9,
+        "dt": 2.5,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 112337.2,
+        "dt": 6.5,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 120347.6,
+        "dt": 2.9,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 122137.4,
+        "dt": 23.6,
+        "panel": null,
+        "color": "category"
+      }
+    ],
+    "steps": [
+      {
+        "t": 7116.5,
+        "i": 0,
+        "step": 0
+      },
+      {
+        "t": 12136.3,
+        "i": 1,
+        "step": 1
+      },
+      {
+        "t": 17139.5,
+        "i": 2,
+        "step": 2
+      },
+      {
+        "t": 22133.5,
+        "i": 3,
+        "step": 3
+      },
+      {
+        "t": 27135.5,
+        "i": 4,
+        "step": 4
+      },
+      {
+        "t": 32130.7,
+        "i": 5,
+        "step": 5
+      },
+      {
+        "t": 37132.9,
+        "i": 6,
+        "step": 6
+      },
+      {
+        "t": 42134.5,
+        "i": 7,
+        "step": 7
+      },
+      {
+        "t": 47140.3,
+        "i": 8,
+        "step": 8
+      },
+      {
+        "t": 52146.7,
+        "i": 9,
+        "step": 9
+      },
+      {
+        "t": 57129.8,
+        "i": 10,
+        "step": 10
+      },
+      {
+        "t": 62131.5,
+        "i": 11,
+        "step": 11
+      },
+      {
+        "t": 67171.9,
+        "i": 12,
+        "step": 0
+      },
+      {
+        "t": 72139.8,
+        "i": 13,
+        "step": 1
+      },
+      {
+        "t": 77139.1,
+        "i": 14,
+        "step": 2
+      },
+      {
+        "t": 82151.5,
+        "i": 15,
+        "step": 3
+      },
+      {
+        "t": 87140.5,
+        "i": 16,
+        "step": 4
+      },
+      {
+        "t": 92135.9,
+        "i": 17,
+        "step": 5
+      },
+      {
+        "t": 97126.4,
+        "i": 18,
+        "step": 6
+      },
+      {
+        "t": 102129,
+        "i": 19,
+        "step": 7
+      },
+      {
+        "t": 107148.6,
+        "i": 20,
+        "step": 8
+      },
+      {
+        "t": 112133.3,
+        "i": 21,
+        "step": 9
+      },
+      {
+        "t": 117124.2,
+        "i": 22,
+        "step": 10
+      },
+      {
+        "t": 122128.5,
+        "i": 23,
+        "step": 11
+      }
+    ]
+  },
+  "indexed": {
+    "startUTC": "2026-12-26T20:52:51.466Z",
+    "browser": "161.0.8219.4",
+    "seed": 11095699,
+    "bundles": [
+      "analysis.worker-DWoqBBL9.js",
+      "index-BRKWRtTS.js",
+      "Panels-DhUBK-F3.js",
+      "population.worker-mZMyX7Ge.js",
+      "three-KudXGKqi.js"
+    ],
+    "all": {
+      "n": 44,
+      "p50": 3.7,
+      "p95": 14,
+      "max": 20.5
+    },
+    "group": {
+      "n": 8,
+      "p50": 3.7,
+      "p95": 15.9,
+      "max": 15.9
+    },
+    "inclination": {
+      "n": 18,
+      "p50": 2.8,
+      "p95": 20.5,
+      "max": 20.5
+    },
+    "category": {
+      "n": 18,
+      "p50": 3.7,
+      "p95": 9.8,
+      "max": 9.8
+    },
+    "uiSort": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "longTasks": [],
+    "longAnimationFrames": [
+      {
+        "t": 6854.4,
+        "dt": 89.4,
+        "render": 6940.9,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 119567.1,
+        "dt": 72.6,
+        "render": 119638.3,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 127375.3,
+        "dt": 90.9,
+        "render": 127464.3,
+        "blocking": 0,
+        "scripts": []
+      }
+    ],
+    "positionWaits": [
+      {
+        "t": 12318.1,
+        "dt": 187.8,
+        "panel": "inspect"
+      },
+      {
+        "t": 32318.2,
+        "dt": 188.1,
+        "panel": "inspect"
+      },
+      {
+        "t": 52306.1,
+        "dt": 175.8,
+        "panel": "inspect"
+      },
+      {
+        "t": 72324.4,
+        "dt": 206.2,
+        "panel": "inspect"
+      },
+      {
+        "t": 92324.5,
+        "dt": 206.1,
+        "panel": "inspect"
+      },
+      {
+        "t": 112330.7,
+        "dt": 181.8,
+        "panel": "inspect"
+      }
+    ],
+    "controllerTimings": [
+      {
+        "name": "updateMembers",
+        "t": 10318.5,
+        "dt": 4.9,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 12506.7,
+        "dt": 4.8,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 17331.1,
+        "dt": 7.6,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 18221.8,
+        "dt": 3.3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 19127.1,
+        "dt": 3.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 20028.3,
+        "dt": 2.7,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 20935.1,
+        "dt": 2.5,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 21833.7,
+        "dt": 2.9,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 22330.8,
+        "dt": 14,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 30320.7,
+        "dt": 7.4,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 32506.9,
+        "dt": 4.3,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 37328.3,
+        "dt": 2.4,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 38215.7,
+        "dt": 3,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 39124.7,
+        "dt": 2.5,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 40027.8,
+        "dt": 5.2,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 40931.7,
+        "dt": 2.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 41834.2,
+        "dt": 2.2,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 42330.8,
+        "dt": 15.9,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 50324.8,
+        "dt": 2.5,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 52482.4,
+        "dt": 8.1,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 60483.7,
+        "dt": 3.7,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 62331.2,
+        "dt": 8.5,
+        "panel": null,
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 70331.1,
+        "dt": 8.2,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 72531.2,
+        "dt": 3.6,
+        "panel": "inspect",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 77347.8,
+        "dt": 6.8,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 78234,
+        "dt": 3.5,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 79137,
+        "dt": 4,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 80040.3,
+        "dt": 4,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 80943.4,
+        "dt": 3.3,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 81846.4,
+        "dt": 3.1,
+        "panel": "altitude",
+        "color": "category"
+      },
+      {
+        "name": "updateMembers",
+        "t": 82336.9,
+        "dt": 20.5,
+        "panel": null,
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 90334.2,
+        "dt": 7.2,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 92531.4,
+        "dt": 3.9,
+        "panel": "inspect",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 97324.9,
+        "dt": 2.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 98217.5,
+        "dt": 2.7,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 99123.7,
+        "dt": 2.5,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 100022,
+        "dt": 4.8,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 100927.8,
+        "dt": 2.6,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 101829.1,
+        "dt": 2.5,
+        "panel": "catalog",
+        "color": "inclination"
+      },
+      {
+        "name": "updateMembers",
+        "t": 102332.5,
+        "dt": 9.4,
+        "panel": null,
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 110325,
+        "dt": 3.3,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 112513.5,
+        "dt": 6.7,
+        "panel": "inspect",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 120514.3,
+        "dt": 3.5,
+        "panel": "layers",
+        "color": "group"
+      },
+      {
+        "name": "updateMembers",
+        "t": 122319.6,
+        "dt": 9.8,
+        "panel": null,
+        "color": "category"
+      }
+    ],
+    "steps": [
+      {
+        "t": 7303.5,
+        "i": 0,
+        "step": 0
+      },
+      {
+        "t": 12317.6,
+        "i": 1,
+        "step": 1
+      },
+      {
+        "t": 17315.4,
+        "i": 2,
+        "step": 2
+      },
+      {
+        "t": 22320,
+        "i": 3,
+        "step": 3
+      },
+      {
+        "t": 27328.3,
+        "i": 4,
+        "step": 4
+      },
+      {
+        "t": 32321.5,
+        "i": 5,
+        "step": 5
+      },
+      {
+        "t": 37316.7,
+        "i": 6,
+        "step": 6
+      },
+      {
+        "t": 42321.2,
+        "i": 7,
+        "step": 7
+      },
+      {
+        "t": 47318,
+        "i": 8,
+        "step": 8
+      },
+      {
+        "t": 52309,
+        "i": 9,
+        "step": 9
+      },
+      {
+        "t": 57328.2,
+        "i": 10,
+        "step": 10
+      },
+      {
+        "t": 62321.7,
+        "i": 11,
+        "step": 11
+      },
+      {
+        "t": 67363.5,
+        "i": 12,
+        "step": 0
+      },
+      {
+        "t": 72324.7,
+        "i": 13,
+        "step": 1
+      },
+      {
+        "t": 77328.4,
+        "i": 14,
+        "step": 2
+      },
+      {
+        "t": 82327.1,
+        "i": 15,
+        "step": 3
+      },
+      {
+        "t": 87321.5,
+        "i": 16,
+        "step": 4
+      },
+      {
+        "t": 92324.4,
+        "i": 17,
+        "step": 5
+      },
+      {
+        "t": 97316.8,
+        "i": 18,
+        "step": 6
+      },
+      {
+        "t": 102324.9,
+        "i": 19,
+        "step": 7
+      },
+      {
+        "t": 107315,
+        "i": 20,
+        "step": 8
+      },
+      {
+        "t": 112327.5,
+        "i": 21,
+        "step": 9
+      },
+      {
+        "t": 117320.2,
+        "i": 22,
+        "step": 10
+      },
+      {
+        "t": 122314.6,
+        "i": 23,
+        "step": 11
+      }
+    ]
+  }
+}

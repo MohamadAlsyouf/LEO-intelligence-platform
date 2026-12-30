@@ -1,0 +1,22 @@
+{
+  "source": "Windows CIM, Win32_VideoController",
+  "dateUTC": "2026-12-26",
+  "command": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name,CurrentRefreshRate,CurrentHorizontalResolution,CurrentVerticalResolution,VideoModeDescription",
+  "controllers": [
+    {
+      "Name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "CurrentRefreshRate": null,
+      "CurrentHorizontalResolution": null,
+      "CurrentVerticalResolution": null,
+      "VideoModeDescription": null
+    },
+    {
+      "Name": "Intel(R) UHD Graphics",
+      "CurrentRefreshRate": 144,
+      "CurrentHorizontalResolution": 1920,
+      "CurrentVerticalResolution": 1080,
+      "VideoModeDescription": "1920 x 1080 x 4294967296 colors"
+    }
+  ],
+  "interpretation": "The reported Windows display mode is separate from the Chromium headless compositor event rate. The reported renderer for the benchmark is Intel UHD via ANGLE D3D11."
+}

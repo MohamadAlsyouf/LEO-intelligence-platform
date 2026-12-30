@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "workloads": [
+    "environment",
+    "entry",
+    "entry-wire-br",
+    "entry-public",
+    "camera-desktop",
+    "interactions",
+    "camera-mobile",
+    "camera-public",
+    "trace",
+    "stress-1",
+    "stress-60",
+    "stress-seeks",
+    "soak",
+    "errors"
+  ]
+}

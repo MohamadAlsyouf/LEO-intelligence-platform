@@ -1,0 +1,648 @@
+{
+  "method": "One new context plus one warm reload per profile in Playwright Chromium 161.0.8219.4. Desktop 1440 x 900, DPR 1, CDP page budget 20 Mbps, 40 ms. Production build, local cache. Timed WebGL2 texSubImage2D with performance.now before and after each call on the page, including any synchronous decode. First three images are 1024 px across. The next three are higher detail. Instrumented diagnostic, not a population estimate. Times in ms from navigation. See the repeated benchmark separately.",
+  "before": [
+    {
+      "source": "30k seeded in worker",
+      "warm": false,
+      "marks": {
+        "apse.globe": 569,
+        "apse.catalog.benchmark": 971.1,
+        "apse.catalog": 971.1,
+        "apse.pick": 971.1,
+        "apse.filter.draw": 971.1
+      },
+      "longTasksStartDuration": [
+        [
+          349.4,
+          51
+        ],
+        [
+          401.1,
+          92
+        ],
+        [
+          509.8,
+          61
+        ],
+        [
+          1577.3,
+          132
+        ],
+        [
+          1777.2,
+          53
+        ],
+        [
+          1834.7,
+          106
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 540.9,
+          "ms": 7.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 548.8,
+          "ms": 6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 554.9,
+          "ms": 13.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1578.5,
+          "ms": 130.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1777.6,
+          "ms": 52.2
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1834.9,
+          "ms": 105.1
+        }
+      ],
+      "detailMax": 130.3
+    },
+    {
+      "source": "30k seeded in worker",
+      "warm": true,
+      "marks": {
+        "apse.globe": 197.9,
+        "apse.catalog.benchmark": 574.4,
+        "apse.catalog": 574.4,
+        "apse.pick": 574.5,
+        "apse.filter.draw": 574.5
+      },
+      "longTasksStartDuration": [
+        [
+          647.1,
+          275
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 171.1,
+          "ms": 7.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 178.9,
+          "ms": 5.5
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 184.6,
+          "ms": 12.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 649.6,
+          "ms": 122.5
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 772.2,
+          "ms": 102.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 874.9,
+          "ms": 46.5
+        }
+      ],
+      "detailMax": 122.5
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": false,
+      "marks": {
+        "apse.globe": 478.7,
+        "apse.catalog.demo": 589.3,
+        "apse.catalog": 589.3,
+        "apse.pick": 589.3,
+        "apse.catalog.public": 1156.9,
+        "apse.filter.draw": 1156.9
+      },
+      "longTasksStartDuration": [
+        [
+          384.1,
+          54
+        ],
+        [
+          1760.9,
+          103
+        ],
+        [
+          1998.3,
+          101
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 455.1,
+          "ms": 6.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 461.6,
+          "ms": 4.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 466.6,
+          "ms": 11.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1762.3,
+          "ms": 100.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1949.2,
+          "ms": 45.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1998.6,
+          "ms": 100.1
+        }
+      ],
+      "detailMax": 100.9
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": true,
+      "marks": {
+        "apse.globe": 180,
+        "apse.catalog.demo": 280.1,
+        "apse.catalog": 280.1,
+        "apse.pick": 280.1,
+        "apse.catalog.public": 715.9,
+        "apse.filter.draw": 715.9
+      },
+      "longTasksStartDuration": [
+        [
+          799.3,
+          303
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 153.2,
+          "ms": 6.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 160.1,
+          "ms": 5.2
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 167.6,
+          "ms": 12.2
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 800.4,
+          "ms": 141.1
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 941.6,
+          "ms": 106.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1048.6,
+          "ms": 52.7
+        }
+      ],
+      "detailMax": 141.1
+    }
+  ],
+  "elementDecode": [
+    {
+      "source": "30k seeded in worker",
+      "warm": false,
+      "marks": {
+        "apse.globe": 484.8,
+        "apse.catalog.benchmark": 714.5,
+        "apse.catalog": 714.5,
+        "apse.pick": 714.5,
+        "apse.filter.draw": 714.5
+      },
+      "longTasksStartDuration": [
+        [
+          367.4,
+          54
+        ],
+        [
+          1357.5,
+          104
+        ],
+        [
+          1593.9,
+          94
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 461.4,
+          "ms": 6.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 468.2,
+          "ms": 5
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 473.4,
+          "ms": 10.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1358.3,
+          "ms": 102.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1539.6,
+          "ms": 43.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1594.2,
+          "ms": 93.2
+        }
+      ],
+      "detailMax": 102.4
+    },
+    {
+      "source": "30k seeded in worker",
+      "warm": true,
+      "marks": {
+        "apse.globe": 187.9,
+        "apse.catalog.benchmark": 388.1,
+        "apse.catalog": 388.1,
+        "apse.pick": 388.1,
+        "apse.filter.draw": 388.1
+      },
+      "longTasksStartDuration": [
+        [
+          595.1,
+          100
+        ],
+        [
+          698.4,
+          83
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 154.6,
+          "ms": 6.2
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 161,
+          "ms": 11.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 183.2,
+          "ms": 4.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 547.8,
+          "ms": 44.8
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 595.4,
+          "ms": 99
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 699.2,
+          "ms": 82.1
+        }
+      ],
+      "detailMax": 99
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": false,
+      "marks": {
+        "apse.globe": 458.9,
+        "apse.catalog.demo": 508.1,
+        "apse.catalog": 508.1,
+        "apse.pick": 508.1,
+        "apse.catalog.public": 937,
+        "apse.filter.draw": 937.1
+      },
+      "longTasksStartDuration": [
+        [
+          1592.8,
+          88
+        ],
+        [
+          1835,
+          95
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 431,
+          "ms": 6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 437.1,
+          "ms": 4.8
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 447.6,
+          "ms": 11
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1593.8,
+          "ms": 86.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1780.8,
+          "ms": 44.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1835.6,
+          "ms": 94.6
+        }
+      ],
+      "detailMax": 94.6
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": true,
+      "marks": {
+        "apse.globe": 187.4,
+        "apse.catalog.demo": 233.2,
+        "apse.catalog": 233.2,
+        "apse.pick": 233.2,
+        "apse.catalog.public": 536.5,
+        "apse.filter.draw": 536.5
+      },
+      "longTasksStartDuration": [
+        [
+          656.1,
+          98
+        ],
+        [
+          759.6,
+          118
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 155,
+          "ms": 6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 167.5,
+          "ms": 6.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 174.3,
+          "ms": 11.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 656.6,
+          "ms": 96.8
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 760.3,
+          "ms": 76.1
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 836.4,
+          "ms": 40.8
+        }
+      ],
+      "detailMax": 96.8
+    }
+  ],
+  "bitmap": [
+    {
+      "source": "30k seeded in worker",
+      "warm": false,
+      "marks": {
+        "apse.globe": 492.6,
+        "apse.catalog.benchmark": 775.3,
+        "apse.catalog": 775.3,
+        "apse.pick": 775.3,
+        "apse.filter.draw": 775.3
+      },
+      "longTasksStartDuration": [
+        [
+          379.8,
+          59
+        ]
+      ],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 472.6,
+          "ms": 5.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 478.1,
+          "ms": 4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 482.1,
+          "ms": 10.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1441,
+          "ms": 31.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1609,
+          "ms": 3.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1677,
+          "ms": 16
+        }
+      ],
+      "detailMax": 31.4
+    },
+    {
+      "source": "30k seeded in worker",
+      "warm": true,
+      "marks": {
+        "apse.globe": 169.2,
+        "apse.catalog.benchmark": 385.2,
+        "apse.catalog": 385.2,
+        "apse.pick": 385.2,
+        "apse.filter.draw": 385.2
+      },
+      "longTasksStartDuration": [],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 146.7,
+          "ms": 6.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 153.2,
+          "ms": 5
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 158.2,
+          "ms": 10.8
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 523.5,
+          "ms": 6.7
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 551.7,
+          "ms": 23.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 599.3,
+          "ms": 18.4
+        }
+      ],
+      "detailMax": 23.4
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": false,
+      "marks": {
+        "apse.globe": 443.1,
+        "apse.catalog.demo": 530.7,
+        "apse.catalog": 530.7,
+        "apse.pick": 530.7,
+        "apse.catalog.public": 942.8,
+        "apse.filter.draw": 942.8
+      },
+      "longTasksStartDuration": [],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 422.4,
+          "ms": 5.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 428.5,
+          "ms": 4.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 432.9,
+          "ms": 9.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1607.2,
+          "ms": 26.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1775.2,
+          "ms": 3.6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 1841.9,
+          "ms": 18.6
+        }
+      ],
+      "detailMax": 26.9
+    },
+    {
+      "source": "CelesTrak with demo",
+      "warm": true,
+      "marks": {
+        "apse.globe": 168.6,
+        "apse.catalog.demo": 216.7,
+        "apse.catalog": 216.7,
+        "apse.pick": 216.7,
+        "apse.catalog.public": 499.9,
+        "apse.filter.draw": 499.9
+      },
+      "longTasksStartDuration": [],
+      "textureCalls": [
+        {
+          "name": "texSubImage2D",
+          "t": 145.1,
+          "ms": 6.3
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 151.6,
+          "ms": 4.9
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 156.6,
+          "ms": 11.8
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 618.1,
+          "ms": 6
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 643.3,
+          "ms": 20.4
+        },
+        {
+          "name": "texSubImage2D",
+          "t": 685.6,
+          "ms": 15.4
+        }
+      ],
+      "detailMax": 20.4
+    }
+  ]
+}

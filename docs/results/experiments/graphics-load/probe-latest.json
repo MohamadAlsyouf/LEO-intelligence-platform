@@ -1,0 +1,284 @@
+[
+  {
+    "mode": "?bench=30000&transfer=1",
+    "warm": false,
+    "marks": {
+      "apse.globe": 656.8999998569489,
+      "apse.catalog.benchmark": 2011.0999999046326,
+      "apse.catalog": 2011.0999999046326,
+      "apse.pick": 2011.0999999046326,
+      "apse.filter.draw": 2011.0999999046326
+    },
+    "long": [
+      [
+        363.39999985694885,
+        85
+      ],
+      [
+        448.7999999523163,
+        87
+      ],
+      [
+        553.1999998092651,
+        106
+      ],
+      [
+        2684.699999809265,
+        57
+      ]
+    ],
+    "loaf": [
+      {
+        "t": 97.29999995231628,
+        "ms": 86.70000004768372,
+        "dur": 183.09999990463257,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 363.39999985694885,
+        "ms": 170.60000014305115,
+        "dur": 448.89999985694885,
+        "blocking": 120.2,
+        "scripts": [
+          {
+            "begin": 363.39999985694885,
+            "ms": 85.10000014305115,
+            "invoker": "MessagePort.onmessage",
+            "kind": "event-listener",
+            "fn": "E"
+          },
+          {
+            "begin": 448.89999985694885,
+            "ms": 83.40000009536743,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 536.6999998092651,
+        "ms": 122.70000004768372,
+        "dur": 553.2999999523163,
+        "blocking": 60.8,
+        "scripts": [
+          {
+            "begin": 553.2999999523163,
+            "ms": 105.20000004768372,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1966.0999999046326,
+        "ms": 51,
+        "dur": 1970.7999999523163,
+        "blocking": 0,
+        "scripts": [
+          {
+            "begin": 1970.7999999523163,
+            "ms": 43.59999990463257,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 2656.699999809265,
+        "ms": 85,
+        "dur": 2684.7999999523163,
+        "blocking": 34.8,
+        "scripts": [
+          {
+            "begin": 2684.7999999523163,
+            "ms": 56.200000047683716,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 2898.899999856949,
+        "ms": 62.200000047683716,
+        "dur": 2928.0999999046326,
+        "blocking": 9.6,
+        "scripts": [
+          {
+            "begin": 2928.0999999046326,
+            "ms": 31.90000009536743,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "name": "getContext",
+        "t": 386.5,
+        "ms": 8.199999809265137
+      },
+      {
+        "name": "getExtension",
+        "t": 403.39999985694885,
+        "ms": 15.900000095367432
+      },
+      {
+        "name": "getExtension",
+        "t": 557.5,
+        "ms": 68.19999980926514
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 625.8999998569489,
+        "ms": 9
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 635.3999998569489,
+        "ms": 6.799999952316284
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 642.2999999523163,
+        "ms": 13.899999856948853
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 2685.5999999046326,
+        "ms": 55.200000047683716
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 2845.199999809265,
+        "ms": 5.200000047683716
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 2928.399999856949,
+        "ms": 30.700000047683716
+      }
+    ],
+    "at": 0
+  },
+  {
+    "mode": "?bench=30000&transfer=1",
+    "warm": true,
+    "marks": {
+      "apse.globe": 225.10000014305115,
+      "apse.catalog.benchmark": 955.6000001430511,
+      "apse.catalog": 955.6000001430511,
+      "apse.pick": 955.6000001430511,
+      "apse.filter.draw": 955.6000001430511
+    },
+    "long": [],
+    "loaf": [
+      {
+        "t": 105.30000019073486,
+        "ms": 71.29999995231628,
+        "dur": 152.60000014305115,
+        "blocking": 11.9,
+        "scripts": [
+          {
+            "begin": 105.40000009536743,
+            "ms": 37.700000047683716,
+            "invoker": "MessagePort.onmessage",
+            "kind": "event-listener",
+            "fn": "E"
+          },
+          {
+            "begin": 152.60000014305115,
+            "ms": 23,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1083.8000001907349,
+        "ms": 73.89999985694885,
+        "dur": 1119.6000001430511,
+        "blocking": 22.2,
+        "scripts": [
+          {
+            "begin": 1119.6000001430511,
+            "ms": 37.700000047683716,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1158.4000000953674,
+        "ms": 71.40000009536743,
+        "dur": 1196,
+        "blocking": 20.2,
+        "scripts": [
+          {
+            "begin": 1196,
+            "ms": 33.10000014305115,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "name": "getContext",
+        "t": 113.70000004768372,
+        "ms": 5.6000001430511475
+      },
+      {
+        "name": "getExtension",
+        "t": 121.20000004768372,
+        "ms": 3.700000047683716
+      },
+      {
+        "name": "getExtension",
+        "t": 187.30000019073486,
+        "ms": 7.199999809265137
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 194.70000004768372,
+        "ms": 9.400000095367432
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 204.40000009536743,
+        "ms": 6.400000095367432
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 211,
+        "ms": 13.600000143051147
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1072.5,
+        "ms": 10.300000190734863
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1119.8000001907349,
+        "ms": 37.19999980926514
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1196.3000001907349,
+        "ms": 31.299999952316284
+      }
+    ],
+    "at": 0
+  }
+]

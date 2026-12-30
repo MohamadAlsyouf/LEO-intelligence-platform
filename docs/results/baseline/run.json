@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "workloads": [
+    "environment",
+    "entry",
+    "camera-desktop",
+    "interactions",
+    "camera-mobile",
+    "camera-public",
+    "errors"
+  ]
+}

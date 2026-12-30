@@ -1,0 +1,2733 @@
+{
+  "browser": "161.0.8219.4",
+  "method": "Sampled CSS text and icon strokes against the frozen demo backdrop. Min and p05 contrast ratios, low is the count below 4.5 for ordinary text or 3 for icons and large text. Emulated phone. No claim of whole-page compliance.",
+  "results": [
+    {
+      "scene": "overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 386,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 865,
+          "min": 18.555,
+          "p05": 18.586,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 199,
+          "min": 9.656,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 214,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 322,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 159,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 203,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 138,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 176,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 150,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 199,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .shortcut",
+          "label": "Find ISS",
+          "pixels": 156,
+          "min": 14.012,
+          "p05": 14.012,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 204,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 194,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 285,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Find ISS",
+          "pixels": 36,
+          "min": 14.012,
+          "p05": 14.012,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "daylit terrain",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 316,
+          "min": 1.04,
+          "p05": 1.206,
+          "target": 4.5,
+          "low": 316
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 853,
+          "min": 2.514,
+          "p05": 3.448,
+          "target": 3,
+          "low": 16
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 172,
+          "min": 1.232,
+          "p05": 1.404,
+          "target": 4.5,
+          "low": 172
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 190,
+          "min": 1.335,
+          "p05": 1.432,
+          "target": 4.5,
+          "low": 190
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 276,
+          "min": 1.61,
+          "p05": 1.63,
+          "target": 4.5,
+          "low": 276
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 140,
+          "min": 1.566,
+          "p05": 1.571,
+          "target": 4.5,
+          "low": 140
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 178,
+          "min": 1.53,
+          "p05": 1.558,
+          "target": 4.5,
+          "low": 178
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 136,
+          "min": 13.821,
+          "p05": 13.821,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 174,
+          "min": 13.681,
+          "p05": 13.847,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 146,
+          "min": 14.038,
+          "p05": 14.165,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 193,
+          "min": 13.821,
+          "p05": 14,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .shortcut",
+          "label": "Find ISS",
+          "pixels": 134,
+          "min": 1.323,
+          "p05": 1.384,
+          "target": 4.5,
+          "low": 134
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 188,
+          "min": 1.004,
+          "p05": 1.063,
+          "target": 4.5,
+          "low": 188
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 179,
+          "min": 1.128,
+          "p05": 1.34,
+          "target": 4.5,
+          "low": 179
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 236,
+          "min": 1.022,
+          "p05": 1.099,
+          "target": 4.5,
+          "low": 236
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 1.19,
+          "p05": 1.19,
+          "target": 3,
+          "low": 8
+        },
+        {
+          "selector": "svg",
+          "label": "Find ISS",
+          "pixels": 36,
+          "min": 1.314,
+          "p05": 1.325,
+          "target": 3,
+          "low": 36
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 1.083,
+          "p05": 1.083,
+          "target": 3,
+          "low": 36
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 2.002,
+          "p05": 2.063,
+          "target": 3,
+          "low": 20
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 1.241,
+          "p05": 1.241,
+          "target": 3,
+          "low": 48
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 2.49,
+          "p05": 2.562,
+          "target": 3,
+          "low": 11
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 1.09,
+          "p05": 1.117,
+          "target": 3,
+          "low": 64
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 1.064,
+          "p05": 1.083,
+          "target": 3,
+          "low": 60
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "daylit ice",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 314,
+          "min": 1.028,
+          "p05": 1.031,
+          "target": 4.5,
+          "low": 314
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 848,
+          "min": 1.513,
+          "p05": 2.028,
+          "target": 3,
+          "low": 180
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 156,
+          "min": 1.001,
+          "p05": 1.011,
+          "target": 4.5,
+          "low": 156
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 187,
+          "min": 1.067,
+          "p05": 1.067,
+          "target": 4.5,
+          "low": 187
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 269,
+          "min": 1.05,
+          "p05": 1.051,
+          "target": 4.5,
+          "low": 269
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 136,
+          "min": 1.067,
+          "p05": 1.069,
+          "target": 4.5,
+          "low": 136
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 178,
+          "min": 1.069,
+          "p05": 1.069,
+          "target": 4.5,
+          "low": 178
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 136,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 174,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 146,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 190,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .shortcut",
+          "label": "Find ISS",
+          "pixels": 132,
+          "min": 1.409,
+          "p05": 1.418,
+          "target": 4.5,
+          "low": 132
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 190,
+          "min": 1.006,
+          "p05": 1.346,
+          "target": 4.5,
+          "low": 98
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 193,
+          "min": 7.279,
+          "p05": 7.373,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 220,
+          "min": 2.087,
+          "p05": 2.087,
+          "target": 4.5,
+          "low": 220
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 1.968,
+          "p05": 1.968,
+          "target": 3,
+          "low": 8
+        },
+        {
+          "selector": "svg",
+          "label": "Find ISS",
+          "pixels": 36,
+          "min": 1.431,
+          "p05": 1.431,
+          "target": 3,
+          "low": 36
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 1.001,
+          "p05": 1.009,
+          "target": 3,
+          "low": 36
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 1.067,
+          "p05": 1.07,
+          "target": 3,
+          "low": 20
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 1,
+          "p05": 1.009,
+          "target": 3,
+          "low": 48
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 1.011,
+          "p05": 1.022,
+          "target": 3,
+          "low": 44
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 1.393,
+          "p05": 1.414,
+          "target": 3,
+          "low": 64
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 2.087,
+          "p05": 2.087,
+          "target": 3,
+          "low": 60
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "excluded category",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 314,
+          "min": 1.028,
+          "p05": 1.031,
+          "target": 4.5,
+          "low": 314
+        },
+        {
+          "selector": ".count strong",
+          "label": "1,216",
+          "pixels": 741,
+          "min": 1.454,
+          "p05": 1.96,
+          "target": 3,
+          "low": 205
+        },
+        {
+          "selector": ".count span",
+          "label": "matches",
+          "pixels": 172,
+          "min": 1.001,
+          "p05": 1.011,
+          "target": 4.5,
+          "low": 172
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 225,
+          "min": 1.037,
+          "p05": 1.037,
+          "target": 4.5,
+          "low": 225
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 269,
+          "min": 1.05,
+          "p05": 1.051,
+          "target": 4.5,
+          "low": 269
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 136,
+          "min": 1.067,
+          "p05": 1.069,
+          "target": 4.5,
+          "low": 136
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 178,
+          "min": 1.069,
+          "p05": 1.069,
+          "target": 4.5,
+          "low": 178
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 136,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 174,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 146,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 190,
+          "min": 12.152,
+          "p05": 12.152,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".reset-filters",
+          "label": "Reset",
+          "pixels": 126,
+          "min": 1.039,
+          "p05": 1.039,
+          "target": 4.5,
+          "low": 126
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 190,
+          "min": 1.006,
+          "p05": 1.346,
+          "target": 4.5,
+          "low": 98
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 193,
+          "min": 7.279,
+          "p05": 7.373,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 220,
+          "min": 2.087,
+          "p05": 2.087,
+          "target": 4.5,
+          "low": 220
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 1.968,
+          "p05": 1.968,
+          "target": 3,
+          "low": 8
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 1.001,
+          "p05": 1.009,
+          "target": 3,
+          "low": 36
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 1.067,
+          "p05": 1.07,
+          "target": 3,
+          "low": 20
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 1,
+          "p05": 1.009,
+          "target": 3,
+          "low": 48
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 1.011,
+          "p05": 1.022,
+          "target": 3,
+          "low": 44
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 1.393,
+          "p05": 1.414,
+          "target": 3,
+          "low": 64
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 2.087,
+          "p05": 2.087,
+          "target": 3,
+          "low": 60
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "station",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 386,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 865,
+          "min": 18.555,
+          "p05": 18.586,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 199,
+          "min": 9.656,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 214,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 322,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 159,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 203,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 138,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 176,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 150,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 199,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 204,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 194,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 285,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label strong",
+          "label": "ISS",
+          "pixels": 100,
+          "min": 10.704,
+          "p05": 19.582,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label span",
+          "label": "25544",
+          "pixels": 134,
+          "min": 10.364,
+          "p05": 12.975,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-follow button",
+          "label": "Follow",
+          "pixels": 160,
+          "min": 6.996,
+          "p05": 6.996,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-follow button",
+          "label": "Ground track",
+          "pixels": 337,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Altitude",
+          "pixels": 206,
+          "min": 14.756,
+          "p05": 14.756,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Inertial speed",
+          "pixels": 319,
+          "min": 14.756,
+          "p05": 14.756,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Inclination",
+          "pixels": 237,
+          "min": 14.756,
+          "p05": 14.756,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Period",
+          "pixels": 169,
+          "min": 14.756,
+          "p05": 14.756,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "419.8 km",
+          "pixels": 230,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "7.67 km/s",
+          "pixels": 225,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "51.64",
+          "pixels": 147,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "°",
+          "pixels": 15,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "92.9",
+          "pixels": 120,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "min",
+          "pixels": 112,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-chart-tick",
+          "label": "14:00",
+          "pixels": 105,
+          "min": 12.25,
+          "p05": 12.25,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-chart-tick",
+          "label": "14:20",
+          "pixels": 104,
+          "min": 12.25,
+          "p05": 12.25,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-chart-tick",
+          "label": "14:40",
+          "pixels": 101,
+          "min": 12.25,
+          "p05": 12.25,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-chart-tick",
+          "label": "15:00",
+          "pixels": 106,
+          "min": 12.25,
+          "p05": 12.25,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-provenance span",
+          "label": "Synthetic demo",
+          "pixels": 282,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-provenance span",
+          "label": "·",
+          "pixels": 2,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-provenance span",
+          "label": "Modeled",
+          "pixels": 174,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-provenance span",
+          "label": "Epoch",
+          "pixels": 113,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "altitude",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 386,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "2,486",
+          "pixels": 912,
+          "min": 18.555,
+          "p05": 18.664,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "matches",
+          "pixels": 204,
+          "min": 9.656,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Payload",
+          "pixels": 214,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Rocket body",
+          "pixels": 322,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Debris",
+          "pixels": 159,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud .category-key button",
+          "label": "Unknown",
+          "pixels": 203,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Filters",
+          "pixels": 138,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Altitude",
+          "pixels": 175,
+          "min": 8.878,
+          "p05": 8.878,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Layers",
+          "pixels": 150,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".hud-actions button",
+          "label": "Catalog",
+          "pixels": 199,
+          "min": 17.93,
+          "p05": 17.93,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 204,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 194,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 285,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".file-link span",
+          "label": "Load GP file",
+          "pixels": 211,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 659,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 304,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "200",
+          "pixels": 76,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "400",
+          "pixels": 72,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "600",
+          "pixels": 80,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "800",
+          "pixels": 81,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "1000",
+          "pixels": 97,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "1200",
+          "pixels": 89,
+          "min": 11.758,
+          "p05": 11.758,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "2,486",
+          "pixels": 129,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "of",
+          "pixels": 38,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "4,601",
+          "pixels": 122,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "objects",
+          "pixels": 143,
+          "min": 9.148,
+          "p05": 9.148,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "Show",
+          "pixels": 189,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "2,486",
+          "pixels": 219,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "objects",
+          "pixels": 256,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-foot button",
+          "label": "Cancel",
+          "pixels": 130,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-foot button",
+          "label": "500–600 km",
+          "pixels": 245,
+          "min": 17.469,
+          "p05": 17.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom in",
+          "pixels": 36,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Zoom out",
+          "pixels": 20,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Reset view",
+          "pixels": 48,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Toggle fullscreen",
+          "pixels": 44,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Keyboard shortcuts",
+          "pixels": 64,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 60,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 94,
+          "min": 12.382,
+          "p05": 12.382,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "overview",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 340,
+          "min": 15.96,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 544,
+          "min": 18.469,
+          "p05": 18.562,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 175,
+          "min": 9.656,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 197,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 169,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 254,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Filters",
+          "pixels": 123,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Altitude",
+          "pixels": 171,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Catalog",
+          "pixels": 180,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 481,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 256,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 52,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 71,
+          "min": 13.017,
+          "p05": 13.017,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "daylit terrain",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 333,
+          "min": 4.992,
+          "p05": 5.902,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 544,
+          "min": 14.008,
+          "p05": 15.938,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 172,
+          "min": 3.413,
+          "p05": 4.192,
+          "target": 4.5,
+          "low": 14
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 180,
+          "min": 1.022,
+          "p05": 1.083,
+          "target": 4.5,
+          "low": 155
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 138,
+          "min": 1.004,
+          "p05": 1.007,
+          "target": 4.5,
+          "low": 138
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 236,
+          "min": 1.439,
+          "p05": 1.686,
+          "target": 4.5,
+          "low": 147
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Filters",
+          "pixels": 123,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Altitude",
+          "pixels": 171,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Catalog",
+          "pixels": 180,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 481,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 256,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 5.877,
+          "p05": 5.877,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 52,
+          "min": 1.097,
+          "p05": 1.225,
+          "target": 3,
+          "low": 35
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 71,
+          "min": 1.547,
+          "p05": 1.613,
+          "target": 3,
+          "low": 10
+        }
+      ]
+    },
+    {
+      "scene": "daylit ice",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 271,
+          "min": 1,
+          "p05": 1.003,
+          "target": 4.5,
+          "low": 271
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 526,
+          "min": 1.466,
+          "p05": 1.973,
+          "target": 3,
+          "low": 165
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 142,
+          "min": 1,
+          "p05": 1.009,
+          "target": 4.5,
+          "low": 142
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 159,
+          "min": 1.007,
+          "p05": 1.035,
+          "target": 4.5,
+          "low": 159
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 122,
+          "min": 1.087,
+          "p05": 1.113,
+          "target": 4.5,
+          "low": 122
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 240,
+          "min": 1.46,
+          "p05": 1.821,
+          "target": 4.5,
+          "low": 108
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Filters",
+          "pixels": 123,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Altitude",
+          "pixels": 171,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".mobile-tray button",
+          "label": "Catalog",
+          "pixels": 180,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 481,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 256,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 1.465,
+          "p05": 1.465,
+          "target": 3,
+          "low": 8
+        },
+        {
+          "selector": "svg",
+          "label": "Synthetic demo · 2026-07-12 · Modeled",
+          "pixels": 52,
+          "min": 7.634,
+          "p05": 7.634,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Load GP file",
+          "pixels": 71,
+          "min": 1.206,
+          "p05": 1.215,
+          "target": 3,
+          "low": 71
+        }
+      ]
+    },
+    {
+      "scene": "station",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 340,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "4,601",
+          "pixels": 544,
+          "min": 18.469,
+          "p05": 18.562,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "objects",
+          "pixels": 175,
+          "min": 9.656,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 196,
+          "min": 9.668,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 168,
+          "min": 9.672,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 243,
+          "min": 18.461,
+          "p05": 18.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label strong",
+          "label": "ISS",
+          "pixels": 80,
+          "min": 7.655,
+          "p05": 9.671,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".target-label span",
+          "label": "25544",
+          "pixels": 116,
+          "min": 10.493,
+          "p05": 14.022,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 481,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 256,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-follow button",
+          "label": "Follow",
+          "pixels": 173,
+          "min": 6.996,
+          "p05": 6.996,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-follow button",
+          "label": "Ground track",
+          "pixels": 335,
+          "min": 17.457,
+          "p05": 17.457,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Altitude",
+          "pixels": 162,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Inertial speed",
+          "pixels": 245,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Inclination",
+          "pixels": 186,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dt",
+          "label": "Period",
+          "pixels": 132,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "419.8 km",
+          "pixels": 233,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "7.67 km/s",
+          "pixels": 234,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "51.64",
+          "pixels": 144,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "°",
+          "pixels": 13,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "92.9",
+          "pixels": 117,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-stats dd",
+          "label": "min",
+          "pixels": 86,
+          "min": 17.326,
+          "p05": 17.326,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "scene": "altitude",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "labels": [
+        {
+          "selector": ".hud .scope-button",
+          "label": "Low Earth orbit",
+          "pixels": 340,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".count strong",
+          "label": "2,486",
+          "pixels": 564,
+          "min": 18.469,
+          "p05": 18.562,
+          "target": 3,
+          "low": 0
+        },
+        {
+          "selector": ".count span",
+          "label": "matches",
+          "pixels": 186,
+          "min": 9.668,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "2026-07-12",
+          "pixels": 196,
+          "min": 9.668,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Modeled",
+          "pixels": 168,
+          "min": 9.672,
+          "p05": 9.672,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".source span",
+          "label": "Synthetic demo",
+          "pixels": 243,
+          "min": 18.461,
+          "p05": 18.469,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock > span",
+          "label": "14:36:00 UTC",
+          "pixels": 481,
+          "min": 7.284,
+          "p05": 7.284,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-clock small",
+          "label": "12 Jul 2026",
+          "pixels": 179,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".ap-reset",
+          "label": "Reset demo",
+          "pixels": 256,
+          "min": 18.352,
+          "p05": 18.352,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "200",
+          "pixels": 84,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "400",
+          "pixels": 89,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "600",
+          "pixels": 92,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "800",
+          "pixels": 88,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "1000",
+          "pixels": 115,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-axis span",
+          "label": "1200",
+          "pixels": 107,
+          "min": 11.662,
+          "p05": 11.662,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "2,486",
+          "pixels": 156,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "of",
+          "pixels": 52,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "4,601",
+          "pixels": 138,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush-count span",
+          "label": "objects",
+          "pixels": 186,
+          "min": 9.074,
+          "p05": 9.074,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "Show",
+          "pixels": 190,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "2,486",
+          "pixels": 226,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": ".brush .primary",
+          "label": "objects",
+          "pixels": 262,
+          "min": 7.105,
+          "p05": 7.105,
+          "target": 4.5,
+          "low": 0
+        },
+        {
+          "selector": "svg",
+          "label": "Low Earth orbit",
+          "pixels": 8,
+          "min": 9.611,
+          "p05": 9.611,
+          "target": 3,
+          "low": 0
+        }
+      ]
+    }
+  ]
+}

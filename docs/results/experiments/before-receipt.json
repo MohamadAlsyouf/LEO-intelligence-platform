@@ -1,0 +1,1264 @@
+{
+  "units": "Milliseconds, body bytes and estimated refresh misses relative to the desktop median cadence. CDP entry uses Resource Timing transferSize. No field data or physical phone results.",
+  "comparable": {
+    "gpu": true,
+    "cpu": true,
+    "browser": true,
+    "seed": true,
+    "desktopViewport": true,
+    "mobileViewport": true,
+    "dpr": true,
+    "quality": true,
+    "hz": true,
+    "publicId": true
+  },
+  "measured": {
+    "coldTexturedMs": {
+      "value": 436.5,
+      "limit": 2000,
+      "withinLimit": true
+    },
+    "coldPickMs": {
+      "value": 1508.4,
+      "limit": 2500,
+      "withinLimit": true
+    },
+    "cold30kMs": {
+      "value": 1508.4,
+      "limit": 5000,
+      "withinLimit": true
+    },
+    "initialJsBytes": {
+      "value": 273722,
+      "limit": 512000,
+      "withinLimit": true
+    },
+    "bodyToPickBytes": {
+      "value": 2049999,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "estimatedResponseBytesTo30k": {
+      "value": 2053522,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "desktopP95Ms": {
+      "value": 6.2,
+      "limit": 20,
+      "withinLimit": true
+    },
+    "desktopP99Ms": {
+      "value": 6.4,
+      "limit": 34,
+      "withinLimit": true
+    },
+    "selectionP95Ms": {
+      "value": 16.8,
+      "limit": 100,
+      "withinLimit": true
+    },
+    "filterP95Ms": {
+      "value": 16.1,
+      "limit": 150,
+      "withinLimit": true
+    },
+    "seekP95Ms": {
+      "value": 54.3,
+      "limit": 500,
+      "withinLimit": true
+    },
+    "emulatedPhoneP95Ms": {
+      "value": 6.2,
+      "limit": 40,
+      "withinLimit": true
+    }
+  },
+  "integrity": [],
+  "baseline": {
+    "environment": {
+      "timestamp": "2026-12-26T17:42:53.321Z",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "threads": 16,
+      "ram": 16869351424,
+      "os": "Windows 11 Home 10.0.26300",
+      "node": "v22.12.0",
+      "browser": "161.0.8219.4",
+      "options": {
+        "headless": true,
+        "channel": "chromium",
+        "args": [
+          "--enable-precise-memory-info",
+          "--force-display-refresh-rate=60"
+        ]
+      },
+      "seed": 11095699,
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      },
+      "js": [
+        {
+          "file": "analysis.worker-PMVbhgHe.js",
+          "bytes": 27583,
+          "gzip": 13079
+        },
+        {
+          "file": "index-Doci_29j.js",
+          "bytes": 900521,
+          "gzip": 252689
+        },
+        {
+          "file": "Panels-D4DvVU5S.js",
+          "bytes": 284,
+          "gzip": 231
+        },
+        {
+          "file": "population.worker-CouU46j1.js",
+          "bytes": 35916,
+          "gzip": 16594
+        }
+      ]
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "hz": 165,
+    "initialJs": 269283,
+    "entry": [
+      {
+        "warm": false,
+        "medianGlobe": 494,
+        "medianPick": 839.6,
+        "medianCatalog": 839.5,
+        "medianTransfer": 555384,
+        "lcpP75": 756,
+        "clsP75": 0.002,
+        "n": 3,
+        "estimatedColdTransferToCatalog": null,
+        "medianToCatalog": null,
+        "layoutShifts": [
+          0.002,
+          0.002,
+          0.002
+        ],
+        "longTasks": [
+          [
+            67,
+            103,
+            97
+          ],
+          [
+            56,
+            86,
+            94
+          ],
+          [
+            50,
+            105,
+            60,
+            111
+          ]
+        ]
+      },
+      {
+        "warm": true,
+        "medianGlobe": 237.1,
+        "medianPick": 441.8,
+        "medianCatalog": 441.8,
+        "medianTransfer": 226246,
+        "lcpP75": 400,
+        "clsP75": 0.002,
+        "n": 3,
+        "estimatedColdTransferToCatalog": null,
+        "medianToCatalog": null,
+        "layoutShifts": [
+          0.002,
+          0.002,
+          0.002
+        ],
+        "longTasks": [
+          [
+            85,
+            95
+          ],
+          [
+            88,
+            107
+          ],
+          [
+            92,
+            108
+          ]
+        ]
+      }
+    ],
+    "desktop": {
+      "id": "bench-30000-11095699",
+      "rate": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.001,
+      "frame": {
+        "n": 14849,
+        "p50": 6.1,
+        "p95": 6.6,
+        "p99": 7,
+        "max": 12.6
+      },
+      "fps": 164.988,
+      "estimateAtHz": 165,
+      "estimatedMisses": 1,
+      "missedPercent": 0.007,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        30000,
+        30000
+      ],
+      "matched": [
+        30000,
+        30000
+      ],
+      "visible": [
+        17060,
+        19227
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 18.5,
+        "p95": 28.9,
+        "p99": 28.9,
+        "max": 28.9
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4949,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 12.6
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.2
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.5,
+          "p99": 6.9,
+          "max": 7.2
+        }
+      ]
+    },
+    "mobile": {
+      "id": "bench-30000-11095699",
+      "rate": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "quality": "auto",
+      "displayDpr": [
+        1.8,
+        1.8
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.001,
+      "frame": {
+        "n": 14850,
+        "p50": 6.1,
+        "p95": 6.7,
+        "p99": 7,
+        "max": 7.3
+      },
+      "fps": 164.998,
+      "estimateAtHz": 165,
+      "estimatedMisses": 0,
+      "missedPercent": 0,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        30000,
+        30000
+      ],
+      "matched": [
+        30000,
+        30000
+      ],
+      "visible": [
+        14298,
+        20130
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 22.8,
+        "p95": 32.8,
+        "p99": 32.8,
+        "max": 32.8
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.3
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.2
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.3
+        }
+      ]
+    },
+    "public": {
+      "id": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+      "rate": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.001,
+      "frame": {
+        "n": 14850,
+        "p50": 6.1,
+        "p95": 6.7,
+        "p99": 7,
+        "max": 7.4
+      },
+      "fps": 164.998,
+      "estimateAtHz": 165,
+      "estimatedMisses": 0,
+      "missedPercent": 0,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        17110,
+        17110
+      ],
+      "matched": [
+        16313,
+        16313
+      ],
+      "visible": [
+        9057,
+        10384
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 15.6,
+        "p95": 17.2,
+        "p99": 17.2,
+        "max": 17.2
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.3
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.2
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.7,
+          "p99": 7,
+          "max": 7.4
+        }
+      ]
+    },
+    "interactions": {
+      "method": "Keyboard Enter on focused exact match to visible point + RAF. Filter and seek start at controller commit, include matching frame plus next RAF.",
+      "selection": {
+        "n": 30,
+        "p50": 11.9,
+        "p95": 17.1,
+        "p99": 46.7,
+        "max": 46.7
+      },
+      "settling": {
+        "n": 30,
+        "p50": 512.5,
+        "p95": 519.1,
+        "p99": 627.6,
+        "max": 627.6
+      },
+      "filter": {
+        "n": 30,
+        "p50": 10.8,
+        "p95": 15.3,
+        "p99": 18.8,
+        "max": 18.8
+      },
+      "seek": {
+        "n": 30,
+        "p50": 54.2,
+        "p95": 60.7,
+        "p99": 66.7,
+        "max": 66.7
+      }
+    },
+    "errors": []
+  },
+  "final": {
+    "environment": {
+      "timestamp": "2026-12-26T19:27:50.225Z",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "threads": 16,
+      "ram": 16869351424,
+      "os": "Windows 11 Home 10.0.26300",
+      "node": "v22.12.0",
+      "browser": "161.0.8219.4",
+      "options": {
+        "headless": true,
+        "channel": "chromium",
+        "args": [
+          "--enable-precise-memory-info",
+          "--force-display-refresh-rate=60"
+        ]
+      },
+      "seed": 11095699,
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      },
+      "js": [
+        {
+          "file": "analysis.worker-DWoqBBL9.js",
+          "bytes": 27819,
+          "gzip": 13177
+        },
+        {
+          "file": "index-DBd57PPc.js",
+          "bytes": 365053,
+          "gzip": 122556
+        },
+        {
+          "file": "Panels-CMgsD-he.js",
+          "bytes": 38326,
+          "gzip": 12675
+        },
+        {
+          "file": "population.worker-BhPHCiCL.js",
+          "bytes": 36832,
+          "gzip": 16906
+        },
+        {
+          "file": "three-KudXGKqi.js",
+          "bytes": 545445,
+          "gzip": 134260
+        }
+      ]
+    },
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "hz": 165,
+    "initialJs": 273722,
+    "entry": [
+      {
+        "warm": false,
+        "medianGlobe": 453.9,
+        "medianPick": 751.2,
+        "medianCatalog": 751.2,
+        "medianTransfer": 560623,
+        "lcpP75": 708,
+        "clsP75": 0.003,
+        "n": 3,
+        "estimatedColdTransferToCatalog": null,
+        "medianToCatalog": null,
+        "layoutShifts": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "longTasks": [
+          [
+            63,
+            99,
+            90
+          ],
+          [
+            90,
+            97
+          ],
+          [
+            83,
+            98
+          ]
+        ]
+      },
+      {
+        "warm": true,
+        "medianGlobe": 170.3,
+        "medianPick": 441.8,
+        "medianCatalog": 441.8,
+        "medianTransfer": 1500,
+        "lcpP75": 360,
+        "clsP75": 0.002,
+        "n": 3,
+        "estimatedColdTransferToCatalog": null,
+        "medianToCatalog": null,
+        "layoutShifts": [
+          0.002,
+          0.002,
+          0.002
+        ],
+        "longTasks": [
+          [
+            234
+          ],
+          [
+            251
+          ],
+          [
+            227
+          ]
+        ]
+      }
+    ],
+    "desktop": {
+      "id": "bench-30000-11095699",
+      "rate": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.002,
+      "frame": {
+        "n": 14839,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.4,
+        "max": 54.6
+      },
+      "fps": 164.873,
+      "estimateAtHz": 165,
+      "estimatedMisses": 15,
+      "missedPercent": 0.101,
+      "gapsOver25": [
+        54.6
+      ],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        30000,
+        30000
+      ],
+      "matched": [
+        30000,
+        30000
+      ],
+      "visible": [
+        17060,
+        19227
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 18.3,
+        "p95": 19.5,
+        "p99": 19.5,
+        "max": 19.5
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4948,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.4,
+          "max": 13.9
+        },
+        {
+          "n": 4949,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.4,
+          "max": 12.1
+        },
+        {
+          "n": 4942,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.4,
+          "max": 54.6
+        }
+      ]
+    },
+    "mobile": {
+      "id": "bench-30000-11095699",
+      "rate": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "quality": "auto",
+      "displayDpr": [
+        1.8,
+        1.8
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.001,
+      "frame": {
+        "n": 14849,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.6,
+        "max": 12.2
+      },
+      "fps": 164.988,
+      "estimateAtHz": 165,
+      "estimatedMisses": 2,
+      "missedPercent": 0.013,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        30000,
+        30000
+      ],
+      "matched": [
+        30000,
+        30000
+      ],
+      "visible": [
+        14282,
+        20127
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 19.7,
+        "p95": 24.2,
+        "p99": 24.2,
+        "max": 24.2
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.5,
+          "max": 9.3
+        },
+        {
+          "n": 4949,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.7,
+          "max": 12.2
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.4,
+          "max": 7.3
+        }
+      ]
+    },
+    "public": {
+      "id": "ct-6ca280e3cd6acfe05d4a0694756ffd36",
+      "rate": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90,
+      "frame": {
+        "n": 14850,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.6,
+        "max": 10
+      },
+      "fps": 164.999,
+      "estimateAtHz": 165,
+      "estimatedMisses": 2,
+      "missedPercent": 0.013,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        17110,
+        17110
+      ],
+      "matched": [
+        16313,
+        16313
+      ],
+      "visible": [
+        9128,
+        10455
+      ],
+      "workerElapsed": {
+        "n": 7,
+        "p50": 12.8,
+        "p95": 14.2,
+        "p99": 14.2,
+        "max": 14.2
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.6,
+          "max": 7.2
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.6,
+          "max": 7.6
+        },
+        {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.2,
+          "p99": 6.5,
+          "max": 10
+        }
+      ]
+    },
+    "interactions": {
+      "method": "Keyboard Enter on focused exact match to visible point + RAF. Filter and seek start at controller commit, include matching frame plus next RAF.",
+      "selection": {
+        "n": 30,
+        "p50": 10.9,
+        "p95": 16.8,
+        "p99": 28.4,
+        "max": 28.4
+      },
+      "settling": {
+        "n": 30,
+        "p50": 511.1,
+        "p95": 515.5,
+        "p99": 515.6,
+        "max": 515.6
+      },
+      "filter": {
+        "n": 30,
+        "p50": 11.5,
+        "p95": 16.1,
+        "p99": 16.5,
+        "max": 16.5
+      },
+      "seek": {
+        "n": 30,
+        "p50": 48.3,
+        "p95": 54.3,
+        "p99": 54.7,
+        "max": 54.7
+      }
+    },
+    "errors": []
+  },
+  "wire": [
+    {
+      "warm": false,
+      "medianGlobe": 436.5,
+      "medianPick": 1508.4,
+      "medianCatalog": 1508.4,
+      "medianTransfer": 2049999,
+      "lcpP75": 1448,
+      "clsP75": 0.003,
+      "n": 3,
+      "estimatedColdTransferToCatalog": 2053522,
+      "medianToCatalog": 2049999,
+      "layoutShifts": [
+        0.003,
+        0.003,
+        0.003
+      ],
+      "longTasks": [
+        [
+          88,
+          93
+        ],
+        [
+          83,
+          96
+        ],
+        [
+          83,
+          91
+        ]
+      ]
+    },
+    {
+      "warm": true,
+      "medianGlobe": 153.2,
+      "medianPick": 613.2,
+      "medianCatalog": 613.2,
+      "medianTransfer": 0,
+      "lcpP75": 536,
+      "clsP75": 0.002,
+      "n": 3,
+      "estimatedColdTransferToCatalog": null,
+      "medianToCatalog": 0,
+      "layoutShifts": [
+        0.002,
+        0.002,
+        0.002
+      ],
+      "longTasks": [
+        [
+          218
+        ],
+        [
+          226
+        ],
+        [
+          225
+        ]
+      ]
+    }
+  ],
+  "real": [
+    {
+      "warm": false,
+      "medianGlobe": 436.6,
+      "medianPick": 525.9,
+      "medianCatalog": 1477.5,
+      "medianTransfer": 557723,
+      "lcpP75": 516,
+      "clsP75": 0.003,
+      "n": 3,
+      "estimatedColdTransferToCatalog": 1996401,
+      "medianToCatalog": 1992128,
+      "layoutShifts": [
+        0.003,
+        0.003,
+        0.003
+      ],
+      "longTasks": [
+        [
+          85,
+          94
+        ],
+        [
+          87,
+          93
+        ],
+        [
+          88,
+          94
+        ]
+      ]
+    },
+    {
+      "warm": true,
+      "medianGlobe": 155.7,
+      "medianPick": 229.3,
+      "medianCatalog": 527.2,
+      "medianTransfer": 400,
+      "lcpP75": 220,
+      "clsP75": 0.003,
+      "n": 3,
+      "estimatedColdTransferToCatalog": null,
+      "medianToCatalog": 400,
+      "layoutShifts": [
+        0.003,
+        0.003,
+        0.003
+      ],
+      "longTasks": [
+        [
+          214
+        ],
+        [
+          96,
+          122
+        ],
+        [
+          223
+        ]
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "id": "bench-100000-11095699",
+      "rate": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90.007,
+      "frame": {
+        "n": 14013,
+        "p50": 6.1,
+        "p95": 12,
+        "p99": 12.2,
+        "max": 24.2
+      },
+      "fps": 155.689,
+      "estimateAtHz": 165,
+      "estimatedMisses": 840,
+      "missedPercent": 5.655,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        100000,
+        100000
+      ],
+      "matched": [
+        100000,
+        100000
+      ],
+      "visible": [
+        46449,
+        75484
+      ],
+      "workerElapsed": {
+        "n": 6,
+        "p50": 123.7,
+        "p95": 131.4,
+        "p99": 131.4,
+        "max": 131.4
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4671,
+          "p50": 6.1,
+          "p95": 12,
+          "p99": 12.2,
+          "max": 24.2
+        },
+        {
+          "n": 4661,
+          "p50": 6.1,
+          "p95": 12,
+          "p99": 12.2,
+          "max": 12.9
+        },
+        {
+          "n": 4681,
+          "p50": 6.1,
+          "p95": 12,
+          "p99": 12.2,
+          "max": 12.8
+        }
+      ]
+    },
+    {
+      "id": "bench-100000-11095699",
+      "rate": 60,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "quality": "auto",
+      "displayDpr": [
+        1,
+        1
+      ],
+      "auto": [
+        1,
+        1
+      ],
+      "runs": 3,
+      "seconds": 90,
+      "frame": {
+        "n": 13850,
+        "p50": 6.1,
+        "p95": 12.1,
+        "p99": 12.2,
+        "max": 18.3
+      },
+      "fps": 153.888,
+      "estimateAtHz": 165,
+      "estimatedMisses": 1000,
+      "missedPercent": 6.734,
+      "gapsOver25": [],
+      "longTasks": [],
+      "missing": 0,
+      "draws": [
+        4,
+        4
+      ],
+      "submitted": [
+        100000,
+        100000
+      ],
+      "matched": [
+        100000,
+        100000
+      ],
+      "visible": [
+        46495,
+        75401
+      ],
+      "workerElapsed": {
+        "n": 271,
+        "p50": 72.3,
+        "p95": 85.9,
+        "p99": 104,
+        "max": 122.8
+      },
+      "requestToReceipt": null,
+      "trials": [
+        {
+          "n": 4627,
+          "p50": 6.1,
+          "p95": 12,
+          "p99": 12.2,
+          "max": 18.2
+        },
+        {
+          "n": 4628,
+          "p50": 6.1,
+          "p95": 12.1,
+          "p99": 12.2,
+          "max": 18
+        },
+        {
+          "n": 4595,
+          "p50": 6.1,
+          "p95": 12.1,
+          "p99": 12.3,
+          "max": 18.3
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "durationMs": 600192.561,
+    "n": 120,
+    "longTasks": [],
+    "before": {
+      "main": 73396024,
+      "mainBacking": 14674422,
+      "population": 155868524,
+      "populationBacking": 7237073,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 3,
+      "documents": 1,
+      "nodes": 427,
+      "jsEventListeners": 235
+    },
+    "after": {
+      "main": 74106776,
+      "mainBacking": 16054351,
+      "population": 155003120,
+      "populationBacking": 7237073,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 3,
+      "documents": 1,
+      "nodes": 427,
+      "jsEventListeners": 235
+    },
+    "during": {
+      "main": [
+        73894412,
+        127213696
+      ],
+      "mainBacking": [
+        15981854,
+        26485017
+      ],
+      "population": [
+        155018024,
+        165888732
+      ],
+      "populationBacking": [
+        7237073,
+        7237073
+      ],
+      "workers": [
+        1,
+        2
+      ],
+      "geometries": [
+        5,
+        5
+      ],
+      "textures": [
+        3,
+        3
+      ],
+      "documents": [
+        1,
+        1
+      ],
+      "nodes": [
+        441,
+        3941
+      ],
+      "jsEventListeners": [
+        233,
+        1696
+      ]
+    },
+    "maxPopulationDepth": 1,
+    "maxAnalysisDepth": 0,
+    "selectedSamples": 90,
+    "distinctSelections": 30
+  },
+  "repeatedSeek": {
+    "final": {
+      "n": 36,
+      "p50": 153.7,
+      "p95": 177,
+      "p99": 198.9,
+      "max": 198.9
+    },
+    "worstMarkerInBurst": {
+      "n": 36,
+      "p50": 7.2,
+      "p95": 11,
+      "p99": 40.3,
+      "max": 40.3
+    },
+    "long": []
+  },
+  "compositor": {
+    "events": 237131,
+    "presentationObserved": true,
+    "displayed": {
+      "key": "Display::FrameDisplayed [I]",
+      "n": 828,
+      "elapsed": 5012.293,
+      "fps": 164.994,
+      "p50": 6.06,
+      "p95": 6.207,
+      "p99": 6.6
+    },
+    "dropped": {}
+  }
+}

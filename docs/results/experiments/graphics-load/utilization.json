@@ -1,0 +1,201 @@
+{
+  "method": "Windows Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine and Win32_PerfFormattedData_PerfOS_Processor and Memory. Instantaneous samples near the indicated UTC, grouped on each 3D engine. APSE Chrome is the group of Chromium processes run from the local Playwright browser folder. The other group includes the rest of Windows. Each sum rounds process percentages and omits zeros. These are observations, not averages or a controlled reproduction.",
+  "samples": [
+    {
+      "utc": "2026-12-26 22:07:47 UTC",
+      "tag": "100k orbit sweep",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 88,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 11,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 28,
+      "availableMiB": 1737
+    },
+    {
+      "utc": "2026-12-26 22:08:14 UTC",
+      "tag": "100k orbit sweep",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 86,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 11,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 23,
+      "availableMiB": 1520
+    },
+    {
+      "utc": "2026-12-26 22:09:59 UTC",
+      "tag": "100k at 60×",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 90,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 10,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 29,
+      "availableMiB": 1861
+    },
+    {
+      "utc": "2026-12-26 22:11:17 UTC",
+      "tag": "Before comparison, no APSE test browser",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 97,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 23,
+      "availableMiB": 3236
+    },
+    {
+      "utc": "2026-12-26 22:17:15 UTC",
+      "tag": "Auto resolution test, one sample per pixel",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 52,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 21,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 39,
+      "availableMiB": 1326
+    },
+    {
+      "utc": "2026-12-26 22:19:09 UTC",
+      "tag": "After Auto resolution trial, no APSE browser",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 48,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 44,
+      "availableMiB": 2425
+    },
+    {
+      "utc": "2026-12-26 22:42:23 UTC",
+      "tag": "Before current production benchmark, no APSE browser",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 85,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 54,
+      "availableMiB": 2315
+    },
+    {
+      "utc": "2026-12-26 22:44:15 UTC",
+      "tag": "30k desktop orbit, production benchmark",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 58,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 25,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 48,
+      "availableMiB": 1706
+    },
+    {
+      "utc": "2026-12-26 22:51:27 UTC",
+      "tag": "100k at 60×, production benchmark",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 66,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 27,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 77,
+      "availableMiB": 1645
+    },
+    {
+      "utc": "2026-12-26 23:18:31 UTC",
+      "tag": "Before large-interval release benchmark, no APSE browser",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 78,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 52,
+      "availableMiB": 1957
+    },
+    {
+      "utc": "2026-12-26 23:27:51 UTC",
+      "tag": "100k at 60× with 30 s intervals, release benchmark",
+      "gpu": [
+        {
+          "engine": "0-3D",
+          "apseChrome": false,
+          "percent": 60,
+          "adapter": "A"
+        },
+        {
+          "engine": "0-3D",
+          "apseChrome": true,
+          "percent": 36,
+          "adapter": "A"
+        }
+      ],
+      "cpu": 41,
+      "availableMiB": 1276
+    }
+  ]
+}

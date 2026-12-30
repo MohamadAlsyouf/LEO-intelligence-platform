@@ -1,0 +1,32 @@
+{
+  "harness": "npm test -- tests/backpressure.test.ts",
+  "timing": "Deterministic simulated worker. A paused seek near a UTC grid boundary returns before or 150 ms after resume, followed by a 250 ms job. The clock resumes at ±60×.",
+  "before": "4 failures of 20 cases. Two test titles later clarified for readability.",
+  "after": "20 of 20 checks passed immediately after the scheduler fix. The complete release also checks larger catalogs.",
+  "outcomes": [
+    {
+      "name": "worker backpressure replaces an unfinished paused seek when resuming in direction -1",
+      "requestedRate": -60,
+      "observedBefore": -10,
+      "observedAfter": -60
+    },
+    {
+      "name": "worker backpressure replaces an unfinished paused seek when resuming in direction 1",
+      "requestedRate": 60,
+      "observedBefore": 10,
+      "observedAfter": 60
+    },
+    {
+      "name": "worker backpressure accepts a paused reply before resuming the clock in direction -1",
+      "requestedRate": -60,
+      "observedBefore": -10,
+      "observedAfter": -60
+    },
+    {
+      "name": "worker backpressure accepts a paused reply before resuming the clock in direction 1",
+      "requestedRate": 60,
+      "observedBefore": 10,
+      "observedAfter": 60
+    }
+  ]
+}

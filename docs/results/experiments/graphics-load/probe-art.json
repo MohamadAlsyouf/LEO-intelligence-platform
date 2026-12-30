@@ -1,0 +1,527 @@
+[
+  {
+    "mode": "?bench=30000&transfer=1",
+    "warm": false,
+    "marks": {
+      "apse.globe": 876.2000000476837,
+      "apse.catalog.benchmark": 2548,
+      "apse.catalog": 2548.100000143051,
+      "apse.pick": 2548.100000143051,
+      "apse.filter.draw": 2548.100000143051
+    },
+    "long": [
+      [
+        421,
+        135
+      ],
+      [
+        558,
+        153
+      ],
+      [
+        746.3000001907349,
+        134
+      ],
+      [
+        2476.4000000953674,
+        76
+      ],
+      [
+        3233,
+        124
+      ],
+      [
+        3582.2000000476837,
+        123
+      ]
+    ],
+    "loaf": [
+      {
+        "t": 135.20000004768372,
+        "ms": 92.29999995231628,
+        "dur": 226.30000019073486,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 421,
+        "ms": 286.60000014305115,
+        "dur": 558,
+        "blocking": 234.6,
+        "scripts": [
+          {
+            "begin": 421,
+            "ms": 135,
+            "invoker": "MessagePort.onmessage",
+            "kind": "event-listener",
+            "fn": "D"
+          },
+          {
+            "begin": 558,
+            "ms": 147.10000014305115,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 711.5,
+        "ms": 168.10000014305115,
+        "dur": 746.5,
+        "blocking": 93.4,
+        "scripts": [
+          {
+            "begin": 730.3000001907349,
+            "ms": 10.099999904632568,
+            "invoker": "MessagePort.onmessage",
+            "kind": "event-listener",
+            "fn": "D"
+          },
+          {
+            "begin": 746.5,
+            "ms": 132.30000019073486,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1119.6000001430511,
+        "ms": 82.59999990463257,
+        "dur": 1201.1000001430511,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2463.4000000953674,
+        "ms": 89.29999995231628,
+        "dur": 2476.5,
+        "blocking": 26.6,
+        "scripts": [
+          {
+            "begin": 2476.600000143051,
+            "ms": 74.70000004768372,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 2597.600000143051,
+        "ms": 55.89999985694885,
+        "dur": 2651.300000190735,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2887.100000143051,
+        "ms": 62.39999985694885,
+        "dur": 2946.600000143051,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2950.2000000476837,
+        "ms": 54.200000047683716,
+        "dur": 3002.5,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 3054.600000143051,
+        "ms": 62.799999952316284,
+        "dur": 3115.5,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 3168.7000000476837,
+        "ms": 188,
+        "dur": 3233,
+        "blocking": 100.9,
+        "scripts": [
+          {
+            "begin": 3233,
+            "ms": 123.20000004768372,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 3427.800000190735,
+        "ms": 109.39999985694885,
+        "dur": 3528.5,
+        "blocking": 0,
+        "scripts": [
+          {
+            "begin": 3528.5,
+            "ms": 7.6000001430511475,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 3538.100000143051,
+        "ms": 166.59999990463257,
+        "dur": 3582.2000000476837,
+        "blocking": 72.7,
+        "scripts": [
+          {
+            "begin": 3582.4000000953674,
+            "ms": 121.79999995231628,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "name": "getContext",
+        "t": 457.60000014305115,
+        "ms": 11.5
+      },
+      {
+        "name": "getExtension",
+        "t": 480.40000009536743,
+        "ms": 23.59999990463257
+      },
+      {
+        "name": "getExtension",
+        "t": 504.10000014305115,
+        "ms": 1.2000000476837158
+      },
+      {
+        "name": "getParameter",
+        "t": 507.90000009536743,
+        "ms": 2
+      },
+      {
+        "name": "getExtension",
+        "t": 750.4000000953674,
+        "ms": 83.09999990463257
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 833.8000001907349,
+        "ms": 12.199999809265137
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 846.1000001430511,
+        "ms": 8.700000047683716
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 854.9000000953674,
+        "ms": 20.299999952316284
+      },
+      {
+        "name": "getParameter",
+        "t": 3233.600000143051,
+        "ms": 36.799999952316284
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 3270.4000000953674,
+        "ms": 85.5
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 3529.5,
+        "ms": 4.800000190734863
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 3583,
+        "ms": 120.80000019073486
+      }
+    ],
+    "at": 0
+  },
+  {
+    "mode": "?bench=30000&transfer=1",
+    "warm": true,
+    "marks": {
+      "apse.globe": 543.1999998092651,
+      "apse.catalog.benchmark": 1568.6999998092651,
+      "apse.catalog": 1568.6999998092651,
+      "apse.pick": 1568.6999998092651,
+      "apse.filter.draw": 1568.6999998092651
+    },
+    "long": [
+      [
+        220.29999995231628,
+        116
+      ],
+      [
+        337.19999980926514,
+        148
+      ],
+      [
+        1509.8999998569489,
+        63
+      ],
+      [
+        1856.0999999046326,
+        77
+      ],
+      [
+        1933.7999999523163,
+        97
+      ]
+    ],
+    "loaf": [
+      {
+        "t": 201.39999985694885,
+        "ms": 281.5,
+        "dur": 337.19999980926514,
+        "blocking": 211.9,
+        "scripts": [
+          {
+            "begin": 202.19999980926514,
+            "ms": 6.300000190734863,
+            "invoker": "http://127.0.0.1:4196/assets/index-CWr6090B.js",
+            "kind": "module-script",
+            "fn": ""
+          },
+          {
+            "begin": 220.29999995231628,
+            "ms": 116.09999990463257,
+            "invoker": "MessagePort.onmessage",
+            "kind": "event-listener",
+            "fn": "D"
+          },
+          {
+            "begin": 337.19999980926514,
+            "ms": 145,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 486,
+        "ms": 58.799999952316284,
+        "dur": 504.19999980926514,
+        "blocking": 0,
+        "scripts": [
+          {
+            "begin": 504.19999980926514,
+            "ms": 40,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1181.6999998092651,
+        "ms": 88.40000009536743,
+        "dur": 1269,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 1494.7999999523163,
+        "ms": 77.59999990463257,
+        "dur": 1510,
+        "blocking": 12.7,
+        "scripts": [
+          {
+            "begin": 1510.0999999046326,
+            "ms": 61.09999990463257,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1603.5,
+        "ms": 51.5,
+        "dur": 1653.5999999046326,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 1656,
+        "ms": 51.59999990463257,
+        "dur": 1704.0999999046326,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 1708.0999999046326,
+        "ms": 111,
+        "dur": 1804.0999999046326,
+        "blocking": 4.3,
+        "scripts": [
+          {
+            "begin": 1763.8999998569489,
+            "ms": 5.299999952316284,
+            "invoker": "Promise.resolve",
+            "kind": "resolve-promise",
+            "fn": ""
+          },
+          {
+            "begin": 1804.0999999046326,
+            "ms": 14.599999904632568,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1819.7999999523163,
+        "ms": 112.70000004768372,
+        "dur": 1856.1999998092651,
+        "blocking": 26.4,
+        "scripts": [
+          {
+            "begin": 1856.2999999523163,
+            "ms": 75.5,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 1933.5,
+        "ms": 96.79999995231628,
+        "dur": 1933.8999998569489,
+        "blocking": 46.5,
+        "scripts": [
+          {
+            "begin": 1934,
+            "ms": 96,
+            "invoker": "FrameRequestCallback",
+            "kind": "user-callback",
+            "fn": "render"
+          }
+        ]
+      },
+      {
+        "t": 2038.0999999046326,
+        "ms": 269.5,
+        "dur": 2304.7999999523163,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2331.5999999046326,
+        "ms": 86.59999990463257,
+        "dur": 2415.5,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2418.899999856949,
+        "ms": 71.40000009536743,
+        "dur": 2488.199999809265,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2491,
+        "ms": 66.79999995231628,
+        "dur": 2554.699999809265,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2621.7999999523163,
+        "ms": 62.799999952316284,
+        "dur": 2682,
+        "blocking": 0,
+        "scripts": []
+      },
+      {
+        "t": 2685.2999999523163,
+        "ms": 63.799999952316284,
+        "dur": 2747.5,
+        "blocking": 0,
+        "scripts": []
+      }
+    ],
+    "api": [
+      {
+        "name": "getContext",
+        "t": 229.59999990463257,
+        "ms": 32.700000047683716
+      },
+      {
+        "name": "getExtension",
+        "t": 265.89999985694885,
+        "ms": 20.100000143051147
+      },
+      {
+        "name": "getExtension",
+        "t": 286.09999990463257,
+        "ms": 16.59999990463257
+      },
+      {
+        "name": "getExtension",
+        "t": 302.7999999523163,
+        "ms": 17.200000047683716
+      },
+      {
+        "name": "getExtension",
+        "t": 320.09999990463257,
+        "ms": 1.0999999046325684
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 506.2999999523163,
+        "ms": 8.099999904632568
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 514.5999999046326,
+        "ms": 8.700000047683716
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 523.3999998569489,
+        "ms": 19.40000009536743
+      },
+      {
+        "name": "bufferData",
+        "t": 1525.6999998092651,
+        "ms": 1.8000001907348633
+      },
+      {
+        "name": "getParameter",
+        "t": 1804.5,
+        "ms": 4
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1808.6999998092651,
+        "ms": 9.700000047683716
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1857.3999998569489,
+        "ms": 73.29999995231628
+      },
+      {
+        "name": "texSubImage2D",
+        "t": 1934.8999998569489,
+        "ms": 94.90000009536743
+      }
+    ],
+    "at": 0
+  }
+]

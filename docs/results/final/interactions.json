@@ -1,0 +1,303 @@
+{
+  "method": "Keyboard Enter on focused exact match to visible point + RAF. Filter and seek start at controller commit, include matching frame plus next RAF.",
+  "raw": [
+    {
+      "selection": 53.7,
+      "settled": 518.3,
+      "filter": 27.5,
+      "matching": 20988,
+      "seek": 73.8,
+      "frames": 508,
+      "id": "800012347"
+    },
+    {
+      "selection": 36.6,
+      "settled": 510.9,
+      "filter": 24,
+      "matching": 21195,
+      "seek": 89,
+      "frames": 638,
+      "id": "800028907"
+    },
+    {
+      "selection": 23.6,
+      "settled": 511.1,
+      "filter": 19.7,
+      "matching": 21381,
+      "seek": 87.3,
+      "frames": 771,
+      "id": "800013421"
+    },
+    {
+      "selection": 24.1,
+      "settled": 516.8,
+      "filter": 15.4,
+      "matching": 21471,
+      "seek": 75.8,
+      "frames": 903,
+      "id": "800022121"
+    },
+    {
+      "selection": 56.5,
+      "settled": 515.4,
+      "filter": 16.2,
+      "matching": 21584,
+      "seek": 79.6,
+      "frames": 1035,
+      "id": "800027432"
+    },
+    {
+      "selection": 24.6,
+      "settled": 510.9,
+      "filter": 25.1,
+      "matching": 21628,
+      "seek": 100.8,
+      "frames": 1170,
+      "id": "800002731"
+    },
+    {
+      "selection": 27.5,
+      "settled": 513.8,
+      "filter": 20.4,
+      "matching": 21709,
+      "seek": 84.5,
+      "frames": 1303,
+      "id": "800017106"
+    },
+    {
+      "selection": 21.6,
+      "settled": 510.1,
+      "filter": 23.6,
+      "matching": 21703,
+      "seek": 75.5,
+      "frames": 1444,
+      "id": "800023569"
+    },
+    {
+      "selection": 28.4,
+      "settled": 515.5,
+      "filter": 20.9,
+      "matching": 21771,
+      "seek": 74.6,
+      "frames": 1586,
+      "id": "800013547"
+    },
+    {
+      "selection": 24.7,
+      "settled": 514.4,
+      "filter": 21.2,
+      "matching": 21800,
+      "seek": 91.4,
+      "frames": 1728,
+      "id": "800025513"
+    },
+    {
+      "selection": 20.4,
+      "settled": 511.1,
+      "filter": 15.2,
+      "matching": 21841,
+      "seek": 71.8,
+      "frames": 1861,
+      "id": "800014801"
+    },
+    {
+      "selection": 20.4,
+      "settled": 511,
+      "filter": 24.9,
+      "matching": 21874,
+      "seek": 77,
+      "frames": 2000,
+      "id": "800013339"
+    },
+    {
+      "selection": 23.9,
+      "settled": 511.2,
+      "filter": 24.8,
+      "matching": 21891,
+      "seek": 92,
+      "frames": 2129,
+      "id": "800023121"
+    },
+    {
+      "selection": 30.9,
+      "settled": 501.8,
+      "filter": 26.7,
+      "matching": 21937,
+      "seek": 83.1,
+      "frames": 2263,
+      "id": "800025907"
+    },
+    {
+      "selection": 26.1,
+      "settled": 512,
+      "filter": 19.8,
+      "matching": 21938,
+      "seek": 78,
+      "frames": 2395,
+      "id": "800017317"
+    },
+    {
+      "selection": 22.6,
+      "settled": 515.5,
+      "filter": 19.9,
+      "matching": 21898,
+      "seek": 80.6,
+      "frames": 2529,
+      "id": "800012712"
+    },
+    {
+      "selection": 19.9,
+      "settled": 511.9,
+      "filter": 23.4,
+      "matching": 21895,
+      "seek": 73.8,
+      "frames": 2670,
+      "id": "800011303"
+    },
+    {
+      "selection": 21.2,
+      "settled": 515.2,
+      "filter": 19.4,
+      "matching": 21891,
+      "seek": 79.5,
+      "frames": 2812,
+      "id": "800022327"
+    },
+    {
+      "selection": 24.5,
+      "settled": 510.3,
+      "filter": 21.1,
+      "matching": 21900,
+      "seek": 88.4,
+      "frames": 2946,
+      "id": "800005908"
+    },
+    {
+      "selection": 23.5,
+      "settled": 514.1,
+      "filter": 17.8,
+      "matching": 21881,
+      "seek": 93.7,
+      "frames": 3079,
+      "id": "800020292"
+    },
+    {
+      "selection": 25.7,
+      "settled": 516.2,
+      "filter": 23.2,
+      "matching": 21926,
+      "seek": 84.6,
+      "frames": 3222,
+      "id": "800004683"
+    },
+    {
+      "selection": 21.1,
+      "settled": 515,
+      "filter": 22.5,
+      "matching": 21951,
+      "seek": 76.4,
+      "frames": 3363,
+      "id": "800012629"
+    },
+    {
+      "selection": 19.3,
+      "settled": 513.9,
+      "filter": 14.4,
+      "matching": 22005,
+      "seek": 84.3,
+      "frames": 3496,
+      "id": "800024751"
+    },
+    {
+      "selection": 25.2,
+      "settled": 514.3,
+      "filter": 21.3,
+      "matching": 22078,
+      "seek": 84.1,
+      "frames": 3630,
+      "id": "800025405"
+    },
+    {
+      "selection": 22.4,
+      "settled": 514.1,
+      "filter": 21.4,
+      "matching": 22112,
+      "seek": 68.7,
+      "frames": 3769,
+      "id": "800025822"
+    },
+    {
+      "selection": 29.9,
+      "settled": 512.9,
+      "filter": 20.6,
+      "matching": 22133,
+      "seek": 79.6,
+      "frames": 3902,
+      "id": "800016482"
+    },
+    {
+      "selection": 26,
+      "settled": 515.9,
+      "filter": 15.2,
+      "matching": 22142,
+      "seek": 77.7,
+      "frames": 4035,
+      "id": "800014167"
+    },
+    {
+      "selection": 30.7,
+      "settled": 514.2,
+      "filter": 19.2,
+      "matching": 22099,
+      "seek": 86.5,
+      "frames": 4167,
+      "id": "800012377"
+    },
+    {
+      "selection": 22,
+      "settled": 511.2,
+      "filter": 15.3,
+      "matching": 22072,
+      "seek": 80.1,
+      "frames": 4300,
+      "id": "800005059"
+    },
+    {
+      "selection": 21.3,
+      "settled": 511.6,
+      "filter": 19.1,
+      "matching": 22021,
+      "seek": 74.7,
+      "frames": 4441,
+      "id": "800027273"
+    }
+  ],
+  "selection": {
+    "n": 30,
+    "p50": 24.1,
+    "p95": 53.7,
+    "p99": 56.5,
+    "max": 56.5
+  },
+  "settling": {
+    "n": 30,
+    "p50": 513.8,
+    "p95": 516.8,
+    "p99": 518.3,
+    "max": 518.3
+  },
+  "filter": {
+    "n": 30,
+    "p50": 20.6,
+    "p95": 26.7,
+    "p99": 27.5,
+    "max": 27.5
+  },
+  "seek": {
+    "n": 30,
+    "p50": 79.6,
+    "p95": 93.7,
+    "p99": 100.8,
+    "max": 100.8
+  }
+}

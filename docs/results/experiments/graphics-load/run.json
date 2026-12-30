@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "workloads": [
+    "environment",
+    "camera-desktop",
+    "stress-1",
+    "stress-60",
+    "stress-seeks",
+    "errors"
+  ]
+}

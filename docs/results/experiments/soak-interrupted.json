@@ -1,0 +1,323 @@
+{
+  "environment": {
+    "timestamp": "2026-12-26T21:14:34.765Z",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "threads": 16,
+    "ram": 16869351424,
+    "os": "Windows 11 Home 10.0.26300",
+    "node": "v22.12.0",
+    "browser": "161.0.8219.4",
+    "options": {
+      "headless": true,
+      "channel": "chromium",
+      "args": [
+        "--enable-precise-memory-info",
+        "--force-display-refresh-rate=60"
+      ]
+    },
+    "seed": 11095699,
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    },
+    "js": [
+      {
+        "file": "analysis.worker-DWoqBBL9.js",
+        "bytes": 27819,
+        "gzip": 13177
+      },
+      {
+        "file": "index-BRKWRtTS.js",
+        "bytes": 367096,
+        "gzip": 123282
+      },
+      {
+        "file": "Panels-DhUBK-F3.js",
+        "bytes": 38475,
+        "gzip": 12736
+      },
+      {
+        "file": "population.worker-mZMyX7Ge.js",
+        "bytes": 37599,
+        "gzip": 17248
+      },
+      {
+        "file": "three-KudXGKqi.js",
+        "bytes": 545445,
+        "gzip": 134260
+      }
+    ]
+  },
+  "run": {
+    "completed": false,
+    "workloads": [
+      "environment",
+      "entry",
+      "entry-wire-br",
+      "entry-public",
+      "camera-desktop",
+      "interactions",
+      "camera-mobile",
+      "camera-public",
+      "trace",
+      "stress-1",
+      "stress-60",
+      "stress-seeks",
+      "errors"
+    ]
+  },
+  "camera": {
+    "frame": {
+      "n": 14512,
+      "p50": 6.1,
+      "p95": 6.3,
+      "p99": 6.9,
+      "max": 60.7
+    },
+    "runs": [
+      {
+        "frame": {
+          "n": 4947,
+          "p50": 6.1,
+          "p95": 6.3,
+          "p99": 6.5,
+          "max": 18.2
+        },
+        "gapsOver25": [],
+        "long": []
+      },
+      {
+        "frame": {
+          "n": 4950,
+          "p50": 6.1,
+          "p95": 6.3,
+          "p99": 6.4,
+          "max": 7.3
+        },
+        "gapsOver25": [],
+        "long": []
+      },
+      {
+        "frame": {
+          "n": 4615,
+          "p50": 6.1,
+          "p95": 6.3,
+          "p99": 24.2,
+          "max": 60.7
+        },
+        "gapsOver25": [
+          [
+            3109,
+            54.7
+          ],
+          [
+            3110,
+            48.3
+          ],
+          [
+            3112,
+            30.2
+          ],
+          [
+            3113,
+            30.5
+          ],
+          [
+            3116,
+            48.4
+          ],
+          [
+            3150,
+            42.4
+          ],
+          [
+            3151,
+            36.3
+          ],
+          [
+            3182,
+            36.2
+          ],
+          [
+            3183,
+            30.3
+          ],
+          [
+            3655,
+            30.3
+          ],
+          [
+            3656,
+            42.3
+          ],
+          [
+            3658,
+            60.7
+          ],
+          [
+            3659,
+            36.3
+          ],
+          [
+            3662,
+            48.5
+          ],
+          [
+            3869,
+            36.6
+          ],
+          [
+            3870,
+            54.4
+          ],
+          [
+            3873,
+            36.3
+          ],
+          [
+            3874,
+            30.4
+          ],
+          [
+            3875,
+            42.4
+          ],
+          [
+            3876,
+            48.5
+          ],
+          [
+            3877,
+            42.5
+          ],
+          [
+            3878,
+            42.4
+          ],
+          [
+            3879,
+            36.3
+          ],
+          [
+            3880,
+            42.6
+          ],
+          [
+            3881,
+            42.2
+          ],
+          [
+            3883,
+            54.4
+          ],
+          [
+            3884,
+            30.4
+          ],
+          [
+            3885,
+            36.3
+          ],
+          [
+            3886,
+            54.7
+          ],
+          [
+            3887,
+            60.5
+          ],
+          [
+            3889,
+            42.2
+          ],
+          [
+            3890,
+            36.6
+          ],
+          [
+            3900,
+            30.4
+          ],
+          [
+            3905,
+            30.4
+          ]
+        ],
+        "long": []
+      }
+    ]
+  },
+  "stress": {
+    "n": 10228,
+    "p50": 6.1,
+    "p95": 13.2,
+    "p99": 18.3,
+    "max": 54.5
+  },
+  "seek": {
+    "n": 36,
+    "p50": 251.8,
+    "p95": 423.5,
+    "p99": 446.1,
+    "max": 446.1
+  },
+  "soak": {
+    "failure": "Soak invariant failed",
+    "sampleNumber": 1,
+    "expectedRate": 60,
+    "sample": {
+      "heap": {
+        "usedSize": 74257580,
+        "totalSize": 79835136,
+        "embedderHeapUsedSize": 23595680,
+        "backingStorageSize": 15889592
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 761,
+        "jsEventListeners": 987
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156131564,
+        "totalSize": 187760640,
+        "embedderHeapUsedSize": 571048,
+        "backingStorageSize": 7237840
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 3,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 1484,
+        "visible": 51620,
+        "point": {
+          "x": 633.5999999999993,
+          "y": 443.00000000000017
+        },
+        "moving": false,
+        "center": [
+          633.6000000000003,
+          443
+        ],
+        "radius": 337.9766000445109
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800000001",
+      "rate": 10,
+      "t": 1783867337683.8,
+      "marks": 8
+    }
+  },
+  "notes": "The first heap sample found playback reduced to 10×. The exact sequence of expired replies was not logged during warmup. The previously completed soak is excluded. Tests in backpressure.test.ts reproduce two scheduler errors with controlled timing."
+}

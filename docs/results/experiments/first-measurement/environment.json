@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-26T17:42:53.321Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "threads": 16,
+  "ram": 16869351424,
+  "os": "Windows 11 Home 10.0.26300",
+  "node": "v22.12.0",
+  "browser": "161.0.8219.4",
+  "options": {
+    "headless": true,
+    "channel": "chromium",
+    "args": [
+      "--enable-precise-memory-info",
+      "--force-display-refresh-rate=60"
+    ]
+  },
+  "seed": 11095699,
+  "desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "js": [
+    {
+      "file": "analysis.worker-PMVbhgHe.js",
+      "bytes": 27583,
+      "gzip": 13079
+    },
+    {
+      "file": "index-Doci_29j.js",
+      "bytes": 900521,
+      "gzip": 252689
+    },
+    {
+      "file": "Panels-D4DvVU5S.js",
+      "bytes": 284,
+      "gzip": 231
+    },
+    {
+      "file": "population.worker-CouU46j1.js",
+      "bytes": 35916,
+      "gzip": 16594
+    }
+  ]
+}
