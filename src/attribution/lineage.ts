@@ -268,6 +268,10 @@ const transition = {
   label: 'ULA · Start of operations',
   url: 'https://www.ulalaunch.com/about/news-detail/2006/12/01/united-launch-alliance-begins-operations',
 }
+const deltaHistory = {
+  label: 'Boeing · Delta family history',
+  url: 'https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=183',
+}
 
 // The Soviet designations describe families and can span several designs
 // and manufacturers. A suffix in parentheses is part of the catalog name.
@@ -275,7 +279,7 @@ const slCodes = {
   label: 'NASA History · Launch vehicle designations, table V',
   url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4408pt2.pdf#page=418',
 }
-function sovietFamily(name: string, family: string, note: string) {
+function sovietFamily(name: RegExp | string, family: string, note: string) {
   return vehicle(name, 'CIS', null, `${family} · rocket stage`, note, slCodes)
 }
 
@@ -347,7 +351,7 @@ const stages: Vehicle[] = [
     'SL-3 covers several R-7 derivatives, including Vostok and Vostok-M. The catalog name alone leaves the exact version open.',
   ),
   sovietFamily(
-    'SL-6 R/B(2)',
+    /^SL-6 R\/B(?:\([12]\))?$/,
     'Molniya family',
     'The SL-6 designation covers Molniya and Molniya-M launchers. The stage name alone does not distinguish the two.',
   ),
@@ -409,6 +413,34 @@ const stages: Vehicle[] = [
     'H-IIA · rocket stage',
     'Launch services transferred to Mitsubishi Heavy Industries in 2007. JAXA retained launch safety responsibilities. The family name alone cannot distinguish those roles.',
     { label: 'JAXA · H-IIA launch program', url: 'https://global.jaxa.jp/projects/rockets/h2a/' },
+  ),
+  vehicle(
+    /^DELTA 1 R\/B(?:\([12]\))?$/,
+    'US',
+    null,
+    'Delta · early rocket family',
+    'The original Delta family evolved over several decades. This catalog name does not resolve the exact configuration or manufacturer.',
+    deltaHistory,
+  ),
+  vehicle(
+    /^DELTA 2 R\/B(?:\([12]\))?$/,
+    'US',
+    null,
+    'Delta II · rocket stage',
+    'Delta II first flew in 1989. The Delta program passed to United Launch Alliance in 2006, so the family name alone cannot establish the launch provider.',
+    deltaHistory,
+    transition,
+  ),
+  vehicle(
+    /^ARIANE [123] R\/B$/,
+    'FR',
+    null,
+    'Ariane · early rocket family',
+    'Ariane 1, 2 and 3 were related European launchers. Ariane 3 added strap-on boosters to carry heavier payloads.',
+    {
+      label: 'ESA · Ariane 1, 2 and 3',
+      url: 'https://www.esa.int/Enabling_Support/Space_Transportation/Ariane_1_2_32',
+    },
   ),
   vehicle(
     /^ARIANE (?:40|42[LP]|44L?P|44L)(?:\+3?)? R\/B$/,
@@ -552,7 +584,7 @@ const stages: Vehicle[] = [
     ],
   },
   {
-    name: /^FALCON 9 R\/B$/,
+    name: /^FALCON[ -]9 R\/B$/,
     code: 'US',
     organization: spacex,
     organizationRole: 'vehicle',

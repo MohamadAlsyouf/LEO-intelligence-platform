@@ -17,6 +17,7 @@ describe('Rocket stages and launch programs', () => {
     ['BREEZE-M R/B', 'CIS', 'khrunichev', 'Breeze-M'],
     ['BREEZE M R/B', 'CIS', 'khrunichev', 'Breeze-M'],
     ['FALCON HEAVY R/B', 'US', 'spacex', 'Falcon Heavy'],
+    ['FALCON-9 R/B', 'US', 'spacex', 'Falcon 9'],
     ['CZ-2C R/B', 'PRC', 'calt', 'Long March 2C'],
     ['CZ-3B R/B', 'PRC', 'calt', 'Long March 3B'],
     ['CZ-2D R/B', 'PRC', 'sast', 'Long March 2D'],
@@ -68,6 +69,7 @@ describe('Rocket stages and launch programs', () => {
   it.each([
     ['SL-3 R/B', 'CIS', 'R-7'],
     ['SL-6 R/B(2)', 'CIS', 'Molniya'],
+    ['SL-6 R/B', 'CIS', 'Molniya'],
     ['SL-8 R/B', 'CIS', 'Kosmos'],
     ['SL-12 R/B(2)', 'CIS', 'Proton'],
     ['SL-12 R/B(AUX MOTOR)', 'CIS', 'auxiliary motor'],
@@ -76,6 +78,9 @@ describe('Rocket stages and launch programs', () => {
     ['BREEZE-KM R/B', 'CIS', 'Breeze-KM'],
     ['H-2A R/B', 'JPN', 'H-IIA'],
     ['ARIANE 44LP R/B', 'FR', 'Ariane 4'],
+    ['ARIANE 3 R/B', 'FR', 'Ariane'],
+    ['DELTA 1 R/B(1)', 'US', 'Delta'],
+    ['DELTA 2 R/B(2)', 'US', 'Delta II'],
   ])('explains %s without inferring an organization', (name, owner, family) => {
     const result = attribution(vehicle(name, owner), 'public')
     expect(result.lineage).toContain(family)
@@ -104,6 +109,9 @@ describe('Rocket stages and launch programs', () => {
       vehicle('SL-12 R/B(1)', 'CIS'),
       vehicle('CZ-4CX R/B', 'PRC'),
       vehicle('PSLV DEB', 'IND'),
+      vehicle('ELECTRON R/B', 'JPN'),
+      vehicle('DELTA 1 R/B(2) *', 'US'),
+      vehicle('DELTA 2 R/B(1) (DUVE)', 'US'),
     ])
       expect(attribution(input, 'public').lineage).toBeNull()
   })
