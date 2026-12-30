@@ -121,6 +121,12 @@
     padding-bottom: 11px;
   }
 }
+@media (min-width: 761px) and (max-height: 750px) {
+  .ap-frame[data-apse-panel="inspect"] {
+    --ap-gap: 12px;
+    max-height: calc(100dvh - var(--header) - var(--ap-floor) - 2 * var(--ap-gap));
+  }
+}
 @media (max-height: 560px) {
   .ap-frame {
     --ap-gap: 8px;

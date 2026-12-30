@@ -68,7 +68,8 @@ export class Traffic {
         // the space available around the higher, more widely spaced shells.
         float outer=smoothstep(1.32,2.5,length(q));
         float width=tint.a<.95 ? 3.8 : max(4.1+3.6*outer,size*(1.-.32*limb));
-        float alpha=min(1.,opacity*(1.+.6*outer))*(1.-.18*limb);
+        float crowd=(1.-smoothstep(5.,10.,width))*(1.-outer);
+        float alpha=min(1.,opacity*(1.+.6*outer))*(1.-(.18+.28*crowd)*limb);
         dotColor=vec4(tint.rgb,tint.a*alpha);
         // Lean the satellite glyph along the north/south component of travel.
         // This is a direction cue, not an estimate of spacecraft attitude.
@@ -208,7 +209,7 @@ export class Track {
         vec4 d=mvp*vec4(direction,0.);
         vec2 slope=(d.xy*p.w-p.xy*d.w)*viewport;
         vec2 normal=vec2(-slope.y,slope.x)/max(length(slope),1e-8);
-        p.xy+=normal*edge*(ground?1.82:2.12)*p.w/viewport;
+        p.xy+=normal*edge*(ground?4.2:4.8)*p.w/viewport;
         gl_Position=p;
       }`,
     fragmentShader: `
@@ -218,15 +219,17 @@ export class Track {
       uniform float cadence;
       uniform bool ground;
       void main(){
-        float opacity=1.-smoothstep(.32,1.,abs(edge));
-        if(ground) {
-          if(fract(at/cadence)>.42) discard;
-          gl_FragColor=vec4(.62,.86,1.,.94*opacity);
-        } else {
-          bool past=at<now;
-          if(past && fract(at/cadence)>.60) discard;
-          gl_FragColor=vec4(1.,past?.55:.43,past?.23:.13,(past?.83:1.)*opacity);
-        }
+        bool past=at<now;
+        if(ground ? fract(at/cadence)>.42 : (past && fract(at/cadence)>.60)) discard;
+        // The edge and ink share the same projected center. Gaps in dashed
+        // segments stay clear, including over bright clouds and dense shells.
+        float d=abs(edge)*(ground ? 2.1 : 2.4);
+        float ink=1.-smoothstep(ground ? .35 : .53,ground ? 1.06 : 1.36,d);
+        float coverage=1.-smoothstep(ground ? 1.04 : 1.28,ground ? 2.1 : 2.4,d);
+        vec3 color=ground ? vec3(.69,.88,1.) : vec3(1.,past ? .57 : .45,past ? .26 : .14);
+        vec3 edgeColor=vec3(.013,.025,.045);
+        float opacity=mix(.68,(ground || past) ? .94 : 1.,ink);
+        gl_FragColor=vec4(mix(edgeColor,color,ink),coverage*opacity);
       }`,
   })
   readonly line = new Mesh(new BufferGeometry(), this.mat)

@@ -222,8 +222,8 @@ export class GroundMap {
       ctx.globalAlpha = 1
     }
     if (sample && s.layers.track) {
-      ctx.strokeStyle = '#c5edff'
-      ctx.lineWidth = 1.6
+      ctx.strokeStyle = '#040911c7'
+      ctx.lineWidth = 3.6
       ctx.setLineDash([3, 4])
       ctx.beginPath()
       let last = -Infinity
@@ -233,6 +233,9 @@ export class GroundMap {
         else ctx.lineTo(pos.x, pos.y)
         last = pos.x
       }
+      ctx.stroke()
+      ctx.strokeStyle = '#c5edff'
+      ctx.lineWidth = 1.6
       ctx.stroke()
       ctx.setLineDash([])
     }

@@ -42,6 +42,7 @@ export class Display {
   private pinch = 0
   private observerSize: ResizeObserver
   private layout = true
+  private headerBottom = 0
   private closeUp = false
   private lastFrame = 0
   private raf = 0
@@ -220,6 +221,7 @@ export class Display {
     const mobile = width <= 760
     const drawer = Boolean(panel && (!mobile || (width >= 560 && height <= 500)))
     const header = bar?.bottom ?? (mobile ? 52 : 58)
+    this.headerBottom = header
     const deckY = deck?.top ?? height - (mobile ? 58 : 72)
     const bottom = panel && !drawer ? panel.top : deckY - (mobile && !drawer && height > 570 ? 120 : 0)
     const right = drawer && panel ? panel.left - 7 : width
@@ -268,7 +270,7 @@ export class Display {
     if (sample) {
       world(fixed(sample.position, a.t), this.focus)
       if (a.reveal) {
-        rig.reveal(this.focus, s.following)
+        rig.reveal(this.focus, s.following || s.outside)
         a.reveal = false
       }
     }
@@ -298,10 +300,17 @@ export class Display {
     }
     this.overlays()
     if (this.hover && (now - this.lastHover > 50 || !a.clock.rate)) this.showHover(now)
+    // When manual motion clips the ring, keep the center at its true projected
+    // location. Let Reveal recenter it without changing the clock or following.
+    const p = this.lastPoint
+    const clipped =
+      !p ||
+      p.x < selectedRadius ||
+      p.x > rig.box.right - selectedRadius ||
+      p.y < this.headerBottom + selectedRadius ||
+      p.y > rig.box.bottom - selectedRadius
     a.markOutside(
-      Boolean(
-        !this.lastPoint && sample && !rig.moving && !a.scrubbing && !this.touches.size && !this.map,
-      ),
+      Boolean(clipped && sample && !rig.moving && !a.scrubbing && !this.touches.size && !this.map),
     )
     a.rendered(textured)
     if (s.members.mask !== this.lastMask) {
@@ -356,7 +365,7 @@ export class Display {
       return
     }
     const { x, y } = this.map ? this.map.position(sample) : this.pixel
-    if (x < 3 || x > box.right - 4 || y < box.top - (box.mobile ? 45 : 0) || y > box.bottom - 3) {
+    if (x < 0 || x > box.right || y < this.headerBottom || y > box.bottom) {
       this.observer.classList.remove('overlap')
       this.marker.hidden = true
       return
@@ -383,8 +392,8 @@ export class Display {
       const r = this.lastRatio
       this.label.style.transform = `translate3d(${(Math.round(x * r) / r - x).toFixed(2)}px,${(Math.round(y * r) / r - y).toFixed(2)}px,0)`
     }
-    this.marker.classList.toggle('left', x > box.right - (box.mobile ? 144 : 181))
-    this.marker.classList.toggle('below', y < box.top + 62)
+    this.marker.classList.toggle('left', x > box.right - (box.mobile ? 149 : 181))
+    this.marker.classList.toggle('below', y < box.top + 62 && y < box.bottom - 62)
   }
   private buildIndex() {
     const { rig, pair, t, s } = this.a
