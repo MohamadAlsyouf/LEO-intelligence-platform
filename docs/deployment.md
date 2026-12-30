@@ -23,4 +23,4 @@ Use the `LEO_TO_GEO_` prefix for application variables in your environment and l
 
 ## Local verification boundary
 
-The [CI workflow](../.github/workflows/checks.yml) uses read-only repository access and offline fixtures. Browser projects run serially with Playwright. Where graphics drivers lack context loss support the corresponding test reports a skip. The local matrix and the measurements in [performance.md](performance.md) are separate from shared-runner timing. This repository was exercised locally, without a push or remote Actions run.
+The [CI workflow](../.github/workflows/checks.yml) uses read-only repository access and offline fixtures. Browser projects run serially with Playwright. Where graphics drivers lack context loss support the corresponding test reports a skip. The [local browser matrix](acceptance.md) and [performance measurements](performance.md) describe the machine that produced them. Check the [Actions history](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/actions/workflows/checks.yml) for a specific revision. A passing test run does not deploy the app.
