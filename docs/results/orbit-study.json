@@ -1,0 +1,204 @@
+{
+  "time": "2026-12-30T10:15:18.360Z",
+  "edition": "ct-b4343cd365137819668a0d06405eeabf",
+  "engine": "161.0.8219.4",
+  "observations": [
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "25544",
+      "band": "LEO",
+      "tags": [
+        "LEO"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 18896,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "39084",
+      "band": "SSO",
+      "tags": [
+        "LEO",
+        "SSO",
+        "Polar",
+        "Retrograde"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 3721,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "35806",
+      "band": "Polar",
+      "tags": [
+        "LEO",
+        "Polar"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 7155,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "64202",
+      "band": "MEO",
+      "tags": [
+        "MEO"
+      ],
+      "summary": "Medium Earth orbit · Between low and geostationary orbits.",
+      "verifiedActivityCount": 187,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "51850",
+      "band": "GEO",
+      "tags": [
+        "GEO",
+        "GSO"
+      ],
+      "summary": "Geostationary · Nearly fixed above the equator.",
+      "verifiedActivityCount": 328,
+      "verifiedReturn": true,
+      "groundReadoutChanged": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "49336",
+      "band": "GSO",
+      "tags": [
+        "GSO"
+      ],
+      "summary": "Geosynchronous · One orbit per rotation of Earth.",
+      "verifiedActivityCount": 540,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "40296",
+      "band": "HEO",
+      "tags": [
+        "Molniya",
+        "HEO",
+        "Crossing"
+      ],
+      "summary": "Molniya-like · A long dwell over high northern latitudes.",
+      "verifiedActivityCount": 41,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "25544",
+      "band": "LEO",
+      "tags": [
+        "LEO"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 18896,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "39084",
+      "band": "SSO",
+      "tags": [
+        "LEO",
+        "SSO",
+        "Polar",
+        "Retrograde"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 3721,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "35806",
+      "band": "Polar",
+      "tags": [
+        "LEO",
+        "Polar"
+      ],
+      "summary": "Low Earth orbit · Up to 2,000 km.",
+      "verifiedActivityCount": 7155,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "64202",
+      "band": "MEO",
+      "tags": [
+        "MEO"
+      ],
+      "summary": "Medium Earth orbit · Between low and geostationary orbits.",
+      "verifiedActivityCount": 187,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "51850",
+      "band": "GEO",
+      "tags": [
+        "GEO",
+        "GSO"
+      ],
+      "summary": "Geostationary · Nearly fixed above the equator.",
+      "verifiedActivityCount": 328,
+      "verifiedReturn": true,
+      "groundReadoutChanged": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "49336",
+      "band": "GSO",
+      "tags": [
+        "GSO"
+      ],
+      "summary": "Geosynchronous · One orbit per rotation of Earth.",
+      "verifiedActivityCount": 540,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "id": "40296",
+      "band": "HEO",
+      "tags": [
+        "Molniya",
+        "HEO",
+        "Crossing"
+      ],
+      "summary": "Molniya-like · A long dwell over high northern latitudes.",
+      "verifiedActivityCount": 41,
+      "verifiedReturn": true,
+      "groundReadoutChanged": true
+    }
+  ],
+  "issues": []
+}

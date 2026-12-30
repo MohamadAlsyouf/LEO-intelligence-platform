@@ -1,0 +1,138 @@
+{
+  "source": "Synthetic demo",
+  "coverage": "Simulated populations · includes an ISS analogue",
+  "snapshot": "demo-20260712-v2",
+  "modeledAt": "2026-07-12T14:36:00.000Z",
+  "loaded": 4800,
+  "modeled": 4800,
+  "rejected": 0,
+  "types": {
+    "Payload": 3493,
+    "Rocket body": 485,
+    "Debris": 661,
+    "Unknown": 161
+  },
+  "orbits": {
+    "LEO": {
+      "loaded": 4601,
+      "modeled": 4601
+    },
+    "MEO": {
+      "loaded": 57,
+      "modeled": 57
+    },
+    "GEO": {
+      "loaded": 57,
+      "modeled": 57
+    },
+    "GSO": {
+      "loaded": 114,
+      "modeled": 114
+    },
+    "Molniya": {
+      "loaded": 0,
+      "modeled": 0
+    },
+    "GTO": {
+      "loaded": 28,
+      "modeled": 28
+    },
+    "HEO": {
+      "loaded": 28,
+      "modeled": 28
+    },
+    "High": {
+      "loaded": 0,
+      "modeled": 0
+    },
+    "Crossing": {
+      "loaded": 28,
+      "modeled": 28
+    },
+    "SSO": {
+      "loaded": 5,
+      "modeled": 5
+    },
+    "Polar": {
+      "loaded": 554,
+      "modeled": 554
+    },
+    "Retrograde": {
+      "loaded": 600,
+      "modeled": 600
+    },
+    "Unknown": {
+      "loaded": 0,
+      "modeled": 0
+    }
+  },
+  "note": "Orbit tags can overlap. Catalog associations describe evidence for each selected dimension. Model availability is evaluated at the publication time or the synthetic epoch.",
+  "breakdown": {
+    "country": {
+      "groups": 0,
+      "assigned": 0,
+      "unmatched": 4800,
+      "leading": []
+    },
+    "parent": {
+      "groups": 0,
+      "assigned": 0,
+      "unmatched": 661,
+      "leading": []
+    },
+    "company": {
+      "groups": 0,
+      "assigned": 0,
+      "unmatched": 4800,
+      "leading": []
+    },
+    "agency": {
+      "groups": 0,
+      "assigned": 0,
+      "unmatched": 4800,
+      "leading": []
+    },
+    "organization": {
+      "groups": 0,
+      "assigned": 0,
+      "unmatched": 4800,
+      "leading": []
+    },
+    "owner": {
+      "groups": 4,
+      "assigned": 3839,
+      "unmatched": 961,
+      "leading": [
+        {
+          "label": "EAST",
+          "total": 960,
+          "rank": 1
+        },
+        {
+          "label": "SOUTH",
+          "total": 960,
+          "rank": 1
+        },
+        {
+          "label": "WEST",
+          "total": 960,
+          "rank": 1
+        },
+        {
+          "label": "NORTH",
+          "total": 959,
+          "rank": 4
+        }
+      ]
+    }
+  },
+  "institutions": 0,
+  "debrisWithParent": 0,
+  "recordChecks": 840,
+  "leadingGroupChecks": 292,
+  "study": {
+    "chapters": 6,
+    "lessons": 24,
+    "terms": 70
+  }
+}
