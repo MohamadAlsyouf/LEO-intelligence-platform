@@ -39,6 +39,7 @@ export interface TransportProps extends SeekProps {
 export interface PanelFrameProps {
   panel: Panel
   title: string
+  onReveal?: () => void
   onClose: () => void
   children: ReactNode
   size?: SheetSize

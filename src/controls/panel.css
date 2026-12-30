@@ -37,6 +37,11 @@
 .ap-frame-head h2:focus {
   outline: none;
 }
+.ap-frame-head .ap-frame-reveal {
+  color: var(--orange);
+  padding: 4px 8px;
+  font-size: 0.84375rem;
+}
 .ap-frame[data-apse-panel="inspect"] h2 {
   font: 500 0.8125rem / 1.35 var(--mono);
   text-transform: uppercase;
@@ -178,6 +183,9 @@
   }
   .ap-frame-head h2 {
     font-size: 1.28rem;
+  }
+  .ap-frame-reveal {
+    min-height: 44px;
   }
   .ap-frame-actions button.icon {
     display: inline-flex;

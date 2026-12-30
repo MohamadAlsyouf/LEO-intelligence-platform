@@ -397,12 +397,6 @@ function Hud({ a, s }: Part) {
             Pick a point on Earth <X size={16} />
           </button>
         )}
-        {s.outside && s.panel === 'inspect' && !s.following && (
-          <button type="button" onClick={a.showSelected}>
-            <Crosshair size={16} />
-            Reveal object
-          </button>
-        )}
         {s.following && s.panel !== 'inspect' && (
           <button type="button" onClick={a.follow}>
             Stop following
@@ -452,6 +446,7 @@ function PanelArea({ a, s }: Part) {
       panel={panel}
       key={panel}
       title={titles[panel]}
+      onReveal={s.outside && panel === 'inspect' && !s.following ? a.showSelected : undefined}
       onClose={a.close}
       size={s.size}
       onSize={a.size}

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, Crosshair, X } from 'lucide-react'
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import type { SheetSize } from '../shared'
@@ -13,7 +13,7 @@ export function sheetTarget(size: SheetSize, delta: number, height: number) {
 }
 
 export function PanelFrame(props: PanelFrameProps) {
-  const { panel, title, children, onClose, onSize } = props
+  const { panel, title, children, onClose, onSize, onReveal } = props
   const id = useId()
   const frame = useRef<HTMLElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -150,9 +150,22 @@ export function PanelFrame(props: PanelFrameProps) {
         onPointerCancel={end}
         onLostPointerCapture={end}
       >
-        <h2 id={id} ref={heading} tabIndex={-1}>
+        <h2 id={id} ref={heading} tabIndex={-1} className={onReveal ? 'sr-only' : undefined}>
           {title}
         </h2>
+        {onReveal && (
+          <button
+            type="button"
+            className="ap-frame-reveal"
+            onClick={() => {
+              heading.current?.focus({ preventScroll: true })
+              onReveal()
+            }}
+          >
+            <Crosshair size={16} />
+            Reveal object
+          </button>
+        )}
         <div className="ap-frame-actions">
           <button
             type="button"

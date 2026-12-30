@@ -84,16 +84,17 @@ test('a far-side seek can reveal the subject without following or changing the i
   expect(await page.evaluate(() => window.__apse.atlas.t)).toBe(target)
 })
 
-test('a partially clipped selection can be recentered without starting Follow', async ({ page }) => {
+async function recenterSelection(page: Page, expanded = false) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
   test.skip(await page.evaluate(() => window.__apse.atlas.s.context === 'map'), 'WebGL2 unavailable')
   await station(page)
   await pause(page)
+  if (expanded) await button(page, 'Expand sheet').tap()
   await button(page, 'Follow').click()
   await settle(page)
   await button(page, 'Stop following').click()
-  const t = await page.evaluate(() => {
+  const t = await page.evaluate((bottom) => {
     const { atlas: a } = window.__apse
     const { rig, sample } = a
     if (!sample) throw Error('No station position')
@@ -104,12 +105,12 @@ test('a partially clipped selection can be recentered without starting Follow', 
     const radius = Math.hypot(x, y, z) / 6378.137
     const f = rig.box.height / (2 * Math.tan((rig.camera.fov * Math.PI) / 360))
     const d = Math.hypot(1, f / ((rig.radius * 3) / rig.state.zoom))
-    const dy = lat > 0 ? rig.box.top + 12 - rig.cy : rig.box.bottom - 12 - rig.cy
+    const dy = !bottom && lat > 0 ? rig.box.top + 12 - rig.cy : rig.box.bottom - 12 - rig.cy
     const shift = Math.asin((d * dy) / (radius * Math.hypot(f, dy))) - Math.atan(dy / f)
     rig.go({ lon, lat: lat + shift, zoom: 3 }, true)
     a.invalidate()
     return a.t
-  })
+  }, expanded)
   await settle(page)
   const margin = () =>
     page.evaluate(() => {
@@ -119,12 +120,30 @@ test('a partially clipped selection can be recentered without starting Follow', 
       return p ? Math.min(p.y - top, bottom - p.y) : -1
     })
   expect(await margin()).toBeCloseTo(12, 1)
-  await button(page, 'Reveal object').click()
+  const reveal = button(page, 'Reveal object')
+  await expect(reveal).toBeInViewport()
+  if (expanded) {
+    const control = await reveal.boundingBox()
+    const sheet = await page.locator('.ap-frame').boundingBox()
+    expect(control && sheet && control.y >= sheet.y && control.height >= 44).toBe(true)
+    await reveal.tap()
+  } else await reveal.click()
   await onScreen(page)
   expect(await margin()).toBeGreaterThan(24)
   await expect(button(page, 'Reveal object')).toHaveCount(0)
   await expect(button(page, 'Follow')).toBeVisible()
   expect(await page.evaluate(() => window.__apse.atlas.t)).toBe(t)
+}
+
+test('a partially clipped selection can be recentered without starting Follow', async ({ page }) => {
+  await recenterSelection(page)
+})
+
+test.describe('phone inspector header', () => {
+  test.use({ viewport: { width: 360, height: 800 }, hasTouch: true })
+  test('Reveal stays clear of the marker above an expanded sheet', async ({ page }) => {
+    await recenterSelection(page, true)
+  })
 })
 
 test('decoded detail textures match the image fallback in orientation, light and color', async ({

@@ -1,5 +1,16 @@
 # APSE controls
 
+## Move between the atlas, rankings and lessons
+
+The header opens **Rankings** and **Field guide**. On narrow screens use the bar chart and book icons. **Back to atlas**, the close button or Esc returns to the view you left. An explicit action such as **Show on atlas** changes the view. The globe stops drawing behind the workspace. A running clock advances when you return, so pause first for comparisons at a specific time.
+
+1. In **Rankings**, choose the loaded catalog or the current globe matches. Pick a type or orbit. Switch between countries, companies, agencies, other organizations and raw catalog codes. Searching for a name keeps the original ranks. The last row below the list opens unmatched objects.
+2. Select a group for its category totals and altitude versus inclination diagram. Move over a point or tap it for details. **Browse objects** lets you search the group by name, number or international designator. An object marked **Reveal** is outside the current filters. Selecting a globe match from an altitude preview applies those bounds.
+3. Under **Filters**, choose an orbit type. This searches every loaded altitude. Inspect an object and expand the tags to see the matching evidence. Expand the next line to see its recorded source, the evidence behind any organization match and links back to rankings.
+4. In **Field guide**, use **Lessons** on small screens to reach the chapter list and search. A saved lesson or quiz answer stays in this browser. The example orbit has its own clock. Changing it cannot move a tracked satellite. The suggestions beside or below a lesson use the active catalog.
+
+## Search, navigation and time
+
 The header searches the loaded snapshot entirely in memory. Results rank exact NORAD IDs, exact international designators, curated aliases, names, then partial identifiers. Only loaded identities can match an alias. The station's alias resolves to 25544. Additional aliases include [Hubble](https://n2yo.com/satellite/?s=20580) and [Tianhe](https://www.n2yo.com/satellite/?s=48274). Ties keep catalog order. A filtered result requires an explicit **Reveal** action before filters clear.
 
 | Context | Action | Keyboard |
@@ -17,6 +28,8 @@ The header searches the loaded snapshot entirely in memory. Results rank exact N
 | Search, time editor or side panel | Dismiss one level | Esc |
 
 The clock button opens a UTC editor. The date picker may use your locale's notation. The chosen fields always represent UTC. Both charts use the same instant as the readout. A drag holds the window under the pointer. The altitude line uses actual sample times and the highlighted value comes from direct propagation. The thin blue marks on the ruler show modeled eclipse with at least half of the Sun obscured. The timeline uses selected path samples while refined shadow intervals are pending.
+
+If a selected marker slips behind Earth or the edge of the view clips its ring, choose **Reveal object** in the inspector header. This recenters the object without enabling Follow or changing the simulation time.
 
 On phones, tap the clock for the full ruler and step controls. Drag the sheet header or use **Expand sheet** and **Collapse sheet**. Scroll within the sheet for more details. In short landscape layouts the sheet docks on the right. Buttons and keyboard actions provide alternatives to dragging. Set reduced motion in Settings or in the operating system.
 
