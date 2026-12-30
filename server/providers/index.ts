@@ -2,10 +2,14 @@ import { MAX_IMPORT_BYTES } from '../../src/catalog/gp'
 import type { Manifest } from '../../src/shared'
 import { type Attempt, DiskCache, type Ledger } from './cache'
 import { type Access, ProviderError } from './contracts'
+import { spaceTrack } from './sattrack'
+import { boundedBody } from './transfer'
 import {
+  broadGroups,
   type DirectoryVersion,
   endpoints,
   type Family,
+  type GPGroup,
   publicGroups,
   rejectionNote,
   type RequestKey,
@@ -16,6 +20,14 @@ import {
 const hour = 3_600_000
 const cooldown = 15 * 60_000
 const timeout = 60_000
+const gpMinimum: Partial<Record<GPGroup, number>> = {
+  active: 1000,
+  'rocket-bodies': 1000,
+  debris: 5000,
+  cosmos: 1000,
+  // Only a few Vela satellites still have published elements.
+  vela: 1,
+}
 const cadence: Record<Family, number> = { gp: 2 * hour, satcat: 12 * hour }
 
 // A process may have exited with the provider's response still unknown.
@@ -29,6 +41,7 @@ interface Options {
   cacheDir: string
   debris: boolean | 'iridium'
   satcat: boolean
+  catalog?: 'public' | 'groups'
   // Dependency injection is restricted to server-side tests.
   test?: { fetch: typeof fetch; now(): number; minimumRows?: number }
 }
@@ -46,43 +59,24 @@ export interface CatalogProvider {
   resume(): Promise<void>
 }
 
-async function boundedBody(response: Response, limit: number): Promise<Buffer> {
-  const size = response.headers.get('content-length')
-  if (!response.body || (size && Number(size) > limit)) {
-    void response.body?.cancel().catch(() => {})
-    throw new ProviderError('invalid', 'Empty or oversized response')
-  }
-  const stream = response.body.getReader()
-  let length = 0
-  const chunks: Uint8Array[] = []
-  for (;;) {
-    const { value, done } = await stream.read()
-    if (done) break
-    length += value.byteLength
-    if (length > limit) {
-      void stream.cancel().catch(() => {})
-      throw new ProviderError('invalid', 'Response exceeded its size limit')
-    }
-    chunks.push(value)
-  }
-  if (!length || (size && !response.headers.has('content-encoding') && length !== Number(size))) {
-    throw new ProviderError('invalid', 'Empty or truncated response')
-  }
-  return Buffer.concat(chunks, length)
-}
-
 export function createProvider(options: Options): CatalogProvider {
   const cache = new DiskCache(options.cacheDir)
   const now = options.test?.now ?? Date.now
   const request = options.test?.fetch ?? fetch
-  const groups = publicGroups.slice(0, options.debris === 'iridium' ? 2 : options.debris ? undefined : 1)
+  const broad = options.catalog !== 'groups' && options.debris === true && options.satcat
+  const limited = publicGroups.slice(
+    0,
+    options.debris === 'iridium' ? 2 : options.debris ? undefined : 1,
+  )
+  const groups: readonly GPGroup[] = broad ? broadGroups : limited
   // A new group can be missing from an otherwise fresh legacy cache. Reuse
   // the existing directory and per-dataset attempts on configuration changes.
   const coverage = JSON.stringify([groups, options.satcat])
   // The old scheduler stored only a GP deadline. Reconcile its cached
   // directories once, including any new SATCAT marker with groups still due.
-  const config = options.satcat ? `v2:${coverage}` : coverage
+  const config = broad ? `public-v2:${coverage}` : options.satcat ? `v2:${coverage}` : coverage
   const priorConfigs = new Set([coverage])
+  if (broad) priorConfigs.add(`public-v1:${coverage}`)
   // The original on/off option enabled Iridium alone.
   if (options.debris !== true) {
     priorConfigs.add(JSON.stringify([options.debris === 'iridium', options.satcat]))
@@ -114,7 +108,9 @@ export function createProvider(options: Options): CatalogProvider {
       redirect: 'manual',
       signal: AbortSignal.timeout(timeout),
       headers: {
-        Accept: directory ? 'application/json' : 'text/csv',
+        // The bulk SATCAT is a static download and may be served as a
+        // spreadsheet or binary attachment. Validate its CSV contents below.
+        Accept: directory ? 'application/json' : key === 'satcat-full' ? '*/*' : 'text/csv',
         'Accept-Encoding': 'gzip, br',
         'User-Agent': 'APSE/1.0 (local educational orbit atlas)',
       },
@@ -152,15 +148,34 @@ export function createProvider(options: Options): CatalogProvider {
     const keepDeadline =
       ledger.config === config || (ledger.waiting && priorConfigs.has(ledger.config ?? ''))
     if (keepDeadline && ledger.nextCheck && now() < ledger.nextCheck) return ledger.nextCheck
-    const staged = new StagedCatalog()
+    const staged = new StagedCatalog(broad)
+    const bulk = broad
+      ? await spaceTrack(cache, ledger, request, now, options.test?.minimumRows)
+      : undefined
+    // Don't replace a validated mixed snapshot or block other checks on a
+    // missing local bulk file. Recover the raw export at its next interval.
+    if (broad && !bulk && ledger.published[0]?.catalog?.satTrack && (await cache.available(ledger))) {
+      ledger.nextCheck = ledger.bulk?.sattrack?.due ?? now() + hour
+      await cache.save(ledger)
+      return ledger.nextCheck
+    }
+    let merged = false
+    function mergeBulk() {
+      if (bulk && !merged) {
+        staged.mergeBulk(bulk.data, bulk.fetched)
+        merged = true
+      }
+    }
     let deferredGroup = Infinity
     let key: RequestKey = 'gp'
     let hasPrimary = false
+    let publishing = false
     const decoder = new TextDecoder('utf-8', { fatal: true })
     async function publish() {
       const validCurrent =
         ledger.published.length && (await cache.available(ledger))?.id === ledger.published[0].id
       if (validCurrent && ledger.signature === staged.signature()) return
+      publishing = true
       const { manifest, bytes } = await staged.encode(now())
       await cache.publish(ledger, manifest, bytes, staged.rejections)
       ledger.signature = staged.signature()
@@ -168,37 +183,69 @@ export function createProvider(options: Options): CatalogProvider {
     try {
       for (const family of families) {
         key = family
+        const existing = ledger.attempts[family]
         const directory = await obtain(ledger, family, key)
         const marker = updateMarker(decoder.decode(directory.bytes), family)
-        for (const group of groups) {
-          key = `${family}-${group}`
+        // When upgrading a warm cache after a release boundary, do not mark
+        // fresh downloads with a stale GP directory timestamp. Reuse the
+        // already verified groups until the next directory check is due.
+        const warmUpgrade =
+          family === 'gp' &&
+          broad &&
+          bulk &&
+          ledger.config &&
+          ledger.config !== config &&
+          existing?.at === directory.at &&
+          now() - marker.updated >= cadence.gp
+        let gpGroups: readonly GPGroup[] = groups
+        if (warmUpgrade) {
+          // Preserve previously verified batches on both groups → public
+          // and public → expanded upgrades. New batches need a fresh marker.
+          const verified = (group: GPGroup) => {
+            const attempt = ledger.attempts[`gp-${group}`]
+            return !!attempt?.hash && attempt.marker === marker.marker
+          }
+          const attempted = (group: GPGroup) => !!ledger.attempts[`gp-${group}`]
+          // Keep every prior attempt, including unsuccessful or deferred
+          // batches. Only obtain() can decide whether to reuse them or wait.
+          if (publicGroups.every(verified) && !groups.some((g) => g !== 'active' && attempted(g))) {
+            gpGroups = publicGroups
+          } else if (verified('active')) gpGroups = groups.filter(attempted)
+        }
+        const datasets = family === 'gp' ? gpGroups : broad ? (['full'] as const) : limited
+        for (const group of datasets) {
+          key = (family === 'gp' ? `gp-${group}` : `satcat-${group}`) as RequestKey
           const body = await obtain(ledger, family, key, marker)
           // Groups added later can still be on their own minimum interval
           // after a new directory marker arrives. Reuse that marker when due.
           if (ledger.attempts[key]?.marker !== marker.marker) {
             deferredGroup = Math.min(deferredGroup, body.at + cadence[family])
           }
-          const floor = options.test?.minimumRows ?? (group === 'active' ? 1000 : 10)
-          const minimum = Math.max(floor, Math.ceil((ledger.counts[key] ?? 0) * 0.9))
-          ledger.counts[key] = staged.add(
-            family,
-            group,
-            decoder.decode(body.bytes),
-            body.at,
-            minimum,
-            body.updated,
-          )
+          const floor =
+            options.test?.minimumRows ?? (group === 'full' ? 40_000 : (gpMinimum[group] ?? 10))
+          const prior = ledger.counts[key] ?? 0
+          // Small historical families can lose one object as its epoch ages
+          // out of GP. Reject empty and sharply truncated responses.
+          const minimum = Math.max(floor, Math.min(prior - 1, Math.ceil(prior * 0.9)))
+          ledger.counts[key] =
+            group === 'full'
+              ? staged.fullCatalog(decoder.decode(body.bytes), body.at, minimum, body.updated)
+              : staged.add(family, group, decoder.decode(body.bytes), body.at, minimum, body.updated)
           hasPrimary = true
         }
+        if (family === 'gp') mergeBulk()
       }
       await publish()
       ledger.config = config
-      const gpDue =
-        Math.max(
-          ledger.attempts.gp?.at ?? now(),
-          ...groups.map((group) => ledger.attempts[`gp-${group}`]?.at ?? 0),
-        ) + cadence.gp
-      ledger.nextCheck = Math.min(gpDue, metadataDue(ledger), deferredGroup)
+      const directoryAt = ledger.attempts.gp?.at ?? now()
+      // Don't re-encode multiple full editions for staggered downloads
+      // within the same batch. Later added groups keep their own hold.
+      const batch = groups
+        .map((group) => ledger.attempts[`gp-${group}`]?.at ?? 0)
+        .filter((at) => !broad || at <= directoryAt + 15 * 60_000)
+      const gpDue = Math.max(directoryAt, ledger.attempts['gp-active']?.at ?? 0, ...batch) + cadence.gp
+      const bulkDue = broad ? (ledger.bulk?.sattrack?.due ?? Infinity) : Infinity
+      ledger.nextCheck = Math.min(gpDue, metadataDue(ledger), deferredGroup, bulkDue)
       delete ledger.waiting
       await cache.save(ledger)
     } catch (error) {
@@ -224,7 +271,8 @@ export function createProvider(options: Options): CatalogProvider {
       await cache.save(ledger)
       // A first install may still use valid GP if an optional source failed.
       // An existing snapshot is never replaced by a partial refresh.
-      if (hasPrimary && !ledger.published.length && key !== 'gp-active') {
+      if (!publishing && !ledger.published.length && (bulk || (hasPrimary && key !== 'gp-active'))) {
+        mergeBulk()
         await publish()
         await cache.save(ledger)
       }
@@ -234,7 +282,7 @@ export function createProvider(options: Options): CatalogProvider {
 
   return {
     access: {
-      provider: 'CelesTrak',
+      provider: broad ? 'CelesTrak + SatTrack' : 'CelesTrak',
       status: 'configured',
       readOnly: true,
       capabilities: { bulkGP: true, searchByNorad: false, state: false, tle: false, ephemeris: false },
@@ -304,13 +352,24 @@ export function createProvider(options: Options): CatalogProvider {
       if (lock === 'abandoned')
         return report('Abandoned cache lock. Automatic recovery on the next CelesTrak check.')
       if (waiting) return report('Waiting for the next CelesTrak update')
+      const supplement = broad ? ledger.bulk?.sattrack : undefined
+      if (supplement?.issue && current) {
+        const why = supplement.status ? ` (HTTP ${supplement.status})` : ''
+        return report(
+          `SatTrack update unavailable${why}. ${current.catalog?.satTrack ? 'Using the previous Space-Track export.' : 'CelesTrak coverage only.'}`,
+        )
+      }
       if (published.length) {
         if (!current) return 'No intact CelesTrak cache. Verify disk access and snapshot files.'
         if (current.id !== published[0].id)
           return report('Latest file unavailable. Using an earlier verified CelesTrak snapshot.')
       }
       return published.length
-        ? report('CelesTrak snapshot available')
+        ? report(
+            current?.catalog?.satTrack
+              ? 'CelesTrak and SatTrack snapshot available'
+              : 'CelesTrak snapshot available',
+          )
         : 'Waiting for the first CelesTrak snapshot'
     },
     resume() {

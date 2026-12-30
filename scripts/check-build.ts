@@ -25,7 +25,7 @@ for (const entry of await readdir('dist', { recursive: true, withFileTypes: true
   if (contents.includes(sentinel)) throw Error('Exposed server test marker')
   if (local.endsWith('.js')) {
     if (
-      /node:(?:worker_threads|module)|\/NORAD\/elements\/gp\.php|APSE_CACHE_DIR|LEOLABS_TOKEN/.test(
+      /node:(?:worker_threads|module)|\/NORAD\/elements\/gp\.php|\/data\/v1\/objects\/latest\.json|\/pub\/satcat\.csv|APSE_CACHE_DIR|LEOLABS_TOKEN/.test(
         contents.toString(),
       )
     )

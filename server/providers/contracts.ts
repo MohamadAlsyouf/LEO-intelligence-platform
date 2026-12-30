@@ -1,7 +1,7 @@
 import type { GPRecord, Id, State } from '../../src/shared'
 
 export interface Access {
-  provider: 'CelesTrak' | 'LeoLabs'
+  provider: 'CelesTrak' | 'CelesTrak + SatTrack' | 'LeoLabs'
   status: 'configured' | 'unconfigured'
   readOnly: true
   capabilities: {

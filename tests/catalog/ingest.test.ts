@@ -74,6 +74,27 @@ async function setup(debrisEnabled: boolean | 'iridium' = false, satcat = false)
   const clock = { t: Date.UTC(2026, 0, 3) }
   const calls: RequestKey[] = []
   const raw: Record<RequestKey, () => Response | Promise<Response>> = {
+    'satcat-full': () => {
+      throw Error('Unexpected full SATCAT query')
+    },
+    'gp-analyst': () => {
+      throw Error('Unexpected analyst query')
+    },
+    'gp-rocket-bodies': () => {
+      throw Error('Unexpected rocket body query')
+    },
+    'gp-cosmos': () => {
+      throw Error('Unexpected cosmos query')
+    },
+    'gp-westford': () => {
+      throw Error('Unexpected westford query')
+    },
+    'gp-vela': () => {
+      throw Error('Unexpected vela query')
+    },
+    'gp-debris': () => {
+      throw Error('Unexpected debris query')
+    },
     gp: () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: '2026-01-02 22:05:01 UTC' }]),
     satcat: () => Response.json([{ FILE_NAME: 'satcat.csv', FILE_MTIME: '2026-01-02 19:00:00 UTC' }]),
     'gp-active': () => new Response(csv),
@@ -99,6 +120,7 @@ async function setup(debrisEnabled: boolean | 'iridium' = false, satcat = false)
   }
   const options = {
     cacheDir,
+    catalog: 'groups' as const,
     debris: debrisEnabled,
     satcat,
     test: { fetch: fetchMock, now: () => clock.t, minimumRows: 1 },

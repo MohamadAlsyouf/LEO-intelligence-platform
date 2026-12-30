@@ -16,9 +16,22 @@ export interface Attempt {
   reviewed?: boolean
 }
 
+export interface BulkAttempt {
+  at: number
+  due: number
+  raw?: string
+  etag?: string
+  accepted?: number
+  published?: number
+  count?: number
+  issue?: 'interrupted' | 'network' | 'http' | 'invalid'
+  status?: number
+}
+
 export interface Ledger {
   version: 1
   attempts: Partial<Record<RequestKey, Attempt>>
+  bulk?: { sattrack?: BulkAttempt }
   counts: Partial<Record<RequestKey, number>>
   published: Manifest[]
   rejections?: Record<string, RejectionCounts>
@@ -34,10 +47,34 @@ const hashPattern = /^[a-f0-9]{64}$/
 
 function persistedNames(ledger: Ledger): Set<string> {
   const names = new Set(ledger.published.map((m) => `${m.id}.json`))
+  const raw = ledger.bulk?.sattrack?.raw
+  if (raw && hashPattern.test(raw)) names.add(`${raw}.data`)
   for (const { hash } of Object.values(ledger.attempts)) {
     if (hash && hashPattern.test(hash)) names.add(`${hash}.data`)
   }
   return names
+}
+
+function validBulk(item: BulkAttempt | undefined) {
+  return (
+    item === undefined ||
+    Boolean(
+      item &&
+        Number.isSafeInteger(item.at) &&
+        Number.isSafeInteger(item.due) &&
+        item.due >= item.at &&
+        (item.accepted === undefined || Number.isSafeInteger(item.accepted)) &&
+        (item.published === undefined || Number.isSafeInteger(item.published)) &&
+        (item.count === undefined || (Number.isSafeInteger(item.count) && item.count > 0)) &&
+        (item.status === undefined ||
+          (Number.isInteger(item.status) && item.status >= 100 && item.status <= 599)) &&
+        (item.issue === undefined ||
+          ['network', 'http', 'invalid', 'interrupted'].includes(item.issue)) &&
+        (item.etag === undefined ||
+          (typeof item.etag === 'string' && /^(?:W\/)?"[\x21\x23-\x7e]{0,200}"$/.test(item.etag))) &&
+        (item.raw === undefined || (typeof item.raw === 'string' && hashPattern.test(item.raw))),
+    )
+  )
 }
 
 function hasCode(error: unknown, code: string): boolean {
@@ -73,6 +110,11 @@ export class DiskCache {
       )
       if (
         value.version !== 1 ||
+        (value.bulk !== undefined &&
+          (!value.bulk ||
+            typeof value.bulk !== 'object' ||
+            Array.isArray(value.bulk) ||
+            !validBulk(value.bulk.sattrack))) ||
         !value.counts ||
         typeof value.counts !== 'object' ||
         Array.isArray(value.counts) ||

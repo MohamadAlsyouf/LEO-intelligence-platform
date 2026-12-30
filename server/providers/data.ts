@@ -2,7 +2,9 @@ import { createHash } from 'node:crypto'
 import { csvObjects } from '../../src/catalog/csv'
 import { categoryOf, epochMs, insertGP, norad, ownerCode, parseGP } from '../../src/catalog/gp'
 import { PUBLIC_PREFIX, validatePublicBytes } from '../../src/catalog/snapshot'
-import type { Category, GPRecord, Manifest } from '../../src/shared'
+import type { CatalogListing, Category, GPRecord, Manifest, PublicCoverage } from '../../src/shared'
+import { operationCode, type OperationCode } from '../../src/catalog/operations'
+import { attachDirectory, type BulkCatalog } from './expanded'
 import { ProviderError } from './contracts'
 
 export const publicGroups = [
@@ -12,8 +14,30 @@ export const publicGroups = [
   'fengyun-1c-debris',
 ] as const
 export type Group = (typeof publicGroups)[number]
+// The NAME queries intentionally overlap. The extra families include
+// coolant droplets, Westford needles and older payloads outside Active.
+// Membership in a query is never itself evidence of type or activity.
+export const broadGroups = [
+  'active',
+  'analyst',
+  'rocket-bodies',
+  'debris',
+  'cosmos',
+  'westford',
+  'vela',
+] as const
+const groupNames: Record<(typeof broadGroups)[number], string> = {
+  active: 'Active',
+  analyst: 'Analyst',
+  'rocket-bodies': 'R/B',
+  debris: 'DEB',
+  cosmos: 'Cosmos',
+  westford: 'Westford',
+  vela: 'Vela',
+}
+export type GPGroup = Group | (typeof broadGroups)[number]
 export type Family = 'gp' | 'satcat'
-export type Dataset = `${Family}-${Group}`
+export type Dataset = `gp-${GPGroup}` | `satcat-${Group | 'full'}`
 export type RequestKey = Dataset | Family
 
 export function digest(content: string | Uint8Array): string {
@@ -27,6 +51,13 @@ export const endpoints: Record<RequestKey, string> = {
   gp: `${gp}jsonDir.php`,
   satcat: `${satcat}jsonDir.php`,
   'gp-active': `${gp}gp.php?GROUP=active&FORMAT=CSV`,
+  'gp-analyst': `${gp}gp.php?GROUP=analyst&FORMAT=CSV`,
+  'gp-rocket-bodies': `${gp}gp.php?NAME=R%2FB&FORMAT=CSV`,
+  'gp-debris': `${gp}gp.php?NAME=DEB&FORMAT=CSV`,
+  'gp-cosmos': `${gp}gp.php?NAME=COSMOS&FORMAT=CSV`,
+  'gp-westford': `${gp}gp.php?NAME=WESTFORD&FORMAT=CSV`,
+  'gp-vela': `${gp}gp.php?NAME=VELA&FORMAT=CSV`,
+  'satcat-full': 'https://celestrak.org/pub/satcat.csv',
   'gp-iridium-33-debris': `${gp}gp.php?GROUP=iridium-33-debris&FORMAT=CSV`,
   'gp-cosmos-2251-debris': `${gp}gp.php?GROUP=cosmos-2251-debris&FORMAT=CSV`,
   'gp-fengyun-1c-debris': `${gp}gp.php?GROUP=fengyun-1c-debris&FORMAT=CSV`,
@@ -36,7 +67,7 @@ export const endpoints: Record<RequestKey, string> = {
   'satcat-fengyun-1c-debris': `${satcat}records.php?GROUP=fengyun-1c-debris&FORMAT=CSV`,
 }
 
-function coverage(groups: Group[]) {
+function coverage(groups: GPGroup[]) {
   const fragments = groups
     .filter((group) => group !== 'active')
     .map((group) =>
@@ -76,6 +107,7 @@ export function updateMarker(text: string, family: Family): DirectoryVersion {
 interface Metadata {
   owner: string | null
   category: Category
+  ops: OperationCode | null
 }
 
 // Persist only fixed categories and counts. A provider exception, field value
@@ -138,7 +170,11 @@ function parseMetadata(csv: string): Map<string, Metadata> {
       throw new ProviderError('invalid', 'Missing SATCAT fields')
     }
     const id = norad(row.NORAD_CAT_ID)
-    entries.set(id, { owner: ownerCode(row.OWNER), category: categoryOf(row.OBJECT_TYPE) })
+    entries.set(id, {
+      owner: ownerCode(row.OWNER),
+      category: categoryOf(row.OBJECT_TYPE),
+      ops: operationCode(row.OPS_STATUS_CODE),
+    })
   }
   return entries
 }
@@ -148,13 +184,20 @@ export class StagedCatalog {
   private joined = new Set<string>()
   private fetched = Number.POSITIVE_INFINITY
   private metadataTime = Number.POSITIVE_INFINITY
+  private gpFetched = Number.POSITIVE_INFINITY
   private gpUpdated = Number.POSITIVE_INFINITY
   private metadataUpdated = Number.POSITIVE_INFINITY
-  private groups: Group[] = []
-  private enriched: Group[] = []
+  private groups: GPGroup[] = []
+  private enriched: GPGroup[] = []
+  private directory?: CatalogListing[]
+  private merged = 0
+  private catalog?: PublicCoverage
+  private bulkSource?: PublicCoverage['satTrack']
   private rejected = 0
   readonly rejections: RejectionCounts = {}
   private sources: string[] = []
+
+  constructor(private readonly broad = false) {}
 
   private reject(reason: Reason, count = 1) {
     this.rejections[reason] = (this.rejections[reason] ?? 0) + count
@@ -163,7 +206,7 @@ export class StagedCatalog {
 
   add(
     family: Family,
-    group: Group,
+    group: GPGroup,
     csv: string,
     fetched: number,
     minimum: number,
@@ -181,6 +224,7 @@ export class StagedCatalog {
       ) {
         throw new ProviderError('invalid', 'GP data empty, incomplete or unexpectedly reduced')
       }
+      this.gpFetched = Math.min(this.gpFetched, fetched)
       this.fetched = Math.min(this.fetched, fetched)
       if (updated !== undefined) this.gpUpdated = Math.min(this.gpUpdated, updated)
       this.groups.push(group)
@@ -188,7 +232,11 @@ export class StagedCatalog {
         this.reject(reasonFor(message), count)
       }
       for (const record of parsed.records) {
-        if (!insertGP(this.records, record)) this.reject('duplicate')
+        if (this.broad) record.elementSource = 'celestrak'
+        if (!insertGP(this.records, record)) {
+          if (this.broad) this.merged++
+          else this.reject('duplicate')
+        }
       }
       this.sources.push(group, String(fetched))
       return parsed.records.length
@@ -205,6 +253,7 @@ export class StagedCatalog {
       matches++
       if (!this.joined.has(id) || !item.owner) item.owner = details.owner
       if (!this.joined.has(id) || item.category === 'Unknown') item.category = details.category
+      if (item.category === 'Payload' && details.ops && !item.ops) item.ops = details.ops
       this.joined.add(id)
     }
     if (!matches) throw new ProviderError('invalid', 'No SATCAT records match the GP group')
@@ -213,6 +262,50 @@ export class StagedCatalog {
     this.enriched.push(group)
     this.sources.push(`metadata-${group}`, String(fetched))
     return metadata.size
+  }
+
+  mergeBulk(data: BulkCatalog, fetched: number) {
+    this.fetched = Math.min(this.fetched, fetched)
+    this.bulkSource = { published: data.published, fetched, run: data.run, rows: data.rows }
+    this.sources.push('sattrack', data.run, String(fetched))
+    for (const record of data.records) {
+      const prior = this.records.get(record.id)
+      if (!insertGP(this.records, record)) {
+        this.merged++
+        // Keep the type from GP even when newer CelesTrak elements omit it.
+        const winner = this.records.get(record.id)
+        if (!prior || !winner) throw Error('GP merge lost its identity')
+        if (winner.category === 'Unknown')
+          winner.category = prior.category !== 'Unknown' ? prior.category : record.category
+        // A newer GP can still come with a less familiar name. Keep a
+        // second searchable label only when both object identifiers agree.
+        const alternate = winner.name === record.name ? prior.name : record.name
+        if (
+          winner.designator &&
+          prior.designator === record.designator &&
+          alternate !== winner.designator &&
+          alternate !== winner.name &&
+          !/^(?:OBJECT [A-Z]+|NORAD \d+|UNKNOWN)$/i.test(alternate)
+        ) {
+          winner.alternateName = alternate
+        }
+      }
+    }
+    for (const reason of data.rejected) this.reject(reasonFor(reason))
+  }
+
+  fullCatalog(csv: string, fetched: number, minimum: number, updated?: number) {
+    const { catalog, directory } = attachDirectory(csv, this.records, minimum)
+    this.directory = directory
+    this.catalog = {
+      ...catalog,
+      merged: this.merged,
+      ...(this.bulkSource && { satTrack: this.bulkSource }),
+    }
+    this.metadataTime = fetched
+    this.metadataUpdated = updated ?? Infinity
+    this.sources.push('full-v3', String(fetched))
+    return catalog.satcatRows
   }
 
   signature(): string {
@@ -238,14 +331,49 @@ export class StagedCatalog {
     if (Number.isFinite(this.metadataTime)) manifest.metadataTime = this.metadataTime
     if (Number.isFinite(this.gpUpdated)) manifest.gpUpdated = this.gpUpdated
     if (Number.isFinite(this.metadataUpdated)) manifest.metadataUpdated = this.metadataUpdated
-    if (this.enriched.length && this.enriched.length < this.groups.length) {
+    if (this.broad) {
+      manifest.source = this.bulkSource
+        ? this.groups.length
+          ? 'CelesTrak + SatTrack'
+          : 'SatTrack'
+        : 'CelesTrak GP'
+      const included = this.groups.map((g) =>
+        g in groupNames ? groupNames[g as keyof typeof groupNames] : g,
+      )
+      manifest.coverage = [
+        this.bulkSource && 'Space-Track GP',
+        included.length && `CelesTrak ${included.join(', ')}`,
+      ]
+        .filter(Boolean)
+        .join(' + ')
+      if (this.catalog) {
+        manifest.catalog = this.catalog
+        manifest.coverage += ' · SATCAT'
+      } else if (this.bulkSource) {
+        manifest.catalog = {
+          satTrack: this.bulkSource,
+          satcatRows: 0,
+          retired: 0,
+          merged: this.merged,
+          unplaced: 0,
+          decayed: 0,
+          other: 0,
+        }
+        this.directory = []
+      }
+    }
+    if (manifest.catalog && Number.isFinite(this.gpFetched)) manifest.catalog.gpFetched = this.gpFetched
+    if (this.broad && this.enriched.length && !this.catalog) {
+      manifest.coverage += ' · partial SATCAT'
+    } else if (this.enriched.length && this.enriched.length < this.groups.length) {
       manifest.coverage += ` · SATCAT on ${coverage(this.enriched)} only`
     }
     for (const row of records) {
       manifest.epochs[0] = Math.min(manifest.epochs[0], row.epoch)
       manifest.epochs[1] = Math.max(manifest.epochs[1], row.epoch)
     }
-    const body = `${JSON.stringify(records)}}`
+    const extra = this.directory ? `,"directory":${JSON.stringify(this.directory)}` : ''
+    const body = `${JSON.stringify(records)}${extra}}`
     const bodySize = Buffer.byteLength(body)
     // The byte count includes the size of its own decimal representation.
     let prefix = ''

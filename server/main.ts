@@ -42,6 +42,7 @@ if (!disabled) {
   const { createProvider } = await import('./providers/index')
   provider = createProvider({
     cacheDir,
+    catalog: process.env.APSE_CATALOG === 'groups' ? 'groups' : 'public',
     debris: process.env.APSE_DEBRIS === 'iridium' ? 'iridium' : process.env.APSE_DEBRIS !== '0',
     satcat: process.env.APSE_SATCAT !== '0',
   })
@@ -252,7 +253,7 @@ if (ingest || resume) {
     await update()
     const manifest = await provider.manifest()
     console.log(manifest)
-    if (!manifest || !(await provider.status()).startsWith('CelesTrak snapshot available'))
+    if (!manifest || !/^CelesTrak(?: and SatTrack)? snapshot available\b/.test(await provider.status()))
       process.exitCode = 1
   }
 } else await start()
