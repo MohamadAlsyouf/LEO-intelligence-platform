@@ -83,19 +83,45 @@ export function OrbitLab({
   }, [play])
   return (
     <div className="orbit-lab">
-      <fieldset className="lab-bands" aria-label="Compare orbit examples">
-        {bands.map((code) => (
+      <div className="lab-toolbar">
+        <fieldset className="lab-bands" aria-label="Compare orbit examples">
+          {bands.map((code) => (
+            <button
+              className="icon"
+              type="button"
+              key={code}
+              aria-pressed={code === band}
+              onClick={() => change(code)}
+            >
+              {code}
+            </button>
+          ))}
+        </fieldset>
+        <fieldset className="lab-views" aria-label="Example perspective">
           <button
-            className="icon"
             type="button"
-            key={code}
-            aria-pressed={code === band}
-            onClick={() => change(code)}
+            className="icon"
+            title="Orbit in space"
+            aria-label="Orbit in space"
+            aria-pressed={!map}
+            onClick={() => toggle(false)}
           >
-            {code}
+            <Globe2 size={17} />
+            <span>In space</span>
           </button>
-        ))}
-      </fieldset>
+          <button
+            type="button"
+            className="icon"
+            title="Example ground track"
+            aria-label="Example ground track"
+            aria-pressed={map}
+            onClick={() => toggle(true)}
+          >
+            <WorldMap size={17} />
+            <span>Ground track</span>
+          </button>
+        </fieldset>
+      </div>
       <div className="lab-scene">
         {map ? (
           <svg viewBox="0 0 620 310" role="img" aria-label={`Ground track for one ${band} period`}>
@@ -142,31 +168,7 @@ export function OrbitLab({
             </svg>
           </>
         )}
-        <fieldset className="lab-views" aria-label="Example perspective">
-          <button
-            type="button"
-            className="icon"
-            title="Orbit in space"
-            aria-label="Orbit in space"
-            aria-pressed={!map}
-            onClick={() => toggle(false)}
-          >
-            <Globe2 size={17} />
-          </button>
-          <button
-            type="button"
-            className="icon"
-            title="Example ground track"
-            aria-label="Example ground track"
-            aria-pressed={map}
-            onClick={() => toggle(true)}
-          >
-            <WorldMap size={17} />
-          </button>
-        </fieldset>
-        <span className="lab-caption">
-          {map ? 'Ground track' : behind ? 'Behind Earth' : 'Orbit in space'}
-        </span>
+        {!map && behind && <span className="lab-caption">Behind Earth</span>}
       </div>
       <div className="lab-transport">
         <button
