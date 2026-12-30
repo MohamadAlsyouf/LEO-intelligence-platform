@@ -101,7 +101,9 @@ export class Display {
         ? null
         : this.canvas.getContext('webgl2', {
             alpha: false,
-            antialias: true,
+            // The atlas and orbit line shaders supply their own edge coverage.
+            // Multisampling the entire drawing buffer is costly on integrated GPUs.
+            antialias: false,
             powerPreference: 'high-performance',
           })
       if (!gl) throw Error('No WebGL 2')

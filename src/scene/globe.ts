@@ -5,6 +5,7 @@ import { fixed, sunAt } from '../physics'
 import { Planet, stars } from './earth'
 import { hardwareSlots } from './hardware'
 import { markerStyle } from './markers'
+import { AutoResolution } from './quality'
 import { world } from './spatial'
 import { Track, Traffic } from './traffic'
 
@@ -22,11 +23,7 @@ export class Globe {
   private w = 0
   private h = 0
   private quality?: Quality
-  private auto = 1
-  private lastAdapt = 0
-  private samples = 0
-  private slow = 0
-  private fast = 0
+  private auto = new AutoResolution()
   private refinedAt = 0
   private disposed = false
   constructor(
@@ -34,7 +31,7 @@ export class Globe {
     private atlas: Atlas,
     gl: WebGL2RenderingContext,
   ) {
-    this.renderer = new WebGLRenderer({ canvas, context: gl, antialias: true, alpha: false })
+    this.renderer = new WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false })
     this.renderer.setClearColor(0x05080d)
     this.earth = new Planet(() => atlas.invalidate(), atlas.notice)
     this.scene.add(
@@ -57,13 +54,14 @@ export class Globe {
   private resize() {
     const { width, height, mobile } = this.atlas.rig.box
     const quality = this.atlas.s.prefs.quality
+    if (quality !== this.quality && quality === 'auto') this.auto = new AutoResolution()
     const cap = quality === 'battery' ? 1 : quality === 'quality' ? 2.5 : mobile ? 1.8 : 1.65
     const dpr = Math.max(
       0.65,
       Math.min(
         Math.sqrt(5e6 / width / height),
         Math.min(cap, window.devicePixelRatio) *
-          (quality === 'auto' ? this.auto : quality === 'battery' ? 0.92 : 1),
+          (quality === 'auto' ? this.auto.scale : quality === 'battery' ? 0.92 : 1),
       ),
     )
     if (width !== this.w || height !== this.h || this.dpr !== dpr || quality !== this.quality) {
@@ -75,19 +73,6 @@ export class Globe {
       this.stars.material.uniforms.ratio.value = dpr
     }
   }
-  private adapt(now: number, dt: number) {
-    if (this.quality !== 'auto' || dt <= 0 || dt > 250 || now < this.lastAdapt + 1200) return
-    this.samples++
-    const phone = this.atlas.rig.box.mobile
-    if (dt > (phone ? 38 : 24)) this.slow++
-    else if (dt < (phone ? 29 : 18.6)) this.fast++
-    if (this.samples < 90) return
-    const prev = this.auto
-    if (this.slow / this.samples > 0.28) this.auto = Math.max(0.7, this.auto - 0.15)
-    else if (this.fast / this.samples > 0.94) this.auto = Math.min(1, this.auto + 0.1)
-    if (this.auto !== prev) this.lastAdapt = now
-    this.samples = this.slow = this.fast = 0
-  }
   draw(angle: number, now: number, dt: number) {
     this.resize()
     this.earth.uploadNext()
@@ -95,7 +80,7 @@ export class Globe {
     const { layers } = s
     const { sun, uniforms } = this.earth
     sun.copy(world(fixed(sunAt(t), t), this.light).normalize())
-    const simplified = this.quality === 'battery' || (this.quality === 'auto' && this.auto < 0.8)
+    const simplified = this.quality === 'battery' || (this.quality === 'auto' && this.auto.scale < 0.8)
     uniforms.cloudAmount.value = layers.clouds ? (simplified ? 0.7 : 0.94) : 0
     this.earth.rim.visible = layers.atmosphere && !simplified
     uniforms.atmosphere.value = layers.atmosphere ? (simplified ? 0.75 : 1) : 0
@@ -113,7 +98,7 @@ export class Globe {
       if (now >= this.refinedAt && ((pair && !s.busy) || now >= this.refinedAt + 5000))
         this.earth.refine()
     }
-    this.adapt(now, dt)
+    if (this.quality === 'auto') this.auto.frame(now, dt, rig.box.mobile)
     return this.earth.ready
   }
   get stats() {
@@ -124,7 +109,7 @@ export class Globe {
       geometries: memory.geometries,
       textures: memory.textures,
       dpr: this.dpr,
-      auto: this.auto,
+      auto: this.auto.scale,
       textured: this.earth.ready,
     }
   }
