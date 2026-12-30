@@ -29,6 +29,12 @@ export interface Omm {
   ELEMENT_SET_NO: number
   REV_AT_EPOCH: number
 }
+/** Historical evidence is separate from orbital elements, owner and activity. */
+export type CatalogEvidence =
+  | { kind: 'stage' | 'spacecraft'; id: string; designator: string; name: string }
+  | { kind: 'vehicle'; name: string }
+  | { kind: 'uncertain' }
+
 export interface CatalogIdentity {
   id: Id
   name: string
@@ -37,6 +43,7 @@ export interface CatalogIdentity {
   owner: string | null
   /** A second published name confirmed by both NORAD number and designator. */
   alternateName?: string
+  evidence?: CatalogEvidence
   ops?: OperationCode
 }
 
@@ -58,6 +65,8 @@ export interface GPRecord extends CatalogIdentity {
 
 export interface PublicCoverage {
   gpFetched?: number
+  /** Dated GCAT release used to corroborate stage and fragment identities. */
+  gcatEdition?: string
   /** Space-Track via SatTrack. Publisher generation and local retrieval are separate. */
   satTrack?: { published: number; fetched: number; run: string; rows: number }
   satcatRows: number
