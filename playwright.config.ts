@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test'
+import { sentinel } from './scripts/test-marker'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 if (existsSync('.cache/browsers') && !process.env.PLAYWRIGHT_BROWSERS_PATH)
@@ -31,7 +32,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'node --import tsx server/main.ts',
-    env: { PORT: '4194', APSE_OFFLINE: '1', LEOLABS_TOKEN: 'APSE_DONT_EXPORT_ZZ7462' },
+    env: { PORT: '4194', LEO_TO_GEO_OFFLINE: '1', LEOLABS_TOKEN: sentinel },
     url: `${baseURL}/api/manifest`,
     reuseExistingServer: false,
     timeout: 30000,

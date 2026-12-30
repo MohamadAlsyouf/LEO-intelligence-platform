@@ -1,11 +1,12 @@
 import { test as base, expect, type Page } from '@playwright/test'
+import { sentinel } from '../../scripts/test-marker'
 import { StagedCatalog } from '../../server/providers/data'
 import { generated, DEMO_UTC } from '../../src/core/generate'
 import { createOrbit, sampleAt, meanOrbit } from '../../src/physics'
 import type { GPRecord } from '../../src/shared'
 
 export const wall = DEMO_UTC
-export const sentinel = 'APSE_DONT_EXPORT_ZZ7462'
+export { sentinel }
 export const records = generated(1400).records
 records[0].name = records[0].omm.OBJECT_NAME = 'ISS (ZARYA)'
 records[1].name = records[1].omm.OBJECT_NAME = 'ISS MODULE'
@@ -86,9 +87,9 @@ export async function mock(page: Page, delay?: Promise<unknown>, started?: () =>
 export async function ready(page: Page, kind = 'demo') {
   await page.waitForFunction(
     (k) =>
-      window.__apse?.atlas.s.manifest?.kind === k &&
-      !!window.__apse.atlas.pair &&
-      !window.__apse.atlas.s.computing,
+      window.__leoToGeo?.atlas.s.manifest?.kind === k &&
+      !!window.__leoToGeo.atlas.pair &&
+      !window.__leoToGeo.atlas.s.computing,
     kind,
   )
   await page.evaluate(() => document.fonts.ready)
@@ -105,7 +106,7 @@ export async function station(page: Page, id = 'ISS') {
   await page.getByRole('combobox', { name: /Search name/ }).fill(id)
   await expect(page.getByRole('option').first()).toContainText('25544')
   await page.keyboard.press('Enter')
-  await expect(page.locator('[data-apse-panel=inspect]')).toContainText('25544')
+  await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('25544')
 }
 export async function historical(page: Page) {
   await page.locator('.source').click()
@@ -126,12 +127,12 @@ export async function settle(page: Page) {
   )
   await page.waitForFunction(
     () =>
-      !window.__apse.atlas.reveal &&
-      Math.abs(window.__apse.atlas.rig.box.width - innerWidth) < 1 &&
-      Math.abs(window.__apse.atlas.rig.box.height - innerHeight) < 1 &&
-      !window.__apse.display.stats().moving &&
-      !!window.__apse.atlas.pair &&
-      !window.__apse.atlas.s.computing,
+      !window.__leoToGeo.atlas.reveal &&
+      Math.abs(window.__leoToGeo.atlas.rig.box.width - innerWidth) < 1 &&
+      Math.abs(window.__leoToGeo.atlas.rig.box.height - innerHeight) < 1 &&
+      !window.__leoToGeo.display.stats().moving &&
+      !!window.__leoToGeo.atlas.pair &&
+      !window.__leoToGeo.atlas.s.computing,
   )
 }
 export async function jump(page: Page, time: string) {
@@ -139,7 +140,7 @@ export async function jump(page: Page, time: string) {
   await page.locator('input[type=datetime-local]').fill(time)
   await button(page, 'Jump').click()
   await page.waitForFunction(
-    (t) => window.__apse.atlas.t === t && !!window.__apse.atlas.pair,
+    (t) => window.__leoToGeo.atlas.t === t && !!window.__leoToGeo.atlas.pair,
     Date.parse(`${time}Z`),
   )
 }

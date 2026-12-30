@@ -85,7 +85,7 @@ export function CaseStudy({ a, s, lesson }: WorkProps & { lesson: string }) {
     identity
       ? `${identity[1]} is the launch year. ${identity[2]} identifies the launch within that year and ${identity[3]} identifies this piece. The NORAD number ${entry.id} is a separate object identifier.`
       : 'The international designator normally links an object to its launch. The NORAD identifier follows this individual catalog entry.',
-    'This element set describes the orbit at its epoch. A prediction at another time uses the propagation model. The fetch time describes when APSE received the data.',
+    'This element set describes the orbit at its epoch. A prediction at another time uses the propagation model. The fetch time describes when LEO to GEO received the data.',
   ]
   const role = data.organizationRole
   const fields = [

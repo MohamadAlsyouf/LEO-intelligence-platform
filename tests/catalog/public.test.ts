@@ -22,7 +22,9 @@ const source = readFileSync('tests/fixtures/tiny.csv', 'utf8').trim().split(/\r?
 const csv = (...ids: number[]) =>
   [
     source[0],
-    ...ids.map((id) => source[1].replace('900000001', String(id)).replace('APSE, TEST', `TEST ${id}`)),
+    ...ids.map((id) =>
+      source[1].replace('900000001', String(id)).replace('LEO to GEO, TEST', `TEST ${id}`),
+    ),
     '',
   ].join('\n')
 const meta = [
@@ -76,7 +78,7 @@ const release = (t = epoch) => ({
 })
 const stamp = (t: number) => `${new Date(t).toISOString().slice(0, 19).replace('T', ' ')} UTC`
 async function setup() {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'apse-world-'))
+  const cacheDir = await mkdtemp(join(tmpdir(), 'leo-to-geo-world-'))
   temp.push(cacheDir)
   const clock = { t: epoch }
   const calls: string[] = []

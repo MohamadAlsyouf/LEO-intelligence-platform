@@ -38,7 +38,7 @@ const scopes = [
 const notes: Record<Scope, string> = {
   earth: 'Earth orbit includes tracked objects and those listed without usable orbital elements.',
   tracked:
-    'Orbital elements let APSE model a path. Payload activity comes from a separate catalog field.',
+    'Orbital elements let LEO to GEO model a path. Payload activity comes from a separate catalog field.',
   unplaced:
     'The catalog lists these objects in Earth orbit. This snapshot lacks usable elements to plot them.',
   decayed: 'Historical records of orbital decay or deorbit. Dates come from the satellite catalog.',
@@ -140,7 +140,7 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
             ? 'This is a historical record. The catalog no longer lists the object in orbit.'
             : row.state === 'unplaced'
               ? 'No usable orbital elements are available here. The atlas cannot place this object.'
-              : 'APSE has no separate Earth orbit to display for this object.'}
+              : 'LEO to GEO has no separate Earth orbit to display for this object.'}
       </p>
     </div>
   )

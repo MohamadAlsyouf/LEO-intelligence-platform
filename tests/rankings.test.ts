@@ -432,7 +432,7 @@ describe('Ranking filters in saved searches and share links', () => {
       expect(() => filtersFrom(value)).toThrow()
       expect(() => preferencesFrom({ ...defaults(), searches: [{ name: 'Filter', value }] })).toThrow()
       const encoded = Buffer.from(JSON.stringify({ ...scene, filters: value })).toString('base64url')
-      expect(() => decodeScene(`#apse1=${encoded}`)).toThrow()
+      expect(() => decodeScene(`#leo-to-geo1=${encoded}`)).toThrow()
     }
   })
 })

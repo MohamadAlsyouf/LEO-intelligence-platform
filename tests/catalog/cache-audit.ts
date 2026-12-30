@@ -11,7 +11,7 @@ import { inSpan } from '../../src/core/policy'
 import { createOrbit, epochMs, meanOrbit, stateAt } from '../../src/physics'
 import type { Category } from '../../src/shared'
 
-const path = resolve(process.env.APSE_CACHE_DIR ?? '.cache/catalog')
+const path = resolve(process.env.LEO_TO_GEO_CACHE_DIR ?? '.cache/catalog')
 const cache = new DiskCache(path)
 const ledger = await cache.load()
 const manifest = await cache.available(ledger)

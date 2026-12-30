@@ -33,7 +33,7 @@ export const orbits: Lesson[] = [
       },
       {
         title: 'Cross a boundary',
-        text: 'A point on a map shows where the object is now. APSE uses the whole orbit to name its altitude range. Crossing means that perigee and apogee straddle a boundary. High means even the low point is above geostationary altitude. Unknown means the available elements do not support a classification.',
+        text: 'A point on a map shows where the object is now. LEO to GEO uses the whole orbit to name its altitude range. Crossing means that perigee and apogee straddle a boundary. High means even the low point is above geostationary altitude. Unknown means the available elements do not support a classification.',
       },
       {
         title: 'Combine the labels',

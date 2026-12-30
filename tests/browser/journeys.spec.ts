@@ -30,7 +30,7 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   await ready(page, 'public')
   await expect(page.getByText('Guest', { exact: true })).toBeVisible()
   await expect(button(page, 'Now')).toBeVisible()
-  const before = await page.evaluate(() => window.__apse.atlas.rig.snapshot)
+  const before = await page.evaluate(() => window.__leoToGeo.atlas.rig.snapshot)
   await page.mouse.move(720, 420)
   await page.mouse.down()
   await page.mouse.move(525, 500, { steps: 13 })
@@ -38,8 +38,8 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   await page.mouse.wheel(0, -110)
   await settle(page)
   const data = await page.evaluate(() => ({
-    ctx: window.__apse.atlas.s.context,
-    cam: window.__apse.atlas.rig.snapshot,
+    ctx: window.__leoToGeo.atlas.s.context,
+    cam: window.__leoToGeo.atlas.rig.snapshot,
   }))
   if (data.ctx === 'globe') {
     expect(data.cam.lon).not.toBeCloseTo(before.lon)
@@ -48,7 +48,7 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   await station(page)
   await button(page, 'Follow').click()
   await settle(page)
-  expect(await page.evaluate(() => window.__apse.display.stats().point)).toBeTruthy()
+  expect(await page.evaluate(() => window.__leoToGeo.display.stats().point)).toBeTruthy()
   await pause(page)
   await button(page, 'Ground track').click()
   const sat = createOrbit(records[0])
@@ -61,14 +61,14 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   const ruler = page.getByRole('slider', { name: 'Simulation time ruler' })
   await ruler.focus()
   await page.keyboard.press('ArrowLeft')
-  await page.waitForFunction((t) => window.__apse.atlas.t === t && !!window.__apse.atlas.pair, t - 25000)
-  const sun = await page.evaluate(() => window.__apse.atlas.sample?.shadow)
+  await page.waitForFunction((t) => window.__leoToGeo.atlas.t === t && !!window.__leoToGeo.atlas.pair, t - 25000)
+  const sun = await page.evaluate(() => window.__leoToGeo.atlas.sample?.shadow)
   expect(sun).toBeLessThan(0.5)
   await page.keyboard.press('ArrowRight')
-  await page.waitForFunction((t) => window.__apse.atlas.t === t && !!window.__apse.atlas.pair, t + 35000)
+  await page.waitForFunction((t) => window.__leoToGeo.atlas.t === t && !!window.__leoToGeo.atlas.pair, t + 35000)
   const direct = sampleAt(sat, t + 35000)
   const snapshot = await page.evaluate(() => {
-    const { atlas: a, display: d } = window.__apse
+    const { atlas: a, display: d } = window.__leoToGeo
     return {
       id: a.s.selected?.id,
       altitude: a.sample?.height,
@@ -92,8 +92,8 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   await expect(page.locator('.ap-clock')).toContainText(new Date(snapshot.t).toISOString().slice(11, 19))
   await button(page, 'Now').click()
   await expect(button(page, 'Pause')).toBeVisible()
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.t)).toBeGreaterThanOrEqual(wall)
-  expect(await page.evaluate(() => window.__apse.atlas.t)).toBeLessThan(wall + 4000)
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.t)).toBeGreaterThanOrEqual(wall)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.t)).toBeLessThan(wall + 4000)
   await button(page, 'Add to watchlist').click()
   await page.reload()
   await ready(page, 'public')
@@ -111,7 +111,7 @@ test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', as
   const fresh = await browser.newPage()
   await mock(fresh)
   await fresh.goto(url)
-  await expect(fresh.locator('[data-apse-panel=inspect]')).toContainText('ISS (ZARYA)')
+  await expect(fresh.locator('[data-leo-to-geo-panel=inspect]')).toContainText('ISS (ZARYA)')
   await expect(button(fresh, 'Play')).toBeVisible()
   await expect(fresh.getByRole('slider', { name: 'Simulation time ruler' })).toHaveValue(String(scene.t))
   await expect(button(fresh, 'Ground track')).toHaveAttribute('aria-pressed', 'true')
@@ -138,14 +138,14 @@ test('brush preview is reversible, chart/list/pins agree with independent member
   expect(Math.abs(Number(await max.inputValue()) - 600)).toBeLessThan(7)
   await min.fill('500')
   await max.fill('600')
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.preview)).toEqual([500, 600])
-  expect(await page.evaluate(() => window.__apse.atlas.s.selected?.id)).toBe('25544')
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.preview)).toEqual([500, 600])
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.selected?.id)).toBe('25544')
   await button(page, 'Cancel').click()
-  await expect(page.locator('[data-apse-panel=inspect]')).toContainText('25544')
+  await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('25544')
   await button(page, 'Altitude').click()
   await min.fill('500')
   await max.fill('600')
-  const t = await page.evaluate(() => window.__apse.atlas.t)
+  const t = await page.evaluate(() => window.__leoToGeo.atlas.t)
   const all = independent(t)
   const expected = Array.from({ length: 50 }, () => [0, 0])
   for (const entry of records) {
@@ -169,7 +169,7 @@ test('brush preview is reversible, chart/list/pins agree with independent member
   await expect(page.getByText('Selection is outside the current filters.')).toBeVisible()
   const members = () =>
     page.evaluate(() => {
-      const { s } = window.__apse.atlas
+      const { s } = window.__leoToGeo.atlas
       return {
         ids: s.members.matches.map((i) => s.entries[i].id).sort(),
         valid: s.members.mask.every((v, i) =>
@@ -184,7 +184,7 @@ test('brush preview is reversible, chart/list/pins agree with independent member
   await expect.poll(async () => (await members()).ids).toEqual(payloads)
   await settle(page)
   const pins = await page.evaluate(() => {
-    const { atlas: a, display: d } = window.__apse
+    const { atlas: a, display: d } = window.__leoToGeo
     const grid = d as unknown as { pick: (x: number, y: number, r: number) => { index: number }[] }
     const result = new Set<string>()
     for (let x = a.rig.cx - 320; x < a.rig.cx + 320; x += 13)
@@ -232,7 +232,7 @@ test('late feed preserves historical scene and interval, checks Skyfield pass an
   await button(page, 'Reset demo').click()
   await pause(page)
   const anchor = Date.UTC(2014, 0, 23)
-  const t = await page.evaluate(() => window.__apse.atlas.clock.at())
+  const t = await page.evaluate(() => window.__leoToGeo.atlas.clock.at())
   expect(t).toBeGreaterThanOrEqual(anchor)
   expect(t).toBeLessThan(anchor + 3000)
   await button(page, 'Ground view').click()
@@ -244,18 +244,18 @@ test('late feed preserves historical scene and interval, checks Skyfield pass an
   await page.locator('.pass').first().getByRole('button', { name: /Peak/ }).click()
   await expect(button(page, 'Play')).toBeVisible()
   await settle(page)
-  const peak = await page.evaluate(() => window.__apse.atlas.t)
+  const peak = await page.evaluate(() => window.__leoToGeo.atlas.t)
   expect(Math.abs(peak - Date.parse('2014-01-23T06:26:58Z'))).toBeLessThan(5000)
   await expect(page.locator('.readings')).toContainText('54.4°')
   await button(page, 'Return to orbit').click()
-  await expect(page.locator('[data-apse-panel=inspect]')).toBeVisible()
+  await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toBeVisible()
   await button(page, 'Share').click()
   const hash = new URL(await page.getByLabel('View link').inputValue()).hash
   const raw = JSON.stringify(decodeScene(hash))
   expect(raw).not.toMatch(/camera|latitude|longitude|40\.8939|83\.8917|observer/i)
   await page.keyboard.press('Escape')
   await button(page, 'Reset demo').click()
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.manifest?.kind)).toBe('historical')
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.kind)).toBe('historical')
   await expect(button(page, 'Current data ready')).toBeVisible()
   await button(page, 'Current data ready').click()
   await ready(page, 'public')
@@ -283,11 +283,11 @@ test('private import, invalid data and delayed selection cannot leak into a scen
     buffer: Buffer.from('[{}]'),
   })
   await expect(page.locator('.toast')).toBeVisible()
-  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.kind)).toBe('import')
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.kind)).toBe('import')
   await page.locator('.source').click()
   await button(page, 'Synthetic demo').click()
   await ready(page)
-  const link = await page.evaluate(() => window.__apse.atlas.scene())
+  const link = await page.evaluate(() => window.__leoToGeo.atlas.scene())
   expect(JSON.stringify(decodeScene(encodeScene(link)))).not.toContain(sentinel)
 })
 test('keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts', async ({
@@ -302,10 +302,10 @@ test('keyboard focus, stale search reveal, reverse playback, scope, color dimens
   const reveal = page.getByRole('button', { name: /Reveal 25544/ })
   await expect(reveal).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.locator('[data-apse-panel=inspect]')).toContainText('25544')
+  await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('25544')
   await page.getByLabel('Playback speed and direction').selectOption('-10')
-  const start = await page.evaluate(() => window.__apse.atlas.t)
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.t)).toBeLessThan(start - 500)
+  const start = await page.evaluate(() => window.__leoToGeo.atlas.t)
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.t)).toBeLessThan(start - 500)
   await button(page, 'Layers').click()
   for (const key of ['altitude', 'owner', 'group', 'inclination', 'period', 'perigee', 'category']) {
     await page.getByLabel('Color objects by').selectOption(key)
@@ -322,5 +322,5 @@ test('keyboard focus, stale search reveal, reverse playback, scope, color dimens
   await page.keyboard.press('?')
   await expect(page.locator('.ap-help')).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(page.locator('[data-apse-panel]')).toHaveCount(0)
+  await expect(page.locator('[data-leo-to-geo-panel]')).toHaveCount(0)
 })

@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { sentinel } from './test-marker'
 import { spawn } from 'node:child_process'
 import { resolve } from 'node:path'
 
@@ -13,7 +14,6 @@ export async function server(
   cwd?: string,
 ) {
   const url = `http://127.0.0.1:${port}`
-  const sentinel = 'APSE_DONT_EXPORT_ZZ7462'
   const child = spawn(
     process.execPath,
     [
@@ -26,10 +26,10 @@ export async function server(
       cwd,
       env: {
         ...process.env,
-        APSE_CACHE_ONLY: '1',
+        LEO_TO_GEO_CACHE_ONLY: '1',
         LEOLABS_TOKEN: sentinel,
         PORT: String(port),
-        ...(offline ? { APSE_OFFLINE: '1' } : {}),
+        ...(offline ? { LEO_TO_GEO_OFFLINE: '1' } : {}),
       },
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,

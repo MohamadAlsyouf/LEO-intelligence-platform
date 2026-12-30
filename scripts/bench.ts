@@ -10,6 +10,7 @@ import { measuredLink } from './network'
 import { populationHeap } from './worker-heap'
 import type { WorkerReply } from '../src/core/buffers'
 import { BENCH_SEED } from '../src/core/generate'
+import { legacyPrefix } from '../src/core/legacy'
 import { distribution, pct, orbitFrames, summarizeMotion } from './profile'
 
 const args = process.argv.slice(2)
@@ -23,6 +24,7 @@ const phase = args.includes('--baseline')
     ? 'trial'
     : 'final'
 const has = (s: string) => !set || set.includes(s)
+const markPrefix = phase === 'baseline' ? legacyPrefix : 'leo-to-geo'
 const service = await server(4197, phase === 'baseline')
 const folder = phase === 'trial' ? '.cache/trial' : `docs/results/${phase}`
 const html = phase === 'baseline' ? '.cache/baseline' : 'dist'
@@ -52,6 +54,13 @@ async function setup(browser: Browser, phone = false) {
     timezoneId: 'UTC',
   })
   const page = await ctx.newPage()
+  // The archived first build exposes its lab under the original name. Read
+  // its native marks as recorded and only translate names in the report.
+  if (phase === 'baseline') {
+    await page.addInitScript((key) => {
+      Object.defineProperty(window, '__leoToGeo', { get: () => Reflect.get(window, key) })
+    }, `__${legacyPrefix}`)
+  }
   // tsx preserves function names with this helper. Page evaluations run in
   // a separate realm with no transpiler prelude.
   await page.addInitScript({ content: 'window.__name = function(fn) { return fn }' })
@@ -91,8 +100,8 @@ async function load(page: Page, mode = '30000', base = url) {
     { waitUntil: 'domcontentloaded' },
   )
   await page.waitForFunction(
-    (target) => {
-      const a = window.__apse?.atlas
+    ({ target, markPrefix }) => {
+      const a = window.__leoToGeo?.atlas
       return (
         a &&
         (target === 'public'
@@ -100,10 +109,10 @@ async function load(page: Page, mode = '30000', base = url) {
           : a.s.entries.length === Number(target)) &&
         a.pair &&
         !a.s.computing &&
-        performance.getEntriesByName('apse.globe').length > 0
+        performance.getEntriesByName(`${markPrefix}.globe`).length > 0
       )
     },
-    mode === 'wire' ? '30000' : mode,
+    { target: mode === 'wire' ? '30000' : mode, markPrefix },
     { timeout: 25_000 },
   )
 }
@@ -116,9 +125,9 @@ async function profile(page: Page) {
       userAgent: navigator.userAgent,
       viewport: [innerWidth, innerHeight],
       dpr: devicePixelRatio,
-      quality: window.__apse.atlas.s.prefs.quality,
-      source: window.__apse.atlas.s.manifest,
-      stats: window.__apse.display.stats(true),
+      quality: window.__leoToGeo.atlas.s.prefs.quality,
+      source: window.__leoToGeo.atlas.s.manifest,
+      stats: window.__leoToGeo.display.stats(true),
     }
   })
 }
@@ -175,19 +184,22 @@ async function cold(browser: Browser, mode = '30000') {
         if (warm) {
           await page.reload({ waitUntil: 'domcontentloaded' })
           await page.waitForFunction(
-            (real) =>
-              window.__apse?.atlas.pair &&
-              performance.getEntriesByName('apse.globe').length &&
-              (!real || window.__apse.atlas.s.manifest?.kind === 'public'),
-            real,
+            ({ real, markPrefix }) =>
+              window.__leoToGeo?.atlas.pair &&
+              performance.getEntriesByName(`${markPrefix}.globe`).length &&
+              (!real || window.__leoToGeo.atlas.s.manifest?.kind === 'public'),
+            { real, markPrefix },
           )
         } else await load(page, mode, link?.url)
         await page.waitForTimeout(1600)
         page.off('response', record)
         const worker = await Promise.all(workerSizes)
-        const result = await page.evaluate(() => {
+        const result = await page.evaluate((markPrefix) => {
           const marks = Object.fromEntries(
-            performance.getEntriesByType('mark').map((e) => [e.name, e.startTime]),
+            performance.getEntriesByType('mark').map((e) => [
+              e.name.replace(`${markPrefix}.`, 'leo-to-geo.'),
+              e.startTime,
+            ]),
           )
           const entries = [
             ...performance.getEntriesByType('navigation'),
@@ -200,7 +212,7 @@ async function cold(browser: Browser, mode = '30000') {
             start: e.startTime,
             end: e.responseEnd,
           }))
-          const critical = assets.filter((e) => e.end <= marks['apse.pick'])
+          const critical = assets.filter((e) => e.end <= marks['leo-to-geo.pick'])
           return {
             origin: performance.timeOrigin,
             marks,
@@ -208,13 +220,13 @@ async function cold(browser: Browser, mode = '30000') {
             toPick: critical.reduce((s, e) => s + e.bytes, 0),
             initialJS: critical.filter((e) => e.file.endsWith('.js')).reduce((s, e) => s + e.encoded, 0),
             ...window.__perf,
-            stats: window.__apse.display.stats(true),
+            stats: window.__leoToGeo.display.stats(true),
           }
-        })
+        }, markPrefix)
         const network = link?.report(
           result.origin,
-          result.marks['apse.pick'],
-          result.marks[real ? 'apse.catalog.public' : 'apse.catalog'],
+          result.marks['leo-to-geo.pick'],
+          result.marks[real ? 'leo-to-geo.catalog.public' : 'leo-to-geo.catalog'],
         )
         console.log(
           'Entry',
@@ -238,15 +250,15 @@ async function cold(browser: Browser, mode = '30000') {
       return {
         warm,
         medianGlobe: pct(
-          v.map((r) => r.marks['apse.globe']),
+          v.map((r) => r.marks['leo-to-geo.globe']),
           0.5,
         ),
         medianPick: pct(
-          v.map((r) => r.marks['apse.pick']),
+          v.map((r) => r.marks['leo-to-geo.pick']),
           0.5,
         ),
         medianCatalog: pct(
-          v.map((r) => r.marks[real ? 'apse.catalog.public' : 'apse.catalog']),
+          v.map((r) => r.marks[real ? 'leo-to-geo.catalog.public' : 'leo-to-geo.catalog']),
           0.5,
         ),
         medianTransfer: pct(
@@ -297,7 +309,7 @@ async function camera(browser: Browser, mode: 'desktop' | 'mobile' | 'public') {
   console.log(mode, machine.gpu, machine.stats)
   const runs = []
   for (let i = 0; i < 3; i++) {
-    await page.evaluate(() => window.__apse.atlas.home())
+    await page.evaluate(() => window.__leoToGeo.atlas.home())
     await page.waitForTimeout(2700)
     const m = await motion(page, 30)
     runs.push(m)
@@ -317,7 +329,7 @@ async function interactions(browser: Browser) {
   const raw = []
   for (let i = 0; i < 30; i++) {
     const id = await page.evaluate((i) => {
-      const { display: d, atlas: a } = window.__apse
+      const { display: d, atlas: a } = window.__leoToGeo
       const angle = i * 2.39996
       const { cx, cy, radius } = a.rig
       const pick = d as unknown as { pick: (x: number, y: number, r: number) => { index: number }[] }
@@ -335,7 +347,7 @@ async function interactions(browser: Browser) {
     await page.locator('[role=option]').first().waitFor()
     await page.keyboard.press('Enter')
     const focus = await page.evaluate(async (id) => {
-      const { atlas: a, display: d } = window.__apse
+      const { atlas: a, display: d } = window.__leoToGeo
       const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
       const start = window.__perf.input
       while (performance.now() - start < 3000 && (a.s.selected?.id !== id || !d.stats().point))
@@ -347,7 +359,7 @@ async function interactions(browser: Browser) {
       return { selection: visible - start, settled: performance.now() - start }
     }, id)
     const sample = await page.evaluate(async (i) => {
-      const { atlas: a, display: d } = window.__apse
+      const { atlas: a, display: d } = window.__leoToGeo
       const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
       const start = performance.now()
       const before = a.s.members.mask
@@ -463,7 +475,7 @@ async function stress(browser: Browser) {
     const runs = []
     for (let i = 0; i < 3; i++) {
       await page.evaluate((rate) => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.seek(a.anchor)
         a.rate(rate)
         a.home()
@@ -483,7 +495,7 @@ async function stress(browser: Browser) {
     }
   }
   const raw = await page.evaluate(async () => {
-    const { atlas: a } = window.__apse
+    const { atlas: a } = window.__leoToGeo
     const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
     const runs = []
     window.__perf.long = []
@@ -559,7 +571,7 @@ async function soak(browser: Browser) {
   await mkdir('.cache', { recursive: true })
   const read = async () => {
     const data = await page.evaluate(() => {
-      const { atlas: a, display: d } = window.__apse
+      const { atlas: a, display: d } = window.__leoToGeo
       return {
         stats: d.stats(true),
         matched: a.s.members.matches.length,
@@ -582,7 +594,7 @@ async function soak(browser: Browser) {
   // The five-second heap probes can miss short, signaled gaps between buffers.
   // Distinguish time waiting after an explicit seek from ordinary playback.
   const monitor = await page.evaluateHandle(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const p = a.population
     if (!p) throw Error('No population to observe')
     const origin = performance.now()
@@ -704,7 +716,7 @@ async function soak(browser: Browser) {
   })
   await page.waitForTimeout(3300)
   await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.clear(false)
     a.home()
     window.__perf.long = []
@@ -726,7 +738,7 @@ async function soak(browser: Browser) {
     const step = i % 12
     const id = await page.evaluate(
       ({ step, i }) => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         if (step === 0 || step === 4 || step === 8) {
           const id = a.s.entries[1 + ((i * 7537) % 99000)].id
           a.select({ id })

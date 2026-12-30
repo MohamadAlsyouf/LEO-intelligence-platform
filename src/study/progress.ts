@@ -1,3 +1,4 @@
+import { readStored } from '../core/legacy'
 import { getLesson, lessons } from './lessons'
 
 export type Progress = {
@@ -5,7 +6,7 @@ export type Progress = {
   saved: string[]
   answers: Record<string, number>
 }
-export const progressKey = 'apse.study.1'
+export const progressKey = 'leo-to-geo.study.1'
 export function startStudy(): Progress {
   return { current: lessons[0].id, saved: [], answers: {} }
 }
@@ -33,7 +34,7 @@ export function restoreProgress(raw: string | null) {
 
 export function readProgress() {
   try {
-    return restoreProgress(localStorage.getItem(progressKey))
+    return readStored(progressKey, restoreProgress)
   } catch {
     return startStudy()
   }

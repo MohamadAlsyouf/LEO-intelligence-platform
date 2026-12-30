@@ -44,7 +44,7 @@ export function PanelFrame(props: PanelFrameProps) {
             original.focus({ preventScroll: true })
           } else {
             const triggers = document.querySelectorAll<HTMLButtonElement>(
-              `[data-opens="${opened?.dataset.apsePanel}"]`,
+              `[data-opens="${opened?.dataset.leoToGeoPanel}"]`,
             )
             const restore =
               [...triggers].find((button) => button.offsetWidth > 0) ??
@@ -57,7 +57,7 @@ export function PanelFrame(props: PanelFrameProps) {
   }, [])
 
   useLayoutEffect(() => {
-    if (frame.current?.dataset.apsePanel !== panel) return
+    if (frame.current?.dataset.leoToGeoPanel !== panel) return
     if (body.current) body.current.scrollTop = 0
     heading.current?.focus({ preventScroll: true })
   }, [panel])
@@ -80,7 +80,7 @@ export function PanelFrame(props: PanelFrameProps) {
   }, [])
 
   useLayoutEffect(() => {
-    const deck = document.querySelector<HTMLElement>('[data-apse-deck]')
+    const deck = document.querySelector<HTMLElement>('[data-leo-to-geo-deck]')
     if (!deck) return
     const observer = new ResizeObserver(() => {
       if (deck.dataset.expanded === 'false')
@@ -139,7 +139,7 @@ export function PanelFrame(props: PanelFrameProps) {
       ref={frame}
       aria-labelledby={id}
       className="ap-frame"
-      data-apse-panel={panel}
+      data-leo-to-geo-panel={panel}
       data-size={size}
     >
       <header

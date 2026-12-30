@@ -33,13 +33,13 @@ async function entry(phase, workload) {
   const data = await load(phase, workload)
   const publicEntry = workload === 'entry-public'
   const wireEntry = workload.startsWith('entry-wire-')
-  const catalog = publicEntry ? 'apse.catalog.public' : 'apse.catalog'
+  const catalog = publicEntry ? 'leo-to-geo.catalog.public' : 'leo-to-geo.catalog'
   return data.summary.map((summary) => {
     const runs = data.runs.filter((r) => r.warm === summary.warm)
     check(
       runs.length >= 3 &&
         runs.every((r) =>
-          [catalog, 'apse.pick', 'apse.globe'].every(
+          [catalog, 'leo-to-geo.pick', 'leo-to-geo.globe'].every(
             (key) => Number.isFinite(r.marks[key]) && r.marks[key] > 0,
           ),
         ),

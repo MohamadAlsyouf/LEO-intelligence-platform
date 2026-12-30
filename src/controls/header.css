@@ -4,7 +4,7 @@
   top: 0;
   inset-inline: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(38vw, 536px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 460px minmax(0, 1fr);
   align-items: center;
   height: var(--header);
   padding: env(safe-area-inset-top) max(var(--inset), env(safe-area-inset-right)) 0
@@ -12,25 +12,34 @@
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
-.ap-header .ap-brand {
+.ap-header .ap-brand,
+.work-header .work-brand {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: start;
-  gap: 15px;
+  gap: 10px;
   width: auto;
   min-width: 0;
   padding: 0;
   background: none;
   border: 0;
   color: var(--text);
-  font-size: clamp(1.12rem, 1.64vw, 1.45rem);
-  letter-spacing: 0.33em;
-  font-weight: 720;
+  font-size: 1.3125rem;
+  letter-spacing: 0.047em;
+  font-weight: 740;
+  white-space: nowrap;
   line-height: 1;
 }
-.ap-brand svg {
-  width: clamp(36px, 3.4vw, 50px);
+.brand-to {
+  color: var(--orange);
+  font-size: 0.86em;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+.ap-brand svg,
+.work-brand svg {
+  width: 42px;
   height: auto;
 }
 .ap-header nav {
@@ -249,9 +258,6 @@
   .ap-header nav .ap-profile {
     margin: 0;
   }
-  .ap-header {
-    grid-template-columns: minmax(0, 1fr) minmax(315px, 42vw) minmax(0, 1fr);
-  }
 }
 @media (max-width: 760px) {
   .ap-header {
@@ -261,7 +267,6 @@
   .ap-header .ap-brand {
     gap: 9px;
     font-size: 1.06rem;
-    letter-spacing: 0.28em;
   }
   .ap-header .ap-brand svg {
     width: 35px;
@@ -321,10 +326,5 @@
   .ap-results .ap-browse,
   .ap-reveal button {
     min-height: 44px;
-  }
-}
-@media (max-width: 309px) {
-  .ap-brand span {
-    display: none;
   }
 }

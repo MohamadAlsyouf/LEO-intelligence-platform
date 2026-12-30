@@ -12,19 +12,21 @@ if (existsSync('.env')) loadEnvFile()
 const dev = process.argv.includes('--dev')
 const ingest = process.argv.includes('--ingest')
 const resume = process.argv.includes('--resume')
-const disabled = process.env.APSE_OFFLINE === '1' || Boolean(process.env.CI)
-const cacheOnly = process.env.APSE_CACHE_ONLY === '1'
+const disabled = process.env.LEO_TO_GEO_OFFLINE === '1' || Boolean(process.env.CI)
+const cacheOnly = process.env.LEO_TO_GEO_CACHE_ONLY === '1'
 const port = Number(process.env.PORT ?? (dev ? 5173 : 4173))
 const host = '127.0.0.1'
 const compress = promisify(gzip)
-const dist = resolve(process.argv.includes('--baseline') ? '.cache/baseline' : 'dist')
-const cacheDir = resolve(process.env.APSE_CACHE_DIR || '.cache/catalog')
-const additional = process.env.APSE_ORIGIN ? new URL(process.env.APSE_ORIGIN) : undefined
-if (additional && (additional.origin !== process.env.APSE_ORIGIN || additional.protocol !== 'https:'))
-  throw Error('APSE_ORIGIN must be an HTTPS origin with no path or trailing slash.')
+const baseline = process.argv.includes('--baseline')
+const dist = resolve(baseline ? '.cache/baseline' : 'dist')
+const favicon = baseline ? `${(await import('../src/core/legacy')).legacyPrefix}.svg` : 'leo-to-geo.svg'
+const cacheDir = resolve(process.env.LEO_TO_GEO_CACHE_DIR || '.cache/catalog')
+const additional = process.env.LEO_TO_GEO_ORIGIN ? new URL(process.env.LEO_TO_GEO_ORIGIN) : undefined
+if (additional && (additional.origin !== process.env.LEO_TO_GEO_ORIGIN || additional.protocol !== 'https:'))
+  throw Error('LEO_TO_GEO_ORIGIN must be an HTTPS origin with no path or trailing slash.')
 for (const folder of [resolve('public'), resolve('dist'), dist]) {
   if ((cacheDir + sep).toLowerCase().startsWith((folder + sep).toLowerCase()))
-    throw Error('Place APSE_CACHE_DIR outside the public and build directories.')
+    throw Error('Place LEO_TO_GEO_CACHE_DIR outside the public and build directories.')
 }
 const mime: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -42,9 +44,9 @@ if (!disabled) {
   const { createProvider } = await import('./providers/index')
   provider = createProvider({
     cacheDir,
-    catalog: process.env.APSE_CATALOG === 'groups' ? 'groups' : 'public',
-    debris: process.env.APSE_DEBRIS === 'iridium' ? 'iridium' : process.env.APSE_DEBRIS !== '0',
-    satcat: process.env.APSE_SATCAT !== '0',
+    catalog: process.env.LEO_TO_GEO_CATALOG === 'groups' ? 'groups' : 'public',
+    debris: process.env.LEO_TO_GEO_DEBRIS === 'iridium' ? 'iridium' : process.env.LEO_TO_GEO_DEBRIS !== '0',
+    satcat: process.env.LEO_TO_GEO_SATCAT !== '0',
   })
 }
 
@@ -127,7 +129,7 @@ async function start() {
               '**/.git/**',
               '**/.cache/**',
               `${cacheDir.split(sep).join('/')}/**`,
-              '**/apse-brief/**',
+              '**/leo-to-geo-brief/**',
               '**/server/**',
               '**/tests/**',
             ],
@@ -202,7 +204,7 @@ async function start() {
       !type ||
       !/^[\w./-]+$/.test(local) ||
       local.includes('..') ||
-      !/^(index\.html|apse\.svg|assets\/|maps\/|licenses\/)/.test(local)
+      (local !== favicon && !/^(index\.html|assets\/|maps\/|licenses\/)/.test(local))
     ) {
       res.writeHead(404)
       res.end('Not found')
@@ -224,7 +226,7 @@ async function start() {
     }),
   )
   server.listen(port, host, () => {
-    console.log(`APSE  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
+    console.log(`LEO to GEO  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
     if (provider && !cacheOnly) void update()
   })
 }

@@ -610,7 +610,7 @@
   .catalog .virtual {
     height: 47dvh;
   }
-  .ap-frame[data-apse-panel="altitude"][data-size="half"] {
+  .ap-frame[data-leo-to-geo-panel="altitude"][data-size="half"] {
     --ap-size: clamp(350px, 43dvh, 442px);
   }
   .brush form {

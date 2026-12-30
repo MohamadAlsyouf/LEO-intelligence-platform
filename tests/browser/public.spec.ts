@@ -113,7 +113,7 @@ test('directory searches all identities without offering positions for catalog-o
   await expect(dialog.locator('.dir-scopes strong')).toHaveText(['8', '7', '1', '1', '1', '10'])
   await expect(rows).toHaveCount(8)
   await expect(results.getByRole('button', { name: /^Inspect / })).toHaveCount(7)
-  expect(await page.evaluate(() => window.__apse.atlas.s.entries.map((e) => e.id).sort())).toEqual([
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.entries.map((e) => e.id).sort())).toEqual([
     '25544',
     '950001',
     '950002',
@@ -177,7 +177,7 @@ test('directory filters by SATCAT activity independently of GP, source and objec
   await button(page, 'Inspect DORMANT DEMO · NORAD 950001').click()
   await expect(dialog).toHaveCount(0)
   await expect(page.locator('[data-object="950001"]')).toHaveText('DORMANT DEMO')
-  await expect.poll(() => page.evaluate(() => Boolean(window.__apse.atlas.sample))).toBe(true)
+  await expect.poll(() => page.evaluate(() => Boolean(window.__leoToGeo.atlas.sample))).toBe(true)
 })
 
 test('tracked archive stays inspectable when its epoch falls outside the globe window', async ({
@@ -190,9 +190,9 @@ test('tracked archive stays inspectable when its epoch falls outside the globe w
   await button(page, 'Inspect STANDBY DEMO · NORAD 950005').click()
   await expect(page.locator('[data-object="950005"]')).toBeVisible()
   await expect(page.locator('.ap-unavailable')).toBeVisible()
-  expect(await page.evaluate(() => window.__apse.atlas.sample)).toBeNull()
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.sample)).toBeNull()
   await button(page, 'Go to element epoch').click()
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.sample?.t)).toBe(oldEpoch)
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.sample?.t)).toBe(oldEpoch)
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
 })
 
@@ -212,7 +212,7 @@ test('ranking a payload status filters the atlas, keeps unknowns separate and ex
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
   const foreground = () =>
     page.evaluate(() => {
-      const { members, entries } = window.__apse.atlas.s
+      const { members, entries } = window.__leoToGeo.atlas.s
       return members.matches.map((i) => entries[i].id)
     })
   expect(await foreground()).toEqual(['950001'])

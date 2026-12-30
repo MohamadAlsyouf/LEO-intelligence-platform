@@ -3,10 +3,10 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 
 // Preload only in the test's production server children. No fetch falls through.
-assert.match(basename(process.cwd()), /^apse-restart-/)
-assert.equal(process.env.APSE_CACHE_DIR, resolve('catalog'))
-const time = Number(process.env.APSE_TEST_TIME)
-const version = Number(process.env.APSE_TEST_VERSION)
+assert.match(basename(process.cwd()), /^leo-to-geo-restart-/)
+assert.equal(process.env.LEO_TO_GEO_CACHE_DIR, resolve('catalog'))
+const time = Number(process.env.LEO_TO_GEO_TEST_TIME)
+const version = Number(process.env.LEO_TO_GEO_TEST_VERSION)
 assert.ok(Number.isSafeInteger(time) && Number.isSafeInteger(version))
 const stamp = new Date(version).toISOString().slice(0, 19)
 const [header, row] = readFileSync(new URL('../tests/fixtures/tiny.csv', import.meta.url), 'utf8').split(
@@ -31,7 +31,7 @@ globalThis.fetch = async (url, options) => {
     return Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: `${stamp.replace('T', ' ')} UTC` }])
   }
   assert.equal(key, 'gp-active')
-  if (process.env.APSE_TEST_HOLD === '1') {
+  if (process.env.LEO_TO_GEO_TEST_HOLD === '1') {
     console.log('Fixture holding GP response')
     return new Promise(() => {})
   }

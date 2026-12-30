@@ -1,4 +1,4 @@
-name: APSE checks
+name: LEO to GEO checks
 on:
   push:
   pull_request:
@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      APSE_OFFLINE: '1'
-      LEOLABS_TOKEN: APSE_DONT_EXPORT_ZZ7462
+      LEO_TO_GEO_OFFLINE: '1'
+      LEOLABS_TOKEN: L2G_DONT_EXPORT_ZZ7462
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

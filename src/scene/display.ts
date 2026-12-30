@@ -162,7 +162,7 @@ export class Display {
         records.some((r) =>
           [...r.addedNodes, ...r.removedNodes].some(
             (n) =>
-              n instanceof Element && n.matches('[data-apse-panel],[data-apse-deck],.ap-header,.hud'),
+              n instanceof Element && n.matches('[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud'),
           ),
         )
       )
@@ -187,7 +187,7 @@ export class Display {
   private watchPanels() {
     this.observerSize.disconnect()
     this.observerSize.observe(this.host)
-    for (const box of document.querySelectorAll('[data-apse-panel],[data-apse-deck],.ap-header,.hud'))
+    for (const box of document.querySelectorAll('[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud'))
       this.observerSize.observe(box)
     this.remeasure()
   }
@@ -218,8 +218,8 @@ export class Display {
   private measure() {
     this.layout = false
     const { width, height } = this.host.getBoundingClientRect()
-    const panel = document.querySelector('[data-apse-panel]')?.getBoundingClientRect()
-    const deck = document.querySelector('[data-apse-deck]')?.getBoundingClientRect()
+    const panel = document.querySelector('[data-leo-to-geo-panel]')?.getBoundingClientRect()
+    const deck = document.querySelector('[data-leo-to-geo-deck]')?.getBoundingClientRect()
     const bar = document.querySelector('.ap-header')?.getBoundingClientRect()
     const mobile = width <= 760
     const drawer = Boolean(panel && (!mobile || (width >= 560 && height <= 500)))
@@ -328,18 +328,18 @@ export class Display {
     a.rendered(textured)
     if (s.members.mask !== this.lastMask) {
       this.lastMask = s.members.mask
-      performance.clearMarks('apse.filter.draw')
-      performance.mark('apse.filter.draw')
+      performance.clearMarks('leo-to-geo.filter.draw')
+      performance.mark('leo-to-geo.filter.draw')
     }
     if (this.drawnSelection !== s.selected?.id) {
       this.drawnSelection = s.selected?.id
       this.selectedReady = false
-      performance.clearMarks('apse.selection.draw')
-      performance.mark('apse.selection.draw')
+      performance.clearMarks('leo-to-geo.selection.draw')
+      performance.mark('leo-to-geo.selection.draw')
     }
     if (!this.selectedReady && this.lastPoint) {
-      performance.clearMarks('apse.selection.visible')
-      performance.mark('apse.selection.visible')
+      performance.clearMarks('leo-to-geo.selection.visible')
+      performance.mark('leo-to-geo.selection.visible')
       this.selectedReady = true
     }
     this.metrics.frames++

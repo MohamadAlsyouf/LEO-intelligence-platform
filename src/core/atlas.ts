@@ -673,24 +673,24 @@ export class Atlas {
   rendered(textured: boolean) {
     for (const paint of this.cursors) paint(this.t, this.sample)
     if (textured && !this.globeMarked) {
-      mark('apse.globe')
+      mark('leo-to-geo.globe')
       this.globeMarked = true
     }
     if (this.pair && this.s.members.mask.length === this.s.entries.length) {
       if (this.markedCatalog !== this.s.revision && this.s.manifest) {
-        mark(`apse.catalog.${this.s.manifest.kind}`)
+        mark(`leo-to-geo.catalog.${this.s.manifest.kind}`)
         this.markedCatalog = this.s.revision
       }
       if (!this.catalogMarked) {
-        mark('apse.catalog')
+        mark('leo-to-geo.catalog')
         this.catalogMarked = true
       }
       if (this.s.members.matches.length && !this.pickMarked) {
-        mark('apse.pick')
+        mark('leo-to-geo.pick')
         this.pickMarked = true
       }
       if (this.pendingSeek) {
-        mark('apse.seek')
+        mark('leo-to-geo.seek')
         this.pendingSeek = false
       }
     }
@@ -789,7 +789,7 @@ export class Atlas {
       outside: false,
       locating: false,
     })
-    mark('apse.selection.input')
+    mark('leo-to-geo.selection.input')
   }
   candidates = (indices: number[]) => {
     if (indices.length === 1) this.select({ id: this.s.entries[indices[0]].id })
@@ -854,7 +854,7 @@ export class Atlas {
       this.population?.cancel()
       this.pendingSeek = true
       this.dirtyHeights = true
-      mark('apse.seek.input')
+      mark('leo-to-geo.seek.input')
     } else this.population?.setDirection(this.clock.rate)
     this.lastUi = 0
     this.invalidate()
@@ -926,7 +926,7 @@ export class Atlas {
     if (filters.altitude && preview === undefined) this.dirtyHeights = true
     this.patch({ filters, preview })
     if (changed) this.rig.home(this.t, this.overviewZoom())
-    mark('apse.filter.input')
+    mark('leo-to-geo.filter.input')
   }
   startPreview = () => {
     if (this.previewRate !== undefined) return

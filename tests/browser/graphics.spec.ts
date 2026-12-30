@@ -17,7 +17,7 @@ async function onScreen(page: Page) {
       panel = box('.ap-frame'),
       header = box('.ap-header'),
       deck = box('.ap-deck')
-    const p = window.__apse.display.stats().point
+    const p = window.__leoToGeo.display.stats().point
     if (!label || !panel || !header || !deck || !p) return false
     return (
       label.left >= 0 &&
@@ -44,7 +44,7 @@ test('2D fallback keeps catalog, follow, ground trace, observer picking, time an
   await button(page, 'Ground track').click()
   await button(page, 'Follow').click()
   await onScreen(page)
-  expect(await page.evaluate(() => window.__apse.atlas.s.layers.track)).toBe(true)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.layers.track)).toBe(true)
   await button(page, 'Stop following').click()
   await button(page, 'Ground view').click()
   await button(page, 'Pick on Earth').click()
@@ -55,9 +55,9 @@ test('2D fallback keeps catalog, follow, ground trace, observer picking, time an
   await expect(page.getByLabel('Orbit path')).toBeDisabled()
   await expect(page.getByText(/require WebGL/)).toBeVisible()
   await page.keyboard.press('Escape')
-  const t = await page.evaluate(() => window.__apse.atlas.t)
+  const t = await page.evaluate(() => window.__leoToGeo.atlas.t)
   await button(page, 'Step back one minute').click()
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.t)).toBe(t - 60000)
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.t)).toBe(t - 60000)
 })
 
 test('a far-side seek can reveal the subject without following or changing the instant', async ({
@@ -70,24 +70,24 @@ test('a far-side seek can reveal the subject without following or changing the i
   await onScreen(page)
   await button(page, 'Stop following').click()
   const target = await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const t = Math.round(a.t + a.s.entries[0].period * 30000)
     a.seek(t)
     return t
   })
   await settle(page)
-  if ((await page.evaluate(() => window.__apse.atlas.s.context)) === 'globe') {
+  if ((await page.evaluate(() => window.__leoToGeo.atlas.s.context)) === 'globe') {
     await button(page, 'Reveal object').click()
     await onScreen(page)
   }
   await expect(button(page, 'Follow')).toBeVisible()
-  expect(await page.evaluate(() => window.__apse.atlas.t)).toBe(target)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.t)).toBe(target)
 })
 
 async function recenterSelection(page: Page, expanded = false) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
-  test.skip(await page.evaluate(() => window.__apse.atlas.s.context === 'map'), 'WebGL2 unavailable')
+  test.skip(await page.evaluate(() => window.__leoToGeo.atlas.s.context === 'map'), 'WebGL2 unavailable')
   await station(page)
   await pause(page)
   if (expanded) await button(page, 'Expand sheet').tap()
@@ -95,7 +95,7 @@ async function recenterSelection(page: Page, expanded = false) {
   await settle(page)
   await button(page, 'Stop following').click()
   const t = await page.evaluate((bottom) => {
-    const { atlas: a } = window.__apse
+    const { atlas: a } = window.__leoToGeo
     const { rig, sample } = a
     if (!sample) throw Error('No station position')
     // Keep the marker center inside the world, 12 CSS pixels from an edge.
@@ -114,7 +114,7 @@ async function recenterSelection(page: Page, expanded = false) {
   await settle(page)
   const margin = () =>
     page.evaluate(() => {
-      const { atlas, display } = window.__apse
+      const { atlas, display } = window.__leoToGeo
       const p = display.stats().point
       const { top, bottom } = atlas.rig.box
       return p ? Math.min(p.y - top, bottom - p.y) : -1
@@ -132,7 +132,7 @@ async function recenterSelection(page: Page, expanded = false) {
   expect(await margin()).toBeGreaterThan(24)
   await expect(button(page, 'Reveal object')).toHaveCount(0)
   await expect(button(page, 'Follow')).toBeVisible()
-  expect(await page.evaluate(() => window.__apse.atlas.t)).toBe(t)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.t)).toBe(t)
 }
 
 test('a partially clipped selection can be recentered without starting Follow', async ({ page }) => {
@@ -151,16 +151,16 @@ test('decoded detail textures match the image fallback in orientation, light and
 }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
-  test.skip(await page.evaluate(() => window.__apse.atlas.s.context === 'map'), 'WebGL2 unavailable')
+  test.skip(await page.evaluate(() => window.__leoToGeo.atlas.s.context === 'map'), 'WebGL2 unavailable')
   async function globeRegion() {
-    await page.waitForFunction(() => window.__apse?.atlas.pair)
+    await page.waitForFunction(() => window.__leoToGeo?.atlas.pair)
     await page.evaluate(() => {
-      const { atlas: a } = window.__apse
+      const { atlas: a } = window.__leoToGeo
       a.seek(a.anchor)
       a.home()
     })
     await page.waitForFunction(() => {
-      const { display, atlas } = window.__apse
+      const { display, atlas } = window.__leoToGeo
       const { globe } = display as unknown as {
         globe: { earth: { uniforms: Record<string, { value: { image: { width: number } } }> } }
       }
@@ -178,7 +178,7 @@ test('decoded detail textures match the image fallback in orientation, light and
   }
   const actual = await globeRegion()
   const decoded = await page.evaluate(() => {
-    const display = window.__apse.display as unknown as {
+    const display = window.__leoToGeo.display as unknown as {
       globe: { earth: { uniforms: Record<string, { value: { image: unknown } }> } }
     }
     return ['day', 'night', 'clouds'].map((key) =>
@@ -222,7 +222,7 @@ test('lost WebGL context falls back, recovers and preserves the selected ID and 
     if (!ext) return null
     window.addEventListener('restore-gl', () => ext.restoreContext(), { once: true })
     ext.loseContext()
-    return window.__apse.atlas.t
+    return window.__leoToGeo.atlas.t
   })
   test.skip(start === null, 'This graphics driver has no WEBGL_lose_context extension')
   await expect(page.locator('.atlas')).toHaveAttribute('data-context', 'lost')
@@ -233,9 +233,9 @@ test('lost WebGL context falls back, recovers and preserves the selected ID and 
   await expect(page.locator('.atlas')).toHaveAttribute('data-context', 'globe')
   await onScreen(page)
   const state = await page.evaluate(() => ({
-    t: window.__apse.atlas.t,
-    id: window.__apse.atlas.s.selected?.id,
-    stats: window.__apse.display.stats(),
+    t: window.__leoToGeo.atlas.t,
+    id: window.__leoToGeo.atlas.s.selected?.id,
+    stats: window.__leoToGeo.display.stats(),
   }))
   expect(state.t).toBe(start)
   expect(state.id).toBe('25544')
@@ -253,7 +253,7 @@ for (const dpr of [1, 2]) {
       await pause(page)
       await settle(page)
       const target = await page.evaluate(() => {
-        const { atlas: a, display: d } = window.__apse
+        const { atlas: a, display: d } = window.__leoToGeo
         const hit = d as unknown as {
           pick: (x: number, y: number, r: number) => { index: number; distance: number }[]
         }
@@ -271,11 +271,11 @@ for (const dpr of [1, 2]) {
       })
       if (!target) throw Error('Expected overlapping glyphs in dense field')
       await page.mouse.click(target.x, target.y)
-      const rows = page.locator('[data-apse-panel=candidates] .object-row')
+      const rows = page.locator('[data-leo-to-geo-panel=candidates] .object-row')
       await expect(rows.first()).toContainText(target.ids[0])
       await expect(rows.nth(1)).toContainText(target.ids[1])
       await rows.nth(1).click()
-      await expect(page.locator('[data-apse-panel=inspect]')).toContainText(target.ids[1])
+      await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText(target.ids[1])
       await onScreen(page)
       await button(page, 'Follow').click()
       await onScreen(page)
@@ -322,12 +322,12 @@ for (const [width, height] of [
       await page.locator('.bars').tap({ position: { x: 110, y: 56 } })
       await expect(page.getByLabel('Minimum altitude in km')).not.toHaveValue('')
       await button(page, 'Cancel').tap()
-      expect(await page.evaluate(() => window.__apse.atlas.s.preview)).toBeUndefined()
+      expect(await page.evaluate(() => window.__leoToGeo.atlas.s.preview)).toBeUndefined()
       await button(page, 'Altitude').tap()
       await button(page, '500–600 km').tap()
       await page.getByRole('button', { name: /Show .* objects/ }).tap()
       await expect(sheet).toHaveCount(0)
-      expect(await page.evaluate(() => window.__apse.atlas.s.filters.altitude)).toEqual([500, 600])
+      expect(await page.evaluate(() => window.__leoToGeo.atlas.s.filters.altitude)).toEqual([500, 600])
       await button(page, 'Reset').tap()
       await page.setViewportSize({ width: height, height: width })
       if (height > 760) {
@@ -341,7 +341,7 @@ for (const [width, height] of [
       await button(page, 'Ground view').click()
       await expect(page.getByLabel('Latitude (°)')).toBeVisible()
       await page.keyboard.press('Escape')
-      await expect(sheet).toHaveAttribute('data-apse-panel', 'inspect')
+      await expect(sheet).toHaveAttribute('data-leo-to-geo-panel', 'inspect')
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(height)
     })
   })

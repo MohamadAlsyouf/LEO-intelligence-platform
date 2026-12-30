@@ -1,10 +1,15 @@
 import type { Manifest } from '../shared'
+import { legacyPrefix } from './legacy'
 
 // Keep just one validated public snapshot. Address the small manifest separately
 // so the UI thread never copies the entire catalog to inspect its timestamp.
-function storage<T>(mode: IDBTransactionMode, action: string | ((store: IDBObjectStore) => void)) {
+function storage<T>(
+  mode: IDBTransactionMode,
+  action: string | ((store: IDBObjectStore) => void),
+  previous = false,
+) {
   return new Promise<T>((resolve, reject) => {
-    const req = indexedDB.open('apse.public', 1)
+    const req = indexedDB.open(previous ? `${legacyPrefix}.public` : 'leo-to-geo.public', 1)
     let closed = false
     let value: T
     let tx: IDBTransaction | undefined
@@ -26,7 +31,13 @@ function storage<T>(mode: IDBTransactionMode, action: string | ((store: IDBObjec
       },
       action === 'meta' ? 1800 : 10_000,
     )
-    req.onupgradeneeded = () => req.result.createObjectStore('snapshot')
+    req.onupgradeneeded = () => {
+      if (previous) {
+        // A new installation has no earlier cache. Never create one.
+        req.transaction?.abort()
+        finish()
+      } else req.result.createObjectStore('snapshot')
+    }
     req.onerror = () => finish(req.error || Error('Storage unavailable'))
     req.onblocked = () => finish(new Error('Storage unavailable'))
     req.onsuccess = () => {
@@ -70,14 +81,24 @@ export const saveSnapshot = (manifest: Manifest, bytes: Uint8Array) =>
       store.put({ id: manifest.id, bytes }, 'last')
     }
   })
-export const cachedSnapshot = () =>
-  storage<{ id: string; bytes: Uint8Array } | undefined>('readonly', 'last')
-export const cachedManifest = () => storage<Manifest | undefined>('readonly', 'meta')
+type Cached = { id: string; bytes: Uint8Array }
+export async function cachedSnapshot() {
+  const current = await storage<Cached | undefined>('readonly', 'last')
+  if (current) return { ...current, previous: false }
+  const previous = await storage<Cached | undefined>('readonly', 'last', true)
+  if (previous) return { ...previous, previous: true }
+}
+export async function cachedManifest() {
+  return (
+    (await storage<Manifest | undefined>('readonly', 'meta')) ??
+    storage<Manifest | undefined>('readonly', 'meta', true)
+  )
+}
 
 // A damaged, newer edition would otherwise permanently block a validated
 // replacement. Compare again inside the transaction in case another tab
 // repaired the same edition or stored a new one during validation.
-export const discardBrokenCopy = (id: string, bytes: Uint8Array) =>
+export const discardBrokenCopy = ({ id, bytes, previous }: Cached & { previous: boolean }) =>
   storage<void>('readwrite', (store) => {
     const current = store.get('last')
     current.onsuccess = () => {
@@ -92,4 +113,4 @@ export const discardBrokenCopy = (id: string, bytes: Uint8Array) =>
       store.delete('last')
       store.delete('meta')
     }
-  })
+  }, previous)

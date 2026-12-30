@@ -14,7 +14,7 @@ export const terms: Term[] = [
   entry(
     'Altitude',
     'Height above Earth',
-    'APSE measures the current height above the WGS84 reference ellipsoid. It changes along an elliptical orbit.',
+    'LEO to GEO measures the current height above the WGS84 reference ellipsoid. It changes along an elliptical orbit.',
     'leo',
   ),
   entry(
@@ -176,7 +176,7 @@ export const terms: Term[] = [
   entry(
     'GP',
     'General perturbations',
-    'Orbital data fitted for use with a propagation model such as SGP4. APSE uses public GP records to calculate positions.',
+    'Orbital data fitted for use with a propagation model such as SGP4. LEO to GEO uses public GP records to calculate positions.',
     'tracking',
   ),
   entry(
@@ -284,7 +284,7 @@ export const terms: Term[] = [
   entry(
     'NORAD',
     'North American Aerospace Defense Command',
-    'The name behind the familiar NORAD catalog number. APSE uses that number to look up a tracked object.',
+    'The name behind the familiar NORAD catalog number. LEO to GEO uses that number to look up a tracked object.',
     'registration',
   ),
   entry(
@@ -422,7 +422,7 @@ export const terms: Term[] = [
   entry(
     'UTC',
     'Coordinated Universal Time',
-    'A common time standard used for catalog epochs, predicted passes and the APSE clock.',
+    'A common time standard used for catalog epochs, predicted passes and the LEO to GEO clock.',
     'tracking',
   ),
 ]

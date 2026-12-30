@@ -1,5 +1,6 @@
 import { BookOpen, ChartNoAxesColumn, Globe2, List, X } from 'lucide-react'
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import { Wordmark } from '../controls/Wordmark'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
 import './workbench.css'
 
@@ -39,10 +40,9 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
           type="button"
           className="icon work-brand"
           onClick={close}
-          aria-label="APSE · Return to atlas"
+          aria-label="LEO to GEO · Return to atlas"
         >
-          <img alt="" src="/apse.svg" />
-          <span>APSE</span>
+          <Wordmark />
         </button>
         <nav aria-label="Workspace" data-wide={!!s.manifest?.catalog}>
           <button

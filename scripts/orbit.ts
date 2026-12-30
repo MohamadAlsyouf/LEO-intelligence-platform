@@ -14,28 +14,28 @@ page.on('console', (m) => {
 })
 try {
   await page.goto(`${service.url}/?lab=1`)
-  await page.waitForFunction(() => window.__apse?.atlas.pair)
+  await page.waitForFunction(() => window.__leoToGeo?.atlas.pair)
   await page.locator('.source').click()
   await page.getByRole('button', { name: 'Historical ISS · 2014' }).click()
   await page.waitForFunction(
-    () => window.__apse.atlas.s.manifest?.kind === 'historical' && !!window.__apse.atlas.pair,
+    () => window.__leoToGeo.atlas.s.manifest?.kind === 'historical' && !!window.__leoToGeo.atlas.pair,
   )
   await page.getByRole('button', { name: 'Pause', exact: true }).click()
   await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.seek(a.anchor)
     a.follow()
     a.layer({ track: true })
   })
   await page.waitForFunction(
-    () => !window.__apse.display.stats().moving && window.__apse.atlas.analysis.intervals.length > 0,
+    () => !window.__leoToGeo.display.stats().moving && window.__leoToGeo.atlas.analysis.intervals.length > 0,
   )
   const key = page.getByRole('button', { name: 'Play one orbit' })
   await key.waitFor()
   const start = await page.evaluate(() => performance.now())
   await key.click()
   const data = await page.evaluate(async (start) => {
-    const { atlas: a, display: d } = window.__apse
+    const { atlas: a, display: d } = window.__leoToGeo
     let missing = 0,
       offscreen = 0,
       stale = 0,
@@ -117,10 +117,10 @@ try {
   }, start)
   await page.getByRole('button', { name: 'Return to start' }).click()
   await page.waitForFunction(
-    (t) => window.__apse.atlas.t === t && window.__apse.atlas.pair && !window.__apse.atlas.clock.orbit,
+    (t) => window.__leoToGeo.atlas.t === t && window.__leoToGeo.atlas.pair && !window.__leoToGeo.atlas.clock.orbit,
     data.t0,
   )
-  const returned = await page.evaluate(() => window.__apse.atlas.t)
+  const returned = await page.evaluate(() => window.__leoToGeo.atlas.t)
   await mkdir('docs/results', { recursive: true })
   const record = {
     fixture: 'Historical ISS · Jan 23, 2014 · 1280 × 720',

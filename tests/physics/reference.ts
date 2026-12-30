@@ -44,7 +44,7 @@ export const cases = blocks.map((block, i) => {
 export function vallado() {
   const groups = cases.map(({ id, line1, line2, start, end, step, vectors }) => {
     // 33333–5 are deliberate test records with stale checksum columns. Check
-    // those with the library alone. APSE must reject them as catalog input.
+    // those with the library alone. LEO to GEO must reject them as catalog input.
     const special = id >= 33333 && id <= 33335
     const record = special ? null : archivalRecord(line1, line2, String(id))
     const sat = record ? createOrbit(record) : twoline2satrec(line1, line2)
@@ -118,7 +118,7 @@ export const fixture: {
   dayUtc: string
   passesUtc: Array<{ rise: string; peak: string; set: string }>
   tolerance: { angleDeg: number; rangeKm: number; eventSeconds: number }
-} = JSON.parse(file('../../apse-brief/iss-check.json'))
+} = JSON.parse(file('../../leo-to-geo-brief/iss-check.json'))
 
 export const observer = {
   latitude: fixture.observer.latitudeDeg,

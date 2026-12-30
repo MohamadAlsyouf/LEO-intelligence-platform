@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 
 // Vite puts every static dependency of the entry script in modulepreload.
-// APSE also starts the population worker before its first usable globe.
+// LEO to GEO also starts the population worker before its first usable globe.
 // The guide, rankings, tools and analysis worker load on demand.
 export async function startupScripts(root: string, assets: string[]) {
   const html = await readFile(`${root}/index.html`, 'utf8')

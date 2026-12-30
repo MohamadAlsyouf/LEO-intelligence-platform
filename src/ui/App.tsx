@@ -75,12 +75,12 @@ function Surface({ a }: { a: Atlas }) {
       ['127.0.0.1', 'localhost'].includes(location.hostname) &&
       /[?&](lab=1|bench=)/.test(location.search)
     ) {
-      Object.assign(window, { __apse: { atlas: a, display: scene } })
+      Object.assign(window, { __leoToGeo: { atlas: a, display: scene } })
     }
     return () => {
       scene.dispose()
       a.dispose()
-      Reflect.deleteProperty(window, '__apse')
+      Reflect.deleteProperty(window, '__leoToGeo')
     }
   }, [a])
   return (
@@ -536,7 +536,7 @@ export function App() {
         panel={s.panel}
       />
       <main>
-        <h1 className="sr-only">APSE orbital atlas</h1>
+        <h1 className="sr-only">LEO to GEO orbital atlas</h1>
         <p id="globe-help" className="sr-only">
           Modeled satellites. Rotate with arrow keys, zoom with plus or minus, or open the catalog. Press
           slash to search.

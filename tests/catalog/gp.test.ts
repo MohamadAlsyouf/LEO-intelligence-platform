@@ -9,7 +9,7 @@ import type { GPRecord } from '../../src/shared'
 const file = readFileSync('tests/fixtures/tiny.csv', 'utf8').trimEnd()
 const [header, row] = file.split(/\r?\n/)
 const example = {
-  OBJECT_NAME: 'APSE, TEST',
+  OBJECT_NAME: 'LEO to GEO, TEST',
   OBJECT_ID: '2026-001A',
   NORAD_CAT_ID: 900000001,
   EPOCH: '2026-01-03T00:00:00.123456',
@@ -84,12 +84,12 @@ describe('CelesTrak GP normalization', () => {
   })
 
   it('handles a BOM, CRLF, commas, doubled quotes and line breaks inside quotes', () => {
-    const quoted = row.replace('"APSE, TEST"', '"APSE, ""TEST""\r\nB"')
+    const quoted = row.replace('"LEO to GEO, TEST"', '"LEO to GEO, ""TEST""\r\nB"')
     const parsed = parseGP(
       [`\uFEFF${header}`, quoted, row.replace('900000001', '100000'), ''].join('\r\n'),
       'active',
     )
-    expect(parsed.records.map((v) => v.name)).toEqual(['APSE, "TEST" B', 'APSE, TEST'])
+    expect(parsed.records.map((v) => v.name)).toEqual(['LEO to GEO, "TEST" B', 'LEO to GEO, TEST'])
     expect(parsed.rejected).toBe(0)
   })
 
@@ -177,9 +177,9 @@ describe('CelesTrak GP normalization', () => {
       '{"a":',
       '<html>error</html>',
       header,
-      file.replace('"APSE, TEST"', '"APSE, TEST'),
-      file.replace('"APSE, TEST"', 'A"PSE'),
-      file.replace('"APSE, TEST"', '"APSE"x'),
+      file.replace('"LEO to GEO, TEST"', '"LEO to GEO, TEST'),
+      file.replace('"LEO to GEO, TEST"', 'L"EO to GEO'),
+      file.replace('"LEO to GEO, TEST"', '"LEO to GEO"x'),
       file.replace('OBJECT_NAME', 'OBJECT_ID'),
       'x'.repeat(MAX_IMPORT_BYTES + 1),
       JSON.stringify(Array.from({ length: 125_001 }, () => null)),
@@ -194,7 +194,7 @@ describe('CelesTrak GP normalization', () => {
 })
 
 it('validates legacy TLE checksums, widths and identity without converting GP to TLE', () => {
-  const [a, b] = JSON.parse(readFileSync('apse-brief/iss-check.json', 'utf8')).tle
+  const [a, b] = JSON.parse(readFileSync('leo-to-geo-brief/iss-check.json', 'utf8')).tle
   expect(() => validateTLE(a, b)).not.toThrow()
   expect(() => validateTLE(a.slice(1), b)).toThrow('fixed-width')
   expect(() => validateTLE(a, `${b.slice(0, -1)}9`)).toThrow('checksum')

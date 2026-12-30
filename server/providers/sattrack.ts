@@ -74,7 +74,7 @@ export async function spaceTrack(
       headers: {
         Accept: 'application/json',
         'Accept-Encoding': 'gzip, br',
-        'User-Agent': 'APSE/1.0 (local educational orbit atlas)',
+        'User-Agent': 'LEO-to-GEO/1.0 (local educational orbit atlas)',
         ...(prior?.raw && prior.etag && { 'If-None-Match': prior.etag }),
       },
     })

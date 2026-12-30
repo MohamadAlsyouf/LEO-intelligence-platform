@@ -6,7 +6,7 @@ import sharp from 'sharp'
 import type { Manifest } from '../src/shared'
 
 const service = await server(4198)
-const folder = process.env.APSE_GALLERY || 'docs/gallery'
+const folder = process.env.LEO_TO_GEO_GALLERY || 'docs/gallery'
 const publish = folder === 'docs/gallery'
 await mkdir(folder, { recursive: true })
 const errors: string[] = []
@@ -25,7 +25,7 @@ const settled = async (page: Page) => {
       ),
   )
   await page.waitForFunction(() => {
-    const lab = window.__apse
+    const lab = window.__leoToGeo
     return (
       lab?.atlas.pair &&
       !lab.atlas.s.computing &&
@@ -74,12 +74,12 @@ async function open(
     })
   await page.goto(`${service.url}/?lab=1${map ? '&graphics=map' : ''}`)
   if (delay && manifest) {
-    await page.waitForFunction(() => window.__apse?.atlas.s.busy.includes('public snapshot'))
+    await page.waitForFunction(() => window.__leoToGeo?.atlas.s.busy.includes('public snapshot'))
     await page.waitForTimeout(580)
     await save(page, 'loading')
   }
   await page.waitForFunction(
-    (kind) => window.__apse?.atlas.s.manifest?.kind === kind,
+    (kind) => window.__leoToGeo?.atlas.s.manifest?.kind === kind,
     manifest && !demo ? 'public' : 'demo',
   )
   await settled(page)
@@ -93,7 +93,7 @@ async function save(page: Page, name: string) {
   })
   if (publish) await sharp(shot).webp({ quality: 91 }).toFile(`${folder}/${name}.webp`)
   const rec = await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     return {
       at: new Date(a.t).toISOString(),
       wall: new Date(Date.now()).toISOString(),
@@ -106,7 +106,7 @@ async function save(page: Page, name: string) {
       view: [innerWidth, innerHeight],
       sheet: a.s.panel,
       dpr: devicePixelRatio,
-      point: window.__apse.display.stats().point,
+      point: window.__leoToGeo.display.stats().point,
     }
   })
   scenes.push({ name, ...rec })
@@ -125,7 +125,7 @@ async function motion(page: Page) {
     const elapsed = await page.evaluate((start) => performance.now() - start, start)
     if (elapsed < goal) await page.waitForTimeout(goal - elapsed)
     const before = await page.evaluate((start) => {
-      const { atlas: a, display: d } = window.__apse
+      const { atlas: a, display: d } = window.__leoToGeo
       return {
         ms: performance.now() - start,
         camera: a.rig.snapshot,
@@ -158,7 +158,7 @@ async function station(page: Page) {
   await page.keyboard.press('/')
   await page.getByRole('combobox', { name: /Search name/ }).fill('ISS')
   await page.keyboard.press('Enter')
-  await page.locator('[data-apse-panel=inspect]').waitFor()
+  await page.locator('[data-leo-to-geo-panel=inspect]').waitFor()
   await settled(page)
 }
 async function band(page: Page) {
@@ -171,7 +171,7 @@ async function band(page: Page) {
 async function shotTime(page: Page, t: number, lon?: number, lat?: number) {
   await page.evaluate(
     ({ t, lon, lat }) => {
-      const a = window.__apse.atlas
+      const a = window.__leoToGeo.atlas
       a.seek(t)
       a.home()
       if (lon !== undefined && lat !== undefined)
@@ -196,7 +196,7 @@ async function studyScenes(page: Page, phone = false) {
     await page.waitForTimeout(400)
     await save(page, phone ? `phone-${name}` : name)
   }
-  await page.evaluate(() => window.__apse.atlas.workspace({ page: 'rankings' }))
+  await page.evaluate(() => window.__leoToGeo.atlas.workspace({ page: 'rankings' }))
   await capture('rankings', '.rank-types')
   if (!phone && manifest) {
     await page.locator('dialog').getByRole('button', { name: 'Companies', exact: true }).click()
@@ -204,7 +204,7 @@ async function studyScenes(page: Page, phone = false) {
   }
   if (
     manifest &&
-    (await page.evaluate(() => window.__apse.atlas.affiliations.some((e) => e.fragmentParent)))
+    (await page.evaluate(() => window.__leoToGeo.atlas.affiliations.some((e) => e.fragmentParent)))
   ) {
     const dialog = page.locator('dialog.workspace')
     await dialog.getByRole('button', { name: /^Debris [\d,]+$/ }).click()
@@ -212,20 +212,20 @@ async function studyScenes(page: Page, phone = false) {
     await capture('parents', '.rank-result')
   }
   await page.evaluate(
-    (lesson) => window.__apse.atlas.workspace({ page: 'guide', lesson }),
+    (lesson) => window.__leoToGeo.atlas.workspace({ page: 'guide', lesson }),
     phone ? 'geo' : 'orbit',
   )
   await capture('study', '.orbit-lab')
   if (!phone) {
-    await page.evaluate(() => window.__apse.atlas.workspace({ page: 'guide', lesson: 'hardware' }))
+    await page.evaluate(() => window.__leoToGeo.atlas.workspace({ page: 'guide', lesson: 'hardware' }))
     await capture('hardware', '.guide-anatomy')
-    await page.evaluate(() => window.__apse.atlas.workspace({ page: 'guide', lesson: 'ground' }))
+    await page.evaluate(() => window.__leoToGeo.atlas.workspace({ page: 'guide', lesson: 'ground' }))
     await capture('link', '.guide-link')
   }
   await page.keyboard.press('Escape')
   await page.locator('dialog.workspace').waitFor({ state: 'detached' })
   const fragment = await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const record = a.s.entries.find(
       (e) => e.category === 'Debris' && Math.abs(e.epoch - a.t) <= 7 * 86400000,
     )
@@ -336,9 +336,9 @@ try {
   await save(map, 'ground-map')
   await map.close()
   const sky = await open(1280, 720, { demo: true })
-  await sky.evaluate(() => window.__apse.atlas.switchSource({ kind: 'historical' }))
-  await sky.waitForFunction(() => window.__apse.atlas.s.manifest?.kind === 'historical')
-  await sky.evaluate(() => window.__apse.atlas.seek(window.__apse.atlas.anchor))
+  await sky.evaluate(() => window.__leoToGeo.atlas.switchSource({ kind: 'historical' }))
+  await sky.waitForFunction(() => window.__leoToGeo.atlas.s.manifest?.kind === 'historical')
+  await sky.evaluate(() => window.__leoToGeo.atlas.seek(window.__leoToGeo.atlas.anchor))
   await sky.getByRole('button', { name: 'Ground view' }).click()
   await sky.getByRole('button', { name: /Skyfield example site/ }).click()
   const peak = sky.getByRole('button', { name: /peak/i }).first()

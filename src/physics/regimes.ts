@@ -216,7 +216,7 @@ export function orbitEvidence(e: Entry, code: OrbitCode, units: Units = 'metric'
   }
 }
 
-/** APSE's screening tolerances, distinct from the ideal physical definitions. */
+/** LEO to GEO's screening tolerances, distinct from the ideal physical definitions. */
 export function orbitRule(code: OrbitCode, units: Units = 'metric'): string {
   const h = (km: number) => height(km, units)
   switch (code) {

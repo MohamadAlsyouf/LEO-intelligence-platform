@@ -26,7 +26,7 @@ async function inspect(path: string): Promise<Owner> {
       if (!Number.isInteger(pid) || !(await lstat(join(path, token))).isFile())
         return { state: 'unverified' }
     } else if (info.isFile() && info.size <= 10) {
-      // Earlier APSE versions wrote only a decimal PID to ingest.lock.
+      // Earlier LEO to GEO versions wrote only a decimal PID to ingest.lock.
       const owner = await readFile(path, 'utf8')
       if (!/^[1-9]\d{0,9}$/.test(owner)) return { state: 'unverified' }
       pid = Number(owner)

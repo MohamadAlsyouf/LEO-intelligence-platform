@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 
 const deps = ['three', 'satellite.js', 'react', 'react-dom', 'scheduler', 'lucide-react']
-const sections = ['APSE · Third-party browser software notices']
+const sections = ['LEO to GEO · Third-party browser software notices']
 for (const name of deps) {
   const dir = `node_modules/${name}`
   const { version } = JSON.parse(await readFile(`${dir}/package.json`, 'utf8'))

@@ -112,7 +112,7 @@ export function createProvider(options: Options): CatalogProvider {
         // spreadsheet or binary attachment. Validate its CSV contents below.
         Accept: directory ? 'application/json' : key === 'satcat-full' ? '*/*' : 'text/csv',
         'Accept-Encoding': 'gzip, br',
-        'User-Agent': 'APSE/1.0 (local educational orbit atlas)',
+        'User-Agent': 'LEO-to-GEO/1.0 (local educational orbit atlas)',
       },
     })
     if (response.status !== 200) {

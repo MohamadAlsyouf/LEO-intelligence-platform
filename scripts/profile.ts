@@ -3,7 +3,7 @@ import type { Display } from '../src/scene/display'
 
 declare global {
   interface Window {
-    __apse: { atlas: Atlas; display: Display }
+    __leoToGeo: { atlas: Atlas; display: Display }
     __perf: { long: number[]; cls: number; lcp: number; input: number }
   }
 }
@@ -16,7 +16,7 @@ export function distribution(v: number[]) {
 
 // This exact camera sequence runs both in Playwright and on a local device.
 export async function orbitFrames(seconds: number) {
-  const { atlas: a, display: d } = window.__apse
+  const { atlas: a, display: d } = window.__leoToGeo
   const start = a.rig.snapshot
   const intervals: number[] = [],
     samples: unknown[] = []

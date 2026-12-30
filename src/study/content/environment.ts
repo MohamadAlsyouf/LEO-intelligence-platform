@@ -22,7 +22,7 @@ export const environment: Lesson[] = [
     sections: [
       {
         title: 'Start with observations',
-        text: 'Radar and optical telescopes collect sightings. Analysts fit an orbit to the measurements. For public GP data, APSE uses the SGP4 model to estimate a position at the time on the clock.',
+        text: 'Radar and optical telescopes collect sightings. Analysts fit an orbit to the measurements. For public GP data, LEO to GEO uses the SGP4 model to estimate a position at the time on the clock.',
       },
       {
         title: 'Check the timestamp',

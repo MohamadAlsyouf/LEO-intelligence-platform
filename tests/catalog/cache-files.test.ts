@@ -19,7 +19,7 @@ const fail = (code: string) => Object.assign(new Error('injected failure'), { co
 let path: string
 
 beforeEach(async () => {
-  path = await mkdtemp(join(tmpdir(), 'apse-busy-'))
+  path = await mkdtemp(join(tmpdir(), 'leo-to-geo-busy-'))
 })
 afterEach(async () => {
   vi.resetAllMocks()

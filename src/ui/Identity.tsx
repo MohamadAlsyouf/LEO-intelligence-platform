@@ -51,7 +51,7 @@ export function Share({ a, s }: BodyProps) {
       <strong>{utc(scene.t)}</strong>
       <p>
         The link opens paused at this instant, with the same filters, layers and units. Your local
-        address only works where APSE is running. An unavailable snapshot is identified on arrival.
+        address only works where LEO to GEO is running. An unavailable snapshot is identified on arrival.
       </p>
       <label>
         View link
@@ -98,7 +98,7 @@ export function Settings({ a, s }: BodyProps) {
       setMessage('Preferences imported locally.')
     } catch {
       setMessage(
-        'Invalid preferences. Choose an APSE v1 JSON file up to 128 KiB. Your current settings are unchanged.',
+        'Invalid preferences. Choose a LEO to GEO v1 JSON file up to 128 KiB. Your current settings are unchanged.',
       )
     }
   }
@@ -107,7 +107,7 @@ export function Settings({ a, s }: BodyProps) {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'apse-preferences.json'
+    link.download = 'leo-to-geo-preferences.json'
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1500)
   }

@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
-import { publicGroups, StagedCatalog, type Group } from '../../server/providers/data'
-import { meanOrbit } from '../../src/physics'
-import { hasOrbitTag } from '../../src/physics/regimes'
+import { type Group, publicGroups, StagedCatalog } from '../../server/providers/data'
 import { DEMO_ID, generated, ORIGINAL_DEMO_ID } from '../../src/core/generate'
 import { encodeScene } from '../../src/core/preferences'
+import { meanOrbit } from '../../src/physics'
+import { hasOrbitTag } from '../../src/physics/regimes'
 import {
   button,
   expect,
@@ -126,7 +126,7 @@ test('orbit indicators, guided comparisons, Earth rotation and exact catalog fil
   await expect(desk(page)).toHaveCount(0)
   await expect(page.locator('[data-object]')).toContainText('ISS')
   await page.keyboard.press('Escape')
-  await expect(page.locator('[data-apse-panel]')).toHaveCount(0)
+  await expect(page.locator('[data-leo-to-geo-panel]')).toHaveCount(0)
   await button(page, 'Filters').click()
   const select = page.getByLabel('Orbit type', { exact: true })
   const catalog = generated().records.map((r) => ({ ...r, ...meanOrbit(r) }))
@@ -141,7 +141,7 @@ test('orbit indicators, guided comparisons, Earth rotation and exact catalog fil
   await desk(page).getByLabel('Ranking scope').selectOption('globe')
   await expect(desk(page).getByLabel('Rank by orbit type')).toBeDisabled()
   await action(page, 'Show on atlas').click()
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.filters.orbit)).toBe('SSO')
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.filters.orbit)).toBe('SSO')
 })
 
 test('debris parent ranking separates fragments from the same event, with a direct return to the source', async ({
@@ -180,14 +180,14 @@ test('debris parent ranking separates fragments from the same event, with a dire
   await desk(page).locator('.rank-foot button').click()
   await action(page, 'Show on atlas').click()
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
-  const frozen = await page.evaluate(() => window.__apse.atlas.scene())
+  const frozen = await page.evaluate(() => window.__leoToGeo.atlas.scene())
   expect(frozen.filters.associations).toEqual([{ by: 'parent', id: null }])
   await page.goto(`/?lab=1&replay=1${encodeScene(frozen)}`)
   await ready(page, 'public')
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         return a.s.members.matches.map((i) => a.s.entries[i].id)
       }),
     )
@@ -224,7 +224,7 @@ test('public association ranks, exact category counts, red debris, object lineag
   await action(page, 'Show on atlas').click()
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
   const snapshot = await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const idx = a.s.members.matches[0]
     return {
       id: a.s.entries[idx].id,
@@ -238,9 +238,9 @@ test('public association ranks, exact category counts, red debris, object lineag
   await page.goto(`/?lab=1&replay=1${encodeScene(snapshot.spec)}`)
   await ready(page, 'public')
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', '1')
-  expect(await page.evaluate(() => window.__apse.atlas.s.filters)).toEqual(snapshot.spec.filters)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.filters)).toEqual(snapshot.spec.filters)
   await page.evaluate((spec) => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.home()
     a.restore(spec)
   }, snapshot.spec)
@@ -263,7 +263,7 @@ test('globe rankings carry an unapplied altitude window into the selected group'
   await button(page, 'Altitude').click()
   await page.getByLabel('Minimum altitude in km').fill('500')
   await page.getByLabel('Maximum altitude in km').fill('600')
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.preview)).toEqual([500, 600])
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.preview)).toEqual([500, 600])
   await enter(page, 'Rankings')
   await desk(page).getByLabel('Ranking scope').selectOption('globe')
   await expect(desk(page).locator('.rank-foot')).toContainText('Altitude preview')
@@ -273,7 +273,7 @@ test('globe rankings carry an unapplied altitude window into the selected group'
   expect(total).toBeGreaterThan(1)
   await action(page, 'Show on atlas').click()
   await expect(page.locator('[data-count]')).toHaveAttribute('data-count', String(total))
-  expect(await page.evaluate(() => window.__apse.atlas.s.filters.altitude)).toEqual([500, 600])
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.filters.altitude)).toEqual([500, 600])
 })
 
 test('a roster selection keeps the chosen preview instead of disappearing at the previous bounds', async ({
@@ -282,14 +282,14 @@ test('a roster selection keeps the chosen preview instead of disappearing at the
   await open(page)
   await pause(page)
   await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.filter({ ...a.s.filters, altitude: [500, 600] })
   })
   await settle(page)
   await button(page, 'Altitude').click()
   await page.getByLabel('Maximum altitude in km').fill('900')
   await page.getByLabel('Minimum altitude in km').fill('800')
-  await expect.poll(() => page.evaluate(() => window.__apse.atlas.s.preview)).toEqual([800, 900])
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.preview)).toEqual([800, 900])
   await enter(page, 'Rankings')
   await desk(page).getByLabel('Ranking scope').selectOption('globe')
   await action(page, 'Browse objects').click()
@@ -297,7 +297,7 @@ test('a roster selection keeps the chosen preview instead of disappearing at the
   await expect(page.locator('[data-object]')).toBeVisible()
   await settle(page)
   const result = await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     return [a.s.filters.altitude, a.s.members.mask[a.selectedIndex], a.s.selected?.id]
   })
   expect(result).toEqual([[800, 900], 2, expect.any(String)])
@@ -316,7 +316,7 @@ test('a saved organization search does not silently expand on a different source
   await button(page, 'Profile · Guest').click()
   await button(page, 'One space company').click()
   await expect(page.locator('.toast')).toContainText('unavailable in the current catalog')
-  await expect(page.locator('[data-apse-panel="profile"]')).toBeVisible()
+  await expect(page.locator('[data-leo-to-geo-panel="profile"]')).toBeVisible()
 })
 
 test('study links distinguish inclined GSO from GEO, account for missing rows and split the polar track', async ({
@@ -329,7 +329,7 @@ test('study links distinguish inclined GSO from GEO, account for missing rows an
     return hasOrbitTag(e, 'GSO') && !hasOrbitTag(e, 'GEO')
   })
   expect(example).toBeDefined()
-  await page.evaluate((id) => window.__apse.atlas.select({ id, reveal: true }), example?.id ?? '')
+  await page.evaluate((id) => window.__leoToGeo.atlas.select({ id, reveal: true }), example?.id ?? '')
   await page.locator('.orbit-facts summary').click()
   await button(page, 'Study GSO').click()
   await expect(action(page, 'GSO')).toHaveAttribute('aria-pressed', 'true')
@@ -345,7 +345,7 @@ test('study links distinguish inclined GSO from GEO, account for missing rows an
   await page.keyboard.press('Escape')
   await historical(page)
   for (const lesson of ['rocket', 'geo']) {
-    await page.evaluate((lesson) => window.__apse.atlas.workspace({ page: 'guide', lesson }), lesson)
+    await page.evaluate((lesson) => window.__leoToGeo.atlas.workspace({ page: 'guide', lesson }), lesson)
     await expect(desk(page).locator('.activity-challenge')).toContainText('Choose a source')
     await page.keyboard.press('Escape')
   }
@@ -372,7 +372,9 @@ test('study guide links, glossary, answer feedback, bookmarks, and private local
   await expect(desk(page).locator('.vocabulary')).toContainText(/Sun-synchronous/i)
   await action(page, 'Read lesson').first().click()
   await expect(desk(page).locator('h1')).toContainText('SSO')
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('apse.study.1') ?? '{}'))
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('leo-to-geo.study.1') ?? '{}'),
+  )
   expect(stored).toEqual({ current: 'sso', saved: ['orbit'], answers: { orbit: 1 } })
   expect(page.url()).not.toContain('sso')
   await page.reload()
@@ -403,16 +405,16 @@ test('original version of the offline demo remains reproducible alongside the ne
   page,
 }) => {
   await open(page)
-  expect(await page.evaluate(() => window.__apse.atlas.s.manifest?.id)).toEqual(DEMO_ID)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toEqual(DEMO_ID)
   await page.evaluate((id) => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.restore({ ...a.scene(), snapshot: id, selection: '900000024' })
   }, ORIGINAL_DEMO_ID)
   await expect
-    .poll(() => page.evaluate(() => window.__apse.atlas.s.manifest?.id))
+    .poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id))
     .toEqual(ORIGINAL_DEMO_ID)
   const old = generated(25, false, true, true).records[24]
-  expect(await page.evaluate(() => window.__apse.atlas.s.entries[24].omm)).toEqual(old.omm)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.entries[24].omm)).toEqual(old.omm)
   expect(old.omm.INCLINATION).toEqual(1.2)
 })
 

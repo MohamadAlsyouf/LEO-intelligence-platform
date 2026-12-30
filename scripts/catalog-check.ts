@@ -16,9 +16,9 @@ import { lessons, glossary, chapters } from '../src/study/lessons'
 
 // Read-only audit. No provider, browser storage, imports or network transport.
 async function readSource() {
-  if (process.env.CI || process.env.APSE_OFFLINE === '1' || process.argv.includes('--demo'))
+  if (process.env.CI || process.env.LEO_TO_GEO_OFFLINE === '1' || process.argv.includes('--demo'))
     return generated()
-  const cache = new DiskCache(resolve(process.env.APSE_CACHE_DIR || '.cache/catalog'))
+  const cache = new DiskCache(resolve(process.env.LEO_TO_GEO_CACHE_DIR || '.cache/catalog'))
   const ledger = await cache.load()
   if (!ledger.published.length) return generated()
   const current = await cache.available(ledger)

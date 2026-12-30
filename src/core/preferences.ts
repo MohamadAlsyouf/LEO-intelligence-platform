@@ -3,6 +3,7 @@ import { categories, type Units } from '../shared'
 import { dimensions } from './entities'
 import { type ColorBy, clean, type Filters, numeric, operationChoices, type Range } from './filters'
 import { DEMO_ID, HISTORY_ID, ORIGINAL_DEMO_ID } from './generate'
+import { legacyPrefix, readStored } from './legacy'
 
 export type Motion = 'system' | 'reduced' | 'full'
 export type Quality = 'auto' | 'battery' | 'quality'
@@ -64,7 +65,7 @@ export const defaultLayers = (): Layers => ({
   path: true,
 })
 const invalid = () => {
-  throw Error('Unsupported or invalid APSE data.')
+  throw Error('Unsupported or invalid LEO to GEO data.')
 }
 const obj = (input: unknown, fields: string[]) => {
   if (
@@ -212,11 +213,11 @@ export function preferencesFrom(input: unknown): Preferences {
     units: oneOf(x.units, ['metric', 'imperial']),
   }
 }
-export const STORAGE_KEY = 'apse.profile.1'
+export const STORAGE_KEY = 'leo-to-geo.profile.1'
 export function readPreferences(): { prefs: Preferences; warning: string } {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return { prefs: raw ? preferencesFrom(JSON.parse(raw)) : defaults(), warning: '' }
+    const prefs = readStored(STORAGE_KEY, (raw) => (raw ? preferencesFrom(JSON.parse(raw)) : defaults()))
+    return { prefs, warning: '' }
   } catch {
     return {
       prefs: defaults(),
@@ -224,17 +225,22 @@ export function readPreferences(): { prefs: Preferences; warning: string } {
     }
   }
 }
+const scenePrefix = '#leo-to-geo1='
+const previousScenePrefix = `#${legacyPrefix}1=`
 export function encodeScene(spec: SceneSpec) {
   const data = new TextEncoder().encode(JSON.stringify(sceneFrom(spec)))
   if (data.length > 2400) throw invalid()
-  return `#apse1=${btoa(String.fromCharCode(...data))
+  return `${scenePrefix}${btoa(String.fromCharCode(...data))
     .replaceAll('+', '-')
     .replaceAll('/', '_')
     .replace(/=+$/, '')}`
 }
 export function decodeScene(hash: string) {
-  if (!/^#apse1=[\w-]{1,3200}$/.test(hash)) throw invalid()
-  const binary = atob(hash.slice(7).replaceAll('-', '+').replaceAll('_', '/'))
+  const prefix = [scenePrefix, previousScenePrefix].find((candidate) => hash.startsWith(candidate))
+  if (!prefix) throw invalid()
+  const encoded = hash.slice(prefix.length)
+  if (!/^[\w-]{1,3200}$/.test(encoded)) throw invalid()
+  const binary = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))
   return sceneFrom(
     JSON.parse(
       new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))),

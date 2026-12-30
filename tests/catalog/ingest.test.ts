@@ -8,14 +8,14 @@ import { endpoints, rejectionNote, type RequestKey, updateMarker } from '../../s
 import { validateManifest, validatePublicBytes, validateSnapshot } from '../../src/catalog'
 
 const csv = readFileSync('tests/fixtures/tiny.csv', 'utf8')
-const debris = csv.replace('900000001', '100000').replace('APSE, TEST', 'TEST DEB')
+const debris = csv.replace('900000001', '100000').replace('LEO to GEO, TEST', 'TEST DEB')
 const cosmos = csv
   .replace('900000001', '100001')
-  .replace('APSE, TEST', 'COSMOS 2251 DEB')
+  .replace('LEO to GEO, TEST', 'COSMOS 2251 DEB')
   .replace('2026-001A', '1993-036ZZZ')
 const fengyun = csv
   .replace('900000001', '100002')
-  .replace('APSE, TEST', 'FENGYUN 1C DEB')
+  .replace('LEO to GEO, TEST', 'FENGYUN 1C DEB')
   .replace('2026-001A', '1999-025ZZZ')
 const satHeader = 'OBJECT_NAME,NORAD_CAT_ID,OWNER,OBJECT_TYPE,PERIOD,LAUNCH_SITE'
 const expandedGroups = [
@@ -40,7 +40,7 @@ const metadataRequests: RequestKey[] = [
   'satcat-fengyun-1c-debris',
 ]
 const hour = 3_600_000
-const secret = 'APSE_TEST_PRIVATE_CANARY_49256'
+const secret = 'LEO_TO_GEO_TEST_PRIVATE_CANARY_49256'
 const temporary: string[] = []
 
 function stamp(t: number) {
@@ -69,7 +69,7 @@ async function abandon(dir: string, format: 'legacy' | 'directory' = 'legacy') {
 }
 
 async function setup(debrisEnabled: boolean | 'iridium' = false, satcat = false) {
-  const cacheDir = await mkdtemp(join(tmpdir(), 'apse-test-'))
+  const cacheDir = await mkdtemp(join(tmpdir(), 'leo-to-geo-test-'))
   temporary.push(cacheDir)
   const clock = { t: Date.UTC(2026, 0, 3) }
   const calls: RequestKey[] = []
@@ -516,7 +516,7 @@ describe('durable public ingestion with an injected transport', () => {
     expect(snapshot.records).toMatchObject([
       {
         id: '900000001',
-        name: 'APSE, TEST',
+        name: 'LEO to GEO, TEST',
         owner: 'ISS',
         category: 'Payload',
         omm: { MEAN_MOTION: 15.06 },
@@ -740,7 +740,7 @@ describe('durable public ingestion with an injected transport', () => {
           case 'empty':
             return new Response('')
           case 'misquoted':
-            return new Response(csv.replace('"APSE, TEST"', '"APSE'))
+            return new Response(csv.replace('"LEO to GEO, TEST"', '"LEO to GEO'))
           case 'truncated':
             return new Response(`${csv}\r\npartial,bad,line`)
           case 'length':
@@ -957,7 +957,7 @@ describe('durable public ingestion with an injected transport', () => {
     const ids: string[] = []
     for (let i = 0; i < 5; i++) {
       advance()
-      const input = csv.replace('APSE, TEST', `TEST ${i}`).trimEnd()
+      const input = csv.replace('LEO to GEO, TEST', `TEST ${i}`).trimEnd()
       raw['gp-active'] = () => new Response(`${input}\n${input.split(/\r?\n/)[1]}\n`)
       await provider.check()
       ids.push((await current()).manifest.id)

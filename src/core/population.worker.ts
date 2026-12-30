@@ -76,10 +76,13 @@ async function load(source: Source): Promise<Snapshot> {
         const saved = await cachedSnapshot()
         if (!saved || saved.id !== source.id) throw Error('The stored snapshot is unavailable.')
         try {
-          return await validatePublicBytes(saved.bytes, source.id)
+          const snapshot = await validatePublicBytes(saved.bytes, source.id)
+          // Migrate a prior offline copy only after the usual validation and indexing.
+          if (saved.previous && snapshot.manifest.retain) storeAfterIndex = saved.bytes
+          return snapshot
         } catch (error) {
           if (globalThis.crypto?.subtle && saved.bytes instanceof Uint8Array)
-            await discardBrokenCopy(source.id, saved.bytes).catch(() => {})
+            await discardBrokenCopy(saved).catch(() => {})
           throw error
         }
       }

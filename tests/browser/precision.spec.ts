@@ -4,7 +4,7 @@ test('resampling preserves static colors but updates filters and restored scenes
   await open(page, true)
   await pause(page)
   const result = await page.evaluate(async (start) => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const updated = async (t: number) => {
       const began = performance.now()
       do {
@@ -66,9 +66,9 @@ test.describe('direct globe manipulation', () => {
     await settle(page)
     const snapshot = () =>
       page.evaluate(() => ({
-        graphics: window.__apse.atlas.s.context,
-        zoom: window.__apse.atlas.rig.snapshot.zoom,
-        panel: window.__apse.atlas.s.panel,
+        graphics: window.__leoToGeo.atlas.s.context,
+        zoom: window.__leoToGeo.atlas.rig.snapshot.zoom,
+        panel: window.__leoToGeo.atlas.s.panel,
       }))
     const initial = await snapshot()
     if (initial.graphics !== 'globe') {
@@ -104,14 +104,14 @@ test('both UTC cursors and the second readout match the direct marker at high ra
   await historical(page)
   await pause(page)
   await page.evaluate(() => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     a.seek(Date.UTC(2014, 0, 23, 23, 57, 30))
     a.follow()
   })
   await settle(page)
   await page.getByLabel('Playback speed and direction').selectOption('600')
   const result = await page.evaluate(async () => {
-    const a = window.__apse.atlas
+    const a = window.__leoToGeo.atlas
     const mismatches: unknown[] = []
     let frames = 0
     let maxDelta = 0
@@ -167,7 +167,7 @@ test('catalog keeps virtual rows separate at 200% text, paging and sorting use t
   const sorted = page.getByLabel('Sort catalog')
   const rows = page.locator('.catalog .object-row')
   const firstNameId = await page.evaluate(() => {
-    const { s, population } = window.__apse.atlas
+    const { s, population } = window.__leoToGeo.atlas
     if (population?.index?.byName.length !== s.entries.length) throw Error('Missing worker order')
     const first = s.members.matches.reduce((i, j) => (s.entries[i].name <= s.entries[j].name ? i : j))
     return s.entries[first].id
@@ -197,9 +197,9 @@ test('catalog keeps virtual rows separate at 200% text, paging and sorting use t
   expect(await overlap()).toBe(false)
   await button(page, 'Change to descending').click()
   const worst = await page.evaluate(() => {
-    const m = window.__apse.atlas.s.members
+    const m = window.__leoToGeo.atlas.s.members
     const id = m.matches.reduce((a, b) => (m.heights[a] > m.heights[b] ? a : b))
-    return window.__apse.atlas.s.entries[id].id
+    return window.__leoToGeo.atlas.s.entries[id].id
   })
   await expect(rows.first()).toContainText(worst)
   await button(page, 'Use pages').click()
@@ -218,29 +218,29 @@ test('zoomed high-orbit follow keeps its effective camera on stop and link repla
   await page.getByRole('combobox', { name: /Search name/ }).fill('900000024')
   await page.getByRole('option').first().click()
   await page.getByRole('button', { name: /Reveal 900000024/ }).click()
-  await expect(page.locator('[data-apse-panel=inspect]')).toContainText('900000024')
+  await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('900000024')
   await button(page, 'Follow').click()
   await settle(page)
-  if (await page.evaluate(() => window.__apse.atlas.s.context === 'globe')) {
+  if (await page.evaluate(() => window.__leoToGeo.atlas.s.context === 'globe')) {
     const close = await page.evaluate(() => {
-      const a = window.__apse.atlas
+      const a = window.__leoToGeo.atlas
       a.zoom(50)
       return a.s.selected?.id
     })
     expect(close).toBe('900000024')
     await settle(page)
-    const before = await page.evaluate(() => window.__apse.atlas.rig.camera.position.length())
+    const before = await page.evaluate(() => window.__leoToGeo.atlas.rig.camera.position.length())
     await button(page, 'Stop following').click()
     await settle(page)
-    const after = await page.evaluate(() => window.__apse.atlas.rig.camera.position.length())
+    const after = await page.evaluate(() => window.__leoToGeo.atlas.rig.camera.position.length())
     expect(after).toBeCloseTo(before, 6)
     await page.evaluate(() => {
-      const a = window.__apse.atlas
+      const a = window.__leoToGeo.atlas
       a.restore(a.scene())
     })
     await settle(page)
     await expect(page.locator('.target')).toHaveJSProperty('hidden', false)
-    expect(await page.evaluate(() => window.__apse.atlas.rig.camera.position.length())).toBeCloseTo(
+    expect(await page.evaluate(() => window.__leoToGeo.atlas.rig.camera.position.length())).toBeCloseTo(
       before,
       6,
     )

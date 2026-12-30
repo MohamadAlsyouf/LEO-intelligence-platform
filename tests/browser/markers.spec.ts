@@ -7,7 +7,7 @@ import { expect, open, pause, records, settle, test, wall } from './model'
 async function isolateStation(page: Page, view: 'globe' | 'map') {
   await open(page, false, view === 'map' ? '&graphics=map' : '')
   await pause(page)
-  const context = await page.evaluate(() => window.__apse.atlas.s.context)
+  const context = await page.evaluate(() => window.__leoToGeo.atlas.s.context)
   test.skip(view === 'globe' && context === 'map', 'WebGL2 unavailable')
   expect(context).toBe(view)
 
@@ -17,7 +17,7 @@ async function isolateStation(page: Page, view: 'globe' | 'map') {
   const { x, y, z } = fixed(station.position, wall)
   await page.evaluate(
     ({ t, camera }) => {
-      const a = window.__apse.atlas
+      const a = window.__leoToGeo.atlas
       a.seek(t)
       a.filter({ ...a.s.filters, group: 'Crewed analogue' })
       a.rig.go(camera, true)
@@ -26,7 +26,7 @@ async function isolateStation(page: Page, view: 'globe' | 'map') {
   )
   await settle(page)
   return page.evaluate((sample) => {
-    const { atlas, display } = window.__apse
+    const { atlas, display } = window.__leoToGeo
     if (atlas.s.members.matches.length !== 1) throw Error('Expected one pickable station')
     const { map } = display as unknown as { map?: GroundMap }
     return map ? map.position(sample) : { x: atlas.rig.cx, y: atlas.rig.cy }
@@ -46,7 +46,7 @@ for (const view of ['globe', 'map'] as const) {
     async function footprint() {
       const full = await crop()
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.filter({ ...a.s.filters, categories: [] })
       })
       await settle(page)
@@ -70,7 +70,7 @@ for (const view of ['globe', 'map'] as const) {
     const close = await footprint()
     if (view === 'globe') {
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.filter({ ...a.s.filters, categories: ['Payload'] })
         a.zoom(1 / 3)
       })
@@ -93,7 +93,7 @@ for (const view of ['globe', 'map'] as const) {
     })
     expect(Math.hypot(center.x - x, center.y - y)).toBeLessThan(1)
     await page.mouse.click(x + 10, y)
-    await expect(page.locator('[data-apse-panel=inspect]')).toContainText('25544')
+    await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('25544')
     const image = await page.locator('.hover-label img').getAttribute('src')
     expect(image).toBeTruthy()
     await expect(page.locator('.target-art')).toHaveAttribute('src', image as string)
@@ -106,7 +106,7 @@ for (const view of ['globe', 'map'] as const) {
     test('a tap 20 CSS pixels from a marker selects the object', async ({ page }) => {
       const { x, y } = await isolateStation(page, view)
       await page.touchscreen.tap(x + 20, y)
-      await expect(page.locator('[data-apse-panel=inspect]')).toContainText('25544')
+      await expect(page.locator('[data-leo-to-geo-panel=inspect]')).toContainText('25544')
     })
   })
 }

@@ -814,8 +814,8 @@ button:active:not(:disabled) {
     left: auto;
     font-size: 0.875rem;
   }
-  .atlas:has([data-apse-panel][data-size="full"]) .hud,
-  .atlas:has([data-apse-panel][data-size="full"]) .reset-filters {
+  .atlas:has([data-leo-to-geo-panel][data-size="full"]) .hud,
+  .atlas:has([data-leo-to-geo-panel][data-size="full"]) .reset-filters {
     display: none;
   }
   .status-line {

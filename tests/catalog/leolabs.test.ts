@@ -99,7 +99,7 @@ describe('unconfigured LeoLabs access and normalized contracts', () => {
   })
 
   it('checks a known historical TLE without treating it as a provider response', () => {
-    const { tle } = JSON.parse(readFileSync('apse-brief/iss-check.json', 'utf8'))
+    const { tle } = JSON.parse(readFileSync('leo-to-geo-brief/iss-check.json', 'utf8'))
     expect(validateLegacyElements(tle, '25544')).toEqual(tle)
     expect(() => validateLegacyElements(tle, '1')).toThrow('Wrong TLE identity')
     expect(() => validateLegacyElements([tle[0]], '25544')).toThrow()

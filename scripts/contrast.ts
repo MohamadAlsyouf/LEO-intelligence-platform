@@ -42,7 +42,7 @@ const round = (n: number) => Number(n.toFixed(3))
 
 async function measure(page: Page, scene: string) {
   await page.waitForFunction(() => {
-    const { atlas, display } = window.__apse
+    const { atlas, display } = window.__leoToGeo
     return atlas.pair && !atlas.s.computing && !atlas.reveal && !display.stats().moving
   })
   await page.evaluate(() => document.fonts.ready)
@@ -194,23 +194,23 @@ try {
       await page.addInitScript({ content: 'window.__name = function(fn) { return fn }' })
       await page.goto(`${service.url}/?lab=1`)
       await page.waitForFunction(
-        () => window.__apse?.atlas.pair && window.__apse.display.stats().textured,
+        () => window.__leoToGeo?.atlas.pair && window.__leoToGeo.display.stats().textured,
       )
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.seek(a.anchor)
         a.home()
       })
       await page.waitForTimeout(1400)
       results.push(await measure(page, 'overview'))
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.rig.go({ lon: 0.37, lat: 0.38, zoom: 3.9 }, true)
         a.invalidate()
       })
       results.push(await measure(page, 'daylit terrain'))
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.rig.go({ lon: -0.33, lat: 1.25, zoom: 7.2 }, true)
         a.invalidate()
       })
@@ -218,7 +218,7 @@ try {
       // Track a real projected member of the synthetic polar shell against
       // the brightest terrain. Keep the target label fixed for all three shots.
       await page.evaluate(() => {
-        const { atlas: a, display: d } = window.__apse
+        const { atlas: a, display: d } = window.__leoToGeo
         const p = d as unknown as { pick(x: number, y: number, r: number): { index: number }[] }
         const [hit] = p.pick(a.rig.cx, a.rig.cy, 450)
         if (!hit) throw Error('No visible polar member')
@@ -226,11 +226,11 @@ try {
       })
       await page.getByRole('button', { name: 'Follow', exact: true }).click()
       await page.mouse.move(0, 0)
-      await page.waitForFunction(() => !window.__apse.atlas.reveal)
-      await page.evaluate(() => window.__apse.atlas.zoom(5))
+      await page.waitForFunction(() => !window.__leoToGeo.atlas.reveal)
+      await page.evaluate(() => window.__leoToGeo.atlas.zoom(5))
       results.push(await measure(page, 'polar follow'))
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.home()
         a.rig.go({ lon: -0.33, lat: 1.25, zoom: 7.2 }, true)
         a.invalidate()
@@ -243,13 +243,13 @@ try {
         await page.mouse.move(0, 0)
       }
       await page.evaluate(() => {
-        const a = window.__apse.atlas
+        const a = window.__leoToGeo.atlas
         a.home()
         a.select({ id: '25544' })
       })
       await page.locator('.target-label').waitFor()
       results.push(await measure(page, 'station'))
-      await page.evaluate(() => window.__apse.atlas.home())
+      await page.evaluate(() => window.__leoToGeo.atlas.home())
       await page.getByRole('button', { name: 'Altitude', exact: true }).click()
       await page.getByLabel('Minimum altitude in km').fill('500')
       await page.getByLabel('Maximum altitude in km').fill('600')

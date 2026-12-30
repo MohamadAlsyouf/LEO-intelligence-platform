@@ -15,7 +15,7 @@ const holdEnd = start + 16 * 60_000
 const next = start + 2 * hour
 const fresh = next + 2 * hour
 const temporary = await realpath(tmpdir())
-const root = await mkdtemp(join(temporary, 'apse-restart-'))
+const root = await mkdtemp(join(temporary, 'leo-to-geo-restart-'))
 const cache = join(root, 'catalog')
 const lock = join(cache, 'ingest.lock')
 const ledger = async (): Promise<Ledger> =>
@@ -45,16 +45,16 @@ async function boot(time: number, { port = 4213, version = time, hold = false } 
         ...process.env,
         NODE_OPTIONS: '',
         CI: '',
-        APSE_OFFLINE: '0',
-        APSE_CACHE_ONLY: '0',
-        APSE_ORIGIN: '',
-        APSE_CACHE_DIR: cache,
-        APSE_DEBRIS: '0',
-        APSE_SATCAT: '0',
+        LEO_TO_GEO_OFFLINE: '0',
+        LEO_TO_GEO_CACHE_ONLY: '0',
+        LEO_TO_GEO_ORIGIN: '',
+        LEO_TO_GEO_CACHE_DIR: cache,
+        LEO_TO_GEO_DEBRIS: '0',
+        LEO_TO_GEO_SATCAT: '0',
         PORT: String(port),
-        APSE_TEST_TIME: String(time),
-        APSE_TEST_VERSION: String(version),
-        APSE_TEST_HOLD: hold ? '1' : '0',
+        LEO_TO_GEO_TEST_TIME: String(time),
+        LEO_TO_GEO_TEST_VERSION: String(version),
+        LEO_TO_GEO_TEST_HOLD: hold ? '1' : '0',
       },
     },
   )
@@ -69,7 +69,7 @@ async function boot(time: number, { port = 4213, version = time, hold = false } 
   // Wait for the peer's own startup check to finish before testing the
   // shared lock. Its local 'updating' flag alone must not satisfy the test.
   await new Promise<void>((ready, fail) => {
-    const timeout = setTimeout(() => fail(Error(`APSE startup timed out. ${output}`)), 15_000)
+    const timeout = setTimeout(() => fail(Error(`LEO to GEO startup timed out. ${output}`)), 15_000)
     const collect = (chunk: Buffer) => {
       output = (output + chunk).slice(-4096)
       if (
@@ -85,7 +85,7 @@ async function boot(time: number, { port = 4213, version = time, hold = false } 
     child.once('error', fail)
     child.once('close', (code) => {
       clearTimeout(timeout)
-      fail(Error(`APSE exited before readiness. ${String(code)} ${output}`))
+      fail(Error(`LEO to GEO exited before readiness. ${String(code)} ${output}`))
     })
   })
   async function get(path: string) {
@@ -188,6 +188,6 @@ try {
 } finally {
   await Promise.all(Array.from(servers, (stop) => stop()))
   assert.equal(dirname(root), temporary)
-  assert.match(basename(root), /^apse-restart-/)
+  assert.match(basename(root), /^leo-to-geo-restart-/)
   await rm(root, { recursive: true, force: true, maxRetries: 4 })
 }

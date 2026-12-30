@@ -2,9 +2,8 @@ import { lstat, readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { startupScripts } from './entry'
+import { sentinel } from './test-marker'
 
-// The same sentinel is injected into the server-only environment in verification.
-const sentinel = 'APSE_DONT_EXPORT_ZZ7462'
 const startup = await startupScripts('dist', await readdir('dist/assets'))
 let bytes = 0,
   js = 0
@@ -18,14 +17,14 @@ for (const entry of await readdir('dist', { recursive: true, withFileTypes: true
   if (!info.isFile()) throw Error(`Unexpected public file type ${local}`)
   const contents = await readFile(path)
   if (
-    !/^(?:index\.html|apse\.svg|assets\/[\w.-]+|maps\/[\w.-]+|licenses\/[\w.-]+)$/.test(local) ||
-    /(?:apse-brief|\.env\b|\.map$|ct-[a-f0-9]{32})/i.test(local)
+    !/^(?:index\.html|leo-to-geo\.svg|assets\/[\w.-]+|maps\/[\w.-]+|licenses\/[\w.-]+)$/.test(local) ||
+    /(?:leo-to-geo-brief|\.env\b|\.map$|ct-[a-f0-9]{32})/i.test(local)
   )
     throw Error(`Unexpected public file ${local}`)
   if (contents.includes(sentinel)) throw Error('Exposed server test marker')
   if (local.endsWith('.js')) {
     if (
-      /node:(?:worker_threads|module)|\/NORAD\/elements\/gp\.php|\/data\/v1\/objects\/latest\.json|\/pub\/satcat\.csv|APSE_CACHE_DIR|LEOLABS_TOKEN/.test(
+      /node:(?:worker_threads|module)|\/NORAD\/elements\/gp\.php|\/data\/v1\/objects\/latest\.json|\/pub\/satcat\.csv|LEO_TO_GEO_CACHE_DIR|LEOLABS_TOKEN/.test(
         contents.toString(),
       )
     )

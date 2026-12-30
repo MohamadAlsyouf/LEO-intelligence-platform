@@ -77,7 +77,7 @@ export async function measuredLink(upstream: string, wire = false, compression =
     }
     const path = req.url ?? '/'
     if (
-      !/^\/(?:\?|assets\/|maps\/|api\/(?:manifest|snapshots\/ct-[a-f0-9]{32}|benchmark.csv)|apse\.svg)/.test(
+      !/^\/(?:\?|assets\/|maps\/|api\/(?:manifest|snapshots\/ct-[a-f0-9]{32}|benchmark.csv)|leo-to-geo\.svg)/.test(
         path,
       )
     ) {

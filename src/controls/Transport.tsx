@@ -301,7 +301,7 @@ export function Transport(props: TransportProps) {
       ref={deck}
       className="ap-deck"
       aria-label="Simulation time"
-      data-apse-deck=""
+      data-leo-to-geo-deck=""
       data-expanded={expanded}
     >
       <div className="ap-playback">
