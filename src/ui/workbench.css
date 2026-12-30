@@ -1,0 +1,219 @@
+.workspace {
+  --blue: #acdafe;
+  --base: #080c12;
+  --card: #0e141c;
+  --rail: #111923;
+  --pad: clamp(20px, 3.5vw, 58px);
+  --safeL: max(var(--pad), env(safe-area-inset-left));
+  --safeR: max(var(--pad), env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  background: var(--base);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+:where(.workspace) fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.workspace[open] {
+  display: grid;
+  grid-template-rows: var(--header) minmax(0, 1fr);
+}
+.workspace::backdrop {
+  background: #05080d;
+}
+.workspace h1,
+.workspace h2,
+.workspace h3,
+.workspace h4,
+.workspace p,
+.workspace dl,
+.workspace dd {
+  margin: 0;
+}
+.workspace h1,
+.workspace h2,
+.workspace h3 {
+  letter-spacing: -0.026em;
+  font-weight: 600;
+  line-height: 1.19;
+}
+.workspace h1 {
+  font-size: clamp(1.62rem, 2.3vw, 2.28rem);
+}
+.workspace h2 {
+  font-size: 1.32rem;
+}
+.workspace h3 {
+  font-size: 1.07rem;
+}
+.workspace p {
+  line-height: 1.55;
+  color: #b4c2d0;
+}
+.workspace a {
+  color: var(--blue);
+  text-decoration: none;
+}
+.workspace a:hover {
+  text-decoration: underline;
+}
+.workspace button:focus-visible,
+.workspace summary:focus-visible,
+.workspace a:focus-visible {
+  outline-offset: -2px;
+}
+.work-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  padding: env(safe-area-inset-top) max(var(--inset), env(safe-area-inset-right)) 0
+    max(var(--inset), env(safe-area-inset-left));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.work-header .work-brand {
+  display: flex;
+  gap: 14px;
+  font-size: 1.25rem;
+  letter-spacing: 0.32em;
+  font-weight: 720;
+  padding: 0;
+}
+.work-brand img {
+  width: 40px;
+  height: 36px;
+  object-fit: contain;
+}
+.work-header nav {
+  display: flex;
+  gap: 6px;
+  height: 100%;
+  align-items: center;
+}
+.work-header nav .icon {
+  height: 100%;
+  padding-inline: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 520;
+  position: relative;
+}
+.work-header nav button[aria-current] {
+  color: var(--text);
+}
+.work-header nav button[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--orange);
+}
+.work-header nav button[aria-current] svg {
+  color: var(--orange);
+}
+.work-close {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+.work-close svg:last-child {
+  display: none;
+}
+.work-loading {
+  padding: var(--pad);
+}
+.workspace .kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 0.75rem / 1.45 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.workspace .micro {
+  font: 450 0.79rem / 1.48 var(--mono);
+  color: #a9b8c9;
+}
+.workspace .small {
+  font-size: 0.825rem;
+  color: var(--muted);
+}
+.workspace .flat-link {
+  padding: 0;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+.workspace .flat-link:hover {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .workspace {
+    --pad: 16px;
+  }
+  .workspace button,
+  .workspace input,
+  .workspace select,
+  .workspace summary {
+    min-height: 44px;
+  }
+  .work-header {
+    gap: 6px;
+    padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right));
+  }
+  .work-brand span,
+  .work-close svg:first-child,
+  .work-close span {
+    display: none;
+  }
+  .work-close svg:last-child {
+    display: block;
+  }
+  .work-header .work-brand,
+  .work-header .work-close {
+    width: 44px;
+  }
+  .work-brand img {
+    width: 36px;
+  }
+  .work-header nav {
+    gap: 0;
+  }
+  .work-header nav .icon {
+    font-size: 0.87rem;
+    padding-inline: 9px;
+    gap: 7px;
+  }
+}
+@media (max-width: 354px) {
+  .work-header nav button svg {
+    display: none;
+  }
+  .work-header nav .icon {
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .workspace {
+    --header: calc(47px + env(safe-area-inset-top));
+  }
+}

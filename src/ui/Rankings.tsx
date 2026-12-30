@@ -1,0 +1,658 @@
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  CircleHelp,
+  Database,
+  Earth,
+  Flag,
+  Globe2,
+  Landmark,
+  List,
+  Network,
+  Orbit,
+  Search,
+} from 'lucide-react'
+import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  dimensions,
+  dimensionLabels,
+  unassigned,
+  type Association,
+  type Dimension,
+} from '../core/entities'
+import { count, utc } from '../core/policy'
+import { aggregate, filtersForGroup, type Bucket, type Query } from '../core/rank'
+import { palettes } from '../core/filters'
+import { categories, type Category } from '../shared'
+import { orbitCodes, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
+import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
+import { Distribution } from './Distribution'
+import type { WorkProps } from './Workspace'
+import './rankings.css'
+
+const icons = {
+  country: Flag,
+  company: Building2,
+  agency: Landmark,
+  organization: Network,
+  owner: Database,
+}
+const objectLabels: Record<Category, string> = {
+  Payload: 'Payloads',
+  'Rocket body': 'Rocket bodies',
+  Debris: 'Debris',
+  Unknown: 'Unknown',
+}
+const dimensionDescription: Record<Dimension, string> = {
+  country: 'Catalog countries and historical groups. Multinational sources stay separate.',
+  company:
+    'Company associations from identified spacecraft, parent missions, vehicles and catalog codes.',
+  agency: 'Civil and government agencies linked to a mission or catalog source.',
+  organization:
+    'Partnerships, international organizations and other catalog groups. A joint project counts once.',
+  owner: 'Recorded source codes, including partnerships and codes without a country mapping.',
+}
+const percent = (v: number, total: number) => {
+  const n = total > 0 ? (v / total) * 100 : 0
+  return n > 0 && n < 0.1 ? '<0.1%' : n < 100 && n > 99.95 ? '>99.9%' : `${n.toFixed(1)}%`
+}
+const nameOf = (g: Bucket, by: Dimension) => g.entity?.name ?? unassigned[by]
+const totalOf = (g: Bucket) => g.counts.reduce((a, b) => a + b, 0)
+const keyOf = (group: Bucket) => group.entity?.id ?? null
+const nameMatch = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+
+function Roster({ a, s, group, back }: WorkProps & { group: Bucket; back: () => void }) {
+  const [q, setQ] = useState('')
+  const [page, go] = useState(0)
+  const size = 24
+  const list = useRef<HTMLDivElement>(null)
+  const ids = useMemo(() => {
+    const term = nameMatch(q.trim())
+    if (!term) return group.indices
+    return group.indices.filter((i) => {
+      const e = s.entries[i]
+      return nameMatch(`${e.name} ${e.id} ${e.designator ?? ''}`).includes(term)
+    })
+  }, [q, group, s.entries])
+  const pages = Math.ceil(ids.length / size)
+  const change = (n: number) => {
+    go(n)
+    if (list.current) list.current.scrollTop = 0
+  }
+  return (
+    <div className="rank-roster">
+      <button type="button" className="flat-link" onClick={back}>
+        <ArrowLeft size={16} />
+        Group overview
+      </button>
+      <label className="rank-search">
+        <Search size={16} />
+        <input
+          aria-label="Find an object in this group"
+          placeholder="Name, NORAD ID or designator"
+          type="search"
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value)
+            change(0)
+          }}
+        />
+      </label>
+      <div className="roster-nav">
+        <span className="micro">
+          {ids.length
+            ? count(1 + page * size) +
+              '–' +
+              count(Math.min((page + 1) * size, ids.length)) +
+              ' of ' +
+              count(ids.length)
+            : 'No matching objects'}
+        </span>
+        <button
+          type="button"
+          className="icon"
+          disabled={!page}
+          aria-label="Previous objects"
+          onClick={() => change(page - 1)}
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          className="icon"
+          disabled={page + 1 >= pages}
+          aria-label="Next objects"
+          onClick={() => change(page + 1)}
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+      <div ref={list} className="roster-rows">
+        {ids.slice(page * size, (page + 1) * size).map((i) => {
+          const entry = s.entries[i]
+          const kind = hardwareKind(entry)
+          const hidden = !a.visible(entry, i)
+          return (
+            <button
+              type="button"
+              key={entry.id}
+              className="icon"
+              onClick={() => {
+                a.workspace()
+                a.select({ id: entry.id, reveal: hidden })
+              }}
+            >
+              <img src={hardwareImage(kind)} data-kind={kind} alt="" />
+              <span>
+                <strong>{entry.name}</strong>
+                <small>
+                  {entry.id} · {entry.category} · {orbitTags(entry)[0]}
+                </small>
+              </span>
+              {hidden ? <em>Reveal</em> : <ArrowUpRight size={16} />}
+            </button>
+          )
+        })}
+      </div>
+      <p className="small">
+        Reveal clears filters for an object outside the current view. Objects without a valid position
+        can be inspected at their element epoch.
+      </p>
+    </div>
+  )
+}
+
+function GroupDetail({
+  a,
+  s,
+  query,
+  group,
+  total,
+  onBack,
+}: WorkProps & { query: Query; group: Bucket; total: number; onBack: () => void }) {
+  const [roster, setRoster] = useState(false)
+  const by = query.by
+  const colors = palettes[s.prefs.palette]
+  const note =
+    group.entity?.kind === 'historical'
+      ? 'Historical source grouping. This code includes multiple eras and successor states.'
+      : null
+  const title = nameOf(group, by)
+  const summary = group.rank
+    ? `Rank ${String(group.rank).padStart(2, '0')} / ${dimensionLabels[by]}`
+    : 'Outside the ranking'
+  const objectCount = totalOf(group)
+  return (
+    <aside className="rank-detail" aria-label="Group detail">
+      <button type="button" className="flat-link detail-back" onClick={onBack}>
+        <ArrowLeft size={16} />
+        All {dimensionLabels[by].toLowerCase()}
+      </button>
+      <div className="detail-heading">
+        <div className="kicker">{summary}</div>
+        <h2>{title}</h2>
+        <p>
+          {count(group.total)} {query.category ? objectLabels[query.category].toLowerCase() : 'objects'}{' '}
+          <span>·</span> {percent(group.total, total)} of this view
+        </p>
+      </div>
+      {roster ? (
+        <Roster a={a} s={s} group={group} back={() => setRoster(false)} />
+      ) : (
+        <>
+          <div className="detail-breakdown">
+            {categories.map((c, i) => (
+              <div key={c} data-active={!query.category || query.category === c}>
+                <i style={{ background: colors[i] }} />
+                <span>{objectLabels[c]}</span>
+                <strong>{count(group.counts[i])}</strong>
+              </div>
+            ))}
+          </div>
+          {query.category && (
+            <p className="small">
+              Breakdown covers all {count(objectCount)} objects in the group. The plot and actions use
+              the selected type.
+            </p>
+          )}
+          <div className="detail-actions">
+            <button
+              type="button"
+              className="primary"
+              onClick={() =>
+                a.showPopulation(
+                  filtersForGroup(
+                    query,
+                    keyOf(group),
+                    s.preview === undefined
+                      ? s.filters
+                      : { ...s.filters, altitude: s.preview ?? undefined },
+                  ),
+                )
+              }
+            >
+              <Globe2 size={17} />
+              Show on atlas
+            </button>
+            <button type="button" onClick={() => setRoster(true)}>
+              <List size={17} />
+              Browse objects
+            </button>
+          </div>
+          <Distribution s={s} group={group} />
+          {note && <p className="small">{note}</p>}
+          <p className="small">
+            {group.rank
+              ? dimensionDescription[by]
+              : 'These records have no supported match in this ranking. They may have known links in another category.'}{' '}
+            See an individual object for its evidence.
+          </p>
+          <button
+            type="button"
+            className="flat-link"
+            onClick={() =>
+              a.workspace({
+                page: 'guide',
+                lesson: by === 'country' ? 'partners' : by === 'agency' ? 'agencies' : 'sectors',
+              })
+            }
+          >
+            <BookOpen size={15} />
+            Explore space programs <ArrowUpRight size={14} />
+          </button>
+        </>
+      )}
+    </aside>
+  )
+}
+
+function Method({ a, s, close }: WorkProps & { close: () => void }) {
+  const m = s.manifest
+  return (
+    <aside className="rank-detail rank-method" aria-label="Ranking methodology">
+      <button type="button" className="flat-link" onClick={close}>
+        <ArrowLeft size={16} />
+        Back to rankings
+      </button>
+      <h2>How the counts work</h2>
+      <h3>Coverage</h3>
+      {m && (
+        <p>
+          {m.source} · {m.coverage}. {count(m.valid)} accepted, {count(m.rejected)} rejected.{' '}
+          {m.kind === 'public' && (
+            <>
+              GP fetched {utc(m.fetched)}.{' '}
+              {m.metadataTime && <>SATCAT fetched {utc(m.metadataTime)}. </>}This sample covers only the
+              listed groups.
+            </>
+          )}
+        </p>
+      )}
+      <p>
+        The loaded catalog includes accepted entries even outside their modeling window. Globe matches
+        use the current filters and available positions at {utc(s.members.instant)}. A changing clock may
+        change that set when you return.
+      </p>
+      <h3>Grouping</h3>
+      <p>
+        One object contributes to at most one row per tab. The tabs overlap. The country view uses
+        catalog sources and keeps historical codes together. Company and agency names use documented
+        associations where possible. A role can be a mission, a launcher or a debris parent. It cannot
+        establish ownership today or responsibility for a breakup.
+      </p>
+      <p>
+        Ranks use counts. Equal totals share a rank. Percentages use every object in your chosen scope,
+        orbit and type, including unmatched records. Searching hides rows and preserves ranks.
+      </p>
+      <h3>Orbit distribution</h3>
+      <p>
+        Each point uses inclination from the elements and the average of mean perigee and apogee, on a
+        logarithmic altitude scale. Multiple points can overlap. Values below the lower axis limit are
+        drawn on the baseline. Orbit tags can overlap.
+      </p>
+      <button
+        type="button"
+        className="flat-link"
+        onClick={() => {
+          a.workspace()
+          a.open('sources')
+        }}
+      >
+        <Database size={16} />
+        Data sources
+      </button>
+    </aside>
+  )
+}
+
+export default function Rankings({ a, s, initial }: WorkProps & { initial?: Association }) {
+  const simulated = s.manifest?.kind === 'demo' || s.manifest?.kind === 'benchmark'
+  const [by, setBy] = useState<Dimension>(initial?.by ?? (simulated ? 'owner' : 'country'))
+  const [category, setType] = useState<Category>()
+  const [orbit, setOrbit] = useState<OrbitCode>()
+  const [inView, setView] = useState(false)
+  const [term, search] = useState('')
+  const [selected, select] = useState<string | null | undefined>(initial?.id)
+  const [detail, setDetail] = useState(Boolean(initial))
+  const [method, setMethod] = useState(false)
+  const table = useRef<HTMLDivElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  const fixedOrbit = inView ? s.filters.orbit : undefined
+  const matches = inView ? s.members.matches : undefined
+  const query = useMemo<Query>(
+    () => ({ by, category, orbit: fixedOrbit ?? orbit, matches }),
+    [by, category, orbit, fixedOrbit, matches],
+  )
+  const result = useMemo(() => aggregate(s.entries, a.affiliations, query), [s.entries, a, query])
+  const { rows, counts, total, assigned, other } = result
+
+  const colors = palettes[s.prefs.palette]
+  const q = nameMatch(term.trim())
+  const source = s.manifest
+  const filtered = q
+    ? rows.filter((g) => nameMatch(`${nameOf(g, by)} ${g.entity?.id}`).includes(q))
+    : rows
+  const current =
+    selected === null && other.total
+      ? other
+      : (filtered.find((g) => keyOf(g) === selected) ??
+        filtered[0] ??
+        (!q && other.total ? other : undefined))
+  const amount = counts.reduce((sum, n) => sum + n, 0)
+  const selectedName = category ? objectLabels[category] : 'All objects'
+  const base = matches?.length ?? s.entries.length
+  function reset() {
+    search('')
+    select(undefined)
+    setDetail(false)
+    setMethod(false)
+    if (table.current) table.current.scrollTop = 0
+  }
+  useLayoutEffect(() => {
+    const el = title.current
+    const focus = requestAnimationFrame(() => el?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(focus)
+  }, [])
+  function goBack() {
+    setMethod(false)
+    setDetail(false)
+    table.current?.querySelector<HTMLElement>('[aria-current="true"]')?.focus({ preventScroll: true })
+  }
+  function show(group: Bucket) {
+    select(keyOf(group))
+    setDetail(true)
+    setMethod(false)
+  }
+  const highlighted = detail || method
+  return (
+    <div className="ranking-root" data-detail={highlighted}>
+      <div className="rank-top">
+        <div>
+          <h1 ref={title} tabIndex={-1}>
+            Object rankings
+          </h1>
+          <p className="small">
+            {source?.kind === 'public' ? 'CelesTrak' : (source?.source ?? 'Loading catalog')}
+            {source ? ` · ${source.coverage}` : ''}
+          </p>
+        </div>
+        <div className="rank-control">
+          <label>
+            <Database size={16} />
+            <select
+              aria-label="Ranking scope"
+              value={inView ? 'globe' : 'catalog'}
+              onChange={(e) => {
+                reset()
+                setView(e.target.value === 'globe')
+                setOrbit(undefined)
+              }}
+            >
+              <option value="catalog">Loaded catalog</option>
+              <option value="globe">Globe matches</option>
+            </select>
+          </label>
+          <label>
+            <Orbit size={16} />
+            <select
+              aria-label="Rank by orbit type"
+              disabled={Boolean(fixedOrbit)}
+              value={fixedOrbit ?? orbit ?? ''}
+              onChange={(e) => {
+                reset()
+                setOrbit((e.target.value || undefined) as OrbitCode | undefined)
+              }}
+            >
+              <option value="">
+                {inView && s.filters.scope === 'leo' ? 'LEO scope' : 'All orbits'}
+              </option>
+              {orbitCodes.map((code) => (
+                <option value={code} key={code}>
+                  {code} · {orbitInfo[code].name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="icon"
+            aria-label="How rankings work"
+            title="How rankings work"
+            onClick={() => setMethod(!method)}
+          >
+            <CircleHelp size={19} />
+          </button>
+        </div>
+      </div>
+      <fieldset className="rank-types" aria-label="Rank by object type">
+        {([undefined, ...categories] as const).map((c, i) => {
+          const id = c ? objectLabels[c] : 'All objects'
+          return (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={c === category}
+              onClick={() => {
+                reset()
+                setType(c)
+              }}
+              style={{ '--ink': c ? colors[i - 1] : 'var(--orange)' } as CSSProperties}
+            >
+              {c ? (
+                <img src={hardwareImage(categoryKind(c))} data-kind={categoryKind(c)} alt="" />
+              ) : (
+                <Earth size={38} />
+              )}
+              <span>
+                {id === 'Rocket bodies' ? (
+                  <>
+                    <span className="wide-title">Rocket bodies</span>
+                    <span className="narrow-title">Rockets</span>
+                  </>
+                ) : (
+                  id
+                )}
+              </span>
+              <strong>{count(c ? counts[i - 1] : amount)}</strong>
+            </button>
+          )
+        })}
+      </fieldset>
+      {simulated && (
+        <p className="rank-advisory">
+          Synthetic demo · Only simulated source codes are available.{' '}
+          <button
+            type="button"
+            className="flat-link"
+            onClick={() => {
+              a.workspace()
+              a.open('sources')
+            }}
+          >
+            Data sources <ArrowUpRight size={14} />
+          </button>
+        </p>
+      )}
+      {source?.kind === 'import' && (
+        <p className="rank-advisory">
+          Local import · All affiliations come from unverified file fields.
+        </p>
+      )}
+      <div className="rank-columns">
+        <section className="rank-main" aria-label="Ranked groups">
+          <fieldset className="rank-tabs" aria-label="Group objects by">
+            {dimensions.map((field) => {
+              const Icon = icons[field]
+              return (
+                <button
+                  type="button"
+                  className="icon"
+                  key={field}
+                  aria-pressed={field === by}
+                  onClick={() => {
+                    reset()
+                    setBy(field)
+                  }}
+                >
+                  <Icon size={16} />
+                  {dimensionLabels[field]}
+                </button>
+              )
+            })}
+          </fieldset>
+          <div className="rank-tools">
+            <label className="rank-search">
+              <Search size={16} />
+              <input
+                type="search"
+                aria-label="Search rankings"
+                placeholder={`Search ${dimensionLabels[by].toLowerCase()}`}
+                value={term}
+                onChange={(e) => {
+                  search(e.target.value)
+                  select(undefined)
+                  setMethod(false)
+                  setDetail(false)
+                  if (table.current) table.current.scrollTop = 0
+                }}
+              />
+            </label>
+            <div className="rank-coverage">
+              <span>
+                <b>{count(assigned)}</b> of {count(total)} grouped
+              </span>
+              <button type="button" className="flat-link" onClick={() => setMethod(true)}>
+                {percent(assigned, total)} coverage <CircleHelp size={13} />
+              </button>
+            </div>
+          </div>
+          <div className="rank-labels rank-grid">
+            <span>#</span>
+            <span>
+              {dimensionLabels[by]} · {count(filtered.length)}
+            </span>
+            <span>Share of view</span>
+            <span>{selectedName}</span>
+            <span>Share</span>
+          </div>
+          <div className="rank-rows" ref={table}>
+            {filtered.map((group) => {
+              const id = keyOf(group)
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  className="icon rank-grid rank-result"
+                  aria-current={!method && group === current ? 'true' : undefined}
+                  onClick={() => show(group)}
+                >
+                  <span className="ordinal">{group.rank}</span>
+                  <span className="rank-name">
+                    {nameOf(group, by)}
+                    {by === 'owner' && group.entity?.kind !== 'synthetic' && <small>{id}</small>}
+                  </span>
+                  <span className="rank-track" aria-hidden="true">
+                    <i style={{ width: `${(100 * group.total) / Math.max(1, total)}%` }} />
+                  </span>
+                  <strong>{count(group.total)}</strong>
+                  <span className="micro">{percent(group.total, total)}</span>
+                </button>
+              )
+            })}
+            {!filtered.length && (
+              <div className="rank-empty">
+                <Search size={20} />
+                <h3>
+                  {q ? 'No matching groups' : total ? 'No supported matches' : 'No objects in this view'}
+                </h3>
+                <p>
+                  {q
+                    ? 'Try a different name or code.'
+                    : total
+                      ? 'See source codes or inspect the unmatched records below.'
+                      : 'Choose another type or clear the orbit and scope filters.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    reset()
+                    if (!q) {
+                      if (total) setBy('owner')
+                      else {
+                        setType(undefined)
+                        setOrbit(undefined)
+                        setView(false)
+                      }
+                    }
+                  }}
+                >
+                  {q ? 'Clear search' : total ? 'View source codes' : 'Show full catalog'}
+                </button>
+              </div>
+            )}
+          </div>
+          <div className="rank-foot">
+            {other.total > 0 ? (
+              <button type="button" className="flat-link" onClick={() => show(other)}>
+                {unassigned[by]} · {count(other.total)} <ChevronRight size={15} />
+              </button>
+            ) : (
+              <span>All {count(total)} grouped</span>
+            )}
+            <span>
+              {inView
+                ? s.preview === undefined
+                  ? 'Globe matches'
+                  : 'Altitude preview'
+                : 'Loaded catalog'}{' '}
+              · {query.orbit ? `${query.orbit} ${count(amount)} of ` : ''}
+              {count(base)}
+            </span>
+          </div>
+        </section>
+        {method ? (
+          <Method a={a} s={s} close={goBack} />
+        ) : current ? (
+          <GroupDetail
+            key={JSON.stringify([by, category, query.orbit, keyOf(current), inView])}
+            a={a}
+            s={s}
+            query={query}
+            group={current}
+            total={total}
+            onBack={goBack}
+          />
+        ) : (
+          <aside className="rank-detail no-group">
+            <Earth size={28} />
+            <p>Choose a group to see its objects and orbital distribution.</p>
+          </aside>
+        )}
+      </div>
+    </div>
+  )
+}
