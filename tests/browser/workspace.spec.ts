@@ -461,6 +461,32 @@ test.describe('phone study and rankings', () => {
   })
 })
 
+test('phone ranking panels return keyboard focus to their own opener', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await loadKnown(page)
+  await enter(page, 'Rankings')
+  const row = desk(page).locator('.rank-result').nth(1)
+  await row.press('Enter')
+  const back = action(page, 'All countries')
+  await expect(back).toBeFocused()
+  const browse = action(page, 'Browse objects')
+  await browse.press('Enter')
+  await expect(action(page, 'Group overview')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(browse).toBeFocused()
+  await back.press('Enter')
+  await expect(row).toBeFocused()
+  for (const opener of [
+    action(page, 'How rankings work'),
+    desk(page).locator('.rank-coverage button'),
+  ]) {
+    await opener.press('Enter')
+    await expect(action(page, 'Back to rankings')).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(opener).toBeFocused()
+  }
+})
+
 test('large text and narrow workspaces keep counts, labels and lessons readable', async ({ page }) => {
   await loadKnown(page, true)
   await enter(page, 'Rankings')

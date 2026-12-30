@@ -17,7 +17,7 @@ import {
   Satellite,
   Search,
 } from 'lucide-react'
-import { type CSSProperties, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type Ref, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Operation } from '../catalog/operations'
 import { provisional } from '../catalog/origins'
 import {
@@ -77,7 +77,8 @@ function Roster({
   group,
   query,
   back,
-}: WorkProps & { group: Bucket; query: Query; back: () => void }) {
+  backRef,
+}: WorkProps & { group: Bucket; query: Query; back: () => void; backRef: Ref<HTMLButtonElement> }) {
   const [q, setQ] = useState('')
   const [requestedPage, go] = useState(0)
   const size = 24
@@ -99,7 +100,7 @@ function Roster({
   }
   return (
     <div className="rank-roster">
-      <button type="button" className="flat-link" onClick={back}>
+      <button type="button" className="flat-link" ref={backRef} onClick={back}>
         <ArrowLeft size={16} />
         Group overview
       </button>
@@ -209,6 +210,12 @@ function GroupDetail({
   onBack,
 }: WorkProps & { query: Query; group: Bucket; total: number; onBack: () => void }) {
   const [roster, setRoster] = useState(false)
+  const rosterAction = useRef<HTMLButtonElement>(null)
+  const previousRoster = useRef(roster)
+  useLayoutEffect(() => {
+    if (previousRoster.current !== roster) rosterAction.current?.focus()
+    previousRoster.current = roster
+  }, [roster])
   const by = query.by
   const colors = palettes[s.prefs.palette]
   const note =
@@ -243,7 +250,14 @@ function GroupDetail({
         </p>
       </div>
       {roster ? (
-        <Roster a={a} s={s} group={group} query={query} back={() => setRoster(false)} />
+        <Roster
+          a={a}
+          s={s}
+          group={group}
+          query={query}
+          backRef={rosterAction}
+          back={() => setRoster(false)}
+        />
       ) : (
         <>
           {by === 'parent' ? (
@@ -296,7 +310,7 @@ function GroupDetail({
               <Globe2 size={17} />
               Show on atlas
             </button>
-            <button type="button" onClick={() => setRoster(true)}>
+            <button type="button" ref={rosterAction} onClick={() => setRoster(true)}>
               <List size={17} />
               Browse objects
             </button>
@@ -431,6 +445,9 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
   const [method, setMethod] = useState(false)
   const table = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
+  const columns = useRef<HTMLDivElement>(null)
+  const opener = useRef<HTMLButtonElement | null>(null)
+  const returning = useRef(false)
   const fixedOrbit = inView ? s.filters.orbit : undefined
   const matches = inView ? s.members.matches : undefined
   const query = useMemo<Query>(
@@ -478,12 +495,36 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
   useLayoutEffect(() => {
     title.current?.focus({ preventScroll: true })
   }, [])
+  // At narrow widths the list and the detail are mutually exclusive. Focus only
+  // after the layout has switched. The desktop group's Back button stays hidden.
+  useLayoutEffect(() => {
+    if (method || detail) {
+      const back = columns.current?.querySelector<HTMLButtonElement>('.rank-detail > button')
+      // A direct link can mount the detail before its parent dialog opens.
+      if (back?.closest('dialog:not([open])')) queueMicrotask(() => back.focus())
+      else back?.focus()
+    } else if (returning.current) {
+      returning.current = false
+      const target = opener.current?.isConnected
+        ? opener.current
+        : (columns.current?.querySelector<HTMLButtonElement>(
+            '[aria-current="true"], .rank-foot button',
+          ) ?? title.current)
+      opener.current = null
+      target?.focus()
+    }
+  }, [detail, method])
   function goBack() {
+    returning.current = true
     setMethod(false)
     setDetail(false)
-    table.current?.querySelector<HTMLElement>('[aria-current="true"]')?.focus({ preventScroll: true })
   }
-  function show(group: Bucket) {
+  function showMethod(button: HTMLButtonElement) {
+    opener.current = button
+    setMethod(true)
+  }
+  function show(group: Bucket, button: HTMLButtonElement) {
+    opener.current = button
     select(keyOf(group))
     setDetail(true)
     setMethod(false)
@@ -550,7 +591,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
             className="icon"
             aria-label="How rankings work"
             title="How rankings work"
-            onClick={() => setMethod(!method)}
+            onClick={(e) => (method ? setMethod(false) : showMethod(e.currentTarget))}
           >
             <CircleHelp size={19} />
           </button>
@@ -658,7 +699,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           Local import · All affiliations come from unverified file fields.
         </p>
       )}
-      <div className="rank-columns">
+      <div className="rank-columns" ref={columns}>
         <section className="rank-main" aria-label="Ranked groups">
           <fieldset
             className="rank-tabs"
@@ -706,7 +747,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
               <span>
                 <b>{count(assigned)}</b> of {count(total)} grouped
               </span>
-              <button type="button" className="flat-link" onClick={() => setMethod(true)}>
+              <button type="button" className="flat-link" onClick={(e) => showMethod(e.currentTarget)}>
                 {percent(assigned, total)} coverage <CircleHelp size={13} />
               </button>
             </div>
@@ -729,7 +770,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                   key={id}
                   className="icon rank-grid rank-result"
                   aria-current={!method && group === current ? 'true' : undefined}
-                  onClick={() => show(group)}
+                  onClick={(e) => show(group, e.currentTarget)}
                 >
                   <span className="ordinal">{group.rank}</span>
                   <span className="rank-name">
@@ -770,10 +811,10 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(e) => {
                     reset()
                     if (!q) {
-                      if (total && by === 'owner') show(other)
+                      if (total && by === 'owner') show(other, e.currentTarget)
                       else if (total) setBy('owner')
                       else {
                         changeType()
@@ -796,7 +837,7 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           </div>
           <div className="rank-foot">
             {other.total > 0 ? (
-              <button type="button" className="flat-link" onClick={() => show(other)}>
+              <button type="button" className="flat-link" onClick={(e) => show(other, e.currentTarget)}>
                 {unassigned[by]} · {count(other.total)} <ChevronRight size={15} />
               </button>
             ) : (
@@ -827,6 +868,10 @@ export default function Rankings({ a, s, initial }: WorkProps & { initial?: Asso
           />
         ) : (
           <aside className="rank-detail no-group">
+            <button type="button" className="flat-link detail-back" onClick={goBack}>
+              <ArrowLeft size={16} />
+              Back to rankings
+            </button>
             <Earth size={28} />
             <p>Choose a group to see its objects and orbital distribution.</p>
           </aside>
