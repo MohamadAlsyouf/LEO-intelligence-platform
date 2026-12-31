@@ -163,7 +163,38 @@ async function start() {
       res.end()
       return
     }
-    const path = new URL(req.url || '/', 'http://localhost').pathname
+    const url = new URL(req.url || '/', 'http://localhost')
+    const path = url.pathname
+    if (path === '/api/editions') {
+      res.setHeader('Cache-Control', 'private, no-store')
+      // A reverse proxy can rewrite Host and omit Origin on a GET. Keep
+      // history private even when such a proxy reaches the loopback port.
+      if ((!dev && additional) || req.headers['sec-fetch-site'] === 'cross-site') {
+        res.writeHead(403)
+        res.end()
+        return
+      }
+      const object = url.searchParams.get('object') ?? undefined
+      if (
+        url.searchParams.size &&
+        (url.searchParams.size !== 1 || !object || !/^[1-9]\d{0,8}$/.test(object))
+      ) {
+        res.writeHead(400)
+        res.end()
+        return
+      }
+      try {
+        const history = provider
+          ? await provider.editions(object)
+          : { editions: [], comparison: null, ...(object && { matches: [] }) }
+        res.writeHead(200, { 'Content-Type': mime['.json'] })
+        res.end(req.method === 'HEAD' ? undefined : JSON.stringify(history))
+      } catch {
+        res.writeHead(503)
+        res.end()
+      }
+      return
+    }
     if (path === '/api/manifest') {
       // Read the publication last. If a writer finishes between the reads,
       // the browser gets either its new edition or another short poll.

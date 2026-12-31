@@ -1,4 +1,5 @@
 import { MAX_IMPORT_BYTES } from '../../src/catalog/gp'
+import type { EditionHistory } from '../../src/editions'
 import type { Manifest } from '../../src/shared'
 import { type Attempt, DiskCache, type Ledger } from './cache'
 import { type Access, ProviderError } from './contracts'
@@ -14,6 +15,7 @@ import {
   StagedCatalog,
   updateMarker,
 } from './data'
+import { editionReader } from './editions'
 import { spaceTrack } from './sattrack'
 import { boundedBody } from './transfer'
 
@@ -53,6 +55,7 @@ export interface CatalogProvider {
   /** Includes an active writer in a separate local process sharing the same cache. */
   refreshing(): Promise<boolean>
   manifest(): Promise<Manifest | null>
+  editions(object?: string): Promise<EditionHistory>
   retains(id: string): Promise<boolean>
   read(id: string): Promise<Uint8Array | null>
   status(): Promise<string>
@@ -343,6 +346,7 @@ export function createProvider(options: Options): CatalogProvider {
         return null
       }
     },
+    editions: editionReader(cache, options.cacheDir),
     async retains(id) {
       return (await cache.load()).published.some((m) => m.id === id && m.retain)
     },

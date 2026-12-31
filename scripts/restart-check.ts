@@ -6,6 +6,7 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Ledger } from '../server/providers/cache'
 import { validatePublicBytes } from '../src/catalog/snapshot'
+import { decodeHistory } from '../src/editions'
 import type { Manifest } from '../src/shared'
 
 const base = Date.UTC(2026, 0, 3)
@@ -26,7 +27,7 @@ type Reply = { manifest: Manifest | null; refreshing: boolean; status: string }
 
 // Use the actual production listener and its startup scheduling. Only the
 // provider transport and wall clock are substituted, before the entry loads.
-async function boot(time: number, { port = 4213, version = time, hold = false } = {}) {
+async function boot(time: number, { port = 4213, version = time, hold = false, proxy = false } = {}) {
   const origin = `http://127.0.0.1:${port}`
   const child = spawn(
     process.execPath,
@@ -47,7 +48,7 @@ async function boot(time: number, { port = 4213, version = time, hold = false } 
         CI: '',
         LEO_TO_GEO_OFFLINE: '0',
         LEO_TO_GEO_CACHE_ONLY: '0',
-        LEO_TO_GEO_ORIGIN: '',
+        LEO_TO_GEO_ORIGIN: proxy ? 'https://example.invalid' : '',
         LEO_TO_GEO_CACHE_DIR: cache,
         LEO_TO_GEO_DEBRIS: '0',
         LEO_TO_GEO_SATCAT: '0',
@@ -105,7 +106,12 @@ async function boot(time: number, { port = 4213, version = time, hold = false } 
     assert.equal(snapshot.records.length, 1042)
     return snapshot.manifest
   }
-  return { stop, manifest, verified, pid: child.pid }
+  async function editions(object?: string) {
+    const response = await get(object ? `/api/editions?object=${object}` : '/api/editions')
+    assert.equal(response.headers.get('cache-control'), 'private, no-store')
+    return decodeHistory(await response.json(), object)
+  }
+  return { stop, manifest, verified, pid: child.pid, editions, origin }
 }
 
 async function restart(time: number, version = time) {
@@ -135,6 +141,12 @@ try {
   assert.match(busy.status, /update in progress/i)
   assert.deepEqual(busy.manifest, first.manifest)
   assert.deepEqual(await peer.verified(first.manifest.id), first.manifest)
+  const during = await peer.editions()
+  assert.deepEqual(
+    during.editions.map((e) => e.id),
+    [first.manifest.id],
+  )
+  assert.equal(during.comparison, null)
   assert.deepEqual(await readdir(lock), [owner])
   const initial = [`${base} gp`, `${base} gp-active`, `${start} gp`, `${start} gp-active`]
   assert.deepEqual(await requests(), initial)
@@ -181,6 +193,41 @@ try {
   assert.deepEqual((await peer.manifest()).manifest, latest.manifest)
   assert.deepEqual(await peer.verified(latest.manifest.id), latest.manifest)
   assert.deepEqual(await peer.verified(first.manifest.id), first.manifest)
+  const saved = await peer.editions('100000')
+  assert.deepEqual(
+    saved.editions.map((e) => e.id),
+    [latest.manifest.id, first.manifest.id],
+  )
+  assert.deepEqual(
+    saved.matches?.map((r) => r.snapshot),
+    [latest.manifest.id, first.manifest.id],
+  )
+  assert.equal(saved.comparison?.added.total, 0)
+  assert.equal(saved.comparison?.removed.total, 0)
+  assert.deepEqual(saved.comparison?.epochs, { newer: 1042, older: 0, same: 0, excluded: 0 })
+  const endpoint = `${peer.origin}/api/editions`
+  for (const term of [
+    '?object=',
+    '?object=01',
+    '?object=0',
+    '?object=1000000000',
+    '?extra=1',
+    '?object=1&object=2',
+    '?object=1&x=2',
+  ]) {
+    assert.equal((await fetch(endpoint + term)).status, 400)
+  }
+  const head = await fetch(endpoint, { method: 'HEAD' })
+  assert.equal(head.status, 200)
+  assert.equal(await head.text(), '')
+  assert.equal((await fetch(endpoint, { method: 'POST' })).status, 405)
+  assert.equal((await fetch(endpoint, { headers: { Origin: 'https://other.invalid' } })).status, 403)
+  assert.equal((await fetch(endpoint, { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403)
+  assert.deepEqual(await requests(), [...initial, `${next} gp`, `${fresh} gp`, `${fresh} gp-active`])
+  const behindProxy = await boot(fresh, { proxy: true })
+  assert.equal((await fetch(`${behindProxy.origin}/api/editions`)).status, 403)
+  assert.deepEqual((await behindProxy.manifest()).manifest, latest.manifest)
+  await behindProxy.stop()
   assert.deepEqual(await requests(), [...initial, `${next} gp`, `${fresh} gp`, `${fresh} gp-active`])
   console.log(
     'Verified two editions of 1,042 objects across restarts with seven fixture requests and zero upstream calls.',

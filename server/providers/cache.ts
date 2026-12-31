@@ -87,7 +87,7 @@ function busy(error: unknown) {
 
 // A Windows reader or sync client can briefly keep an open file from being
 // replaced. Retry only an idempotent filesystem operation, never a download.
-async function retryBusy<T>(operation: () => Promise<T>): Promise<T> {
+export async function retryBusy<T>(operation: () => Promise<T>): Promise<T> {
   for (let delay = 20; ; delay *= 2) {
     try {
       return await operation()
