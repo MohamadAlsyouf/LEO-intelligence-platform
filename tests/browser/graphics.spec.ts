@@ -31,6 +31,41 @@ async function onScreen(page: Page) {
   expect(ok).toBe(true)
 }
 
+test('a blocked worker shows an actionable startup message', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'Worker', { value: undefined })
+  })
+  await page.goto('/?lab=1')
+  await expect(page.getByRole('alert')).toContainText('web workers')
+  await expect(button(page, 'Reload atlas')).toBeEnabled()
+})
+
+test('a blocked canvas releases the catalog worker and offers a working reload', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('canvas-blocked-once')) return
+    sessionStorage.setItem('canvas-blocked-once', '1')
+    const active = new Set<Worker>()
+    const send = Worker.prototype.postMessage
+    const close = Worker.prototype.terminate
+    Worker.prototype.postMessage = function (...args) {
+      active.add(this)
+      return Reflect.apply(send, this, args)
+    }
+    Worker.prototype.terminate = function () {
+      active.delete(this)
+      close.call(this)
+    }
+    Object.assign(window, { active })
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null })
+  })
+  await page.goto('/?lab=1')
+  await expect(page.getByRole('alert')).toContainText('2D map')
+  expect(await page.evaluate(() => Reflect.get(window, 'active').size)).toBe(0)
+  await button(page, 'Reload atlas').click()
+  await ready(page)
+  await expect(button(page, 'Pause')).toBeEnabled()
+})
+
 test('2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable', async ({
   page,
 }) => {

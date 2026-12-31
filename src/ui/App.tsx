@@ -58,13 +58,27 @@ const titles: Record<Panel, string> = {
 const useSignal = <T,>(s: Signal<T>) => useSyncExternalStore(s.listen, s.read)
 type Part = { a: Atlas; s: Model }
 
-function Surface({ a }: { a: Atlas }) {
+function Surface({ a, unavailable }: { a: Atlas; unavailable: (reason: string) => void }) {
   const ref = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     if (!ref.current) return
-    // Let the catalog worker start while the main thread initializes WebGL.
-    a.start()
-    const scene = new Display(ref.current, a)
+    let scene: Display
+    let started = false
+    try {
+      // Let the catalog worker start while the main thread initializes WebGL.
+      a.start()
+      started = true
+      scene = new Display(ref.current, a)
+    } catch {
+      // No effect cleanup will run if construction fails before we return it.
+      a.dispose()
+      unavailable(
+        started
+          ? 'The globe and 2D map could not start. Check that your browser allows canvas graphics.'
+          : 'The orbit calculator could not start. Check that your browser allows web workers.',
+      )
+      return
+    }
     if (
       ['127.0.0.1', 'localhost'].includes(location.hostname) &&
       /[?&](lab=1|bench=)/.test(location.search)
@@ -76,7 +90,7 @@ function Surface({ a }: { a: Atlas }) {
       a.dispose()
       Reflect.deleteProperty(window, '__leoToGeo')
     }
-  }, [a])
+  }, [a, unavailable])
   return (
     <section
       // biome-ignore lint/a11y/noNoninteractiveTabindex: This region handles keyboard orbit, zoom and nearest-point selection.
@@ -482,8 +496,10 @@ function showLoading(dialog: HTMLDialogElement | null) {
 
 export function App() {
   const [atlas] = useState(() => new Atlas())
+  const [problem, setProblem] = useState<string>()
   const s = useSignal(atlas.model)
   useEffect(() => {
+    if (problem) return
     const keys = (event: KeyboardEvent) => {
       if (
         atlas.s.workspace ||
@@ -504,7 +520,20 @@ export function App() {
     }
     window.addEventListener('keydown', keys)
     return () => window.removeEventListener('keydown', keys)
-  }, [atlas])
+  }, [atlas, problem])
+  if (problem) {
+    return (
+      <main className="startup-error">
+        <section role="alert">
+          <h1>Atlas unavailable</h1>
+          <p>{problem}</p>
+          <button type="button" className="primary" onClick={() => location.reload()}>
+            Reload atlas
+          </button>
+        </section>
+      </main>
+    )
+  }
   return (
     <div
       className="atlas"
@@ -545,7 +574,7 @@ export function App() {
           Modeled satellites. Rotate with arrow keys, zoom with plus or minus, or open the catalog. Press
           slash to search.
         </p>
-        <Surface a={atlas} />
+        <Surface a={atlas} unavailable={setProblem} />
         <Hud a={atlas} s={s} />
         <PanelArea a={atlas} s={s} />
         <input

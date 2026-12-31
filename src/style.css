@@ -52,6 +52,26 @@ body {
   font-size: 0.9375rem;
   line-height: 1.4;
 }
+.startup-error {
+  display: grid;
+  height: 100%;
+  overflow: auto;
+  place-items: center;
+  padding: 24px;
+}
+.startup-error section {
+  max-width: 26rem;
+}
+.startup-error h1 {
+  font-size: 1.4rem;
+}
+.startup-error p {
+  color: var(--muted);
+}
+.startup-error .primary {
+  min-height: 44px;
+  padding-inline: 20px;
+}
 button,
 input,
 select,
