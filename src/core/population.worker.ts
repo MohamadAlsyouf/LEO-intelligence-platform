@@ -22,6 +22,21 @@ let running = false
 const issues: string[] = []
 let storeAfterIndex: Uint8Array | undefined
 
+async function storedPublic(id: string) {
+  const saved = await cachedSnapshot()
+  if (!saved || saved.id !== id) throw Error('The stored snapshot is unavailable.')
+  try {
+    const snapshot = await validatePublicBytes(saved.bytes, id)
+    // Migrate a prior offline copy only after the usual validation and indexing.
+    if (saved.previous && snapshot.manifest.retain) storeAfterIndex = saved.bytes
+    return snapshot
+  } catch (error) {
+    if (globalThis.crypto?.subtle && saved.bytes instanceof Uint8Array)
+      await discardBrokenCopy(saved).catch(() => {})
+    throw error
+  }
+}
+
 async function load(source: Source): Promise<Snapshot> {
   switch (source.kind) {
     case 'demo':
@@ -72,19 +87,10 @@ async function load(source: Source): Promise<Snapshot> {
     }
     case 'public': {
       if (!/^ct-[0-9a-f]{32}$/.test(source.id)) throw Error('Invalid public snapshot ID.')
-      if (source.cached) {
-        const saved = await cachedSnapshot()
-        if (!saved || saved.id !== source.id) throw Error('The stored snapshot is unavailable.')
-        try {
-          const snapshot = await validatePublicBytes(saved.bytes, source.id)
-          // Migrate a prior offline copy only after the usual validation and indexing.
-          if (saved.previous && snapshot.manifest.retain) storeAfterIndex = saved.bytes
-          return snapshot
-        } catch (error) {
-          if (globalThis.crypto?.subtle && saved.bytes instanceof Uint8Array)
-            await discardBrokenCopy(saved).catch(() => {})
-          throw error
-        }
+      if (source.cached) return storedPublic(source.id)
+      if (source.preferStored) {
+        const saved = await storedPublic(source.id).catch(() => undefined)
+        if (saved) return saved
       }
       const response = await fetch(`/api/snapshots/${source.id}`, {
         signal: AbortSignal.timeout(30_000),

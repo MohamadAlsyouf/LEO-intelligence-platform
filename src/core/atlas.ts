@@ -163,7 +163,7 @@ export class Atlas {
   private serviceEdition?: Manifest
   private rejectedCache?: string
   private media = matchMedia('(prefers-reduced-motion: reduce)')
-  private pendingPublic?: { manifest: Manifest; cached: boolean }
+  private pendingPublic?: { plan: FetchPlan; pop: Population }
   private latestCached = false
   private globeMarked = false
   private catalogMarked = false
@@ -274,26 +274,52 @@ export class Atlas {
       this.notice('This link is invalid or from an unsupported version. Showing the local view.', 0)
     }
   }
-  private consider(manifest: Manifest, cached = false) {
-    const current = this.s.manifest
+  private discardPending() {
+    this.pendingPublic?.pop.dispose()
+    this.pendingPublic = undefined
+  }
+  private activatePending() {
+    const next = this.pendingPublic
+    if (!next) return false
+    if (this.touched && this.population) {
+      this.discardPending()
+      return false
+    }
+    this.pendingPublic = undefined
+    this.load(next.plan, next.pop)
+    return true
+  }
+  private consider(manifest: Manifest, cached = false, preferStored = false) {
+    const { manifest: current, latest } = this.s
+    const incoming = this.pendingPublic || (this.loading && latest?.id === this.attemptedPublic)
+    // Polling may finish out of order, even while the demo is still starting.
     if (
       (current?.kind === 'public' && current.generated > manifest.generated) ||
-      (this.latestCached && this.s.latest && this.s.latest.generated > manifest.generated)
+      ((this.latestCached || incoming) && latest && latest.generated > manifest.generated)
     ) {
       this.patch({ status: 'Service returned an older publication. Keeping the newer local snapshot.' })
       return
     }
+    if (incoming && latest?.id === manifest.id) return
     this.latestCached = cached
     this.patch({ latest: manifest })
-    if (manifest.id === this.s.manifest?.id || this.pendingPublic?.manifest.id === manifest.id) return
-    if (!this.touched && !this.guardSwitch && manifest.id !== this.attemptedPublic) {
-      if (!this.s.manifest && this.loading) {
-        this.pendingPublic = { manifest, cached }
-        return
-      }
-      this.attemptedPublic = manifest.id
-      this.load({ source: { kind: 'public', id: manifest.id, cached }, auto: true })
+    if (
+      manifest.id === current?.id ||
+      (this.touched && current) ||
+      this.guardSwitch ||
+      manifest.id === this.attemptedPublic
+    )
+      return
+    const source: Source = { kind: 'public', id: manifest.id, cached, preferStored }
+    const plan = { source, auto: true }
+    if (!current && this.loading && !this.attemptedPublic) {
+      // Start once the service and device editions have been compared. Leave
+      // the first usable demo and any user action in control of activation.
+      this.discardPending()
+      this.pendingPublic = { plan, pop: new Population(source) }
+      return
     }
+    this.load(plan)
   }
   refresh = async (manual = false) => {
     if (this.stopped || this.benchmark) return
@@ -331,11 +357,16 @@ export class Atlas {
     }
     if (this.stopped || sequence !== this.publicSequence) return
     const saved = await browser
+    let preferStored = false
     if (this.stopped || sequence !== this.publicSequence) return
     if (saved && saved.id !== this.rejectedCache) {
       try {
         const m = validateManifest(saved)
-        if (m.kind === 'public' && m.retain && (!service || m.generated > service.generated)) {
+        if (m.kind === 'public' && m.retain && service?.id === m.id) {
+          // The worker still verifies every byte. A bad or missing copy
+          // falls through to the normal service request for this exact ID.
+          preferStored = service.retain && m.generated === service.generated && m.bytes === service.bytes
+        } else if (m.kind === 'public' && m.retain && (!service || m.generated > service.generated)) {
           if (service)
             this.patch({
               status: 'Service returned an older publication. Checking the newer local snapshot.',
@@ -347,7 +378,7 @@ export class Atlas {
         /* Discard invalid persisted data. */
       }
     }
-    if (service) this.consider(service)
+    if (service) this.consider(service, false, preferStored)
     if (!updating) this.recheck = 0
     if (this.stopped || sequence !== this.publicSequence || !this.s.prefs.autoRefresh) return
     const delay = updating && this.recheck++ < 45 ? 2500 : 300_000
@@ -355,11 +386,14 @@ export class Atlas {
   }
   private cancelSource() {
     this.sourceGeneration++
+    this.discardPending()
     this.loading?.dispose()
     this.loading = undefined
   }
-  private load(plan: FetchPlan) {
+  private load(plan: FetchPlan, prepared?: Population) {
     this.cancelSource()
+    if (plan.auto && plan.source.kind === 'public' && this.s.latest?.id === plan.source.id)
+      this.attemptedPublic = plan.source.id
     if (plan.source.kind === 'public' && !plan.source.cached) this.failedPublic = undefined
     const generation = this.sourceGeneration
     this.patch({
@@ -370,12 +404,15 @@ export class Atlas {
             ? 'Checking GP file…'
             : 'Preparing orbit models…',
     })
-    const pop = new Population(
-      plan.source,
+    const pop = prepared ?? new Population(plan.source)
+    this.loading = pop
+    pop.listen(
       (manifest, issues) => {
         const activate = () => {
           if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
-          if (plan.auto && this.touched) {
+          // Respect interaction with an existing population. If startup
+          // failed there is no scene to keep, so finish the first load.
+          if (plan.auto && this.touched && this.population) {
             this.cancelSource()
             this.patch({ busy: '' })
             return
@@ -401,6 +438,7 @@ export class Atlas {
         this.loading = undefined
         pop.dispose()
         this.patch({ busy: '' })
+        if (plan.startup && plan.source.kind === 'demo' && this.activatePending()) return
         const missing = () => {
           if (generation !== this.sourceGeneration || this.stopped) return
           if (plan.scene && plan.source.kind !== 'demo') {
@@ -457,13 +495,13 @@ export class Atlas {
                 return
               }
               // A link or explicit switch always requires its exact edition.
-              // Only untouched startup may fall back to a different public copy.
+              // A failed startup can still use a verified copy. Never
+              // replace an active scene after the user has touched it.
               if (
                 saved &&
                 saved.id !== this.rejectedCache &&
                 plan.auto &&
-                !this.touched &&
-                this.s.manifest?.kind === 'demo'
+                (!this.s.manifest || (!this.touched && this.s.manifest.kind === 'demo'))
               ) {
                 try {
                   const meta = validateManifest(saved)
@@ -480,12 +518,12 @@ export class Atlas {
         } else missing()
       },
     )
-    this.loading = pop
   }
   private commit(pop: Population, manifest: Manifest, issues: string[], plan: FetchPlan) {
-    const preserve = Boolean(
-      plan.startup && this.touched && !this.s.manifest && manifest.kind === 'demo',
-    )
+    const preserve =
+      this.touched &&
+      !this.s.manifest &&
+      ((plan.startup && manifest.kind === 'demo') || (plan.auto && manifest.kind === 'public'))
     this.population?.dispose()
     this.population = pop
     this.loading = undefined
@@ -522,6 +560,12 @@ export class Atlas {
             ? Math.round(manifest.epochs[1])
             : DEMO_UTC
     if (!preserve) this.clock.reset(this.anchor, manifest.kind === 'public')
+    else if (manifest.kind === 'public' && !this.pendingSeek) {
+      // Apply a startup pause or speed change at current UTC. Leave a
+      // deliberate choice of simulation time alone.
+      if (this.clock.rate === 1) this.clock.reset(this.anchor, true)
+      else this.clock.set(this.anchor, this.clock.rate)
+    }
     this.t = this.clock.at()
     this.lastHeights = 0
     this.lastUi = 0
@@ -556,16 +600,11 @@ export class Atlas {
     // Publish the matching membership and time before the next paint.
     if (plan.auto) this.tick(performance.now())
     else this.population.at(this.clock.at(), this.clock.rate)
-    if (this.pendingPublic) {
-      const incoming = this.pendingPublic
-      this.pendingPublic = undefined
-      this.consider(incoming.manifest, incoming.cached)
-    }
+    this.activatePending()
   }
   switchSource = (source: Source) => {
     this.touch()
     this.guardSwitch = true
-    this.pendingPublic = undefined
     this.patch({ sourceMessage: '' })
     this.load({ source })
   }
@@ -1050,7 +1089,6 @@ export class Atlas {
     this.touch()
     this.guardSwitch = true
     this.restored = true
-    this.pendingPublic = undefined
     this.cancelSource()
     this.patch({ sourceMessage: '', busy: '', workspace: undefined })
     if (scene.snapshot === this.s.manifest?.id) {

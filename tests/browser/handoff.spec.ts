@@ -1,6 +1,6 @@
 import type { WorkerRequest } from '../../src/core/buffers'
 import { DEMO_ID } from '../../src/core/generate'
-import { expect, mock, open, pause, test, wall } from './model'
+import { expect, mock, open, pause, ready, test, wall } from './model'
 
 for (const action of ['wait', 'pause', 'boundary'] as const) {
   test(`keep positions during a slow public update · ${action}`, async ({ page }) => {
@@ -66,5 +66,57 @@ for (const action of ['wait', 'pause', 'boundary'] as const) {
       live: action !== 'pause',
     })
     expect(after.matches).toBeGreaterThan(0)
+  })
+}
+
+for (const action of ['adopt', 'search'] as const) {
+  test(`public worker can finish before the first demo · ${action}`, async ({ page }) => {
+    await page.clock.setFixedTime(wall)
+    // Delay the first worker only. Let the other load, verify and index the
+    // entire public fixture before the user can see either catalog.
+    await page.addInitScript(() => {
+      const post = Worker.prototype.postMessage
+      Worker.prototype.postMessage = function (this: Worker, msg: WorkerRequest, ...args: unknown[]) {
+        if (msg.type === 'load') {
+          if (msg.source.kind === 'demo') {
+            window.addEventListener('start-demo', () => Reflect.apply(post, this, [msg, ...args]), {
+              once: true,
+            })
+            return
+          }
+          if (msg.source.kind === 'public') {
+            this.addEventListener('message', ({ data }) => {
+              if (data.type === 'ready') document.documentElement.dataset.prepared = data.manifest.id
+            })
+          }
+        }
+        Reflect.apply(post, this, [msg, ...args])
+      }
+    })
+    let calls = 0
+    const feed = await mock(page, undefined, () => calls++)
+    await page.goto('/?lab=1')
+    await expect(page.locator('html')).toHaveAttribute('data-prepared', feed.id)
+    await page.evaluate(() => window.__leoToGeo.atlas.refresh())
+    expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest)).toBeNull()
+    if (action === 'search') {
+      await page.keyboard.press('Control+k')
+      await page.getByRole('combobox', { name: /Search name/ }).fill('ISS')
+    }
+    await page.evaluate(() => window.dispatchEvent(new Event('start-demo')))
+    await ready(page, action === 'search' ? 'demo' : 'public')
+    await page.waitForFunction(() => !window.__leoToGeo.atlas.s.busy)
+    const current = await page.evaluate(() => {
+      const a = window.__leoToGeo.atlas
+      return { selected: a.s.manifest?.id, latest: a.s.latest?.id, canSwitch: a.canSwitch }
+    })
+    expect(current).toEqual({
+      selected: action === 'search' ? DEMO_ID : feed.id,
+      latest: feed.id,
+      canSwitch: action === 'search',
+    })
+    if (action === 'search')
+      await expect(page.getByRole('combobox', { name: /Search name/ })).toHaveValue('ISS')
+    expect(calls).toBe(1)
   })
 }

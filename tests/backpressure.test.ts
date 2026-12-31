@@ -30,8 +30,8 @@ class SlowWorker {
 }
 function open(size = 1) {
   vi.stubGlobal('Worker', SlowWorker)
-  const p = new Population(
-    { kind: 'demo' },
+  const p = new Population({ kind: 'demo' })
+  p.listen(
     () => {},
     () => {
       throw Error('Unexpected worker error')
@@ -53,6 +53,27 @@ afterEach(() => {
 })
 
 describe('worker backpressure', () => {
+  it.each(['ready', 'error', 'discard'])('holds an early %s until activation or disposal', (result) => {
+    vi.stubGlobal('Worker', SlowWorker)
+    const commit = vi.fn()
+    const fail = vi.fn()
+    const p = new Population({ kind: 'demo' })
+    const w = p.worker as unknown as SlowWorker
+    const { manifest, records } = generated(1)
+    const entries = records.map((r) => ({ ...r, ...meanOrbit(r) }))
+    const catalog = p.catalog
+    w.send({ type: 'entries', catalog, entries })
+    if (result === 'error') w.send({ type: 'error', catalog, message: 'Stored copy missing' })
+    else w.send({ type: 'ready', catalog, manifest, issues: ['test'], index: catalogIndex(entries) })
+    expect(w.queue.map((x) => x.type)).toEqual(['load'])
+    if (result === 'discard') p.dispose()
+    p.listen(commit, fail)
+    expect(commit).toHaveBeenCalledTimes(result === 'ready' ? 1 : 0)
+    expect(fail).toHaveBeenCalledTimes(result === 'error' ? 1 : 0)
+    if (result === 'ready') expect(commit).toHaveBeenCalledWith(manifest, ['test'])
+    if (result === 'error') expect(fail).toHaveBeenCalledWith('Stored copy missing')
+    if (result !== 'discard') p.dispose()
+  })
   it.each([0, 1, 999])('replaces a live interval with just %i ms remaining', (remaining) => {
     const { p, w } = open()
     expect(p.prepareLive(DEMO_UTC)).toBe(false)
@@ -82,7 +103,8 @@ describe('worker backpressure', () => {
     vi.stubGlobal('Worker', SlowWorker)
     const commit = vi.fn()
     const fail = vi.fn()
-    const p = new Population({ kind: 'demo' }, commit, fail)
+    const p = new Population({ kind: 'demo' })
+    p.listen(commit, fail)
     const w = p.worker as unknown as SlowWorker
     const { records, manifest } = generated(1)
     const entries = records.map((r) => ({ ...r, ...meanOrbit(r) }))
@@ -124,7 +146,8 @@ describe('worker backpressure', () => {
     vi.stubGlobal('Worker', SlowWorker)
     const commit = vi.fn()
     const fail = vi.fn()
-    const p = new Population({ kind: 'demo' }, commit, fail)
+    const p = new Population({ kind: 'demo' })
+    p.listen(commit, fail)
     const w = p.worker as unknown as SlowWorker
     const { records, manifest } = generated(1)
     const entries = records.map((r) => ({ ...r, ...meanOrbit(r) }))

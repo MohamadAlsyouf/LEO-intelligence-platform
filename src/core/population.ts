@@ -10,6 +10,7 @@ import {
   type WorkerRequest,
 } from './buffers'
 
+type Result = [Manifest, string[]] | string
 let next = 0
 export class Population {
   readonly catalog = ++next
@@ -34,18 +35,28 @@ export class Population {
   lastLatency = 0
   dropped = 0
   onPair = () => {}
-  constructor(
-    source: Source,
-    commit: (m: Manifest, issues: string[]) => void,
-    fail: (msg: string) => void,
-  ) {
+  // When a public load overlaps demo startup, the worker may finish first.
+  // Only hold its result. Entries and directory batches are still consumed
+  // incrementally, and propagation waits for the controller to take over.
+  private held?: Result
+  private report: (result: Result) => void = (result) => {
+    this.held = result
+  }
+  listen(commit: (m: Manifest, issues: string[]) => void, fail: (msg: string) => void) {
+    this.report = (result) => (typeof result === 'string' ? fail(result) : commit(...result))
+    const result = this.held
+    this.held = undefined
+    if (result !== undefined) this.report(result)
+  }
+  constructor(source: Source) {
     const directory: CatalogListing[] = []
-    this.worker.onerror = () => fail('The catalog worker stopped. Reopen the data menu to try again.')
+    this.worker.onerror = () =>
+      this.report('The catalog worker stopped. Reopen the data menu to try again.')
     this.worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
       if (data.catalog !== this.catalog) return
       switch (data.type) {
         case 'error':
-          fail(data.message)
+          this.report(data.message)
           break
         case 'entries':
           for (const entry of data.entries) {
@@ -60,14 +71,14 @@ export class Population {
           const coverage = data.manifest.catalog
           const expected = coverage ? coverage.unplaced + coverage.decayed + coverage.other : 0
           if (data.index.byName.length !== this.entries.length || directory.length !== expected) {
-            fail('Catalog index is incomplete. Load the source again.')
+            this.report('Catalog index is incomplete. Load the source again.')
             return
           }
           this.index = data.index
           this.directory = directory
           this.interval = pairInterval(this.entries.length)
           this.ready = true
-          commit(data.manifest, data.issues)
+          this.report([data.manifest, data.issues])
           break
         }
         case 'pair':
@@ -197,7 +208,10 @@ export class Population {
     return Math.sign(rate) * next
   }
   dispose() {
+    this.worker.onmessage = null
+    this.worker.onerror = null
     this.worker.terminate()
+    this.held = undefined
     this.neighbor = null
     this.pair = null
     this.indices.clear()
