@@ -1,0 +1,6543 @@
+{
+  "durationMs": 600474.737,
+  "machine": {
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "quality": "auto",
+    "source": {
+      "version": 1,
+      "kind": "benchmark",
+      "id": "bench-100000-11095699",
+      "source": "Synthetic benchmark",
+      "coverage": "Simulated populations · includes an ISS analogue",
+      "fetched": 1783866960000,
+      "generated": 1783866960000,
+      "epochs": [
+        1783866960000,
+        1783866960000
+      ],
+      "valid": 100000,
+      "rejected": 0,
+      "retain": false,
+      "bytes": 0
+    },
+    "stats": {
+      "draws": 4,
+      "submitted": 100000,
+      "geometries": 3,
+      "textures": 4,
+      "dpr": 1,
+      "auto": 1,
+      "textured": true,
+      "frames": 394,
+      "visible": 75481,
+      "moving": false,
+      "center": [
+        720,
+        443
+      ],
+      "radius": 50.784
+    }
+  },
+  "before": {
+    "heap": {
+      "usedSize": 73511844,
+      "totalSize": 77475840,
+      "embedderHeapUsedSize": 3582096,
+      "backingStorageSize": 15433488
+    },
+    "dom": {
+      "documents": 2,
+      "nodes": 486,
+      "jsEventListeners": 262
+    },
+    "workers": 1,
+    "populationHeap": {
+      "usedSize": 155400824,
+      "totalSize": 186449920,
+      "embedderHeapUsedSize": 465176,
+      "backingStorageSize": 7245267
+    },
+    "stats": {
+      "draws": 4,
+      "submitted": 100000,
+      "geometries": 5,
+      "textures": 4,
+      "dpr": 1,
+      "auto": 1,
+      "textured": true,
+      "frames": 1120,
+      "visible": 75358,
+      "moving": false,
+      "center": [
+        720,
+        443
+      ],
+      "radius": 50.784
+    },
+    "matched": 100000,
+    "depth": 1,
+    "analysisDepth": 0,
+    "panel": null,
+    "rate": 60,
+    "t": 1783867252099.1,
+    "lastLatency": 167.5,
+    "lastCompute": 166.9,
+    "marks": 8
+  },
+  "samples": [
+    {
+      "ms": 5047.561,
+      "heap": {
+        "usedSize": 74014812,
+        "totalSize": 79310848,
+        "embedderHeapUsedSize": 14278152,
+        "backingStorageSize": 16240846
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 842,
+        "jsEventListeners": 496
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155000492,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 593592,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 1941,
+        "visible": 51681,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.974
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800000001",
+      "rate": 60,
+      "t": 1783867556101.1,
+      "lastLatency": 151.6,
+      "lastCompute": 151.4,
+      "marks": 8
+    },
+    {
+      "ms": 10049.996,
+      "heap": {
+        "usedSize": 75031696,
+        "totalSize": 84291584,
+        "embedderHeapUsedSize": 42327672,
+        "backingStorageSize": 17051299
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1171,
+        "jsEventListeners": 1222
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155210736,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 738248,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 2758,
+        "visible": 51113,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.974
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800000001",
+      "rate": 60,
+      "t": 1783862457480,
+      "lastLatency": 161.5,
+      "lastCompute": 160,
+      "marks": 10
+    },
+    {
+      "ms": 15035.04,
+      "heap": {
+        "usedSize": 76164332,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 63311520,
+        "backingStorageSize": 21971348
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2148,
+        "jsEventListeners": 1870
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155061884,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 738248,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 3562,
+        "visible": 51471,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.974
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800000001",
+      "rate": 60,
+      "t": 1783862757486,
+      "lastLatency": 146.4,
+      "lastCompute": 145.6,
+      "marks": 10
+    },
+    {
+      "ms": 20037.362,
+      "heap": {
+        "usedSize": 76933648,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 16693816,
+        "backingStorageSize": 15962027
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 676,
+        "jsEventListeners": 487
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155474296,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 759696,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 4373,
+        "visible": 75370,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783863057858,
+      "lastLatency": 153.9,
+      "lastCompute": 151.8,
+      "marks": 10
+    },
+    {
+      "ms": 25057.846,
+      "heap": {
+        "usedSize": 76230940,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 44911256,
+        "backingStorageSize": 16771380
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1275,
+        "jsEventListeners": 1220
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155118176,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1158944,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 5183,
+        "visible": 52954,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 297.063
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800030149",
+      "rate": 60,
+      "t": 1783863357120,
+      "lastLatency": 212.7,
+      "lastCompute": 210.9,
+      "marks": 10
+    },
+    {
+      "ms": 30039.152,
+      "heap": {
+        "usedSize": 75514196,
+        "totalSize": 85340160,
+        "embedderHeapUsedSize": 17264752,
+        "backingStorageSize": 17153914
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 878,
+        "jsEventListeners": 549
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156187108,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1158944,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 5986,
+        "visible": 53520,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 297.063
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800030149",
+      "rate": 60,
+      "t": 1783872056034,
+      "lastLatency": 168.3,
+      "lastCompute": 167.7,
+      "marks": 10
+    },
+    {
+      "ms": 35038.623,
+      "heap": {
+        "usedSize": 79745816,
+        "totalSize": 86650880,
+        "embedderHeapUsedSize": 39182192,
+        "backingStorageSize": 21164367
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1616,
+        "jsEventListeners": 1421
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155178860,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1287304,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 6784,
+        "visible": 52982,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 297.063
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800030149",
+      "rate": 60,
+      "t": 1783872356760,
+      "lastLatency": 157,
+      "lastCompute": 156.6,
+      "marks": 10
+    },
+    {
+      "ms": 40037.303,
+      "heap": {
+        "usedSize": 80052224,
+        "totalSize": 91107328,
+        "embedderHeapUsedSize": 59825616,
+        "backingStorageSize": 18372750
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1950,
+        "jsEventListeners": 1880
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156867516,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1287304,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 7598,
+        "visible": 75475,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783872656760,
+      "lastLatency": 156.4,
+      "lastCompute": 156,
+      "marks": 10
+    },
+    {
+      "ms": 45034.922,
+      "heap": {
+        "usedSize": 78355996,
+        "totalSize": 92942336,
+        "embedderHeapUsedSize": 26923504,
+        "backingStorageSize": 16363357
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 981,
+        "jsEventListeners": 822
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155235200,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1415848,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 8414,
+        "visible": 51983,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.258
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800060297",
+      "rate": 60,
+      "t": 1783872956406,
+      "lastLatency": 172.8,
+      "lastCompute": 170.5,
+      "marks": 10
+    },
+    {
+      "ms": 50041.077,
+      "heap": {
+        "usedSize": 76802264,
+        "totalSize": 92942336,
+        "embedderHeapUsedSize": 55264248,
+        "backingStorageSize": 17174048
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1314,
+        "jsEventListeners": 1550
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155548424,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 9236,
+        "visible": 52092,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.258
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800060297",
+      "rate": 60,
+      "t": 1783864858260,
+      "lastLatency": 185,
+      "lastCompute": 182.9,
+      "marks": 10
+    },
+    {
+      "ms": 55029.892,
+      "heap": {
+        "usedSize": 75675320,
+        "totalSize": 92155904,
+        "embedderHeapUsedSize": 10136240,
+        "backingStorageSize": 16358700
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 663,
+        "jsEventListeners": 372
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155295896,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 10051,
+        "visible": 51796,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.258
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800060297",
+      "rate": 60,
+      "t": 1783865158260,
+      "lastLatency": 174,
+      "lastCompute": 173.7,
+      "marks": 10
+    },
+    {
+      "ms": 60040.476,
+      "heap": {
+        "usedSize": 78455196,
+        "totalSize": 92155904,
+        "embedderHeapUsedSize": 30703624,
+        "backingStorageSize": 16767332
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 999,
+        "jsEventListeners": 829
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155708320,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 10868,
+        "visible": 75605,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783865458266,
+      "lastLatency": 163.8,
+      "lastCompute": 163.2,
+      "marks": 10
+    },
+    {
+      "ms": 65036.184,
+      "heap": {
+        "usedSize": 76014776,
+        "totalSize": 93204480,
+        "embedderHeapUsedSize": 58346512,
+        "backingStorageSize": 17575881
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1584,
+        "jsEventListeners": 1544
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155352212,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 11683,
+        "visible": 73095,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.149
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090445",
+      "rate": 60,
+      "t": 1783865758626,
+      "lastLatency": 155,
+      "lastCompute": 154.5,
+      "marks": 10
+    },
+    {
+      "ms": 70033.671,
+      "heap": {
+        "usedSize": 76281412,
+        "totalSize": 92942336,
+        "embedderHeapUsedSize": 28850240,
+        "backingStorageSize": 17160216
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 994,
+        "jsEventListeners": 842
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155665436,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2059128,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 12504,
+        "visible": 73418,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.149
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090445",
+      "rate": 60,
+      "t": 1783874457576,
+      "lastLatency": 156.3,
+      "lastCompute": 155.9,
+      "marks": 10
+    },
+    {
+      "ms": 75031.004,
+      "heap": {
+        "usedSize": 79470636,
+        "totalSize": 92942336,
+        "embedderHeapUsedSize": 50364656,
+        "backingStorageSize": 21968015
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1962,
+        "jsEventListeners": 1484
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155412908,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 13315,
+        "visible": 73531,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.149
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800090445",
+      "rate": 60,
+      "t": 1783874757936,
+      "lastLatency": 149.3,
+      "lastCompute": 149,
+      "marks": 10
+    },
+    {
+      "ms": 80032.719,
+      "heap": {
+        "usedSize": 79131112,
+        "totalSize": 92942336,
+        "embedderHeapUsedSize": 70920952,
+        "backingStorageSize": 19176152
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2307,
+        "jsEventListeners": 1943
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155825332,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 14131,
+        "visible": 75188,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783875058002,
+      "lastLatency": 150.7,
+      "lastCompute": 150.5,
+      "marks": 10
+    },
+    {
+      "ms": 85031.77,
+      "heap": {
+        "usedSize": 78717584,
+        "totalSize": 93728768,
+        "embedderHeapUsedSize": 30399736,
+        "backingStorageSize": 16364178
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1023,
+        "jsEventListeners": 883
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155469224,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2316408,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 14945,
+        "visible": 50739,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800021593",
+      "rate": 60,
+      "t": 1783875357948,
+      "lastLatency": 150.8,
+      "lastCompute": 150.6,
+      "marks": 10
+    },
+    {
+      "ms": 90033.018,
+      "heap": {
+        "usedSize": 77039424,
+        "totalSize": 93728768,
+        "embedderHeapUsedSize": 58458368,
+        "backingStorageSize": 17173133
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1353,
+        "jsEventListeners": 1611
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156094312,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2445048,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 15767,
+        "visible": 51136,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800021593",
+      "rate": 60,
+      "t": 1783867258344,
+      "lastLatency": 144.4,
+      "lastCompute": 144,
+      "marks": 10
+    },
+    {
+      "ms": 95026.306,
+      "heap": {
+        "usedSize": 77294660,
+        "totalSize": 93728768,
+        "embedderHeapUsedSize": 25072312,
+        "backingStorageSize": 19558891
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1179,
+        "jsEventListeners": 1005
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155529920,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2573648,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 16577,
+        "visible": 51252,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800021593",
+      "rate": 60,
+      "t": 1783867557984,
+      "lastLatency": 142.7,
+      "lastCompute": 142.3,
+      "marks": 10
+    },
+    {
+      "ms": 100029.92,
+      "heap": {
+        "usedSize": 77301904,
+        "totalSize": 93728768,
+        "embedderHeapUsedSize": 45872136,
+        "backingStorageSize": 17566836
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1515,
+        "jsEventListeners": 1464
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156046876,
+        "totalSize": 186449920,
+        "embedderHeapUsedSize": 2702528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 17394,
+        "visible": 75397,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783867857990,
+      "lastLatency": 144.2,
+      "lastCompute": 143.6,
+      "marks": 10
+    },
+    {
+      "ms": 105027.982,
+      "heap": {
+        "usedSize": 75069072,
+        "totalSize": 93466624,
+        "embedderHeapUsedSize": 18130552,
+        "backingStorageSize": 16358742
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 881,
+        "jsEventListeners": 614
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155025796,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 615696,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 18211,
+        "visible": 51085,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.617
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800051741",
+      "rate": 60,
+      "t": 1783868157990,
+      "lastLatency": 151.2,
+      "lastCompute": 150.6,
+      "marks": 10
+    },
+    {
+      "ms": 110037.518,
+      "heap": {
+        "usedSize": 79125088,
+        "totalSize": 93466624,
+        "embedderHeapUsedSize": 46333072,
+        "backingStorageSize": 17169336
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1213,
+        "jsEventListeners": 1342
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155858236,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 615696,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 19033,
+        "visible": 51275,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.617
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800051741",
+      "rate": 60,
+      "t": 1783860058596,
+      "lastLatency": 156.2,
+      "lastCompute": 154.1,
+      "marks": 10
+    },
+    {
+      "ms": 115025.209,
+      "heap": {
+        "usedSize": 78807796,
+        "totalSize": 94253056,
+        "embedderHeapUsedSize": 10726632,
+        "backingStorageSize": 16357819
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 673,
+        "jsEventListeners": 422
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155086684,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 760352,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 19854,
+        "visible": 51321,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.617
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800051741",
+      "rate": 60,
+      "t": 1783860358596,
+      "lastLatency": 145,
+      "lastCompute": 144.3,
+      "marks": 10
+    },
+    {
+      "ms": 120031.82,
+      "heap": {
+        "usedSize": 86931132,
+        "totalSize": 100020224,
+        "embedderHeapUsedSize": 31527096,
+        "backingStorageSize": 16766117
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1010,
+        "jsEventListeners": 879
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155810948,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 760352,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 20670,
+        "visible": 75439,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783860658236,
+      "lastLatency": 144.5,
+      "lastCompute": 143.9,
+      "marks": 10
+    },
+    {
+      "ms": 125029.518,
+      "heap": {
+        "usedSize": 75612332,
+        "totalSize": 100020224,
+        "embedderHeapUsedSize": 9302728,
+        "backingStorageSize": 16356067
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 785,
+        "jsEventListeners": 379
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155143000,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 766352,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 21486,
+        "visible": 51812,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 348.566
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800081889",
+      "rate": 60,
+      "t": 1783860958236,
+      "lastLatency": 154.9,
+      "lastCompute": 153.8,
+      "marks": 10
+    },
+    {
+      "ms": 130031.34,
+      "heap": {
+        "usedSize": 75336504,
+        "totalSize": 100020224,
+        "embedderHeapUsedSize": 37485040,
+        "backingStorageSize": 17167326
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1113,
+        "jsEventListeners": 1105
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155664324,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1108320,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 22306,
+        "visible": 50903,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 348.566
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800081889",
+      "rate": 60,
+      "t": 1783869658230,
+      "lastLatency": 168,
+      "lastCompute": 167.4,
+      "marks": 10
+    },
+    {
+      "ms": 135035.481,
+      "heap": {
+        "usedSize": 87306024,
+        "totalSize": 105000960,
+        "embedderHeapUsedSize": 59114224,
+        "backingStorageSize": 21978152
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2081,
+        "jsEventListeners": 1739
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155203684,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1108320,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 23120,
+        "visible": 50792,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 348.566
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800081889",
+      "rate": 60,
+      "t": 1783869958950,
+      "lastLatency": 156.3,
+      "lastCompute": 154.7,
+      "marks": 10
+    },
+    {
+      "ms": 140031.134,
+      "heap": {
+        "usedSize": 76997928,
+        "totalSize": 108670976,
+        "embedderHeapUsedSize": 19617528,
+        "backingStorageSize": 15964046
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 718,
+        "jsEventListeners": 543
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155720652,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1236656,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 23932,
+        "visible": 75355,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783870258590,
+      "lastLatency": 155.9,
+      "lastCompute": 155.4,
+      "marks": 10
+    },
+    {
+      "ms": 145035.397,
+      "heap": {
+        "usedSize": 77677632,
+        "totalSize": 108670976,
+        "embedderHeapUsedSize": 48201248,
+        "backingStorageSize": 16775231
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 1327
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155260012,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1280736,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 24744,
+        "visible": 52128,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 320.558
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800013037",
+      "rate": 60,
+      "t": 1783870558596,
+      "lastLatency": 191.4,
+      "lastCompute": 190.9,
+      "marks": 10
+    },
+    {
+      "ms": 150047.979,
+      "heap": {
+        "usedSize": 78407628,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 16900344,
+        "backingStorageSize": 17157270
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 881,
+        "jsEventListeners": 573
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155573248,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1543808,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 25566,
+        "visible": 51611,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 320.558
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800013037",
+      "rate": 60,
+      "t": 1783862458662,
+      "lastLatency": 162.7,
+      "lastCompute": 162.2,
+      "marks": 10
+    },
+    {
+      "ms": 155025.082,
+      "heap": {
+        "usedSize": 75632424,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 39034048,
+        "backingStorageSize": 19566439
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1619,
+        "jsEventListeners": 1429
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155320720,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 26375,
+        "visible": 51680,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 320.558
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800013037",
+      "rate": 60,
+      "t": 1783862757918,
+      "lastLatency": 153,
+      "lastCompute": 150.8,
+      "marks": 10
+    },
+    {
+      "ms": 160030.277,
+      "heap": {
+        "usedSize": 83472028,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 59660272,
+        "backingStorageSize": 19974331
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1953,
+        "jsEventListeners": 1888
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155733156,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 27191,
+        "visible": 75370,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783863057924,
+      "lastLatency": 165.9,
+      "lastCompute": 165.4,
+      "marks": 10
+    },
+    {
+      "ms": 165031.659,
+      "heap": {
+        "usedSize": 84019600,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 24362504,
+        "backingStorageSize": 16362495
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 942,
+        "jsEventListeners": 769
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155377996,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 28008,
+        "visible": 74478,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.559
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800043185",
+      "rate": 60,
+      "t": 1783863358290,
+      "lastLatency": 151.5,
+      "lastCompute": 150.8,
+      "marks": 10
+    },
+    {
+      "ms": 170032.22,
+      "heap": {
+        "usedSize": 80666604,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 51485336,
+        "backingStorageSize": 17170588
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1259,
+        "jsEventListeners": 1471
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156106640,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 28832,
+        "visible": 74441,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.559
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800043185",
+      "rate": 60,
+      "t": 1783872058524,
+      "lastLatency": 156.2,
+      "lastCompute": 155.8,
+      "marks": 10
+    },
+    {
+      "ms": 175025.993,
+      "heap": {
+        "usedSize": 74367684,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 5430688,
+        "backingStorageSize": 16355113
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 592,
+        "jsEventListeners": 276
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155438692,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2059128,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 29653,
+        "visible": 74462,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.559
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800043185",
+      "rate": 60,
+      "t": 1783872358164,
+      "lastLatency": 180.7,
+      "lastCompute": 180.2,
+      "marks": 10
+    },
+    {
+      "ms": 180039.264,
+      "heap": {
+        "usedSize": 80710824,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 26014808,
+        "backingStorageSize": 16763965
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 927,
+        "jsEventListeners": 733
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156059400,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 30473,
+        "visible": 75480,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783872658890,
+      "lastLatency": 155.8,
+      "lastCompute": 155.2,
+      "marks": 10
+    },
+    {
+      "ms": 185019.192,
+      "heap": {
+        "usedSize": 81010784,
+        "totalSize": 108146688,
+        "embedderHeapUsedSize": 54172720,
+        "backingStorageSize": 17574416
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1515,
+        "jsEventListeners": 1399
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155495008,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 31286,
+        "visible": 50954,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.405
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800073333",
+      "rate": 60,
+      "t": 1783872957804,
+      "lastLatency": 154.1,
+      "lastCompute": 153.7,
+      "marks": 10
+    },
+    {
+      "ms": 190037.25,
+      "heap": {
+        "usedSize": 82185848,
+        "totalSize": 108408832,
+        "embedderHeapUsedSize": 30092176,
+        "backingStorageSize": 17161741
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 997,
+        "jsEventListeners": 800
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156327256,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2316408,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 32109,
+        "visible": 51556,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.405
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800073333",
+      "rate": 60,
+      "t": 1783864859262,
+      "lastLatency": 169.1,
+      "lastCompute": 168.8,
+      "marks": 10
+    },
+    {
+      "ms": 195026.384,
+      "heap": {
+        "usedSize": 81708428,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 51539760,
+        "backingStorageSize": 21970741
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1967,
+        "jsEventListeners": 1442
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155555704,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2445048,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 32918,
+        "visible": 51575,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.405
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800073333",
+      "rate": 60,
+      "t": 1783865159262,
+      "lastLatency": 150,
+      "lastCompute": 149.6,
+      "marks": 10
+    },
+    {
+      "ms": 200031.901,
+      "heap": {
+        "usedSize": 74900468,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 9763352,
+        "backingStorageSize": 15958936
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 575,
+        "jsEventListeners": 359
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156383584,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2702528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 33735,
+        "visible": 75607,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783865458908,
+      "lastLatency": 172.5,
+      "lastCompute": 170.6,
+      "marks": 10
+    },
+    {
+      "ms": 205035.829,
+      "heap": {
+        "usedSize": 86576552,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 37784256,
+        "backingStorageSize": 16769049
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1173,
+        "jsEventListeners": 1079
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155612020,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2702528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 34534,
+        "visible": 51059,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.925
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800004481",
+      "rate": 60,
+      "t": 1783865758902,
+      "lastLatency": 181.2,
+      "lastCompute": 180.7,
+      "marks": 10
+    },
+    {
+      "ms": 210042.506,
+      "heap": {
+        "usedSize": 77150348,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 14041360,
+        "backingStorageSize": 17156560
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 844,
+        "jsEventListeners": 484
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156737752,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 487280,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 35356,
+        "visible": 51074,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.925
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800004481",
+      "rate": 60,
+      "t": 1783874458230,
+      "lastLatency": 191.7,
+      "lastCompute": 190.1,
+      "marks": 10
+    },
+    {
+      "ms": 215027.054,
+      "heap": {
+        "usedSize": 87275688,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 36476016,
+        "backingStorageSize": 21968116
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1583,
+        "jsEventListeners": 1348
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155504044,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 615696,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 36164,
+        "visible": 51401,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.925
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800004481",
+      "rate": 60,
+      "t": 1783874757876,
+      "lastLatency": 172.2,
+      "lastCompute": 171.6,
+      "marks": 10
+    },
+    {
+      "ms": 220056.483,
+      "heap": {
+        "usedSize": 78500648,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 56789840,
+        "backingStorageSize": 18375563
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1920,
+        "jsEventListeners": 1807
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156627912,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 629120,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 36976,
+        "visible": 75183,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783875058242,
+      "lastLatency": 248.8,
+      "lastCompute": 247.2,
+      "marks": 10
+    },
+    {
+      "ms": 225043.472,
+      "heap": {
+        "usedSize": 82737620,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 21859328,
+        "backingStorageSize": 16363541
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 939,
+        "jsEventListeners": 738
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155100128,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 760352,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 37780,
+        "visible": 50947,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 340.774
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800034629",
+      "rate": 60,
+      "t": 1783875358602,
+      "lastLatency": 174.7,
+      "lastCompute": 174.1,
+      "marks": 10
+    },
+    {
+      "ms": 230050.552,
+      "heap": {
+        "usedSize": 80179904,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 50168880,
+        "backingStorageSize": 17175227
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1271,
+        "jsEventListeners": 1518
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155205336,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 760352,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 38599,
+        "visible": 50856,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 340.774
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800034629",
+      "rate": 60,
+      "t": 1783867257618,
+      "lastLatency": 161.5,
+      "lastCompute": 161,
+      "marks": 10
+    },
+    {
+      "ms": 235031.933,
+      "heap": {
+        "usedSize": 78864932,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 13274104,
+        "backingStorageSize": 16360780
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 707,
+        "jsEventListeners": 462
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155160992,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1094432,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 39411,
+        "visible": 50883,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 340.774
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800034629",
+      "rate": 60,
+      "t": 1783867557630,
+      "lastLatency": 154.3,
+      "lastCompute": 151.2,
+      "marks": 10
+    },
+    {
+      "ms": 240036.309,
+      "heap": {
+        "usedSize": 84460076,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 33844952,
+        "backingStorageSize": 16769211
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1045,
+        "jsEventListeners": 919
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155261652,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1094432,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 40229,
+        "visible": 75399,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783867857264,
+      "lastLatency": 179.8,
+      "lastCompute": 179.3,
+      "marks": 10
+    },
+    {
+      "ms": 245027.181,
+      "heap": {
+        "usedSize": 76231324,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 11262784,
+        "backingStorageSize": 16356088
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 805,
+        "jsEventListeners": 418
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155217320,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1222768,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 41042,
+        "visible": 51200,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.647
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800064777",
+      "rate": 60,
+      "t": 1783868157264,
+      "lastLatency": 161.3,
+      "lastCompute": 160.4,
+      "marks": 10
+    },
+    {
+      "ms": 250038.838,
+      "heap": {
+        "usedSize": 75723328,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 39171112,
+        "backingStorageSize": 17166736
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1137,
+        "jsEventListeners": 1144
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155842408,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1280832,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 41865,
+        "visible": 50891,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.647
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800064777",
+      "rate": 60,
+      "t": 1783860058626,
+      "lastLatency": 173.1,
+      "lastCompute": 171.7,
+      "marks": 10
+    },
+    {
+      "ms": 255027.207,
+      "heap": {
+        "usedSize": 75179092,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 60523720,
+        "backingStorageSize": 18776415
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2105,
+        "jsEventListeners": 1778
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155278004,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1409424,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 42677,
+        "visible": 50960,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 341.647
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800064777",
+      "rate": 60,
+      "t": 1783860358266,
+      "lastLatency": 160.9,
+      "lastCompute": 158.1,
+      "marks": 10
+    },
+    {
+      "ms": 260031.019,
+      "heap": {
+        "usedSize": 77346404,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 21690360,
+        "backingStorageSize": 15963678
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 750,
+        "jsEventListeners": 583
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155483184,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 43493,
+        "visible": 75438,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783860658266,
+      "lastLatency": 160.5,
+      "lastCompute": 159.8,
+      "marks": 10
+    },
+    {
+      "ms": 265030.071,
+      "heap": {
+        "usedSize": 79570808,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 49605704,
+        "backingStorageSize": 16772557
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1338,
+        "jsEventListeners": 1352
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155334320,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1673528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 44306,
+        "visible": 74526,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.215
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800094925",
+      "rate": 60,
+      "t": 1783860958260,
+      "lastLatency": 179.6,
+      "lastCompute": 175.3,
+      "marks": 10
+    },
+    {
+      "ms": 270040.049,
+      "heap": {
+        "usedSize": 81429884,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 24884528,
+        "backingStorageSize": 17157884
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 961,
+        "jsEventListeners": 782
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156062976,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 45130,
+        "visible": 73863,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.215
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800094925",
+      "rate": 60,
+      "t": 1783869658596,
+      "lastLatency": 153.8,
+      "lastCompute": 152.6,
+      "marks": 10
+    },
+    {
+      "ms": 275027.788,
+      "heap": {
+        "usedSize": 79643456,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 47407392,
+        "backingStorageSize": 21966462
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1700,
+        "jsEventListeners": 1646
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155395028,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1801888,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 45942,
+        "visible": 73779,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.215
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800094925",
+      "rate": 60,
+      "t": 1783869958242,
+      "lastLatency": 161.5,
+      "lastCompute": 159.7,
+      "marks": 10
+    },
+    {
+      "ms": 280038.222,
+      "heap": {
+        "usedSize": 74091400,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 5893320,
+        "backingStorageSize": 15956771
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 509,
+        "jsEventListeners": 279
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155495676,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 1930480,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 46756,
+        "visible": 75355,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783870258602,
+      "lastLatency": 166.2,
+      "lastCompute": 164.3,
+      "marks": 10
+    },
+    {
+      "ms": 285022.136,
+      "heap": {
+        "usedSize": 74714732,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 34420696,
+        "backingStorageSize": 16767625
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1108,
+        "jsEventListeners": 1010
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155451356,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 47571,
+        "visible": 51729,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330.742
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800026073",
+      "rate": 60,
+      "t": 1783870557882,
+      "lastLatency": 157.3,
+      "lastCompute": 157,
+      "marks": 10
+    },
+    {
+      "ms": 290035.662,
+      "heap": {
+        "usedSize": 74912336,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 7109424,
+        "backingStorageSize": 17153687
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 763,
+        "jsEventListeners": 328
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155972668,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2188024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 48394,
+        "visible": 51280,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330.742
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800026073",
+      "rate": 60,
+      "t": 1783862458590,
+      "lastLatency": 154.9,
+      "lastCompute": 151.1,
+      "marks": 10
+    },
+    {
+      "ms": 295020.252,
+      "heap": {
+        "usedSize": 83991700,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 28184368,
+        "backingStorageSize": 17962990
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1190,
+        "jsEventListeners": 799
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155512028,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2316408,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 49215,
+        "visible": 51180,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 330.742
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800026073",
+      "rate": 60,
+      "t": 1783862758242,
+      "lastLatency": 143.5,
+      "lastCompute": 143,
+      "marks": 10
+    },
+    {
+      "ms": 300044.294,
+      "heap": {
+        "usedSize": 77046600,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 48794080,
+        "backingStorageSize": 18371098
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1527,
+        "jsEventListeners": 1256
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156339908,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2445048,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 50035,
+        "visible": 75369,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783863059328,
+      "lastLatency": 160.5,
+      "lastCompute": 160,
+      "marks": 10
+    },
+    {
+      "ms": 305032.079,
+      "heap": {
+        "usedSize": 77519892,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 15322808,
+        "backingStorageSize": 16360725
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 973,
+        "jsEventListeners": 520
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155568356,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2573648,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 50848,
+        "visible": 51230,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.815
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800056221",
+      "rate": 60,
+      "t": 1783863358962,
+      "lastLatency": 142.1,
+      "lastCompute": 141.8,
+      "marks": 10
+    },
+    {
+      "ms": 310031.273,
+      "heap": {
+        "usedSize": 77607644,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 43483920,
+        "backingStorageSize": 17170174
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1303,
+        "jsEventListeners": 1246
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156400580,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2702528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 51669,
+        "visible": 50984,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.815
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800056221",
+      "rate": 60,
+      "t": 1783872058164,
+      "lastLatency": 162.5,
+      "lastCompute": 162.3,
+      "marks": 10
+    },
+    {
+      "ms": 315025.693,
+      "heap": {
+        "usedSize": 80690992,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 7956584,
+        "backingStorageSize": 17956111
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1170,
+        "jsEventListeners": 364
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155629028,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2702528,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 52481,
+        "visible": 51143,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.815
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800056221",
+      "rate": 60,
+      "t": 1783872358170,
+      "lastLatency": 156.2,
+      "lastCompute": 155.9,
+      "marks": 10
+    },
+    {
+      "ms": 320042.783,
+      "heap": {
+        "usedSize": 86377012,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 28561912,
+        "backingStorageSize": 18364730
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1514,
+        "jsEventListeners": 823
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 155659064,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2830912,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 53300,
+        "visible": 75481,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783872658536,
+      "lastLatency": 148.7,
+      "lastCompute": 148.2,
+      "marks": 10
+    },
+    {
+      "ms": 325025.15,
+      "heap": {
+        "usedSize": 84602900,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 56889520,
+        "backingStorageSize": 19174240
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2152,
+        "jsEventListeners": 1658
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155685356,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 2959600,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 54114,
+        "visible": 53116,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 318.744
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800086369",
+      "rate": 60,
+      "t": 1783872958176,
+      "lastLatency": 160.8,
+      "lastCompute": 159.4,
+      "marks": 10
+    },
+    {
+      "ms": 330034.618,
+      "heap": {
+        "usedSize": 79139724,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 18703648,
+        "backingStorageSize": 17159639
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 928,
+        "jsEventListeners": 642
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156310432,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 3217056,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 54937,
+        "visible": 51563,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 318.744
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800086369",
+      "rate": 60,
+      "t": 1783864858884,
+      "lastLatency": 161.2,
+      "lastCompute": 158.3,
+      "marks": 10
+    },
+    {
+      "ms": 335028.629,
+      "heap": {
+        "usedSize": 76404872,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 41299368,
+        "backingStorageSize": 19570030
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1669,
+        "jsEventListeners": 1514
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155753652,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 3217056,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 55751,
+        "visible": 51674,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 318.744
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800086369",
+      "rate": 60,
+      "t": 1783865158524,
+      "lastLatency": 150.7,
+      "lastCompute": 150.1,
+      "marks": 10
+    },
+    {
+      "ms": 340030.246,
+      "heap": {
+        "usedSize": 82730580,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 61896992,
+        "backingStorageSize": 19978546
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2004,
+        "jsEventListeners": 1973
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156166088,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 3345960,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 56569,
+        "visible": 75610,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783865458524,
+      "lastLatency": 168.1,
+      "lastCompute": 167.3,
+      "marks": 10
+    },
+    {
+      "ms": 345024.58,
+      "heap": {
+        "usedSize": 85455512,
+        "totalSize": 110505984,
+        "embedderHeapUsedSize": 30783336,
+        "backingStorageSize": 16367359
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1016,
+        "jsEventListeners": 900
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155812812,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 3474608,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 57386,
+        "visible": 52150,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 316.53
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800017517",
+      "rate": 60,
+      "t": 1783865758518,
+      "lastLatency": 157.7,
+      "lastCompute": 157.3,
+      "marks": 10
+    },
+    {
+      "ms": 350039.367,
+      "heap": {
+        "usedSize": 73943484,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 4101688,
+        "backingStorageSize": 17176165
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1349,
+        "jsEventListeners": 1628
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156125712,
+        "totalSize": 165216256,
+        "embedderHeapUsedSize": 3603368,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 58210,
+        "visible": 52178,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 316.53
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800017517",
+      "rate": 60,
+      "t": 1783874458974,
+      "lastLatency": 163.3,
+      "lastCompute": 162.8,
+      "marks": 10
+    },
+    {
+      "ms": 355030.008,
+      "heap": {
+        "usedSize": 83476004,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 25239848,
+        "backingStorageSize": 17960815
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1161,
+        "jsEventListeners": 734
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155872864,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 3860752,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 59032,
+        "visible": 52000,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 316.53
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800017517",
+      "rate": 60,
+      "t": 1783874758974,
+      "lastLatency": 150.7,
+      "lastCompute": 150.2,
+      "marks": 10
+    },
+    {
+      "ms": 360039.644,
+      "heap": {
+        "usedSize": 75654340,
+        "totalSize": 110768128,
+        "embedderHeapUsedSize": 46061280,
+        "backingStorageSize": 18369058
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1500,
+        "jsEventListeners": 1191
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156604520,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 3860752,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 59851,
+        "visible": 75178,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783875058974,
+      "lastLatency": 149.6,
+      "lastCompute": 148.9,
+      "marks": 10
+    },
+    {
+      "ms": 365030.559,
+      "heap": {
+        "usedSize": 80490300,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 22754808,
+        "backingStorageSize": 16360611
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1046,
+        "jsEventListeners": 701
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 155928280,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 3989112,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 60666,
+        "visible": 73581,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.265
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800047665",
+      "rate": 60,
+      "t": 1783875358974,
+      "lastLatency": 156,
+      "lastCompute": 155.7,
+      "marks": 10
+    },
+    {
+      "ms": 370032.3,
+      "heap": {
+        "usedSize": 80898596,
+        "totalSize": 111030272,
+        "embedderHeapUsedSize": 50111800,
+        "backingStorageSize": 17168763
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1367,
+        "jsEventListeners": 1427
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158481080,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4117896,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 61488,
+        "visible": 73153,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.265
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800047665",
+      "rate": 60,
+      "t": 1783867258620,
+      "lastLatency": 154.3,
+      "lastCompute": 153.8,
+      "marks": 10
+    },
+    {
+      "ms": 375031.802,
+      "heap": {
+        "usedSize": 87611832,
+        "totalSize": 111292416,
+        "embedderHeapUsedSize": 19689400,
+        "backingStorageSize": 20357009
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1337,
+        "jsEventListeners": 677
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157588108,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4117896,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 62301,
+        "visible": 73218,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.265
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800047665",
+      "rate": 60,
+      "t": 1783867558620,
+      "lastLatency": 148.4,
+      "lastCompute": 147.9,
+      "marks": 10
+    },
+    {
+      "ms": 380036.833,
+      "heap": {
+        "usedSize": 93892952,
+        "totalSize": 115486720,
+        "embedderHeapUsedSize": 40364008,
+        "backingStorageSize": 20765115
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1682,
+        "jsEventListeners": 1136
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 158712264,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4375280,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 63118,
+        "visible": 75400,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783867858620,
+      "lastLatency": 149.4,
+      "lastCompute": 148.9,
+      "marks": 10
+    },
+    {
+      "ms": 385028.556,
+      "heap": {
+        "usedSize": 75659296,
+        "totalSize": 121778176,
+        "embedderHeapUsedSize": 9541312,
+        "backingStorageSize": 16355722
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 787,
+        "jsEventListeners": 369
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157643536,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4375280,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 63932,
+        "visible": 51427,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 327.977
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800077813",
+      "rate": 60,
+      "t": 1783868158260,
+      "lastLatency": 148.8,
+      "lastCompute": 148.4,
+      "marks": 10
+    },
+    {
+      "ms": 390036.471,
+      "heap": {
+        "usedSize": 88513608,
+        "totalSize": 121778176,
+        "embedderHeapUsedSize": 38014024,
+        "backingStorageSize": 17166316
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1120,
+        "jsEventListeners": 1045
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156778376,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4503640,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 64755,
+        "visible": 51871,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 327.977
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800077813",
+      "rate": 60,
+      "t": 1783860058656,
+      "lastLatency": 160.4,
+      "lastCompute": 156.8,
+      "marks": 10
+    },
+    {
+      "ms": 395027.228,
+      "heap": {
+        "usedSize": 95953708,
+        "totalSize": 121778176,
+        "embedderHeapUsedSize": 60300032,
+        "backingStorageSize": 21976669
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1860,
+        "jsEventListeners": 1909
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156102136,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4632472,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 65564,
+        "visible": 51395,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 327.977
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800077813",
+      "rate": 60,
+      "t": 1783860358296,
+      "lastLatency": 143.5,
+      "lastCompute": 143.1,
+      "marks": 10
+    },
+    {
+      "ms": 400036.445,
+      "heap": {
+        "usedSize": 76400452,
+        "totalSize": 121778176,
+        "embedderHeapUsedSize": 16858560,
+        "backingStorageSize": 15963069
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 672,
+        "jsEventListeners": 487
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156833792,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4632472,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 66383,
+        "visible": 75441,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783860658656,
+      "lastLatency": 153.5,
+      "lastCompute": 150.8,
+      "marks": 10
+    },
+    {
+      "ms": 405029.582,
+      "heap": {
+        "usedSize": 89121056,
+        "totalSize": 121778176,
+        "embedderHeapUsedSize": 45320432,
+        "backingStorageSize": 16773555
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1271,
+        "jsEventListeners": 1218
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156157552,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4889784,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 67196,
+        "visible": 51124,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.04
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800008961",
+      "rate": 60,
+      "t": 1783860958302,
+      "lastLatency": 149.5,
+      "lastCompute": 145.6,
+      "marks": 10
+    },
+    {
+      "ms": 410035.286,
+      "heap": {
+        "usedSize": 77772952,
+        "totalSize": 126758912,
+        "embedderHeapUsedSize": 15224424,
+        "backingStorageSize": 17158667
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 855,
+        "jsEventListeners": 523
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156893464,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 4889784,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 68017,
+        "visible": 51100,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.04
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800008961",
+      "rate": 60,
+      "t": 1783869658656,
+      "lastLatency": 141.9,
+      "lastCompute": 140.9,
+      "marks": 10
+    },
+    {
+      "ms": 415023.844,
+      "heap": {
+        "usedSize": 87007836,
+        "totalSize": 126758912,
+        "embedderHeapUsedSize": 36632592,
+        "backingStorageSize": 17969547
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1282,
+        "jsEventListeners": 994
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157817404,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5147024,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 68837,
+        "visible": 51483,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.04
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800008961",
+      "rate": 60,
+      "t": 1783869957930,
+      "lastLatency": 156.4,
+      "lastCompute": 155.9,
+      "marks": 10
+    },
+    {
+      "ms": 420036.847,
+      "heap": {
+        "usedSize": 93133140,
+        "totalSize": 126758912,
+        "embedderHeapUsedSize": 57100160,
+        "backingStorageSize": 18377552
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1617,
+        "jsEventListeners": 1451
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 157846260,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5147024,
+        "backingStorageSize": 2445267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 69655,
+        "visible": 75352,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783870259022,
+      "lastLatency": 156.5,
+      "lastCompute": 156,
+      "marks": 10
+    },
+    {
+      "ms": 425028.912,
+      "heap": {
+        "usedSize": 79813832,
+        "totalSize": 127021056,
+        "embedderHeapUsedSize": 22379248,
+        "backingStorageSize": 16366055
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1045,
+        "jsEventListeners": 676
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157872820,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5275384,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 70471,
+        "visible": 50990,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 346.614
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800039109",
+      "rate": 60,
+      "t": 1783870558296,
+      "lastLatency": 148.2,
+      "lastCompute": 147.2,
+      "marks": 10
+    },
+    {
+      "ms": 430033.968,
+      "heap": {
+        "usedSize": 92850716,
+        "totalSize": 127021056,
+        "embedderHeapUsedSize": 50584904,
+        "backingStorageSize": 17175259
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1375,
+        "jsEventListeners": 1402
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156305572,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5404312,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 71293,
+        "visible": 50883,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 346.614
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800039109",
+      "rate": 60,
+      "t": 1783862458668,
+      "lastLatency": 156.8,
+      "lastCompute": 153.9,
+      "marks": 10
+    },
+    {
+      "ms": 435032.363,
+      "heap": {
+        "usedSize": 84345428,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 13013000,
+        "backingStorageSize": 19558350
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1244,
+        "jsEventListeners": 522
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156331432,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5404312,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 72105,
+        "visible": 50988,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 346.614
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800039109",
+      "rate": 60,
+      "t": 1783862758674,
+      "lastLatency": 148.4,
+      "lastCompute": 146.9,
+      "marks": 10
+    },
+    {
+      "ms": 440028.718,
+      "heap": {
+        "usedSize": 89941672,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 33850592,
+        "backingStorageSize": 19966326
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1587,
+        "jsEventListeners": 981
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 157063528,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5661576,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 72921,
+        "visible": 75371,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783863058314,
+      "lastLatency": 155.9,
+      "lastCompute": 155.2,
+      "marks": 10
+    },
+    {
+      "ms": 445032.592,
+      "heap": {
+        "usedSize": 100619592,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 62026128,
+        "backingStorageSize": 20777455
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2204,
+        "jsEventListeners": 1765
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156387300,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5661576,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 73738,
+        "visible": 50594,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.382
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800069257",
+      "rate": 60,
+      "t": 1783863358668,
+      "lastLatency": 160.1,
+      "lastCompute": 158.7,
+      "marks": 10
+    },
+    {
+      "ms": 450039.632,
+      "heap": {
+        "usedSize": 85546528,
+        "totalSize": 133050368,
+        "embedderHeapUsedSize": 31092656,
+        "backingStorageSize": 17163540
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1040,
+        "jsEventListeners": 935
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158940112,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5918808,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 74559,
+        "visible": 50630,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.382
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800069257",
+      "rate": 60,
+      "t": 1783872058368,
+      "lastLatency": 172.8,
+      "lastCompute": 170.9,
+      "marks": 10
+    },
+    {
+      "ms": 455031.397,
+      "heap": {
+        "usedSize": 92994612,
+        "totalSize": 133050368,
+        "embedderHeapUsedSize": 53519648,
+        "backingStorageSize": 21973334
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1782,
+        "jsEventListeners": 1799
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158047164,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 5918808,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 75372,
+        "visible": 51089,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 338.382
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800069257",
+      "rate": 60,
+      "t": 1783872358368,
+      "lastLatency": 161.9,
+      "lastCompute": 160.3,
+      "marks": 10
+    },
+    {
+      "ms": 460027.506,
+      "heap": {
+        "usedSize": 73966868,
+        "totalSize": 132263936,
+        "embedderHeapUsedSize": 5229192,
+        "backingStorageSize": 15958782
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 498,
+        "jsEventListeners": 263
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 156826848,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6047400,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 76187,
+        "visible": 75479,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783872658008,
+      "lastLatency": 147.2,
+      "lastCompute": 145.2,
+      "marks": 10
+    },
+    {
+      "ms": 465038.691,
+      "heap": {
+        "usedSize": 88339056,
+        "totalSize": 132263936,
+        "embedderHeapUsedSize": 32686328,
+        "backingStorageSize": 16767211
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1082,
+        "jsEventListeners": 993
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158102604,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6176096,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 77004,
+        "visible": 74322,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.566
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800000405",
+      "rate": 60,
+      "t": 1783872958374,
+      "lastLatency": 148.9,
+      "lastCompute": 148.4,
+      "marks": 10
+    },
+    {
+      "ms": 470029.107,
+      "heap": {
+        "usedSize": 98111992,
+        "totalSize": 132263936,
+        "embedderHeapUsedSize": 59547456,
+        "backingStorageSize": 17575218
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1398,
+        "jsEventListeners": 1708
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 159230112,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6304856,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 77826,
+        "visible": 74372,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.566
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800000405",
+      "rate": 60,
+      "t": 1783864857804,
+      "lastLatency": 155.8,
+      "lastCompute": 155.2,
+      "marks": 10
+    },
+    {
+      "ms": 475024.453,
+      "heap": {
+        "usedSize": 82607928,
+        "totalSize": 132526080,
+        "embedderHeapUsedSize": 21066232,
+        "backingStorageSize": 16357656
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 819,
+        "jsEventListeners": 608
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156561216,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6562264,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 78646,
+        "visible": 74279,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 55.566
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800000405",
+      "rate": 60,
+      "t": 1783865157804,
+      "lastLatency": 143.3,
+      "lastCompute": 142.9,
+      "marks": 10
+    },
+    {
+      "ms": 480035.551,
+      "heap": {
+        "usedSize": 88247000,
+        "totalSize": 132526080,
+        "embedderHeapUsedSize": 41663792,
+        "backingStorageSize": 16766388
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1156,
+        "jsEventListeners": 1065
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 159461332,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6562264,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 79465,
+        "visible": 75606,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783865458170,
+      "lastLatency": 149.3,
+      "lastCompute": 149,
+      "marks": 10
+    },
+    {
+      "ms": 485024.354,
+      "heap": {
+        "usedSize": 75919152,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 10157520,
+        "backingStorageSize": 16356582
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 783,
+        "jsEventListeners": 380
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156616656,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6819552,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 80281,
+        "visible": 52287,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 324.963
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800030553",
+      "rate": 60,
+      "t": 1783865757804,
+      "lastLatency": 148.7,
+      "lastCompute": 147.7,
+      "marks": 10
+    },
+    {
+      "ms": 490041.681,
+      "heap": {
+        "usedSize": 89315712,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 38537704,
+        "backingStorageSize": 17167871
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1117,
+        "jsEventListeners": 1054
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156825176,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6819552,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 81104,
+        "visible": 51560,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 324.963
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800030553",
+      "rate": 60,
+      "t": 1783874459022,
+      "lastLatency": 155.5,
+      "lastCompute": 155.1,
+      "marks": 10
+    },
+    {
+      "ms": 495036.131,
+      "heap": {
+        "usedSize": 74445236,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 5478712,
+        "backingStorageSize": 17157397
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1133,
+        "jsEventListeners": 273
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158276496,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 6819552,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 81913,
+        "visible": 51748,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 324.963
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800030553",
+      "rate": 60,
+      "t": 1783874759394,
+      "lastLatency": 172.9,
+      "lastCompute": 172.4,
+      "marks": 10
+    },
+    {
+      "ms": 500035.029,
+      "heap": {
+        "usedSize": 80725824,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 25837504,
+        "backingStorageSize": 17565864
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1477,
+        "jsEventListeners": 732
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 157407996,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7076792,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 82728,
+        "visible": 75179,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783875059034,
+      "lastLatency": 143.2,
+      "lastCompute": 143,
+      "marks": 10
+    },
+    {
+      "ms": 505035.995,
+      "heap": {
+        "usedSize": 93252320,
+        "totalSize": 132788224,
+        "embedderHeapUsedSize": 54243144,
+        "backingStorageSize": 18376038
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 2074,
+        "jsEventListeners": 1465
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158331912,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7205480,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 83538,
+        "visible": 51075,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.179
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800060701",
+      "rate": 60,
+      "t": 1783875359028,
+      "lastLatency": 210.3,
+      "lastCompute": 206.5,
+      "marks": 10
+    },
+    {
+      "ms": 510038.475,
+      "heap": {
+        "usedSize": 79903456,
+        "totalSize": 133050368,
+        "embedderHeapUsedSize": 22371232,
+        "backingStorageSize": 17161229
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 932,
+        "jsEventListeners": 666
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157114948,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7334080,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 84359,
+        "visible": 51286,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.179
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800060701",
+      "rate": 60,
+      "t": 1783867257810,
+      "lastLatency": 157,
+      "lastCompute": 156.6,
+      "marks": 10
+    },
+    {
+      "ms": 515027.117,
+      "heap": {
+        "usedSize": 90407044,
+        "totalSize": 133050368,
+        "embedderHeapUsedSize": 44758448,
+        "backingStorageSize": 21971059
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1672,
+        "jsEventListeners": 1530
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156790536,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7334080,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 85171,
+        "visible": 51201,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 337.179
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800060701",
+      "rate": 60,
+      "t": 1783867557804,
+      "lastLatency": 160.7,
+      "lastCompute": 158.2,
+      "marks": 10
+    },
+    {
+      "ms": 520024.957,
+      "heap": {
+        "usedSize": 74057672,
+        "totalSize": 79835136,
+        "embedderHeapUsedSize": 5703888,
+        "backingStorageSize": 15958154
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 505,
+        "jsEventListeners": 271
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 157170376,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7334080,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 85988,
+        "visible": 75398,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783867857816,
+      "lastLatency": 166.8,
+      "lastCompute": 164.4,
+      "marks": 10
+    },
+    {
+      "ms": 525030.096,
+      "heap": {
+        "usedSize": 74737520,
+        "totalSize": 82718720,
+        "embedderHeapUsedSize": 34199696,
+        "backingStorageSize": 16769786
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1105,
+        "jsEventListeners": 1015
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 156845964,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7591296,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 86804,
+        "visible": 51364,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 335.391
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090849",
+      "rate": 60,
+      "t": 1783868157816,
+      "lastLatency": 191.6,
+      "lastCompute": 190.9,
+      "marks": 10
+    },
+    {
+      "ms": 530037.593,
+      "heap": {
+        "usedSize": 74466488,
+        "totalSize": 81932288,
+        "embedderHeapUsedSize": 10341592,
+        "backingStorageSize": 17155042
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 799,
+        "jsEventListeners": 406
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 159398764,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7720032,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 87626,
+        "visible": 51381,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 335.391
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800090849",
+      "rate": 60,
+      "t": 1783860058668,
+      "lastLatency": 157.2,
+      "lastCompute": 156.7,
+      "marks": 10
+    },
+    {
+      "ms": 535028.182,
+      "heap": {
+        "usedSize": 74947972,
+        "totalSize": 85602304,
+        "embedderHeapUsedSize": 31474664,
+        "backingStorageSize": 17963800
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1226,
+        "jsEventListeners": 885
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158505816,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7848584,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 88446,
+        "visible": 51643,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 335.391
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800090849",
+      "rate": 60,
+      "t": 1783860358314,
+      "lastLatency": 165.8,
+      "lastCompute": 164,
+      "marks": 10
+    },
+    {
+      "ms": 540040.986,
+      "heap": {
+        "usedSize": 74763292,
+        "totalSize": 79048704,
+        "embedderHeapUsedSize": 52113104,
+        "backingStorageSize": 18372038
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1564,
+        "jsEventListeners": 1342
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 159454204,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7848584,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 89266,
+        "visible": 75445,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783860659040,
+      "lastLatency": 158.8,
+      "lastCompute": 158.4,
+      "marks": 10
+    },
+    {
+      "ms": 545037.622,
+      "heap": {
+        "usedSize": 75230372,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 29113864,
+        "backingStorageSize": 16365425
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1118,
+        "jsEventListeners": 870
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158561256,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 7976896,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 90077,
+        "visible": 51328,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 339.202
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800021997",
+      "rate": 60,
+      "t": 1783860959034,
+      "lastLatency": 172.7,
+      "lastCompute": 170.9,
+      "marks": 10
+    },
+    {
+      "ms": 550043.132,
+      "heap": {
+        "usedSize": 75870212,
+        "totalSize": 82456576,
+        "embedderHeapUsedSize": 56972240,
+        "backingStorageSize": 17175002
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1449,
+        "jsEventListeners": 1596
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 159512032,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8234608,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 90896,
+        "visible": 52162,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 339.202
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800021997",
+      "rate": 60,
+      "t": 1783869658614,
+      "lastLatency": 166.7,
+      "lastCompute": 164.4,
+      "marks": 10
+    },
+    {
+      "ms": 555025.485,
+      "heap": {
+        "usedSize": 77159832,
+        "totalSize": 86650880,
+        "embedderHeapUsedSize": 15930256,
+        "backingStorageSize": 19560116
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1282,
+        "jsEventListeners": 570
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157019868,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8234608,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 91704,
+        "visible": 51214,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 339.202
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "altitude",
+      "selection": "800021997",
+      "rate": 60,
+      "t": 1783869957888,
+      "lastLatency": 148.2,
+      "lastCompute": 147.8,
+      "marks": 10
+    },
+    {
+      "ms": 560040.299,
+      "heap": {
+        "usedSize": 75702148,
+        "totalSize": 86650880,
+        "embedderHeapUsedSize": 36514512,
+        "backingStorageSize": 19968110
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1626,
+        "jsEventListeners": 1029
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 157576128,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8363088,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 92522,
+        "visible": 75360,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783870258254,
+      "lastLatency": 157.4,
+      "lastCompute": 156.9,
+      "marks": 10
+    },
+    {
+      "ms": 565025.24,
+      "heap": {
+        "usedSize": 75536772,
+        "totalSize": 86913024,
+        "embedderHeapUsedSize": 17536472,
+        "backingStorageSize": 16357106
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 875,
+        "jsEventListeners": 613
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157075308,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8363088,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 93336,
+        "visible": 73034,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.142
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800052145",
+      "rate": 60,
+      "t": 1783870557894,
+      "lastLatency": 173.9,
+      "lastCompute": 173.3,
+      "marks": 10
+    },
+    {
+      "ms": 570040.996,
+      "heap": {
+        "usedSize": 76479468,
+        "totalSize": 86913024,
+        "embedderHeapUsedSize": 45044944,
+        "backingStorageSize": 17165761
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1196,
+        "jsEventListeners": 1341
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157635812,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8620328,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 94160,
+        "visible": 74439,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.142
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800052145",
+      "rate": 60,
+      "t": 1783862459388,
+      "lastLatency": 150.8,
+      "lastCompute": 150.4,
+      "marks": 10
+    },
+    {
+      "ms": 575052.328,
+      "heap": {
+        "usedSize": 76139180,
+        "totalSize": 87175168,
+        "embedderHeapUsedSize": 11226832,
+        "backingStorageSize": 18756349
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 981,
+        "jsEventListeners": 569
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158735160,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8749160,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 94972,
+        "visible": 74308,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 88.142
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "catalog",
+      "selection": "800052145",
+      "rate": 60,
+      "t": 1783862759394,
+      "lastLatency": 150.7,
+      "lastCompute": 150.2,
+      "marks": 10
+    },
+    {
+      "ms": 580034.101,
+      "heap": {
+        "usedSize": 75412060,
+        "totalSize": 87175168,
+        "embedderHeapUsedSize": 31454904,
+        "backingStorageSize": 19164640
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1314,
+        "jsEventListeners": 1028
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 158764028,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8749160,
+        "backingStorageSize": 2445267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 95777,
+        "visible": 75372,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783863059028,
+      "lastLatency": 131.5,
+      "lastCompute": 130.9,
+      "marks": 10
+    },
+    {
+      "ms": 585028.424,
+      "heap": {
+        "usedSize": 77616908,
+        "totalSize": 87175168,
+        "embedderHeapUsedSize": 15431496,
+        "backingStorageSize": 16357483
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 842,
+        "jsEventListeners": 489
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 158790576,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8877592,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 96597,
+        "visible": 51093,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 343.245
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800082293",
+      "rate": 60,
+      "t": 1783863359028,
+      "lastLatency": 156.4,
+      "lastCompute": 156,
+      "marks": 10
+    },
+    {
+      "ms": 590039.842,
+      "heap": {
+        "usedSize": 76166672,
+        "totalSize": 93204480,
+        "embedderHeapUsedSize": 43544256,
+        "backingStorageSize": 17167920
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1174,
+        "jsEventListeners": 1165
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 160093864,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 8877592,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 97418,
+        "visible": 50909,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 343.245
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": "inspect",
+      "selection": "800082293",
+      "rate": 60,
+      "t": 1783872058686,
+      "lastLatency": 137.9,
+      "lastCompute": 137.4,
+      "marks": 10
+    },
+    {
+      "ms": 595031.547,
+      "heap": {
+        "usedSize": 75272436,
+        "totalSize": 92680192,
+        "embedderHeapUsedSize": 8240256,
+        "backingStorageSize": 16358851
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 636,
+        "jsEventListeners": 340
+      },
+      "workers": 2,
+      "populationHeap": {
+        "usedSize": 157249176,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 9392688,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 6,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 98240,
+        "visible": 50863,
+        "point": {
+          "x": 633.6,
+          "y": 443
+        },
+        "moving": false,
+        "center": [
+          633.6,
+          443
+        ],
+        "radius": 343.245
+      },
+      "matched": 100000,
+      "depth": 0,
+      "analysisDepth": 0,
+      "panel": "layers",
+      "selection": "800082293",
+      "rate": 60,
+      "t": 1783872358320,
+      "lastLatency": 136.3,
+      "lastCompute": 136,
+      "marks": 10
+    },
+    {
+      "ms": 600036.266,
+      "heap": {
+        "usedSize": 74477136,
+        "totalSize": 79310848,
+        "embedderHeapUsedSize": 28780072,
+        "backingStorageSize": 16767502
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 972,
+        "jsEventListeners": 797
+      },
+      "workers": 1,
+      "populationHeap": {
+        "usedSize": 160149292,
+        "totalSize": 169410560,
+        "embedderHeapUsedSize": 9392688,
+        "backingStorageSize": 7245267
+      },
+      "stats": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 5,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 99059,
+        "visible": 75480,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "matched": 100000,
+      "depth": 1,
+      "analysisDepth": 0,
+      "panel": null,
+      "rate": 60,
+      "t": 1783872658686,
+      "lastLatency": 143.9,
+      "lastCompute": 143.6,
+      "marks": 10
+    }
+  ],
+  "end": {
+    "heap": {
+      "usedSize": 74620864,
+      "totalSize": 79310848,
+      "embedderHeapUsedSize": 28856344,
+      "backingStorageSize": 16767502
+    },
+    "dom": {
+      "documents": 2,
+      "nodes": 974,
+      "jsEventListeners": 798
+    },
+    "workers": 1,
+    "populationHeap": {
+      "usedSize": 157278744,
+      "totalSize": 169410560,
+      "embedderHeapUsedSize": 9392688,
+      "backingStorageSize": 7245267
+    },
+    "stats": {
+      "draws": 4,
+      "submitted": 100000,
+      "geometries": 5,
+      "textures": 4,
+      "dpr": 1,
+      "auto": 1,
+      "textured": true,
+      "frames": 99065,
+      "visible": 75488,
+      "moving": false,
+      "center": [
+        720,
+        443
+      ],
+      "radius": 50.784
+    },
+    "matched": 100000,
+    "depth": 0,
+    "analysisDepth": 0,
+    "panel": null,
+    "rate": 60,
+    "t": 1783872660870,
+    "lastLatency": 138.9,
+    "lastCompute": 138.2,
+    "marks": 10
+  },
+  "after": {
+    "heap": {
+      "usedSize": 73626576,
+      "totalSize": 75902976,
+      "embedderHeapUsedSize": 3575088,
+      "backingStorageSize": 15944601
+    },
+    "dom": {
+      "documents": 2,
+      "nodes": 488,
+      "jsEventListeners": 253
+    },
+    "workers": 1,
+    "populationHeap": {
+      "usedSize": 154883940,
+      "totalSize": 161021952,
+      "embedderHeapUsedSize": 22784,
+      "backingStorageSize": 7245267
+    },
+    "stats": {
+      "draws": 4,
+      "submitted": 100000,
+      "geometries": 5,
+      "textures": 4,
+      "dpr": 1,
+      "auto": 1,
+      "textured": true,
+      "frames": 99109,
+      "visible": 75467,
+      "moving": false,
+      "center": [
+        720,
+        443
+      ],
+      "radius": 50.784
+    },
+    "matched": 100000,
+    "depth": 0,
+    "analysisDepth": 0,
+    "panel": null,
+    "rate": 60,
+    "t": 1783872684144,
+    "lastLatency": 138.9,
+    "lastCompute": 138.2,
+    "marks": 10
+  },
+  "coverage": {
+    "warmupMs": 4912.9,
+    "warmup": [
+      {
+        "ms": 66.4,
+        "t": 1783866960829.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867000015,
+          1783867040015
+        ],
+        "latency": 210.8,
+        "compute": 192.3
+      },
+      {
+        "ms": 822.8,
+        "t": 1783867009921.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867040015,
+          1783867080015
+        ],
+        "latency": 166.9,
+        "compute": 166.2
+      },
+      {
+        "ms": 1477.1,
+        "t": 1783867049191.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867080015,
+          1783867120015
+        ],
+        "latency": 154.5,
+        "compute": 153.6
+      },
+      {
+        "ms": 2156.1,
+        "t": 1783867089925.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867120015,
+          1783867160015
+        ],
+        "latency": 167.4,
+        "compute": 166.8
+      },
+      {
+        "ms": 2827.9,
+        "t": 1783867130281.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867160015,
+          1783867200015
+        ],
+        "latency": 172.2,
+        "compute": 171.5
+      },
+      {
+        "ms": 3543.2,
+        "t": 1783867173187.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867200015,
+          1783867240015
+        ],
+        "latency": 220.9,
+        "compute": 219.7
+      },
+      {
+        "ms": 4156.2,
+        "t": 1783867209919.1,
+        "rate": 60,
+        "pair": true,
+        "seek": 0,
+        "interval": [
+          1783867240015,
+          1783867280015
+        ],
+        "latency": 167.5,
+        "compute": 166.9
+      }
+    ],
+    "reductions": [],
+    "frames": 97938,
+    "missing": 1526,
+    "stale": 0,
+    "wrongRate": 0,
+    "peakDepth": 1,
+    "peakAnalysis": 3,
+    "gaps": [
+      {
+        "ms": 5051.2,
+        "duration": 290.9,
+        "afterSeek": true
+      },
+      {
+        "ms": 25063.4,
+        "duration": 430.3,
+        "afterSeek": true
+      },
+      {
+        "ms": 45039.2,
+        "duration": 315.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 65045.4,
+        "duration": 303,
+        "afterSeek": true
+      },
+      {
+        "ms": 85039.3,
+        "duration": 303.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 105033.4,
+        "duration": 303,
+        "afterSeek": true
+      },
+      {
+        "ms": 125033.5,
+        "duration": 327.3,
+        "afterSeek": true
+      },
+      {
+        "ms": 145039.6,
+        "duration": 351.6,
+        "afterSeek": true
+      },
+      {
+        "ms": 165033.6,
+        "duration": 315.3,
+        "afterSeek": true
+      },
+      {
+        "ms": 185021.6,
+        "duration": 303.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 205039.9,
+        "duration": 363.6,
+        "afterSeek": true
+      },
+      {
+        "ms": 225052.1,
+        "duration": 369.7,
+        "afterSeek": true
+      },
+      {
+        "ms": 245034,
+        "duration": 345.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 265034.1,
+        "duration": 333.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 285028.1,
+        "duration": 315.2,
+        "afterSeek": true
+      },
+      {
+        "ms": 305034.2,
+        "duration": 297.1,
+        "afterSeek": true
+      },
+      {
+        "ms": 325028.2,
+        "duration": 284.9,
+        "afterSeek": true
+      },
+      {
+        "ms": 345028.4,
+        "duration": 303,
+        "afterSeek": true
+      },
+      {
+        "ms": 365034.5,
+        "duration": 303,
+        "afterSeek": true
+      },
+      {
+        "ms": 385034.5,
+        "duration": 297,
+        "afterSeek": true
+      },
+      {
+        "ms": 405035.9,
+        "duration": 283.6,
+        "afterSeek": true
+      },
+      {
+        "ms": 425034.8,
+        "duration": 284.8,
+        "afterSeek": true
+      },
+      {
+        "ms": 445040.9,
+        "duration": 327.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 465040.9,
+        "duration": 278.9,
+        "afterSeek": true
+      },
+      {
+        "ms": 485028.9,
+        "duration": 272.7,
+        "afterSeek": true
+      },
+      {
+        "ms": 505041.1,
+        "duration": 321.3,
+        "afterSeek": true
+      },
+      {
+        "ms": 525035.2,
+        "duration": 339.4,
+        "afterSeek": true
+      },
+      {
+        "ms": 545041.3,
+        "duration": 394,
+        "afterSeek": true
+      },
+      {
+        "ms": 565029.3,
+        "duration": 290.9,
+        "afterSeek": true
+      },
+      {
+        "ms": 585035.4,
+        "duration": 278.8,
+        "afterSeek": true
+      }
+    ],
+    "tasks": [
+      {
+        "ms": 135066.2,
+        "duration": 54,
+        "panel": null,
+        "color": "inclination"
+      }
+    ]
+  },
+  "long": [
+    54
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "method": "Supplement to public-run/stress-1.json. All three original 1× camera runs ended before the first 40-second interval expired. These independent runs use the production offline ?bench=100000 page, Chromium, desktop, same launch flags, camera motion and monitor as scripts/bench.ts. Reset the clock to the reference instant at 1×, call home, allow 3 seconds to warm up and measure scripts/profile.ts orbitFrames for 84 seconds. Repeat three times. Report milliseconds. Polls measure worker compute. Delivery includes queue and transfer. At most one new delivery is recorded per callback. Bounds are one-second samples. Do not pool the frame intervals with the original tests.",
+  "time": "2026-12-31T06:35:53.437Z",
+  "engine": "161.0.8219.4",
+  "html": "f791c04239099a1de914f9a906eaa59e511ddf0bac57a11cc74ee15afbff978e",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": "auto",
+  "id": "bench-100000-11095699",
+  "intervalMs": 40000,
+  "viewport": [
+    1440,
+    900
+  ],
+  "devicePixelRatio": 1,
+  "compute": {
+    "n": 6,
+    "p50": 194.4,
+    "p95": 200.3,
+    "p99": 200.3,
+    "max": 200.3
+  },
+  "delivery": {
+    "n": 6,
+    "p50": 197.8,
+    "p95": 201,
+    "p99": 201,
+    "max": 201
+  },
+  "runs": [
+    {
+      "polls": [
+        197.2,
+        197.9
+      ],
+      "delivery": [
+        197.8,
+        198.5
+      ],
+      "elapsed": 84000.3,
+      "advanced": 84018.5,
+      "rate": 1,
+      "long": [
+        88
+      ],
+      "before": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 0.85,
+        "auto": 0.85,
+        "textured": true,
+        "frames": 480,
+        "visible": 75484,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "after": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 0.85,
+        "auto": 0.85,
+        "textured": true,
+        "frames": 8100,
+        "visible": 46386,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 414.575
+      },
+      "missing": 0,
+      "frame": {
+        "n": 7619,
+        "p50": 12,
+        "p95": 18.3,
+        "p99": 24.4,
+        "max": 96.7
+      },
+      "buffer": {
+        "n": 2,
+        "p50": 197.2,
+        "p95": 197.9,
+        "p99": 197.9,
+        "max": 197.9
+      },
+      "requestToReceipt": {
+        "n": 2,
+        "p50": 197.8,
+        "p95": 198.5,
+        "p99": 198.5,
+        "max": 198.5
+      },
+      "fps": 90.702,
+      "estimatedBudget": 11.111,
+      "missedRefreshes": 1420,
+      "gapsOver25": 59,
+      "renderedFrames": 7620,
+      "bounds": {
+        "visible": [
+          46159,
+          75482
+        ],
+        "submitted": [
+          100000,
+          100000
+        ],
+        "matched": [
+          100000,
+          100000
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "auto": [
+          0.7,
+          1
+        ],
+        "draws": [
+          3,
+          4
+        ],
+        "dpr": [
+          0.7,
+          1
+        ]
+      },
+      "gaps": [
+        96.7,
+        60.7,
+        90.8
+      ]
+    },
+    {
+      "polls": [
+        193.7,
+        200.3
+      ],
+      "delivery": [
+        194.7,
+        201
+      ],
+      "elapsed": 84012.6,
+      "advanced": 84024.7,
+      "rate": 1,
+      "long": [
+        55
+      ],
+      "before": {
+        "draws": 3,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 0.7,
+        "auto": 0.7,
+        "textured": true,
+        "frames": 8415,
+        "visible": 75482,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "after": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 16072,
+        "visible": 46390,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 414.639
+      },
+      "missing": 0,
+      "frame": {
+        "n": 7656,
+        "p50": 12,
+        "p95": 18.3,
+        "p99": 24.4,
+        "max": 157.6
+      },
+      "buffer": {
+        "n": 2,
+        "p50": 193.7,
+        "p95": 200.3,
+        "p99": 200.3,
+        "max": 200.3
+      },
+      "requestToReceipt": {
+        "n": 2,
+        "p50": 194.7,
+        "p95": 201,
+        "p99": 201,
+        "max": 201
+      },
+      "fps": 91.129,
+      "estimatedBudget": 11.111,
+      "missedRefreshes": 1407,
+      "gapsOver25": 58,
+      "renderedFrames": 7657,
+      "bounds": {
+        "visible": [
+          46167,
+          75482
+        ],
+        "submitted": [
+          100000,
+          100000
+        ],
+        "matched": [
+          100000,
+          100000
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "auto": [
+          0.7,
+          1
+        ],
+        "draws": [
+          3,
+          4
+        ],
+        "dpr": [
+          0.7,
+          1
+        ]
+      },
+      "gaps": [
+        157.6,
+        60.6
+      ]
+    },
+    {
+      "polls": [
+        194.4,
+        177
+      ],
+      "delivery": [
+        200.7,
+        177.8
+      ],
+      "elapsed": 84012.4,
+      "advanced": 84024.4,
+      "rate": 1,
+      "long": [
+        57,
+        63
+      ],
+      "before": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 0.85,
+        "auto": 0.85,
+        "textured": true,
+        "frames": 16383,
+        "visible": 75483,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 50.784
+      },
+      "after": {
+        "draws": 4,
+        "submitted": 100000,
+        "geometries": 3,
+        "textures": 4,
+        "dpr": 1,
+        "auto": 1,
+        "textured": true,
+        "frames": 24143,
+        "visible": 46392,
+        "moving": false,
+        "center": [
+          720,
+          443
+        ],
+        "radius": 414.637
+      },
+      "missing": 0,
+      "frame": {
+        "n": 7759,
+        "p50": 12,
+        "p95": 18.3,
+        "p99": 24.3,
+        "max": 60.7
+      },
+      "buffer": {
+        "n": 2,
+        "p50": 177,
+        "p95": 194.4,
+        "p99": 194.4,
+        "max": 194.4
+      },
+      "requestToReceipt": {
+        "n": 2,
+        "p50": 177.8,
+        "p95": 200.7,
+        "p99": 200.7,
+        "max": 200.7
+      },
+      "fps": 92.355,
+      "estimatedBudget": 11.111,
+      "missedRefreshes": 1373,
+      "gapsOver25": 44,
+      "renderedFrames": 7760,
+      "bounds": {
+        "visible": [
+          46118,
+          75482
+        ],
+        "submitted": [
+          100000,
+          100000
+        ],
+        "matched": [
+          100000,
+          100000
+        ],
+        "depth": [
+          0,
+          1
+        ],
+        "auto": [
+          0.7,
+          1
+        ],
+        "draws": [
+          3,
+          4
+        ],
+        "dpr": [
+          0.7,
+          1
+        ]
+      },
+      "gaps": [
+        60.7,
+        60.5
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1230 @@
+{
+  "time": "2026-12-31T05:56:47.860Z",
+  "method": "Chromium headless, local production service, unthrottled. Waited for a usable textured globe and the full dataset. Three new browser contexts per profile. Each opens Rankings and Field guide from the atlas six times apiece. First panel order alternates. Public sessions also open Directory from the workspace navigation after Rankings and wait for the first record. Time from capturing click to one animation frame after the first visible ranking count or orbit-lab readout. Checked horizontal overflow in sampled workspace containers. Checked the viewport bounds and a 34 CSS pixel minimum height for buttons and selects in the Rankings header and selects in the Directory toolbar. No assertion about physical presentation, asset decoding or INP. Milliseconds. Display options left at defaults.",
+  "engine": "161.0.8219.4",
+  "profiles": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mode": "public",
+      "loaded": 33138,
+      "series": [
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 233.3
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 159.1
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 152.1
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 66.6
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 90.3
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 69.3
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 98
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 99.2
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 75.3
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 77.4
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 87.9
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 74.5
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 77.2
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 99.2
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 77
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 78.5
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 92.3
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 87.1
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 177.8
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 171.2
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 125.8
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 91.1
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 76.3
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 70.2
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 94
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 84.6
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 94
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 114.7
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 110.8
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 98
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 97.6
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 84.2
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 86
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 113.9
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 84.4
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 95.6
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 246.6
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 146.7
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 129.9
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 79.3
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 90.7
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 70.3
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 68
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 82.7
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 69.6
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 59.7
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 87.5
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 69
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 77.4
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 84.9
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 69.1
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 72.2
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 87.2
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 88.4
+        }
+      ],
+      "id": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "help": {
+        "width": 31,
+        "height": 34,
+        "pxInsideViewport": 50.390625,
+        "pxPastInnerRow": 0
+      },
+      "stats": {
+        "Rankings": {
+          "firstN": 3,
+          "firstMedian": 233.3,
+          "repeatN": 15,
+          "repeatMedian": 77.4,
+          "repeatP95": 110.8
+        },
+        "Field guide": {
+          "firstN": 3,
+          "firstMedian": 159.1,
+          "repeatN": 15,
+          "repeatMedian": 91.1,
+          "repeatP95": 114.7
+        },
+        "Directory": {
+          "firstN": 3,
+          "firstMedian": 129.9,
+          "repeatN": 15,
+          "repeatMedian": 75.3,
+          "repeatP95": 98
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mode": "synthetic 100k",
+      "loaded": 100000,
+      "series": [
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 416.3
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 213.5
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 94.4
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 123.9
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 92.9
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 119
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 66.7
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 106.9
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 67.5
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 98.4
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 68
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 103.1
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 184.3
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 242.6
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 105.1
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 84.4
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 95.8
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 73
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 96.4
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 69.5
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 103.6
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 69.6
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 96.3
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 63
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 259.4
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 136.1
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 70.9
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 106
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 91.3
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 97.9
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 67.6
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 101.8
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 60.6
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 104.2
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 68.1
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 90.9
+        }
+      ],
+      "id": "bench-100000-11095699",
+      "help": {
+        "width": 31,
+        "height": 34,
+        "pxInsideViewport": 50.390625,
+        "pxPastInnerRow": 0
+      },
+      "stats": {
+        "Rankings": {
+          "firstN": 3,
+          "firstMedian": 259.4,
+          "repeatN": 15,
+          "repeatMedian": 69.5,
+          "repeatP95": 94.4
+        },
+        "Field guide": {
+          "firstN": 3,
+          "firstMedian": 184.3,
+          "repeatN": 15,
+          "repeatMedian": 103.1,
+          "repeatP95": 123.9
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mode": "public",
+      "loaded": 33138,
+      "series": [
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 148.4
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 116.8
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 99
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 35.4
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 83
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 55.9
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 38.3
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 70.8
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 56.4
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 42.3
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 72.1
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 53.6
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 41.9
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 69.4
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 58.9
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 37.5
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 72.2
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 56.1
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 138.2
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 127.3
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 97.1
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 79.5
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 39.7
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 52
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 74.8
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 42.7
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 54.9
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 72.7
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 37.9
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 61.4
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 72.5
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 39.1
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 61.2
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 78.4
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 44
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 62.4
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 155.4
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 103.8
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Directory",
+          "elapsed": 89.5
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 37.4
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 76
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Directory",
+          "elapsed": 54.3
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 41.4
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 70.1
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Directory",
+          "elapsed": 56.9
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 40.2
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 75.4
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Directory",
+          "elapsed": 61.5
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 36.5
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 71.6
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Directory",
+          "elapsed": 57.3
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 55
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 81.9
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Directory",
+          "elapsed": 61
+        }
+      ],
+      "id": "ct-5be73e3841b72f9db49984f7c0301ff7",
+      "help": {
+        "width": 44,
+        "height": 44,
+        "pxInsideViewport": 8,
+        "pxPastInnerRow": 8
+      },
+      "stats": {
+        "Rankings": {
+          "firstN": 3,
+          "firstMedian": 148.4,
+          "repeatN": 15,
+          "repeatMedian": 39.7,
+          "repeatP95": 55
+        },
+        "Field guide": {
+          "firstN": 3,
+          "firstMedian": 116.8,
+          "repeatN": 15,
+          "repeatMedian": 72.7,
+          "repeatP95": 83
+        },
+        "Directory": {
+          "firstN": 3,
+          "firstMedian": 97.1,
+          "repeatN": 15,
+          "repeatMedian": 56.9,
+          "repeatP95": 62.4
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mode": "synthetic 100k",
+      "loaded": 100000,
+      "series": [
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 259.2
+        },
+        {
+          "trial": 1,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 144.4
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 52.2
+        },
+        {
+          "trial": 1,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 105
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 49.7
+        },
+        {
+          "trial": 1,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 112
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 48.5
+        },
+        {
+          "trial": 1,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 115.8
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 47.9
+        },
+        {
+          "trial": 1,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 117.9
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 41.1
+        },
+        {
+          "trial": 1,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 111
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 202.1
+        },
+        {
+          "trial": 2,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 188.4
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 105.2
+        },
+        {
+          "trial": 2,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 62.5
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 100
+        },
+        {
+          "trial": 2,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 47.5
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 91.3
+        },
+        {
+          "trial": 2,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 42.8
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 112.6
+        },
+        {
+          "trial": 2,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 41.1
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 91.7
+        },
+        {
+          "trial": 2,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 37.8
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Rankings",
+          "elapsed": 289.5
+        },
+        {
+          "trial": 3,
+          "visit": 1,
+          "name": "Field guide",
+          "elapsed": 177.1
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Rankings",
+          "elapsed": 62.2
+        },
+        {
+          "trial": 3,
+          "visit": 2,
+          "name": "Field guide",
+          "elapsed": 107.7
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Rankings",
+          "elapsed": 59
+        },
+        {
+          "trial": 3,
+          "visit": 3,
+          "name": "Field guide",
+          "elapsed": 109.6
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Rankings",
+          "elapsed": 43.9
+        },
+        {
+          "trial": 3,
+          "visit": 4,
+          "name": "Field guide",
+          "elapsed": 107.9
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Rankings",
+          "elapsed": 44.4
+        },
+        {
+          "trial": 3,
+          "visit": 5,
+          "name": "Field guide",
+          "elapsed": 103.2
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Rankings",
+          "elapsed": 42.8
+        },
+        {
+          "trial": 3,
+          "visit": 6,
+          "name": "Field guide",
+          "elapsed": 100.9
+        }
+      ],
+      "id": "bench-100000-11095699",
+      "help": {
+        "width": 44,
+        "height": 44,
+        "pxInsideViewport": 8,
+        "pxPastInnerRow": 8
+      },
+      "stats": {
+        "Rankings": {
+          "firstN": 3,
+          "firstMedian": 259.2,
+          "repeatN": 15,
+          "repeatMedian": 47.5,
+          "repeatP95": 62.5
+        },
+        "Field guide": {
+          "firstN": 3,
+          "firstMedian": 177.1,
+          "repeatN": 15,
+          "repeatMedian": 107.7,
+          "repeatP95": 117.9
+        }
+      }
+    }
+  ],
+  "issues": []
+}

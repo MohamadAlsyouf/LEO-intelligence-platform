@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-12-31T05:33:40.723Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "threads": 16,
+  "ram": 16869351424,
+  "os": "Windows 11 Home 10.0.26300",
+  "node": "v22.12.0",
+  "browser": "161.0.8219.4",
+  "options": {
+    "headless": true,
+    "channel": "chromium",
+    "args": [
+      "--enable-precise-memory-info",
+      "--force-display-refresh-rate=60"
+    ]
+  },
+  "seed": 11095699,
+  "desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "js": [
+    {
+      "file": "analysis.worker-DEyB_PmF.js",
+      "initial": false,
+      "bytes": 27819,
+      "gzip": 13177
+    },
+    {
+      "file": "bookmark-CziehrpR.js",
+      "initial": false,
+      "bytes": 260,
+      "gzip": 217
+    },
+    {
+      "file": "check-B3b39Nvj.js",
+      "initial": false,
+      "bytes": 154,
+      "gzip": 161
+    },
+    {
+      "file": "chevron-left-Uw3THnsg.js",
+      "initial": false,
+      "bytes": 160,
+      "gzip": 164
+    },
+    {
+      "file": "Directory-Bcn3XVnW.js",
+      "initial": false,
+      "bytes": 15219,
+      "gzip": 5824
+    },
+    {
+      "file": "Editions-D1mdXbXR.js",
+      "initial": false,
+      "bytes": 8768,
+      "gzip": 3573
+    },
+    {
+      "file": "Guide-BMEEXn3E.js",
+      "initial": false,
+      "bytes": 112529,
+      "gzip": 39384
+    },
+    {
+      "file": "index-BG9IXZdj.js",
+      "initial": true,
+      "bytes": 431589,
+      "gzip": 147689
+    },
+    {
+      "file": "MissionHistory-DHmwrjyg.js",
+      "initial": false,
+      "bytes": 40732,
+      "gzip": 10646
+    },
+    {
+      "file": "ObjectInspector-DI46WsfR.js",
+      "initial": false,
+      "bytes": 15394,
+      "gzip": 6037
+    },
+    {
+      "file": "orbit-B-c4YTX_.js",
+      "initial": false,
+      "bytes": 385,
+      "gzip": 260
+    },
+    {
+      "file": "Panels-DOmcdLW1.js",
+      "initial": false,
+      "bytes": 44695,
+      "gzip": 14686
+    },
+    {
+      "file": "population.worker-DanJEJyp.js",
+      "initial": true,
+      "bytes": 45022,
+      "gzip": 19918
+    },
+    {
+      "file": "Rankings-DteznzCd.js",
+      "initial": false,
+      "bytes": 24884,
+      "gzip": 9329
+    },
+    {
+      "file": "regimes-BQ3uqkfc.js",
+      "initial": false,
+      "bytes": 5156,
+      "gzip": 2152
+    },
+    {
+      "file": "satellite-BR0Tu02a.js",
+      "initial": false,
+      "bytes": 775,
+      "gzip": 368
+    },
+    {
+      "file": "three-Dc0qKAvt.js",
+      "initial": true,
+      "bytes": 545575,
+      "gzip": 134290
+    },
+    {
+      "file": "Workspace-CMnZ2kSn.js",
+      "initial": false,
+      "bytes": 4024,
+      "gzip": 1747
+    }
+  ]
+}
