@@ -225,24 +225,24 @@
   }
 }
 @container work (width <= 28rem) {
-  .work-header nav[data-wide="true"] {
+  .work-header nav {
     display: flex;
     flex: 1;
     min-width: 0;
     justify-content: space-evenly;
   }
-  .work-header nav[data-wide="true"] .icon {
+  .work-header nav .icon {
     padding-inline: 5px;
     white-space: normal;
     overflow-wrap: anywhere;
     min-width: 0;
   }
-  .work-header nav[data-wide="true"] svg {
+  .work-header nav svg {
     display: none;
   }
 }
 @container work (width < 23rem) {
-  .work-header:has(nav[data-wide="true"]) .work-brand {
+  .work-header .work-brand {
     display: none;
   }
 }

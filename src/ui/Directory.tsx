@@ -343,33 +343,37 @@ export function Directory({
         </div>
       </div>
       <div>
-        <fieldset className="dir-scopes" aria-label="Directory coverage">
-          {scopes.map(([key, name, Icon]) => (
-            <button
-              type="button"
-              key={key}
-              aria-pressed={scope === key}
-              onClick={() => {
-                setScope(key)
-                change()
-              }}
-            >
-              <span>
-                <Icon size={16} />
-                {name}
-              </span>
-              <strong>{count(totals[key])}</strong>
-            </button>
-          ))}
-        </fieldset>
+        {s.manifest?.catalog && (
+          <fieldset className="dir-scopes" aria-label="Directory coverage">
+            {scopes.map(([key, name, Icon]) => (
+              <button
+                type="button"
+                key={key}
+                aria-pressed={scope === key}
+                onClick={() => {
+                  setScope(key)
+                  change()
+                }}
+              >
+                <span>
+                  <Icon size={16} />
+                  {name}
+                </span>
+                <strong>{count(totals[key])}</strong>
+              </button>
+            ))}
+          </fieldset>
+        )}
         <p className="dir-note">
-          {activity === 'silent'
-            ? 'GCAT records an end of contact for these orbiting payloads. SATCAT supplies no status code.'
-            : activity === 'ended'
-              ? 'GCAT records an end of contact. Includes orbiting payloads with inactive or missing SATCAT status.'
-              : activity === 'unknown'
-                ? 'SATCAT gives no status code or explicitly marks the payload status unknown (?).'
-                : notes[scope]}
+          {!s.manifest?.catalog
+            ? 'All objects in this source are listed here, including those hidden by atlas filters.'
+            : activity === 'silent'
+              ? 'GCAT records an end of contact for these orbiting payloads. SATCAT supplies no status code.'
+              : activity === 'ended'
+                ? 'GCAT records an end of contact. Includes orbiting payloads with inactive or missing SATCAT status.'
+                : activity === 'unknown'
+                  ? 'SATCAT gives no status code or explicitly marks the payload status unknown (?).'
+                  : notes[scope]}
         </p>
       </div>
       <fieldset className="dir-tools" aria-label="Filter and sort the directory">

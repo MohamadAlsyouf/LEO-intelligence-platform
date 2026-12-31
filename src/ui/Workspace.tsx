@@ -1,4 +1,5 @@
-import { BookOpen, ChartNoAxesColumn, Globe2, List, X } from 'lucide-react'
+import { Globe2, X } from 'lucide-react'
+import { WorkspaceLinks } from '../controls/WorkspaceLinks'
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Wordmark } from '../controls/Wordmark'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
@@ -73,36 +74,8 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
         >
           <Wordmark />
         </button>
-        <nav aria-label="Workspace" data-wide={!!s.manifest?.catalog}>
-          <button
-            type="button"
-            className="icon"
-            aria-current={target.page === 'rankings' ? 'page' : undefined}
-            onClick={() => a.workspace({ page: 'rankings' })}
-          >
-            <ChartNoAxesColumn size={18} />
-            Rankings
-          </button>
-          {s.manifest?.catalog && (
-            <button
-              type="button"
-              className="icon"
-              aria-current={directory ? 'page' : undefined}
-              onClick={() => a.workspace({ page: 'directory' })}
-            >
-              <List size={18} />
-              Directory
-            </button>
-          )}
-          <button
-            type="button"
-            className="icon"
-            aria-current={guide ? 'page' : undefined}
-            onClick={() => a.workspace({ page: 'guide' })}
-          >
-            <BookOpen size={18} />
-            Field guide
-          </button>
+        <nav aria-label="Workspace">
+          <WorkspaceLinks current={target.page} navigate={(page) => a.workspace({ page })} />
         </nav>
         <button type="button" className="icon work-close" aria-label="Back to atlas" onClick={close}>
           <Globe2 size={16} />

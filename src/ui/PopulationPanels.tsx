@@ -1,4 +1,5 @@
 import { provisional } from '../catalog/origins'
+import { aliasIds, matchesAlias } from '../controls/search'
 import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { associationName } from '../core/entities'
@@ -374,12 +375,14 @@ export function Catalog({ a, s }: BodyProps) {
   }, [entries, sort, byName])
   const data = useMemo(() => {
     const q = query.trim().toUpperCase()
+    const aliases = aliasIds(q)
     if (order && !q && model.matches.length === entries.length)
       return ascending ? order : order.slice().reverse()
     const rows = (order ?? model.matches).filter(
       (i) =>
         model.mask[i] === 2 &&
         (!q ||
+          matchesAlias(entries[i], aliases) ||
           entries[i].name.toUpperCase().includes(q) ||
           entries[i].alternateName?.toUpperCase().includes(q) ||
           entries[i].id.includes(q) ||

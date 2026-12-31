@@ -246,8 +246,7 @@
   width: 100%;
   padding: 8px;
 }
-.ap-header .ap-search-trigger,
-.ap-header nav .ap-layers {
+.ap-header .ap-search-trigger {
   display: none;
 }
 @media (max-width: 1000px) {
@@ -271,8 +270,7 @@
   .ap-header .ap-brand svg {
     width: 35px;
   }
-  .ap-header .ap-search-trigger,
-  .ap-header nav .ap-layers {
+  .ap-header .ap-search-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -281,7 +279,6 @@
     gap: 0;
   }
   .ap-header nav .ap-profile,
-  .ap-header nav .ap-layers,
   .ap-header .ap-search-trigger {
     width: 44px;
     max-width: none;

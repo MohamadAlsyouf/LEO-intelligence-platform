@@ -1,4 +1,5 @@
 import { Vector3 } from 'three'
+import { stationById } from '../catalog/stations'
 import type { Atlas } from '../core/atlas'
 import type { Entry } from '../shared'
 import { fixed, gmst, surface } from '../physics'
@@ -391,11 +392,12 @@ export class Display {
     const labelId = selected.id + selected.name + selected.category
     if (this.labelId !== labelId) {
       this.labelId = labelId
-      this.markerImage.src = hardwareImage(hardwareKind(selected))
-      this.markerImage.dataset.kind = hardwareKind(selected)
-      const short = selected.id === '25544' ? 'ISS' : selected.name
+      const kind = hardwareKind(selected)
+      this.markerImage.src = hardwareImage(kind)
+      this.markerImage.dataset.kind = kind
+      const station = kind === 'station' ? stationById.get(selected.id) : undefined
       this.label.replaceChildren()
-      node('strong', '', this.label).textContent = short
+      node('strong', '', this.label).textContent = station?.name ?? selected.name
       node('span', '', this.label).textContent = selected.id
     }
     this.marker.hidden = false

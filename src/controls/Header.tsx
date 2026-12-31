@@ -1,22 +1,13 @@
 import { provisional } from '../catalog/origins'
 import { orbitTags } from '../physics/orbit-tags'
-import {
-  BookOpen,
-  ChartNoAxesColumn,
-  ChevronRight,
-  CircleUserRound,
-  Layers,
-  Search,
-  Settings,
-  Share2,
-  X,
-} from 'lucide-react'
+import { ChevronRight, CircleUserRound, Search, Settings, Share2, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import { searchIndex, searchMatches } from './search'
 import type { HeaderProps } from './types'
 import { Wordmark } from './Wordmark'
+import { WorkspaceLinks } from './WorkspaceLinks'
 import './header.css'
 
 function ObjectSearch({ entries, visible, onSelect, onOpen, onDirectory, onSearchChange }: HeaderProps) {
@@ -282,28 +273,9 @@ export function Header(props: HeaderProps) {
           </span>
         )}
         {props.onWorkspace && (
-          <div className="ap-sections">
-            <button
-              className="icon"
-              type="button"
-              aria-label="Rankings"
-              title="Rankings"
-              onClick={() => props.onWorkspace?.('rankings')}
-            >
-              <ChartNoAxesColumn size={18} />
-              <span>Rankings</span>
-            </button>
-            <button
-              className="icon"
-              type="button"
-              aria-label="Field guide"
-              title="Field guide"
-              onClick={() => props.onWorkspace?.('guide')}
-            >
-              <BookOpen size={18} />
-              <span>Field guide</span>
-            </button>
-          </div>
+          <fieldset className="ap-sections" aria-label="Workspace">
+            <WorkspaceLinks navigate={props.onWorkspace} />
+          </fieldset>
         )}
       </div>
       <ObjectSearch {...props} />
@@ -327,15 +299,6 @@ export function Header(props: HeaderProps) {
           aria-expanded={panel === 'settings'}
         >
           <Settings />
-        </button>
-        <button
-          type="button"
-          className="icon ap-layers"
-          aria-label="Layers"
-          onClick={() => onOpen('layers')}
-          aria-expanded={panel === 'layers'}
-        >
-          <Layers />
         </button>
         <button
           type="button"

@@ -411,14 +411,18 @@ function Hud({ a, s }: Part) {
       <Provenance a={a} s={s} />
       {!s.panel && (
         <div className="mobile-tray">
-          {actions
-            .filter(([id]) => id !== 'layers')
-            .map(([id, Icon, name]) => (
-              <button key={id} data-opens={id} type="button" onClick={() => a.open(id)}>
-                <Icon size={17} />
-                {name}
-              </button>
-            ))}
+          {actions.map(([id, Icon, name]) => (
+            <button
+              key={id}
+              data-opens={id}
+              data-filtered={(id === 'filters' && filtered) || undefined}
+              type="button"
+              onClick={() => a.open(id)}
+            >
+              <Icon size={17} />
+              {name}
+            </button>
+          ))}
         </div>
       )}
       <div className={`status-line${mobileBusy ? ' mobile-busy' : ''}`}>

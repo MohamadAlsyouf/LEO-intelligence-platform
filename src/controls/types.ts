@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { WorkspacePage } from './WorkspaceLinks'
 import type { Entry, Manifest, Panel, Sample, Selection, SheetSize, Units } from '../shared'
 
 export interface HeaderProps {
@@ -9,7 +10,7 @@ export interface HeaderProps {
   profile?: string
   panel?: Panel | null
   onHome?: () => void
-  onWorkspace?: (page: 'rankings' | 'guide') => void
+  onWorkspace?: (page: WorkspacePage) => void
   onDirectory?: (query: string) => void
   onSearchChange?: (open: boolean) => void
 }
