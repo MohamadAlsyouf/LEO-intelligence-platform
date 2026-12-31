@@ -2,6 +2,7 @@ import { BookOpen, ChartNoAxesColumn, Globe2, List, X } from 'lucide-react'
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Wordmark } from '../controls/Wordmark'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
+import { utc } from '../core/policy'
 import { OnDemand, onDemand } from './onDemand'
 import './workbench.css'
 
@@ -42,6 +43,7 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
   return (
     <dialog
       className="workspace"
+      data-archived={Boolean(a.earlier) || undefined}
       ref={root}
       aria-label={label}
       onKeyDownCapture={resumeFocus}
@@ -108,6 +110,14 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
           <X size={19} />
         </button>
       </div>
+      {a.earlier && s.manifest && (
+        <div className="work-edition">
+          <strong>Earlier edition</strong>
+          <time dateTime={new Date(s.manifest.generated).toISOString()}>
+            {utc(s.manifest.generated)}
+          </time>
+        </div>
+      )}
       {target.page === 'guide' ? (
         <OnDemand
           view={Guide}

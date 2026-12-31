@@ -94,6 +94,7 @@ async function load(source: Source): Promise<Snapshot> {
       }
       const response = await fetch(`/api/snapshots/${source.id}`, {
         signal: AbortSignal.timeout(30_000),
+        cache: source.readOnly ? 'no-store' : 'default',
         redirect: 'error',
       })
       if (!response.ok) throw Error(`Snapshot unavailable (HTTP ${response.status}).`)
@@ -101,7 +102,7 @@ async function load(source: Source): Promise<Snapshot> {
         throw Error('Snapshot too large.')
       const bytes = new Uint8Array(await response.arrayBuffer())
       const snapshot = await validatePublicBytes(bytes, source.id)
-      if (snapshot.manifest.retain) storeAfterIndex = bytes
+      if (snapshot.manifest.retain && !source.readOnly) storeAfterIndex = bytes
       return snapshot
     }
   }

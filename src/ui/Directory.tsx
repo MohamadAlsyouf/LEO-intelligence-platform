@@ -26,6 +26,7 @@ import { orbitTags } from '../physics/regimes'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import { type CatalogListing, categories, type Category, type Entry } from '../shared'
 import type { WorkProps } from './Workspace'
+import { Editions } from './Editions'
 import './directory.css'
 
 type Row = Entry | CatalogListing
@@ -83,7 +84,7 @@ const centers: Record<string, string> = {
 const paths: Record<string, string> = { ORB: 'Orbit', LAN: 'Landing', IMP: 'Impact', DOC: 'Docked' }
 const missing = { NEA: 'No elements available', NIE: 'No initial elements', NCE: 'No current elements' }
 
-function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProps['s']; time: number }) {
+function Facts({ row, source, a, s, time }: WorkProps & { row: Row; source: string; time: number }) {
   const tracked = 'epoch' in row
   const details = useMemo(() => s.manifest && attribution(row, s.manifest.kind), [row, s.manifest])
   const relation = details?.organizationRole
@@ -191,6 +192,9 @@ function Facts({ row, source, s, time }: { row: Row; source: string; s: WorkProp
                 : 'No usable orbital elements are available here. An object can remain in the catalog for years after routine tracking ends.'
               : 'LEO to GEO has no separate Earth orbit to display for this object.'}
       </p>
+      {!tracked && row.state === 'unplaced' && row.designator && s.manifest?.kind === 'public' && (
+        <Editions key={s.manifest.id + row.id} a={a} manifest={s.manifest} row={row} />
+      )}
     </div>
   )
 }
@@ -544,7 +548,7 @@ export function Directory({
                       </button>
                     )}
                   </div>
-                  {isOpen && <Facts row={row} s={s} time={activeTime} source={source} />}
+                  {isOpen && <Facts row={row} a={a} s={s} time={activeTime} source={source} />}
                 </li>
               )
             })}

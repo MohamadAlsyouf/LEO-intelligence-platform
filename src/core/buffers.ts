@@ -4,7 +4,7 @@ import type { CatalogIndex } from './catalog-index'
 export type Source =
   | { kind: 'demo'; original?: boolean }
   | { kind: 'historical' }
-  | { kind: 'public'; id: string; cached?: boolean; preferStored?: boolean }
+  | { kind: 'public'; id: string; cached?: boolean; preferStored?: boolean; readOnly?: boolean }
   | { kind: 'import'; file: File }
   | { kind: 'benchmark'; count: 30_000 | 100_000; wire?: boolean }
 export type Generation = { catalog: number; seek: number }

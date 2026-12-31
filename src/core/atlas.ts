@@ -74,6 +74,7 @@ export type Model = {
   members: Membership
   legend?: Map<string, string>
   manifest: Manifest | null
+  replay?: boolean
   latest: Manifest | null
   status: string
   issues: string[]
@@ -108,7 +109,14 @@ export type Reading = {
   orbit: 'playing' | 'ended' | null
 }
 const initialMembers = membership([], new Float64Array(), 0, clean())
-type FetchPlan = { source: Source; scene?: SceneSpec; auto?: boolean; startup?: boolean }
+type Replay = { accept: (m: Manifest, pop: Population) => boolean; fail: () => void }
+type FetchPlan = {
+  source: Source
+  scene?: SceneSpec
+  auto?: boolean
+  startup?: boolean
+  replay?: Replay
+}
 const mark = (name: string) => {
   performance.clearMarks(name)
   performance.mark(name)
@@ -295,7 +303,9 @@ export class Atlas {
     // Polling may finish out of order, even while the demo is still starting.
     if (
       (current?.kind === 'public' && current.generated > manifest.generated) ||
-      ((this.latestCached || incoming) && latest && latest.generated > manifest.generated)
+      ((this.latestCached || incoming || this.s.replay) &&
+        latest &&
+        latest.generated > manifest.generated)
     ) {
       this.patch({ status: 'Service returned an older publication. Keeping the newer local snapshot.' })
       return
@@ -394,7 +404,8 @@ export class Atlas {
     this.cancelSource()
     if (plan.auto && plan.source.kind === 'public' && this.s.latest?.id === plan.source.id)
       this.attemptedPublic = plan.source.id
-    if (plan.source.kind === 'public' && !plan.source.cached) this.failedPublic = undefined
+    if (plan.source.kind === 'public' && !plan.source.cached && !plan.replay)
+      this.failedPublic = undefined
     const generation = this.sourceGeneration
     this.patch({
       busy:
@@ -408,6 +419,13 @@ export class Atlas {
     this.loading = pop
     pop.listen(
       (manifest, issues) => {
+        if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
+        if (plan.replay && !plan.replay.accept(manifest, pop)) {
+          this.cancelSource()
+          this.patch({ busy: '' })
+          plan.replay.fail()
+          return
+        }
         const activate = () => {
           if (this.stopped || pop !== this.loading || generation !== this.sourceGeneration) return
           // Respect interaction with an existing population. If startup
@@ -421,6 +439,12 @@ export class Atlas {
           // current scene pickable while the next worker computes its first
           // interval. Recheck user intent and time coverage when it arrives.
           if (plan.auto && this.population && !pop.prepareLive(Date.now())) {
+            pop.onPair = activate
+            return
+          }
+          // Keep the current population and dialog intact until a replay
+          // has both its verified identity and its first paused interval.
+          if (plan.replay && plan.scene && !pop.at(plan.scene.t, 0)) {
             pop.onPair = activate
             return
           }
@@ -438,6 +462,10 @@ export class Atlas {
         this.loading = undefined
         pop.dispose()
         this.patch({ busy: '' })
+        if (plan.replay) {
+          plan.replay.fail()
+          return
+        }
         if (plan.startup && plan.source.kind === 'demo' && this.activatePending()) return
         const missing = () => {
           if (generation !== this.sourceGeneration || this.stopped) return
@@ -536,7 +564,11 @@ export class Atlas {
         })
       }
     }
-    if (plan.source.kind === 'public' && !plan.source.cached && this.rejectedCache) {
+    if (plan.replay && (!this.s.latest || this.s.latest.generated < manifest.generated)) {
+      this.latestCached = false
+      this.patch({ latest: manifest })
+    }
+    if (plan.source.kind === 'public' && !plan.source.cached && !plan.replay && this.rejectedCache) {
       this.rejectedCache = undefined
       this.patch({
         status: 'Stored copy unavailable. Using a verified publication from the local service.',
@@ -576,6 +608,7 @@ export class Atlas {
     this.patch({
       entries: pop.entries,
       directory: pop.directory,
+      replay: false,
       manifest,
       issues,
       busy: '',
@@ -589,7 +622,8 @@ export class Atlas {
       preview: undefined,
       layers: preserve ? this.s.layers : defaultLayers(),
       locating: false,
-      sourceMessage: plan.scene && this.s.sourceMessage ? this.s.sourceMessage : '',
+      sourceMessage: plan.scene && !plan.replay ? this.s.sourceMessage : '',
+      workspace: plan.replay ? undefined : this.s.workspace,
       revision: this.s.revision + 1,
     })
     if (!preserve) this.rig.home(this.t, this.overviewZoom(), true)
@@ -598,7 +632,7 @@ export class Atlas {
       this.notice('Public download unavailable. Using the last verified snapshot on this device.', 8500)
     if (manifest.kind === 'historical' && !plan.scene) this.select({ id: '25544' })
     // Publish the matching membership and time before the next paint.
-    if (plan.auto) this.tick(performance.now())
+    if (plan.auto || plan.replay) this.tick(performance.now())
     else this.population.at(this.clock.at(), this.clock.rate)
     this.activatePending()
   }
@@ -611,6 +645,40 @@ export class Atlas {
   current = () => {
     if (this.s.latest)
       this.switchSource({ kind: 'public', id: this.s.latest.id, cached: this.latestCached })
+  }
+  replay = (scene: SceneSpec, replay: Replay) => {
+    this.touch()
+    if (this.population && this.s.manifest?.id === scene.snapshot) {
+      if (replay.accept(this.s.manifest, this.population)) this.restore(scene)
+      else replay.fail()
+      return
+    }
+    const source: Source = { kind: 'public', id: scene.snapshot, readOnly: true }
+    try {
+      this.load({ source, scene, replay })
+    } catch {
+      this.cancelSource()
+      this.patch({ busy: '' })
+      replay.fail()
+      return
+    }
+    const generation = this.sourceGeneration
+    return () => {
+      if (this.sourceGeneration === generation && this.loading) {
+        this.cancelSource()
+        this.patch({ busy: '' })
+      }
+    }
+  }
+  get earlier() {
+    const { manifest, latest } = this.s
+    return (
+      this.s.replay &&
+      manifest?.kind === 'public' &&
+      latest &&
+      manifest.id !== latest.id &&
+      manifest.generated <= latest.generated
+    )
   }
   private overviewZoom(fitAll = false) {
     const { filters: f, entries, manifest, members } = this.s
@@ -1113,6 +1181,7 @@ export class Atlas {
     this.t = scene.t
     this.patch({
       panel: null,
+      replay: true,
       filters: this.publicFilters(scene.filters),
       layers: scene.layers,
       prefs: { ...this.s.prefs, units: scene.units, frame: scene.frame },

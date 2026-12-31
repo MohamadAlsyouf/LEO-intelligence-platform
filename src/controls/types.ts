@@ -24,6 +24,7 @@ export interface SeekProps {
 export interface TransportProps extends SeekProps {
   t: number
   rate: number // signed, 0 = paused
+  selectedRate: number // active speed, or the speed Play will resume
   reference: number // wall UTC on current data, anchor on fixed datasets
   resetLabel: string // Now, Reset demo or similar
   onRate: (rate: number) => void

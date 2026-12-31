@@ -37,12 +37,7 @@ function formatRate(rate: number) {
   return `${rate < 0 ? '−' : ''}${Number(Math.abs(rate).toFixed(1))}×`
 }
 
-function Rate({ rate, onRate }: Pick<TransportProps, 'rate' | 'onRate'>) {
-  const [remembered, setRemembered] = useState(1)
-  const current = rate || remembered
-  useEffect(() => {
-    if (rate !== 0) setRemembered(rates.includes(Math.abs(rate)) ? rate : 1)
-  }, [rate])
+function Rate({ selectedRate: current, onRate }: Pick<TransportProps, 'selectedRate' | 'onRate'>) {
   return (
     <label className="ap-rate" title="Playback speed and direction">
       <span>{formatRate(current)}</span>
@@ -317,7 +312,7 @@ export function Transport(props: TransportProps) {
         </button>
         <Step forward action={() => jump(1)} />
       </div>
-      <Rate rate={rate} onRate={props.onRate} />
+      <Rate selectedRate={props.selectedRate} onRate={props.onRate} />
       <div id={controlsId} className="ap-timeline">
         <Ruler {...props} level={level} zoom={zoom} intervals={intervals} />
         <div className="ap-ruler-zoom">

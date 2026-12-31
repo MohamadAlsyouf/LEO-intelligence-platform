@@ -1,0 +1,108 @@
+.editions,
+.edition-list,
+.edition-changes,
+.edition-delta {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.editions {
+  border: 1px solid #36475a;
+  border-radius: 10px;
+  background: #0c131c;
+}
+.dir-facts .editions {
+  margin-top: 12px;
+  max-width: 32rem;
+}
+.editions button {
+  min-height: 44px;
+  padding: 9px 11px;
+  width: 100%;
+  gap: 9px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 0.86rem;
+  line-height: 1.38;
+}
+.editions button.edition-trigger {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 540;
+}
+.editions button.edition-trigger:hover {
+  background: #1a2938;
+}
+.edition-trigger svg:first-child,
+.edition-trigger[aria-expanded="true"] {
+  color: #ffb084;
+}
+.editions button svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.edition-trigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.edition-list {
+  padding: 0 9px 10px;
+}
+.edition-list p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  padding: 0 2px 3px;
+}
+.edition-list p[role="alert"] {
+  color: #ffb18d;
+}
+.edition-action span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.edition-action img {
+  flex: none;
+}
+.edition-action b {
+  font-size: 0.84rem;
+  font-weight: 540;
+}
+.edition-action small {
+  font-size: 0.77rem;
+  color: #bbc9d7;
+}
+.edition-delta {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+.edition-delta h3 {
+  font-size: 0.9rem;
+}
+.epoch-totals {
+  margin: 2px 0;
+  background: #141f2b;
+  border-radius: 7px;
+  padding: 10px;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #bbc9d7;
+}
+.epoch-totals dd {
+  color: var(--text);
+  margin: 1px 0 0;
+  font: 560 1rem / 1.4 var(--mono);
+}
+.edition-changes strong {
+  font-weight: 550;
+  font-size: 0.85rem;
+  margin: 5px 0 1px;
+}

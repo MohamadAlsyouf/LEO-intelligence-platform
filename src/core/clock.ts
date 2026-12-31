@@ -3,6 +3,9 @@ export class OrbitClock {
   private anchor: number
   private elapsed: number
   private resumeRate = 1
+  get selectedRate() {
+    return this.rate || this.resumeRate
+  }
   rate = 1
   live = false
   orbit: { start: number; end: number; status: 'playing' | 'ended' } | null = null

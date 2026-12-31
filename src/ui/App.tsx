@@ -110,7 +110,16 @@ function Deck({ a, s }: Part) {
     <Transport
       {...r}
       onFrame={a.onFrame}
-      resetLabel={kind === 'public' ? 'Now' : kind === 'import' ? 'Reset file' : 'Reset demo'}
+      selectedRate={a.clock.selectedRate}
+      resetLabel={
+        a.earlier
+          ? 'Latest'
+          : kind === 'public'
+            ? 'Now'
+            : kind === 'import'
+              ? 'Reset file'
+              : 'Reset demo'
+      }
       eclipses={r.intervals.length ? r.intervals : undefined}
       onWindow={a.analysis.eclipseWindow}
       onRate={a.rate}
@@ -118,7 +127,7 @@ function Deck({ a, s }: Part) {
       onSeek={a.seek}
       onSeekStart={a.beginSeek}
       onSeekEnd={a.endSeek}
-      onReset={a.resetTime}
+      onReset={a.earlier ? a.current : a.resetTime}
       onReturn={s.panel === 'inspect' ? undefined : a.orbit}
     />
   )
@@ -139,7 +148,13 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
   const m = s.manifest
   const publicData = m?.kind === 'public'
   const isStale = Boolean(publicData && stale(m.fetched))
-  const source = publicData ? (m.catalog?.satTrack ? 'Public GP' : 'CelesTrak') : m?.source
+  const source = a.earlier
+    ? 'Earlier GP'
+    : publicData
+      ? m.catalog?.satTrack
+        ? 'Public GP'
+        : 'CelesTrak'
+      : m?.source
   const age = publicData ? (isStale ? 'Stale · ' : '') + ago(m.fetched) : m && date(m.fetched)
   if (embedded)
     return (
@@ -155,9 +170,11 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
         <button type="button" className="fresh" onClick={a.current}>
           {a.retryPublic
             ? 'Retry public data'
-            : s.latest && stale(s.latest.fetched)
-              ? 'Cached data ready'
-              : 'Current data ready'}
+            : a.earlier
+              ? 'Return to latest'
+              : s.latest && stale(s.latest.fetched)
+                ? 'Cached data ready'
+                : 'Current data ready'}
         </button>
       )}
       {m && (

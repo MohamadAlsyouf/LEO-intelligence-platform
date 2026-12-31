@@ -32,6 +32,27 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(var(--header), auto) minmax(0, 1fr);
 }
+.workspace[open][data-archived] {
+  grid-template-rows: minmax(var(--header), auto) auto minmax(0, 1fr);
+}
+.work-edition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  padding: 6px var(--safeR) 6px var(--safeL);
+  background: #261b14;
+  color: #ffd4b5;
+  font-size: 0.78rem;
+}
+.work-edition strong {
+  font-weight: 560;
+}
+.work-edition time {
+  font: 450 0.75rem / 1.4 var(--mono);
+  text-align: center;
+}
 .workspace::backdrop {
   background: #05080d;
 }

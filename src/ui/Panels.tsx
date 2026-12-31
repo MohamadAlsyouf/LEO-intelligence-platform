@@ -6,6 +6,7 @@ import { orbitTags } from '../physics/regimes'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import type { Panel } from '../shared'
 import { Altitude } from './Altitude'
+import { Editions } from './Editions'
 import Ground from './Ground'
 import { Profile, Settings, Share } from './Identity'
 import { Catalog, FiltersPanel, LayersPanel, OrbitFilter } from './PopulationPanels'
@@ -124,6 +125,15 @@ function Sources({ a, s, panel }: BodyProps) {
           </p>
           {m.kind === 'public' && (
             <>
+              <p className={a.earlier ? 'warn' : ''}>
+                {a.earlier ? 'Earlier edition' : 'Local edition'} · {utc(m.generated)}
+              </p>
+              {a.earlier && (
+                <button type="button" className="primary full" onClick={a.current}>
+                  Return to latest edition
+                </button>
+              )}
+              <Editions key={m.id} a={a} manifest={m} />
               <p className={stale(m.fetched) ? 'warn' : ''}>
                 {m.catalog ? 'Oldest GP retrieval' : 'Snapshot fetched'} {ago(m.fetched)} ·{' '}
                 {utc(m.fetched)}
@@ -160,7 +170,7 @@ function Sources({ a, s, panel }: BodyProps) {
         </>
       )}
       <p>{s.status}</p>
-      {latest && latest.id !== m?.id && (
+      {latest && latest.id !== m?.id && !a.earlier && (
         <button type="button" className="primary full" onClick={a.current}>
           Load {latest.catalog?.satTrack ? 'public catalog' : 'CelesTrak'} · {ago(latest.fetched)}
         </button>
