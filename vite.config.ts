@@ -24,6 +24,9 @@ export default defineConfig({
   },
   worker: { format: 'es', rolldownOptions: { external } },
   test: {
+    // Keep simultaneous on-disk catalog fixtures from starving one another.
+    // Each restart test still exercises concurrent writers inside its worker.
+    maxWorkers: 2,
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
     exclude: ['tests/browser/**'],
   },
