@@ -1,0 +1,81 @@
+name: Refresh orbital catalog
+
+on:
+  schedule:
+    # The provider enforces its own 2h, 6h and 12h intervals across runs.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: Resume a provider stop after reviewing the cause and cooldown
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/catalog.yml
+      - scripts/publish-catalog.mjs
+
+concurrency:
+  group: orbital-catalog
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: github.repository == 'MohamadAlsyouf/LEO-intelligence-platform' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      # Only public-source inputs and provider state. Never cache credentials,
+      # process locks, temporary files or anything outside this catalog.
+      CATALOG_FILES: |
+        .cache/catalog/updates.json
+        .cache/catalog/*.data
+        .cache/catalog/ct-*.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restore the latest provider state
+        id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CATALOG_FILES }}
+          key: orbital-catalog-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: orbital-catalog-v1-
+
+      - name: Check for new orbital elements
+        id: ingest
+        env:
+          RESUME: ${{ github.event_name == 'workflow_dispatch' && inputs.resume }}
+        run: |
+          echo "before=${{ hashFiles('.cache/catalog/updates.json') }}" >> "$GITHUB_OUTPUT"
+          unset CI LEO_TO_GEO_OFFLINE LEO_TO_GEO_CACHE_ONLY
+          if [[ "$RESUME" == true ]]; then
+            npm run resume
+          fi
+          npm run ingest
+
+      # A failed request can record a mandatory stop. Preserve it even when
+      # the release must remain unchanged. Skip writes on no-op checks.
+      - name: Preserve catalog and provider cooldowns
+        if: always() && steps.ingest.outputs.before != hashFiles('.cache/catalog/updates.json') && hashFiles('.cache/catalog/updates.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CATALOG_FILES }}
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
+      - name: Publish the verified catalog
+        if: success() && steps.ingest.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish-catalog.mjs
