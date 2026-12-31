@@ -34,6 +34,16 @@ export const clean = (scope: Filters['scope'] = 'leo'): Filters => ({
   scope,
   categories: [...categories],
 })
+
+// The default LEO scope and the LEO tag have the same whole-orbit boundary.
+export const orbitChoice = (f: Filters) => f.orbit ?? (f.scope === 'leo' ? 'LEO' : 'all')
+export function withOrbit(f: Filters, choice: OrbitCode | 'all'): Filters {
+  return {
+    ...f,
+    scope: choice === 'LEO' ? 'leo' : 'all',
+    orbit: choice === 'all' || choice === 'LEO' ? undefined : choice,
+  }
+}
 // A status requires payloads. Keep the other type choices for when it is cleared.
 export function withOperation(f: Filters, operation?: Operation): Filters {
   return {

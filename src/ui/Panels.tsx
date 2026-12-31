@@ -1,15 +1,18 @@
+import { useMemo } from 'react'
+import { orbitChoice, withOrbit } from '../core/filters'
+import { lessonFor } from '../study/orbit-lessons'
 import { provisional } from '../catalog/origins'
 import { ArrowUpRight, Check, FileUp, RefreshCcw } from 'lucide-react'
 import type { Atlas, Model } from '../core/atlas'
 import { ago, count, inSpan, stale, utc } from '../core/policy'
-import { orbitTags } from '../physics/regimes'
+import { orbitMenu, orbitInfo, orbitTags, type OrbitCode } from '../physics/regimes'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import type { Panel } from '../shared'
 import { Altitude } from './Altitude'
 import { Editions } from './Editions'
 import Ground from './Ground'
 import { Profile, Settings, Share } from './Identity'
-import { Catalog, FiltersPanel, LayersPanel, OrbitFilter } from './PopulationPanels'
+import { Catalog, FiltersPanel, LayersPanel } from './PopulationPanels'
 import './panels.css'
 
 export type BodyProps = { a: Atlas; s: Model; panel: Panel }
@@ -149,8 +152,8 @@ function Sources({ a, s, panel }: BodyProps) {
           )}
           {m.kind === 'demo' && (
             <p>
-              This seeded demonstration uses invented orbits and owner codes, including a simulated
-              station. No real catalog records are included.
+              This demo uses simulated orbits, including space station examples, and invented owner
+              codes. No real catalog records are included.
             </p>
           )}
           {m.kind === 'historical' && (
@@ -232,32 +235,50 @@ function Sources({ a, s, panel }: BodyProps) {
   )
 }
 function Scope({ a, s }: BodyProps) {
+  const selected = orbitChoice(s.filters)
+  const totals = useMemo(() => {
+    const result = new Map<OrbitCode, number>()
+    for (const entry of s.entries) {
+      for (const tag of orbitTags(entry)) result.set(tag, (result.get(tag) ?? 0) + 1)
+    }
+    return result
+  }, [s.entries])
+  const choices = ['all', ...orbitMenu] as const
   return (
     <div className="stack">
-      {(['leo', 'all'] as const).map((scope) => (
-        <button
-          type="button"
-          className="scope-option"
-          key={scope}
-          aria-pressed={scope === s.filters.scope}
-          onClick={() => {
-            a.filter({ ...s.filters, scope, orbit: undefined })
-            a.close()
-          }}
-        >
-          {s.filters.scope === scope && <Check size={16} />}
-          <span>
-            <strong>{scope === 'leo' ? 'Low Earth orbit' : 'All loaded orbits'}</strong>
-            <small>
-              {scope === 'leo'
-                ? 'Mean perigee above zero and apogee at or below 2,000 km.'
-                : 'Include higher orbits within the current snapshot. The globe zooms out to fit.'}
-            </small>
-          </span>
-        </button>
-      ))}
-      <OrbitFilter a={a} s={s} />
-      <button type="button" onClick={() => a.workspace({ page: 'guide', lesson: 'orbit' })}>
+      <p>
+        Counts include all loaded objects before filters and time limits. An orbit can match several
+        types.
+      </p>
+      <fieldset className="scope-list" aria-label="Choose orbit">
+        {choices.map((code) => (
+          <button
+            type="button"
+            className="scope-option"
+            key={code}
+            aria-pressed={selected === code}
+            onClick={() => {
+              a.filter(withOrbit(s.filters, code))
+              a.close()
+            }}
+          >
+            {code !== 'all' && <strong>{code}</strong>}
+            <span>{code === 'all' ? 'All loaded orbits' : orbitInfo[code].name}</span>
+            <small>{count(code === 'all' ? s.entries.length : (totals.get(code) ?? 0))}</small>
+            {selected === code && <Check size={14} />}
+          </button>
+        ))}
+      </fieldset>
+      <button
+        type="button"
+        onClick={() =>
+          a.workspace({
+            page: 'guide',
+            lesson: selected === 'all' ? 'orbit' : lessonFor[selected],
+            comparison: selected === 'GSO' || selected === 'GEO' ? selected : undefined,
+          })
+        }
+      >
         Learn about orbit types <ArrowUpRight size={16} />
       </button>
       <p>

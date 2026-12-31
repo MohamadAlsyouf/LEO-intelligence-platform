@@ -835,7 +835,7 @@ export class Atlas {
     if (this.s.panel === 'altitude') this.cancelPreview()
     if (this.s.panel && this.s.panel !== 'candidates') this.history.push(this.s.panel)
     if (this.history.length > 6) this.history.shift()
-    this.patch({ panel, size: panel === 'catalog' ? 'full' : 'half', locating: false })
+    this.patch({ panel, size: panel === 'catalog' || panel === 'scope' ? 'full' : 'half', locating: false })
     if (
       panel === 'ground' &&
       this.s.observer &&

@@ -12,14 +12,16 @@ import {
   numeric,
   operationChoices,
   operationLabels,
+  orbitChoice,
   palettes,
   type Range,
   withOperation,
+  withOrbit,
   shownTypes,
   toggleType,
 } from '../core/filters'
 import { count } from '../core/policy'
-import { type OrbitCode, orbitCodes, orbitInfo, orbitTags } from '../physics/regimes'
+import { type OrbitCode, orbitMenu, orbitInfo, orbitTags } from '../physics/regimes'
 import { categoryKind, hardwareImage, hardwareKind } from '../scene/hardware'
 import { categories, type Entry } from '../shared'
 import type { BodyProps } from './Panels'
@@ -209,34 +211,28 @@ function RangeFilter({
 }
 export function OrbitFilter({ a, s }: Omit<BodyProps, 'panel'>) {
   const f = s.filters
+  const selected = orbitChoice(f)
   return (
-    <>
+    <div className="orbit-filter">
       <label>
         Orbit type
         <select
           aria-label="Orbit type"
-          value={f.orbit ?? ''}
-          onChange={(e) => {
-            const orbit = e.target.value as OrbitCode | ''
-            a.filter({ ...f, scope: orbit ? 'all' : f.scope, orbit: orbit || undefined })
-          }}
+          value={selected}
+          onChange={(e) => a.filter(withOrbit(f, e.target.value as OrbitCode | 'all'))}
         >
-          <option value="">Any in scope</option>
-          {orbitCodes.map((code) => (
+          <option value="all">All loaded orbits</option>
+          {orbitMenu.map((code) => (
             <option key={code} value={code}>
               {code} · {orbitInfo[code].name}
             </option>
           ))}
         </select>
       </label>
-      {f.orbit ? (
-        <p>{orbitInfo[f.orbit].summary} Selecting a type searches all loaded orbits.</p>
-      ) : (
-        <p>
-          Choosing an orbit type searches all altitudes. A single object can match more than one type.
-        </p>
-      )}
-    </>
+      <p>
+        {selected === 'all' ? 'Includes all orbit types in this source.' : orbitInfo[selected].summary}
+      </p>
+    </div>
   )
 }
 export function FiltersPanel({ a, s }: BodyProps) {
@@ -249,9 +245,11 @@ export function FiltersPanel({ a, s }: BodyProps) {
   )
   const groups = useMemo(() => [...new Set(s.entries.flatMap((e) => e.groups))].sort(), [s.entries])
   return (
-    <div className="stack">
-      <div className="row">
-        <strong>{count(s.members.matches.length)} matches</strong>
+    <div className="stack filter-panel">
+      <div className="row filter-summary">
+        <strong>
+          {count(s.members.matches.length)} {s.members.matches.length === 1 ? 'match' : 'matches'}
+        </strong>
         <button
           type="button"
           className="icon text-action"
@@ -264,8 +262,9 @@ export function FiltersPanel({ a, s }: BodyProps) {
         </button>
       </div>
       <FilterChips a={a} s={s} />
-      <Types a={a} s={s} />
       <OrbitFilter a={a} s={s} />
+      <Types a={a} s={s} />
+      <h3>Orbital parameters</h3>
       <button type="button" className="full" onClick={() => a.open('altitude')}>
         Altitude distribution <ChevronRight size={16} />
       </button>
@@ -277,6 +276,7 @@ export function FiltersPanel({ a, s }: BodyProps) {
           change={(bounds) => a.filter({ ...f, [key]: bounds })}
         />
       ))}
+      <h3>Affiliation</h3>
       <label>
         Owner code
         <select
