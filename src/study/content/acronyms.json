@@ -1,0 +1,277 @@
+[
+  {
+    "term": "SSA",
+    "meaning": "Space Situational Awareness",
+    "page": 1,
+    "context": "Tracking teams detect objects in space, follow their orbits and work out what they are."
+  },
+  {
+    "term": "OD",
+    "meaning": "Orbital Debris",
+    "page": 1,
+    "context": "Spent rocket stages, retired satellites and fragments from breakups can remain in orbit long after their useful work ends."
+  },
+  {
+    "term": "LEO",
+    "meaning": "Low Earth Orbit",
+    "page": 1,
+    "context": "This region extends to about 2,000 km above Earth. It contains both working satellites and debris."
+  },
+  {
+    "term": "ADR",
+    "meaning": "Active Debris Removal",
+    "page": 1,
+    "context": "Removing an abandoned spacecraft or rocket stage takes a potential source of collision fragments out of orbit."
+  },
+  {
+    "term": "STM",
+    "meaning": "Space Traffic Management",
+    "page": 1,
+    "context": "Operators manage the risks of sharing orbital space by coordinating their activities and following applicable rules."
+  },
+  {
+    "term": "STC",
+    "meaning": "Space Traffic Coordination",
+    "page": 1,
+    "context": "During a close approach, two operators can share predicted positions and agree on who will maneuver."
+  },
+  {
+    "term": "TLE",
+    "meaning": "Two-Line Element Set",
+    "page": 1,
+    "context": "Two lines of orbital data give a model such as SGP4 the inputs it needs to predict where an object will be."
+  },
+  {
+    "term": "CDM",
+    "meaning": "Conjunction Data Message",
+    "page": 1,
+    "context": "Operators use this report about a predicted close approach to decide whether to maneuver."
+  },
+  {
+    "term": "CA",
+    "meaning": "Conjunction Assessment",
+    "page": 1,
+    "context": "Analysts estimate how closely two objects will pass and how much uncertainty surrounds that prediction."
+  },
+  {
+    "term": "CA",
+    "meaning": "Collision Avoidance",
+    "page": 1,
+    "context": "An operator changes a spacecraft’s orbit to reduce the risk of collision during a predicted close approach."
+  },
+  {
+    "term": "COLA",
+    "meaning": "Launch Collision Avoidance",
+    "page": 2,
+    "context": "Launch teams check whether a planned ascent could bring a vehicle too close to an object already in orbit."
+  },
+  {
+    "term": "OD",
+    "meaning": "Orbit Determination",
+    "page": 2,
+    "context": "Analysts use observations of an object over time to estimate its orbit."
+  },
+  {
+    "term": "RIC",
+    "meaning": "Radial, In-track, Cross-track",
+    "page": 2,
+    "context": "These axes describe position relative to a spacecraft. They point outward from Earth, along the orbit and perpendicular to the orbital plane."
+  },
+  {
+    "term": "HBR",
+    "meaning": "Hard Body Radius",
+    "page": 2,
+    "context": "This radius approximates how much space an object occupies. A collision estimate uses the combined radii of both objects."
+  },
+  {
+    "term": "PC",
+    "meaning": "Probability of Collision",
+    "page": 2,
+    "context": "This estimate for a close approach depends on the predicted separation, the uncertainty in each position and the sizes of both objects."
+  },
+  {
+    "term": "TCA",
+    "meaning": "Time of Closest Approach",
+    "page": 2,
+    "context": "This is the predicted instant when the distance between two passing objects is smallest."
+  },
+  {
+    "term": "RRM",
+    "meaning": "Risk Reduction Maneuver",
+    "page": 2,
+    "context": "An operator adjusts a satellite’s trajectory to lower the probability of a collision at closest approach."
+  },
+  {
+    "term": "LEOP",
+    "meaning": "Launch and Early Orbit Phase",
+    "page": 2,
+    "context": "Operators identify, track and take control of new satellites after launch. The handout calls this “Launch and Early Operations”.",
+    "source": "https://www.esa.int/ga/articles/about-us/directorates/operations/esa-mission-control-faq"
+  },
+  {
+    "term": "SDA",
+    "meaning": "Space Domain Awareness",
+    "page": 2,
+    "context": "Military teams track objects and interpret their behavior, including changes in orbit that may indicate a maneuver."
+  },
+  {
+    "term": "SDA",
+    "meaning": "Space Development Agency",
+    "page": 2,
+    "context": "This U.S. agency develops satellite constellations for national security missions. The handout lists it as “Satellite Development Agency”.",
+    "source": "https://www.sda.mil/home/about-us/"
+  },
+  {
+    "term": "UDL",
+    "meaning": "Unified Data Library",
+    "page": 2,
+    "context": "A shared interface lets the U.S. government bring in tracking data from multiple commercial providers."
+  },
+  {
+    "term": "PoL",
+    "meaning": "Patterns of Life",
+    "page": 2,
+    "context": "Analysts compare a satellite’s behavior with its own history or with similar satellites to spot unusual activity."
+  },
+  {
+    "term": "RCS",
+    "meaning": "Radar Cross-Section",
+    "page": 3,
+    "context": "An object’s shape, orientation and materials affect how strongly it reflects radar signals. Two objects of the same size can look different on radar."
+  },
+  {
+    "term": "ASAT",
+    "meaning": "Anti-Satellite",
+    "page": 3,
+    "context": "An ASAT weapon is designed to disrupt or disable another satellite."
+  },
+  {
+    "term": "RPO",
+    "meaning": "Rendezvous and Proximity Operations",
+    "page": 3,
+    "context": "Spacecraft approach each other and maintain a controlled separation. Docking with a space station is one example."
+  },
+  {
+    "term": "HIO",
+    "meaning": "High Interest Objects",
+    "page": 3,
+    "context": "Tracking teams watch these objects especially closely to better understand their behavior."
+  },
+  {
+    "term": "ROC",
+    "meaning": "Radar Operations Center",
+    "page": 3,
+    "context": "LeoLabs teams monitor and operate radar sites around the world from this center."
+  },
+  {
+    "term": "USSF",
+    "meaning": "United States Space Force",
+    "page": 3,
+    "context": "This U.S. military service organizes, trains and equips personnel for space operations."
+  },
+  {
+    "term": "18th SDS",
+    "meaning": "18th Space Defense Squadron",
+    "page": 3,
+    "context": "This U.S. Space Force unit tracks objects in orbit and provides information to help operators avoid collisions."
+  },
+  {
+    "term": "DOC",
+    "meaning": "Department of Commerce",
+    "page": 3,
+    "context": "The April 2024 guide describes this U.S. department’s role in taking on civil space traffic services."
+  },
+  {
+    "term": "TraCCS",
+    "meaning": "Traffic Coordination System for Space",
+    "page": 3,
+    "context": "The U.S. Department of Commerce spells this acronym TraCSS. The system shares space traffic data with civil and commercial operators.",
+    "source": "https://space.commerce.gov/Traffic-Coordination-System-for-Space-TraCSS/"
+  },
+  {
+    "term": "IC",
+    "meaning": "Intelligence Community",
+    "page": 3,
+    "context": "These U.S. government organizations analyze information to anticipate threats, including developments in space."
+  },
+  {
+    "term": "IC",
+    "meaning": "Integrated Circuit",
+    "page": 3,
+    "context": "Radar electronics use these chips to carry out many functions in a small space."
+  },
+  {
+    "term": "MOD",
+    "meaning": "Ministry of Defense",
+    "page": 3,
+    "context": "A national government department responsible for defense can use tracking services to monitor activity in space."
+  },
+  {
+    "term": "PFISR",
+    "meaning": "Poker Flat Incoherent Scatter Radar",
+    "page": 3,
+    "context": "This research radar near Fairbanks, Alaska, studies the upper atmosphere and ionosphere in the auroral zone."
+  },
+  {
+    "term": "MSR",
+    "meaning": "Midland Space Radar",
+    "page": 4,
+    "context": "LeoLabs built its first dedicated radar in Texas. It operates in the ultra high frequency band. The handout calls it “Midlands Space Radar”.",
+    "source": "https://leolabs.space/wp-content/uploads/2022/08/LeoLabs-Collision-Avoidance-Product-Sheet-2022.pdf#page=2"
+  },
+  {
+    "term": "KSR",
+    "meaning": "Kiwi Space Radar",
+    "page": 4,
+    "context": "The first LeoLabs S-band radar began operations in New Zealand’s Otago region in 2019."
+  },
+  {
+    "term": "CRSR",
+    "meaning": "Costa Rica Space Radar",
+    "page": 4,
+    "context": "This radar in Costa Rica began taking measurements in 2021."
+  },
+  {
+    "term": "AZSR",
+    "meaning": "Azores Space Radar",
+    "page": 4,
+    "context": "This radar in Portugal’s Azores began operations in 2022."
+  },
+  {
+    "term": "WASR",
+    "meaning": "Western Australian Space Radar",
+    "page": 4,
+    "context": "This radar began operations near Perth, Australia, in 2023."
+  },
+  {
+    "term": "AWS",
+    "meaning": "Amazon Web Services",
+    "page": 4,
+    "context": "LeoLabs uses these cloud services to process measurements from its global radar network and distribute tracking data."
+  },
+  {
+    "term": "NIDAS",
+    "meaning": "Network Interferometric Data Acquisition System",
+    "page": 4,
+    "context": "LeoLabs uses this name for the data collection system in its phased array radars."
+  },
+  {
+    "term": "SDR",
+    "meaning": "Software-Defined Radio",
+    "page": 4,
+    "context": "Engineers can change how a radio filters signals by updating its software. The handout uses “Software-Designed Radio”.",
+    "source": "https://www.nasa.gov/reference/scan-glossary/"
+  },
+  {
+    "term": "SNR",
+    "meaning": "Signal to Noise Ratio",
+    "page": 4,
+    "context": "This ratio compares the strength of a radar echo with background noise. It helps analysts judge how faint an object the radar can detect."
+  },
+  {
+    "term": "RTI",
+    "meaning": "Range/Time/Intensity",
+    "page": 4,
+    "context": "This plot shows how the distance and strength of radar echoes change over time, helping analysts pick out a moving object."
+  }
+]

@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BookA,
   Bookmark,
   BookOpen,
   Check,
@@ -28,6 +29,8 @@ import { readProgress, writeProgress, type Progress } from './progress'
 import { Cards, Question, Review, type StudyMode, type StudyProps } from './Practice'
 import { exampleFor, OrbitLab } from './OrbitLab'
 import { lessonFor } from './orbit-lessons'
+import { Acronyms } from './AcronymStudy'
+import { searchAcronyms } from './acronyms'
 import { Anatomy } from './Anatomy'
 import { LinkGeometry } from './LinkGeometry'
 import { StudyActivity } from './Activity'
@@ -68,6 +71,7 @@ function Contents({
 }: Nav) {
   const right = lessons.filter((l) => isCorrect(progress, l)).length
   const results = useMemo(() => searchLessons(q), [q])
+  const matches = useMemo(() => searchAcronyms(q), [q])
   const terms = useMemo(() => {
     const words = q.toLowerCase().trim().split(/\s+/)
     if (!q.trim()) return glossary
@@ -147,6 +151,23 @@ function Contents({
           Saved
         </button>
       </fieldset>
+      <div className="acronym-entry">
+        <button
+          type="button"
+          className="icon acronym-link"
+          aria-describedby="acronym-count"
+          aria-current={view === 'acronyms' ? 'page' : undefined}
+          onClick={() => mode('acronyms')}
+        >
+          <BookA size={17} />
+          Acronyms
+          <ChevronRight size={15} />
+        </button>
+        <span id="acronym-count">
+          {matches.length}
+          <span className="sr-only"> matching acronyms</span>
+        </span>
+      </div>
       <div className="guide-scroll" key={section}>
         {section === 'terms' ? (
           <>
@@ -461,6 +482,15 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
           <BookOpen size={16} />
           Glossary
         </button>
+        <button
+          type="button"
+          className="icon"
+          aria-current={view === 'acronyms' ? 'page' : undefined}
+          onClick={() => mode('acronyms')}
+        >
+          <BookA size={16} />
+          Acronyms
+        </button>
         <button type="button" className="icon" onClick={() => mode('review')}>
           <GraduationCap size={17} />
           Practice
@@ -496,6 +526,8 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
             key={item.chapter === 'orbits' ? 'orbits' : item.id}
             item={item}
           />
+        ) : view === 'acronyms' ? (
+          <Acronyms progress={progress} change={change} query={q} search={search} />
         ) : view === 'review' ? (
           <Review {...tools} />
         ) : (

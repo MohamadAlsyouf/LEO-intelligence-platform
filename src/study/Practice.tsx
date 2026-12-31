@@ -52,7 +52,7 @@ export function Question({
   )
 }
 
-export type StudyMode = 'read' | 'review' | 'cards'
+export type StudyMode = 'read' | 'review' | 'cards' | 'acronyms'
 export type StudyProps = {
   progress: Progress
   open: (id: string, term?: string) => void

@@ -10,7 +10,7 @@
 .guide-menu {
   border-right: 1px solid var(--line);
   background: #0b1017;
-  overflow: hidden;
+  overflow: auto;
 }
 .contents-inner {
   height: 100%;
@@ -805,6 +805,9 @@
   }
 }
 @container work (width <= 35.625rem) {
+  .guide-bar .icon svg {
+    display: none;
+  }
   .study-activity {
     display: block;
   }
@@ -857,6 +860,7 @@
   .guide-bar .icon {
     font-size: 0.78rem;
     gap: 5px;
+    padding-inline: 2px;
   }
   .article-top .kicker {
     font-size: 0.64rem;

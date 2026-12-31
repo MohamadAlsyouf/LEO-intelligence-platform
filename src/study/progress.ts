@@ -1,10 +1,12 @@
 import { readStored } from '../core/legacy'
+import { acronyms } from './acronyms'
 import { getLesson, lessons } from './lessons'
 
 export type Progress = {
   current: string
   comparison?: 'GSO' | 'GEO'
   saved: string[]
+  reviewTerms?: string[]
   answers: Record<string, number>
 }
 export const progressKey = 'leo-to-geo.study.1'
@@ -26,6 +28,11 @@ export function restoreProgress(raw: string | null) {
   if (data?.current && getLesson(data.current)) progress.current = data.current
   if (progress.current === 'geo' && (data?.comparison === 'GSO' || data?.comparison === 'GEO'))
     progress.comparison = data.comparison
+  const review = data?.reviewTerms
+  if (Array.isArray(review)) {
+    const terms = acronyms.map(({ term }) => term).filter((term) => review.includes(term))
+    if (terms.length) progress.reviewTerms = terms
+  }
   for (const { id, quiz } of lessons) {
     if (Array.isArray(data?.saved) && data.saved.includes(id)) progress.saved.push(id)
     const answer = data?.answers?.[id]
