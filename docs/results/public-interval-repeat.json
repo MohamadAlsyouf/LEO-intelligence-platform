@@ -1,0 +1,407 @@
+{
+  "method": "First production 40-second interval run. Forecasts for rapid seeks above 60×, with no shift for the 60× endurance workload. The complete 600-second run included thirty seeks. Delivery events for the only wait between seeks use the same time origin as the gaps. The earlier 30-second experiment is in public-interval-trial.json. Color and panel labels describe the UI when the observer received a task.",
+  "measured": {
+    "coldTexturedMs": {
+      "value": 662.8,
+      "limit": 2000,
+      "withinLimit": true
+    },
+    "coldPickMs": {
+      "value": 2046,
+      "limit": 2500,
+      "withinLimit": true
+    },
+    "cold30kMs": {
+      "value": 2046,
+      "limit": 5000,
+      "withinLimit": true
+    },
+    "initialJsBytes": {
+      "value": 301876,
+      "limit": 512000,
+      "withinLimit": true
+    },
+    "bodyToPickBytes": {
+      "value": 2090063,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "estimatedResponseBytesTo30k": {
+      "value": 2094486,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "desktopP95Ms": {
+      "value": 6.2,
+      "limit": 20,
+      "withinLimit": true
+    },
+    "desktopP99Ms": {
+      "value": 6.6,
+      "limit": 34,
+      "withinLimit": true
+    },
+    "selectionP95Ms": {
+      "value": 80.2,
+      "limit": 100,
+      "withinLimit": true
+    },
+    "filterP95Ms": {
+      "value": 35.6,
+      "limit": 150,
+      "withinLimit": true
+    },
+    "seekP95Ms": {
+      "value": 114.4,
+      "limit": 500,
+      "withinLimit": true
+    },
+    "emulatedPhoneP95Ms": {
+      "value": 6.2,
+      "limit": 40,
+      "withinLimit": true
+    }
+  },
+  "resources": {
+    "durationMs": 600509.72,
+    "coverage": {
+      "frames": 97885,
+      "warmupMs": 4898.6,
+      "warmupReceipts": 7,
+      "reductions": 0,
+      "missing": 1516,
+      "stale": 0,
+      "wrongRate": 0,
+      "peakDepth": 1,
+      "peakAnalysis": 3,
+      "afterSeekMs": {
+        "n": 30,
+        "p50": 303,
+        "p95": 406.4,
+        "p99": 539.4,
+        "max": 539.4
+      },
+      "playbackMs": {
+        "n": 1,
+        "p50": 48.5,
+        "p95": 48.5,
+        "p99": 48.5,
+        "max": 48.5
+      }
+    },
+    "n": 120,
+    "longTasks": [
+      59,
+      52,
+      68,
+      51
+    ],
+    "before": {
+      "main": 73783488,
+      "mainBacking": 15433297,
+      "population": 155442688,
+      "populationBacking": 7245267,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 4,
+      "documents": 2,
+      "nodes": 485,
+      "jsEventListeners": 262
+    },
+    "after": {
+      "main": 73632376,
+      "mainBacking": 16744325,
+      "population": 155070368,
+      "populationBacking": 7245267,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 4,
+      "documents": 2,
+      "nodes": 489,
+      "jsEventListeners": 253
+    },
+    "during": {
+      "main": [
+        73060324,
+        100738376
+      ],
+      "mainBacking": [
+        16240224,
+        21977790
+      ],
+      "population": [
+        154982212,
+        160435396
+      ],
+      "populationBacking": [
+        7245267,
+        7245267
+      ],
+      "workers": [
+        1,
+        2
+      ],
+      "geometries": [
+        5,
+        5
+      ],
+      "textures": [
+        4,
+        4
+      ],
+      "documents": [
+        2,
+        2
+      ],
+      "nodes": [
+        479,
+        2289
+      ],
+      "jsEventListeners": [
+        239,
+        2105
+      ]
+    },
+    "maxPopulationDepth": 1,
+    "maxAnalysisDepth": 0,
+    "selectedSamples": 90,
+    "distinctSelections": 30
+  },
+  "gaps": [
+    {
+      "ms": 5048.2,
+      "duration": 290.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 25036,
+      "duration": 291,
+      "afterSeek": true
+    },
+    {
+      "ms": 45024,
+      "duration": 284.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 65036.3,
+      "duration": 351.6,
+      "afterSeek": true
+    },
+    {
+      "ms": 85036.4,
+      "duration": 296.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 105060.6,
+      "duration": 406.4,
+      "afterSeek": true
+    },
+    {
+      "ms": 125048.6,
+      "duration": 321.3,
+      "afterSeek": true
+    },
+    {
+      "ms": 145042.7,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 165036.8,
+      "duration": 303,
+      "afterSeek": true
+    },
+    {
+      "ms": 185030.7,
+      "duration": 303,
+      "afterSeek": true
+    },
+    {
+      "ms": 205036.8,
+      "duration": 290.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 225152.1,
+      "duration": 539.4,
+      "afterSeek": true
+    },
+    {
+      "ms": 225830.9,
+      "duration": 48.5,
+      "afterSeek": false,
+      "receipts": [
+        {
+          "ms": 223860.3,
+          "t": 1783875289194,
+          "rate": 60,
+          "pair": true,
+          "seek": 11,
+          "interval": [
+            1783875320096,
+            1783875360096
+          ],
+          "latency": 156.1,
+          "compute": 155.6
+        },
+        {
+          "ms": 224532.4,
+          "t": 1783875329562,
+          "rate": 60,
+          "pair": true,
+          "seek": 11,
+          "interval": [
+            1783875360096,
+            1783875400096
+          ],
+          "latency": 161.7,
+          "compute": 160.5
+        },
+        {
+          "ms": 225691.5,
+          "t": 1783866991458,
+          "rate": 60,
+          "pair": false,
+          "seek": 12,
+          "interval": [
+            1783866960000,
+            1783867000000
+          ],
+          "latency": 529.4,
+          "compute": 527.9
+        },
+        {
+          "ms": 225878,
+          "t": 1783867002732,
+          "rate": 60,
+          "pair": false,
+          "seek": 12,
+          "interval": [
+            1783867000000,
+            1783867040000
+          ],
+          "latency": 186,
+          "compute": 185.6
+        }
+      ]
+    },
+    {
+      "ms": 245043.1,
+      "duration": 309.1,
+      "afterSeek": true
+    },
+    {
+      "ms": 265049.2,
+      "duration": 333.4,
+      "afterSeek": true
+    },
+    {
+      "ms": 285043.2,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 305031.2,
+      "duration": 303,
+      "afterSeek": true
+    },
+    {
+      "ms": 325043.4,
+      "duration": 315.1,
+      "afterSeek": true
+    },
+    {
+      "ms": 345037.4,
+      "duration": 315.3,
+      "afterSeek": true
+    },
+    {
+      "ms": 365037.6,
+      "duration": 363.6,
+      "afterSeek": true
+    },
+    {
+      "ms": 385037.6,
+      "duration": 266.7,
+      "afterSeek": true
+    },
+    {
+      "ms": 405043.7,
+      "duration": 291,
+      "afterSeek": true
+    },
+    {
+      "ms": 425043.8,
+      "duration": 387.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 445037.8,
+      "duration": 291,
+      "afterSeek": true
+    },
+    {
+      "ms": 465031.9,
+      "duration": 309.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 485025.9,
+      "duration": 315.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 505038.1,
+      "duration": 321.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 525032.2,
+      "duration": 303,
+      "afterSeek": true
+    },
+    {
+      "ms": 545038.3,
+      "duration": 284.8,
+      "afterSeek": true
+    },
+    {
+      "ms": 565050.5,
+      "duration": 315.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 585039.1,
+      "duration": 302.4,
+      "afterSeek": true
+    }
+  ],
+  "tasks": [
+    {
+      "ms": 35090.9,
+      "duration": 59,
+      "panel": null,
+      "color": "group"
+    },
+    {
+      "ms": 135056.4,
+      "duration": 52,
+      "panel": null,
+      "color": "inclination"
+    },
+    {
+      "ms": 375040.6,
+      "duration": 68,
+      "panel": null,
+      "color": "inclination"
+    },
+    {
+      "ms": 375109.3,
+      "duration": 51,
+      "panel": null,
+      "color": "inclination"
+    }
+  ]
+}

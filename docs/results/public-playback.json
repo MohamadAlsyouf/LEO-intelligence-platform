@@ -1,0 +1,208 @@
+{
+  "time": "2026-12-31T04:34:33.300Z",
+  "engine": "161.0.8219.4",
+  "method": "Offline production Chromium, 1440 × 900, DPR 1. The seeded 100,000-object catalog runs in both directions. Every trial seeks, then starts playback on the same turn. Durations use the animation callback clock in milliseconds. Initial wait ends when the first pair covers the clock. Later waits begin on callbacks without a valid pair. Each callback checks selection time, pair coverage and queued population work. The boundary check pauses at exactly 14 days on each side of epoch and one millisecond outside.",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "intervalMs": 40000,
+  "trials": [
+    {
+      "rate": 60,
+      "elapsed": 2503,
+      "frames": 302,
+      "initial": 430.3,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": 60
+    },
+    {
+      "rate": -60,
+      "elapsed": 2503.1,
+      "frames": 370,
+      "initial": 400,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -60
+    },
+    {
+      "rate": 120,
+      "elapsed": 2503.1,
+      "frames": 407,
+      "initial": 551.5,
+      "waits": [
+        36.3
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": 120
+    },
+    {
+      "rate": -120,
+      "elapsed": 2503,
+      "frames": 407,
+      "initial": 284.8,
+      "waits": [
+        127.3
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -120
+    },
+    {
+      "rate": -60,
+      "elapsed": 2503.2,
+      "frames": 408,
+      "initial": 297,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -60
+    },
+    {
+      "rate": 60,
+      "elapsed": 2502.9,
+      "frames": 411,
+      "initial": 296.9,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": 60
+    },
+    {
+      "rate": -120,
+      "elapsed": 2503.1,
+      "frames": 410,
+      "initial": 291,
+      "waits": [
+        103.1
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -120
+    },
+    {
+      "rate": 120,
+      "elapsed": 2503.1,
+      "frames": 410,
+      "initial": 297,
+      "waits": [
+        103.2
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": 120
+    },
+    {
+      "rate": 60,
+      "elapsed": 2503.1,
+      "frames": 410,
+      "initial": 291,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": 60
+    },
+    {
+      "rate": -60,
+      "elapsed": 2502.7,
+      "frames": 406,
+      "initial": 375.4,
+      "waits": [],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -60
+    },
+    {
+      "rate": 120,
+      "elapsed": 2503.1,
+      "frames": 334,
+      "initial": 1090.9,
+      "waits": [
+        169.7
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 238,
+      "finalRate": 60
+    },
+    {
+      "rate": -120,
+      "elapsed": 2503,
+      "frames": 408,
+      "initial": 539.5,
+      "waits": [
+        36.6
+      ],
+      "endedInWait": false,
+      "stale": 0,
+      "invalid": 0,
+      "peak": 1,
+      "changedRateFrames": 0,
+      "finalRate": -120
+    }
+  ],
+  "edges": [
+    {
+      "offset": -1209600001,
+      "selected": "25544",
+      "sample": false,
+      "inCatalog": false,
+      "matched": 0
+    },
+    {
+      "offset": -1209600000,
+      "selected": "25544",
+      "sample": true,
+      "inCatalog": true,
+      "matched": 100000
+    },
+    {
+      "offset": 1209600000,
+      "selected": "25544",
+      "sample": true,
+      "inCatalog": true,
+      "matched": 100000
+    },
+    {
+      "offset": 1209600001,
+      "selected": "25544",
+      "sample": false,
+      "inCatalog": false,
+      "matched": 0
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "method": "Original production measurement with 30 simulated seconds per interval for over 60,000 records. The first 30 seconds of simulated time last 500 ms at 60×. A seek recomputes two endpoints and the first adjacent pair reuses one. The elapsed times below are relative to the first measured callback without bulk positions after a seek. The first wait occurred after warmup and before a measured seek. The simulation clock and direct selection continued.",
+  "workload": "100,000 seeded objects, 60× playback, 30 seeks, one ten-minute session",
+  "source": "scripts/bench.ts",
+  "production": {
+    "completed": true,
+    "workloads": [
+      "environment",
+      "entry",
+      "entry-wire-br",
+      "entry-public",
+      "camera-desktop",
+      "interactions",
+      "camera-mobile",
+      "camera-public",
+      "trace",
+      "stress-1",
+      "stress-60",
+      "stress-seeks",
+      "soak",
+      "errors"
+    ]
+  },
+  "intervalMs": 30000,
+  "metrics": {
+    "coldTexturedMs": {
+      "value": 672.5,
+      "limit": 2000,
+      "withinLimit": true
+    },
+    "coldPickMs": {
+      "value": 2052.8,
+      "limit": 2500,
+      "withinLimit": true
+    },
+    "cold30kMs": {
+      "value": 2052.7,
+      "limit": 5000,
+      "withinLimit": true
+    },
+    "initialJsBytes": {
+      "value": 301737,
+      "limit": 512000,
+      "withinLimit": true
+    },
+    "bodyToPickBytes": {
+      "value": 2089925,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "estimatedResponseBytesTo30k": {
+      "value": 2094348,
+      "limit": 2097152,
+      "withinLimit": true
+    },
+    "desktopP95Ms": {
+      "value": 6.2,
+      "limit": 20,
+      "withinLimit": true
+    },
+    "desktopP99Ms": {
+      "value": 6.7,
+      "limit": 34,
+      "withinLimit": true
+    },
+    "selectionP95Ms": {
+      "value": 43.4,
+      "limit": 100,
+      "withinLimit": true
+    },
+    "filterP95Ms": {
+      "value": 37.5,
+      "limit": 150,
+      "withinLimit": true
+    },
+    "seekP95Ms": {
+      "value": 109.3,
+      "limit": 500,
+      "withinLimit": true
+    },
+    "emulatedPhoneP95Ms": {
+      "value": 6.2,
+      "limit": 40,
+      "withinLimit": true
+    }
+  },
+  "resources": {
+    "durationMs": 600580.802,
+    "coverage": {
+      "frames": 97995,
+      "warmupMs": 4892.6,
+      "warmupReceipts": 9,
+      "reductions": 0,
+      "missing": 1522,
+      "stale": 0,
+      "wrongRate": 0,
+      "peakDepth": 1,
+      "peakAnalysis": 3,
+      "afterSeekMs": {
+        "n": 30,
+        "p50": 297,
+        "p95": 369.7,
+        "p99": 382.5,
+        "max": 382.5
+      },
+      "playbackMs": {
+        "n": 6,
+        "p50": 42.5,
+        "p95": 103.1,
+        "p99": 103.1,
+        "max": 103.1
+      }
+    },
+    "n": 120,
+    "longTasks": [
+      51
+    ],
+    "before": {
+      "main": 74042240,
+      "mainBacking": 15432204,
+      "population": 155121596,
+      "populationBacking": 7245267,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 4,
+      "documents": 2,
+      "nodes": 487,
+      "jsEventListeners": 262
+    },
+    "after": {
+      "main": 73898272,
+      "mainBacking": 16743506,
+      "population": 155444100,
+      "populationBacking": 7245267,
+      "workers": 1,
+      "geometries": 5,
+      "textures": 4,
+      "documents": 2,
+      "nodes": 493,
+      "jsEventListeners": 296
+    },
+    "during": {
+      "main": [
+        73717416,
+        94200780
+      ],
+      "mainBacking": [
+        16238284,
+        22374858
+      ],
+      "population": [
+        154911048,
+        163235420
+      ],
+      "populationBacking": [
+        7245267,
+        7245267
+      ],
+      "workers": [
+        1,
+        2
+      ],
+      "geometries": [
+        5,
+        5
+      ],
+      "textures": [
+        4,
+        4
+      ],
+      "documents": [
+        2,
+        2
+      ],
+      "nodes": [
+        514,
+        2205
+      ],
+      "jsEventListeners": [
+        252,
+        1920
+      ]
+    },
+    "maxPopulationDepth": 0,
+    "maxAnalysisDepth": 0,
+    "selectedSamples": 90,
+    "distinctSelections": 30
+  },
+  "entries": [
+    {
+      "warm": false,
+      "medianPick": 926.5,
+      "medianCatalog": 4575.7
+    },
+    {
+      "warm": true,
+      "medianPick": 507.4,
+      "medianCatalog": 2119.3
+    }
+  ],
+  "warmupMs": 4892.6,
+  "allGaps": [
+    {
+      "ms": 105.8,
+      "duration": 103.1,
+      "afterSeek": false
+    },
+    {
+      "ms": 5063.7,
+      "duration": 382.5,
+      "afterSeek": true
+    },
+    {
+      "ms": 5566.9,
+      "duration": 90.4,
+      "afterSeek": false
+    },
+    {
+      "ms": 25027.2,
+      "duration": 272.7,
+      "afterSeek": true
+    },
+    {
+      "ms": 45033.3,
+      "duration": 260.5,
+      "afterSeek": true
+    },
+    {
+      "ms": 65039.5,
+      "duration": 260.5,
+      "afterSeek": true
+    },
+    {
+      "ms": 85033.8,
+      "duration": 266.4,
+      "afterSeek": true
+    },
+    {
+      "ms": 105033.6,
+      "duration": 296.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 125027.6,
+      "duration": 284.8,
+      "afterSeek": true
+    },
+    {
+      "ms": 145033.7,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 165045.9,
+      "duration": 278.7,
+      "afterSeek": true
+    },
+    {
+      "ms": 185027.9,
+      "duration": 315.1,
+      "afterSeek": true
+    },
+    {
+      "ms": 205052.1,
+      "duration": 321.3,
+      "afterSeek": true
+    },
+    {
+      "ms": 225028,
+      "duration": 309.1,
+      "afterSeek": true
+    },
+    {
+      "ms": 245046.2,
+      "duration": 315.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 265028.2,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 285028.2,
+      "duration": 327.3,
+      "afterSeek": true
+    },
+    {
+      "ms": 305052.5,
+      "duration": 364.6,
+      "afterSeek": true
+    },
+    {
+      "ms": 305555.5,
+      "duration": 42.5,
+      "afterSeek": false
+    },
+    {
+      "ms": 325028.3,
+      "duration": 278.8,
+      "afterSeek": true
+    },
+    {
+      "ms": 345040.6,
+      "duration": 351.5,
+      "afterSeek": true
+    },
+    {
+      "ms": 345543.6,
+      "duration": 36.3,
+      "afterSeek": false
+    },
+    {
+      "ms": 365034.6,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 385028.8,
+      "duration": 296.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 405046.8,
+      "duration": 303.2,
+      "afterSeek": true
+    },
+    {
+      "ms": 425040.9,
+      "duration": 284.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 445047.1,
+      "duration": 369.7,
+      "afterSeek": true
+    },
+    {
+      "ms": 445551.1,
+      "duration": 53.6,
+      "afterSeek": false
+    },
+    {
+      "ms": 465035.1,
+      "duration": 333.3,
+      "afterSeek": true
+    },
+    {
+      "ms": 465538,
+      "duration": 6.2,
+      "afterSeek": false
+    },
+    {
+      "ms": 485035.1,
+      "duration": 291,
+      "afterSeek": true
+    },
+    {
+      "ms": 505029.2,
+      "duration": 260.6,
+      "afterSeek": true
+    },
+    {
+      "ms": 525035.4,
+      "duration": 296.9,
+      "afterSeek": true
+    },
+    {
+      "ms": 545035.3,
+      "duration": 297,
+      "afterSeek": true
+    },
+    {
+      "ms": 565029.4,
+      "duration": 291,
+      "afterSeek": true
+    },
+    {
+      "ms": 585041.7,
+      "duration": 308.9,
+      "afterSeek": true
+    }
+  ],
+  "playbackWaits": [
+    {
+      "ms": 105.8,
+      "duration": 103.1,
+      "afterSeek": false,
+      "previousSeek": null,
+      "fromSeekMs": null,
+      "recoveredAfterSeekMs": null
+    },
+    {
+      "ms": 5566.9,
+      "duration": 90.4,
+      "afterSeek": false,
+      "previousSeek": 5063.7,
+      "fromSeekMs": 503.2,
+      "recoveredAfterSeekMs": 593.6
+    },
+    {
+      "ms": 305555.5,
+      "duration": 42.5,
+      "afterSeek": false,
+      "previousSeek": 305052.5,
+      "fromSeekMs": 503,
+      "recoveredAfterSeekMs": 545.5
+    },
+    {
+      "ms": 345543.6,
+      "duration": 36.3,
+      "afterSeek": false,
+      "previousSeek": 345040.6,
+      "fromSeekMs": 503,
+      "recoveredAfterSeekMs": 539.3
+    },
+    {
+      "ms": 445551.1,
+      "duration": 53.6,
+      "afterSeek": false,
+      "previousSeek": 445047.1,
+      "fromSeekMs": 504,
+      "recoveredAfterSeekMs": 557.6
+    },
+    {
+      "ms": 465538,
+      "duration": 6.2,
+      "afterSeek": false,
+      "previousSeek": 465035.1,
+      "fromSeekMs": 502.9,
+      "recoveredAfterSeekMs": 509.1
+    }
+  ],
+  "mainThreadTasks": [
+    {
+      "ms": 35052.7,
+      "duration": 51,
+      "panel": null,
+      "color": "group"
+    }
+  ],
+  "experiment": "Float32 vertex arithmetic using tests/physics/display.ts at four candidate intervals. Same eight instants by interval fraction, with seeded and public datasets. The large public comparison tests longer intervals than the live catalog actually uses. It is separate from live GPU measurements. The 45 s run exceeded 100 m once at high altitude. The 35 s budget was shorter than the worst observed post-seek recovery. A 40 s span allows 666.7 ms at 60×.",
+  "edition": "ct-c852acf6aa7451e703ea443024c872c3",
+  "trials": [
+    {
+      "ms": 30000,
+      "checks": [
+        {
+          "label": "seed-low",
+          "n": 34816,
+          "p99": 1.3416364384603714,
+          "max": 3.544554889878711,
+          "alt": 1.4028206218767991,
+          "cpu": 3.1691356067492684,
+          "pixels": 0.00018692712848761108,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "seed-high",
+          "n": 2048,
+          "p99": 6.950343501299006,
+          "max": 9.328635839451497,
+          "alt": 2.2756434807433834,
+          "cpu": 5.145462206766203,
+          "pixels": 0.00009703445204409262,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-low",
+          "n": 227536,
+          "p99": 1.1968932053139982,
+          "max": 3.0513764243264228,
+          "alt": 2.172518502220555,
+          "cpu": 2.6690733031553453,
+          "pixels": 0.0001492832541863033,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-high",
+          "n": 36416,
+          "p99": 8.17228798821591,
+          "max": 67.06918952295557,
+          "alt": 44.16647219841252,
+          "cpu": 67.02727804998266,
+          "pixels": 0.00039245456477260453,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        }
+      ]
+    },
+    {
+      "ms": 35000,
+      "checks": [
+        {
+          "label": "seed-low",
+          "n": 34816,
+          "p99": 1.3988102560425324,
+          "max": 4.075244318271293,
+          "alt": 1.3328027305306023,
+          "cpu": 3.736550205706726,
+          "pixels": 0.00022893861141225859,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "seed-high",
+          "n": 2048,
+          "p99": 6.613743640481314,
+          "max": 9.620636980211728,
+          "alt": 3.0100580604539573,
+          "cpu": 6.891246958083853,
+          "pixels": 0.00010704778426404405,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-low",
+          "n": 227536,
+          "p99": 1.2597715754714651,
+          "max": 3.359366880900843,
+          "alt": 2.616402878345525,
+          "cpu": 3.135048997891855,
+          "pixels": 0.00015362335681896335,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-high",
+          "n": 36416,
+          "p99": 9.057511617558058,
+          "max": 77.58666242996179,
+          "alt": 51.0574087365967,
+          "cpu": 77.94270105487398,
+          "pixels": 0.0004131176998024558,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        }
+      ]
+    },
+    {
+      "ms": 40000,
+      "checks": [
+        {
+          "label": "seed-low",
+          "n": 34816,
+          "p99": 1.3841625359820415,
+          "max": 4.321368969767373,
+          "alt": 1.533422788838834,
+          "cpu": 4.345413820795262,
+          "pixels": 0.00022344696614133287,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "seed-high",
+          "n": 2048,
+          "p99": 7.522370444317298,
+          "max": 9.960106064701117,
+          "alt": 3.476002283832713,
+          "cpu": 6.9819806417690975,
+          "pixels": 0.00009203512838219764,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-low",
+          "n": 227536,
+          "p99": 1.2239482935790422,
+          "max": 3.727827511837588,
+          "alt": 2.994805285311486,
+          "cpu": 3.5750827074833276,
+          "pixels": 0.00015397230250050443,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-high",
+          "n": 36416,
+          "p99": 9.395586695515881,
+          "max": 89.57310228068786,
+          "alt": 58.621000660423306,
+          "cpu": 89.35108441300427,
+          "pixels": 0.0005118584987543707,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        }
+      ]
+    },
+    {
+      "ms": 45000,
+      "checks": [
+        {
+          "label": "seed-low",
+          "n": 34816,
+          "p99": 1.5096706045726667,
+          "max": 4.92425113445361,
+          "alt": 1.8466000864236776,
+          "cpu": 4.886694768549179,
+          "pixels": 0.0002678401616171764,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "seed-high",
+          "n": 2048,
+          "p99": 7.676071064854997,
+          "max": 10.52731476157867,
+          "alt": 4.007843656609111,
+          "cpu": 7.861739744612214,
+          "pixels": 0.00010657020651234526,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-low",
+          "n": 227536,
+          "p99": 1.2295646661387993,
+          "max": 4.194670715180186,
+          "alt": 3.3381975717645673,
+          "cpu": 3.9959663311668656,
+          "pixels": 0.00017730546163588945,
+          "band": 0,
+          "visibility": 0,
+          "over100": 0
+        },
+        {
+          "label": "public-high",
+          "n": 36416,
+          "p99": 10.104324608853199,
+          "max": 100.3873849035011,
+          "alt": 66.55140652947011,
+          "cpu": 100.87007665518938,
+          "pixels": 0.0005741404015018311,
+          "band": 0,
+          "visibility": 0,
+          "over100": 1
+        }
+      ]
+    }
+  ]
+}
