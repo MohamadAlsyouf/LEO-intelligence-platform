@@ -62,8 +62,9 @@ function Surface({ a }: { a: Atlas }) {
   const ref = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     if (!ref.current) return
-    const scene = new Display(ref.current, a)
+    // Let the catalog worker start while the main thread initializes WebGL.
     a.start()
+    const scene = new Display(ref.current, a)
     if (
       ['127.0.0.1', 'localhost'].includes(location.hostname) &&
       /[?&](lab=1|bench=)/.test(location.search)
