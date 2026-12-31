@@ -1,4 +1,4 @@
-import { orbitCodes } from '../physics/regimes'
+import { orbitCodes } from '../physics/orbit-tags'
 import { categories, type Units } from '../shared'
 import { dimensions } from './entities'
 import { type ColorBy, clean, type Filters, numeric, operationChoices, type Range } from './filters'

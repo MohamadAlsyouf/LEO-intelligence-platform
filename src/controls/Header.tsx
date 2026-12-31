@@ -1,5 +1,5 @@
 import { provisional } from '../catalog/origins'
-import { orbitTags } from '../physics/regimes'
+import { orbitTags } from '../physics/orbit-tags'
 import {
   BookOpen,
   ChartNoAxesColumn,

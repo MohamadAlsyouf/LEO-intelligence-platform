@@ -1,7 +1,7 @@
 import type { Attribution } from '../attribution'
 import { type Operation, operationOf } from '../catalog/operations'
 import { altitude } from '../physics'
-import { hasOrbitTag, isLeo, type OrbitCode } from '../physics/regimes'
+import { hasOrbitTag, isLeo, type OrbitCode } from '../physics/orbit-tags'
 import { type Category, categories, type Entry } from '../shared'
 import { coefficients, component, type Pair } from './buffers'
 import { type Association, isAssociated } from './entities'
