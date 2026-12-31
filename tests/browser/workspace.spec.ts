@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { type Group, publicGroups, StagedCatalog } from '../../server/providers/data'
-import { DEMO_ID, generated, ORIGINAL_DEMO_ID } from '../../src/core/generate'
+import { DEMO_ID, generated, ORIGINAL_DEMO_ID, ORBITS_DEMO_ID } from '../../src/core/generate'
 import { encodeScene } from '../../src/core/preferences'
 import { meanOrbit } from '../../src/physics'
 import { hasOrbitTag } from '../../src/physics/regimes'
@@ -404,11 +404,17 @@ test('study guide links, glossary, answer feedback, bookmarks, and private local
   await expect(desk(page).locator('.guide-practice')).toContainText('0 of 24 correct')
 })
 
-test('original version of the offline demo remains reproducible alongside the new deep orbit examples', async ({
+test('shared scenes retain the original and deep orbit editions of the offline demo', async ({
   page,
 }) => {
   await open(page)
   expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toEqual(DEMO_ID)
+  await page.evaluate((id) => {
+    const a = window.__leoToGeo.atlas
+    a.restore({ ...a.scene(), snapshot: id, selection: '900000003' })
+  }, ORBITS_DEMO_ID)
+  await expect.poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.selected?.id)).toBe('900000003')
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toEqual(ORBITS_DEMO_ID)
   await page.evaluate((id) => {
     const a = window.__leoToGeo.atlas
     a.restore({ ...a.scene(), snapshot: id, selection: '900000024' })
@@ -416,7 +422,7 @@ test('original version of the offline demo remains reproducible alongside the ne
   await expect
     .poll(() => page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id))
     .toEqual(ORIGINAL_DEMO_ID)
-  const old = generated(25, false, true, true).records[24]
+  const old = generated(25, false, true, ORIGINAL_DEMO_ID).records[24]
   expect(await page.evaluate(() => window.__leoToGeo.atlas.s.entries[24].omm)).toEqual(old.omm)
   expect(old.omm.INCLINATION).toEqual(1.2)
 })

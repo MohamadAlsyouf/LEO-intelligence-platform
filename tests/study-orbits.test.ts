@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { expect, it } from 'vitest'
-import { generated } from '../src/core/generate'
+import { generated, ORIGINAL_DEMO_ID, ORBITS_DEMO_ID } from '../src/core/generate'
 import { meanOrbit } from '../src/physics/orbit'
 import { orbitTags } from '../src/physics/regimes'
 import { restoreProgress, startStudy } from '../src/study/progress'
@@ -16,20 +16,46 @@ import {
   sidereal,
 } from '../src/study/two-body'
 
-it('preserves the original demo and both benchmark distributions byte for byte', () => {
+it('preserves both previous demos and both benchmark distributions byte for byte', () => {
   // A prefix that includes the first synthetic transfer and both low and deep shells.
-  const samples = [generated(240, false, true, true), generated(240, true), generated(240, true, true)]
+  const samples = [
+    generated(240, false, true, ORIGINAL_DEMO_ID),
+    generated(240, false, true, ORBITS_DEMO_ID),
+    generated(240, true),
+    generated(240, true, true),
+  ]
   const fingerprints = samples.map((sample) =>
     createHash('sha256').update(JSON.stringify(sample)).digest('hex'),
   )
   expect(fingerprints).toEqual([
     'e83d61d0a90b1892220a8f78f33f650277063369cce2197f345b0d78b902f917',
+    '14138c29276dd8536d787fb8675dd35ffc3303964e3bd2ab62899a9d5eb95c28',
     '3f49afd5ff58affcab5c5655560120e0cda1749258691cf1c773e2c1f7d2761b',
     '6a59a9ee13dc71de86e333127c7123be8a63d091d4e3ace5dcf48092f8c6f31a',
   ])
 })
 
-it('names v2 demo objects consistently with their orbit tags', () => {
+it('models both stations in the same size demo without shifting other objects', () => {
+  const { records } = generated()
+  expect(new Set(records.map((row) => row.id)).size).toBe(4800)
+  expect(records.filter((r) => r.groups.includes('Crewed analogue'))).toMatchObject([
+    { id: '25544', name: 'ISS (demo)', category: 'Payload' },
+    {
+      id: '48274',
+      name: 'Tiangong (demo)',
+      designator: '2021-035A',
+      owner: null,
+      category: 'Payload',
+      omm: { NORAD_CAT_ID: '48274', OBJECT_ID: '2021-035A', INCLINATION: 41.47 },
+    },
+  ])
+  const old = generated(4800, false, true, ORBITS_DEMO_ID).records
+  expect(
+    records.filter((r, i) => JSON.stringify(r) !== JSON.stringify(old[i])).map((r) => r.id),
+  ).toEqual(['48274'])
+})
+
+it('names demo objects consistently with their orbit tags', () => {
   const seen = new Set<string>()
   const mismatched: string[] = []
   const lowerGroups = ['Crewed analogue', 'Inclined shells', 'Other LEO']
@@ -41,7 +67,7 @@ it('names v2 demo objects consistently with their orbit tags', () => {
     const expected = lowerGroups.includes(group) ? 'LEO' : group
     if (
       record.omm.OBJECT_NAME !== record.name ||
-      (entry.id !== '25544' && !record.name.startsWith(`SIM ${group.toUpperCase()} `)) ||
+      (group !== 'Crewed analogue' && !record.name.startsWith(`SIM ${group.toUpperCase()} `)) ||
       (group === 'Polar') !== tags.includes('Polar') ||
       !tags.some((tag) => tag === expected)
     )

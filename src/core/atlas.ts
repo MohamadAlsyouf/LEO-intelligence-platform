@@ -33,7 +33,7 @@ import {
   type Range,
   resampleStatic,
 } from './filters'
-import { DEMO_ID, ORIGINAL_DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID } from './generate'
+import { DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID, isDemoId } from './generate'
 import { DAY, inSpan, stale } from './policy'
 import { Population } from './population'
 import {
@@ -1177,8 +1177,8 @@ export class Atlas {
     const source: Source =
       scene.snapshot === HISTORY_ID
         ? { kind: 'historical' }
-        : scene.snapshot === DEMO_ID || scene.snapshot === ORIGINAL_DEMO_ID
-          ? { kind: 'demo', original: scene.snapshot === ORIGINAL_DEMO_ID }
+        : isDemoId(scene.snapshot)
+          ? { kind: 'demo', id: scene.snapshot }
           : { kind: 'public', id: scene.snapshot }
     this.load({ source, scene })
   }

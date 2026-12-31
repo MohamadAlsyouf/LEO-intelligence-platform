@@ -1,10 +1,15 @@
+import { iss, tiangong } from '../catalog/stations'
 import { gmst, historicalISS } from '../physics'
 import type { Category, GPRecord, Manifest, Snapshot } from '../shared'
 
 export const DEMO_UTC = Date.UTC(2026, 6, 12, 14, 36)
 export const HISTORICAL_UTC = Date.UTC(2014, 0, 23)
 export const ORIGINAL_DEMO_ID = 'demo-20260712-v1'
-export const DEMO_ID = 'demo-20260712-v2'
+export const ORBITS_DEMO_ID = 'demo-20260712-v2'
+export const DEMO_ID = 'demo-20260712-v3'
+export type DemoId = typeof ORIGINAL_DEMO_ID | typeof ORBITS_DEMO_ID | typeof DEMO_ID
+export const isDemoId = (id: string): id is DemoId =>
+  id === ORIGINAL_DEMO_ID || id === ORBITS_DEMO_ID || id === DEMO_ID
 export const HISTORY_ID = 'iss-20140123-v1'
 export const BENCH_SEED = 0xa94e93
 
@@ -46,30 +51,35 @@ export function fromRecords(
 }
 
 export function historySample() {
-  const iss = historicalISS()
-  return fromRecords([iss], {
+  const record = historicalISS()
+  return fromRecords([record], {
     kind: 'historical',
     id: HISTORY_ID,
     source: 'Skyfield example',
     coverage: 'ISS only · January 2014',
-    fetched: iss.epoch,
+    fetched: record.epoch,
   })
 }
 
 // Deliberately separate from all received catalogs. These are seeded illustrative
-// elements including an ISS analogue, never corrections or additions to public data.
-export function generated(n = 4800, benchmark = false, mixed = !benchmark, original = false): Snapshot {
+// elements, never corrections or additions to public data.
+export function generated(
+  n = 4800,
+  benchmark = false,
+  mixed = !benchmark,
+  demoId: DemoId = DEMO_ID,
+): Snapshot {
   const rng = randomSource(benchmark ? BENCH_SEED : 254938)
   const epoch = DEMO_UTC
   const stamp = new Date(epoch).toISOString().slice(0, -1)
   const records: GPRecord[] = []
   const owners = ['NORTH', 'EAST', 'WEST', null, 'SOUTH']
   const shells = [330, 378, 460, 530, 550, 570, 625, 720, 830, 985, 1210, 1500]
-  const currentDemo = !benchmark && !original
+  const currentDemo = !benchmark && demoId !== ORIGINAL_DEMO_ID
   const deepGroups = ['GSO', 'GEO', 'MEO']
   for (let i = 0; i < n; i++) {
     const station = i === 0
-    const id = station ? '25544' : String((benchmark ? 800000000 : 900000000) + i)
+    const id = station ? iss.id : String((benchmark ? 800000000 : 900000000) + i)
     const deep = mixed && i > 0 && i % (benchmark ? 5 : 24) === 0
     const transfer = deep && i % 7 === 0
     const shell = shells[Math.floor(rng() * shells.length)]
@@ -120,7 +130,7 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark, origi
     else if (train) group = 'Inclined shells'
     else if (polar) group = 'Polar'
     const name = station ? 'ISS (demo)' : `${(benchmark ? 'TEST ' : 'SIM ') + group.toUpperCase()} ${i}`
-    const designator = station ? '1998-067A' : null
+    const designator = station ? iss.designator : null
     const motion = station ? 15.493 : (86400 / (2 * Math.PI)) * Math.sqrt(398600.8 / (6378.135 + h) ** 3)
     records.push({
       id,
@@ -155,11 +165,37 @@ export function generated(n = 4800, benchmark = false, mixed = !benchmark, origi
       },
     })
   }
+  // Replace one LEO payload after generation so its random draws and every
+  // other object's elements stay identical to v2. Earlier links retain v2's row.
+  const includeTiangong = !benchmark && demoId === DEMO_ID && records.length > 3
+  if (includeTiangong) {
+    const name = 'Tiangong (demo)'
+    records[3] = {
+      ...records[3],
+      id: tiangong.id,
+      designator: tiangong.designator,
+      name,
+      category: 'Payload',
+      owner: null,
+      groups: ['Crewed analogue'],
+      omm: {
+        ...records[3].omm,
+        OBJECT_NAME: name,
+        OBJECT_ID: tiangong.designator,
+        NORAD_CAT_ID: tiangong.id,
+        INCLINATION: 41.47,
+        ECCENTRICITY: 0.0006,
+        MEAN_MOTION: 15.59,
+      },
+    }
+  }
   return fromRecords(records, {
     kind: benchmark ? 'benchmark' : 'demo',
-    id: benchmark ? `bench-${n}-${BENCH_SEED}` : original ? ORIGINAL_DEMO_ID : DEMO_ID,
+    id: benchmark ? `bench-${n}-${BENCH_SEED}` : demoId,
     source: benchmark ? 'Synthetic benchmark' : 'Synthetic demo',
-    coverage: 'Simulated populations · includes an ISS analogue',
+    coverage: includeTiangong
+      ? 'Simulated populations · includes ISS and Tiangong analogues'
+      : 'Simulated populations · includes an ISS analogue',
     fetched: epoch,
   })
 }

@@ -2,7 +2,7 @@ import { orbitCodes } from '../physics/orbit-tags'
 import { categories, type Units } from '../shared'
 import { dimensions } from './entities'
 import { type ColorBy, clean, type Filters, numeric, operationChoices, type Range } from './filters'
-import { DEMO_ID, HISTORY_ID, ORIGINAL_DEMO_ID } from './generate'
+import { HISTORY_ID, isDemoId } from './generate'
 import { legacyPrefix, readStored } from './legacy'
 
 export type Motion = 'system' | 'reduced' | 'full'
@@ -155,10 +155,7 @@ export function sceneFrom(input: unknown): SceneSpec {
   if (
     x.v !== 1 ||
     typeof x.snapshot !== 'string' ||
-    !(
-      [DEMO_ID, ORIGINAL_DEMO_ID, HISTORY_ID].includes(x.snapshot) ||
-      /^ct-[0-9a-f]{32}$/.test(x.snapshot)
-    )
+    !(isDemoId(x.snapshot) || x.snapshot === HISTORY_ID || /^ct-[0-9a-f]{32}$/.test(x.snapshot))
   )
     throw invalid()
   const l = obj(x.layers, Object.keys(defaultLayers()))

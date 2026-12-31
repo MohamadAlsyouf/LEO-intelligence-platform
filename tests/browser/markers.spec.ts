@@ -19,7 +19,7 @@ async function isolateStation(page: Page, view: 'globe' | 'map') {
     ({ t, camera }) => {
       const a = window.__leoToGeo.atlas
       a.seek(t)
-      a.filter({ ...a.s.filters, group: 'Crewed analogue' })
+      a.filter({ ...a.s.filters, group: 'Crewed analogue', inclination: [51, 52] })
       a.rig.go(camera, true)
     },
     { t: wall, camera: { lon: Math.atan2(y, x), lat: Math.atan2(z, Math.hypot(x, y)), zoom: 3 } },

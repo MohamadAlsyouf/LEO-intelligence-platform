@@ -1,8 +1,9 @@
 import type { CatalogListing, Entry, Manifest } from '../shared'
 import type { CatalogIndex } from './catalog-index'
+import type { DemoId } from './generate'
 
 export type Source =
-  | { kind: 'demo'; original?: boolean }
+  | { kind: 'demo'; id?: DemoId }
   | { kind: 'historical' }
   | { kind: 'public'; id: string; cached?: boolean; preferStored?: boolean; readOnly?: boolean }
   | { kind: 'import'; file: File }
