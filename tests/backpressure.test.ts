@@ -23,8 +23,8 @@ class SlowWorker {
     expect(jobs).toHaveLength(1)
     return jobs[0]
   }
-  reply(job: Extract<WorkerRequest, { type: 'advance' }>) {
-    this.send({ ...job, type: 'pair', a: new Float32Array(6), b: new Float32Array(6), ms: 75 })
+  reply(job: Extract<WorkerRequest, { type: 'advance' }>, ms = 75) {
+    this.send({ ...job, type: 'pair', a: new Float32Array(6), b: new Float32Array(6), ms })
   }
   terminate() {}
 }
@@ -274,6 +274,149 @@ describe('worker backpressure', () => {
     expect(read()?.start).toBe(adjacent.start)
     expect(p.sustainableRate(rate)).toBe(rate)
     expect(p.depth).toBe(1)
+    p.dispose()
+  })
+  it.each([-60, 60])('covers a measured 716 ms rebuild at %i× after a seek', (rate) => {
+    const { p, w } = open(100_000)
+    let wall = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => wall)
+    p.at(DEMO_UTC, 0)
+    w.reply(w.take(), 160.5)
+    p.cancel()
+    const target = DEMO_UTC + 2400000
+    const read = () => p.at(target + wall * rate, rate)
+    expect(read()).toBeNull()
+    const first = w.take()
+    wall = 530
+    w.reply(first, 527.9)
+    const pair = read()
+    expect(pair).not.toBeNull()
+    const next = w.take()
+    wall += 186
+    expect(read()).toBe(pair)
+    w.reply(next, 185.6)
+    wall = 870
+    expect(read()?.start).toBe(next.start)
+    expect(p.sustainableRate(rate)).toBe(rate)
+    p.dispose()
+  })
+  it.each([-120, 120])('covers three endpoint calculations after a fast seek at %i×', (rate) => {
+    const { p, w } = open(100_000)
+    let wall = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => wall)
+    p.at(DEMO_UTC, 0)
+    w.reply(w.take(), 155)
+    p.cancel()
+    const target = DEMO_UTC + 2400000
+    const read = () => p.at(target + wall * rate, rate)
+    expect(read()).toBeNull()
+    const first = w.take()
+    wall = 300
+    w.reply(first, 300)
+    const pair = read()
+    expect(pair).not.toBeNull()
+    const adjacent = w.take()
+    wall += 160
+    expect(read()).toBe(pair)
+    w.reply(adjacent, 160)
+    wall = 545
+    expect(read()?.start).toBe(adjacent.start)
+    expect(p.depth).toBe(1)
+    expect(p.sustainableRate(rate)).toBe(rate)
+    p.dispose()
+  })
+  it.each([-120, -60, 60, 120])(
+    'never extrapolates an early delivery or blocks a pause at %i×',
+    (rate) => {
+      const { p, w } = open(100_000)
+      p.at(DEMO_UTC, 0)
+      w.reply(w.take(), 320)
+      const target = DEMO_UTC + 2400000
+      p.cancel()
+      p.at(target, rate)
+      const fresh = w.take()
+      w.reply(fresh, 100)
+      const early = target + rate * 100
+      expect(p.at(early, rate)).toBeNull()
+      expect(p.depth).toBe(0)
+      expect(p.at(early, 0)).toBeNull()
+      const paused = w.take()
+      expect(paused.start).toBeLessThanOrEqual(early)
+      expect(paused.end).toBeGreaterThanOrEqual(early)
+      w.reply(paused)
+      expect(p.at(early, 0)?.start).toBe(paused.start)
+      p.dispose()
+    },
+  )
+  it.each([
+    [-120, 300],
+    [120, 300],
+    [-120, 75],
+    [120, 75],
+  ])('reuses the forecast after a short seek at %i× and a %i ms reply', (rate, latency) => {
+    const { p, w } = open(100_000)
+    const sign = Math.sign(rate)
+    // Pause inside an interval and seek just beyond its rear boundary.
+    p.at(DEMO_UTC + 10000, 0)
+    const cached = w.take()
+    w.reply(cached, 250)
+    const prior = p.at(DEMO_UTC + 10000, 0)
+    const target = (rate > 0 ? cached.start : cached.end) - sign * 1000
+    p.cancel()
+    expect(p.at(target, rate)).toBeNull()
+    const incoming = w.take()
+    expect(p.at(target + rate * 10, rate)).toBe(prior)
+    w.reply(incoming, latency)
+    if (latency < 200) {
+      expect(p.at(target + rate * latency, rate)).toBe(prior)
+      expect(p.depth).toBe(0)
+    }
+    // Both intervals now cover the clock. The later calculation retains
+    // its far endpoint in the worker for a cheaper adjacent request.
+    const pair = p.at(target + rate * 300, rate)
+    expect(pair?.start).toBe(incoming.start)
+    const adjacent = w.take()
+    expect(rate > 0 ? adjacent.start : adjacent.end).toBe(rate > 0 ? incoming.end : incoming.start)
+    w.reply(adjacent, 150)
+    expect(p.at(target + rate * 540, rate)?.start).toBe(adjacent.start)
+    expect(p.depth).toBe(1)
+    p.dispose()
+  })
+  it.each([-120, 120])('activates a fast interval at its first usable instant at %i×', (rate) => {
+    const { p, w } = open(100_000)
+    p.at(DEMO_UTC, 0)
+    w.reply(w.take(), 320)
+    p.cancel()
+    const target = DEMO_UTC + 2400000
+    p.at(target, rate)
+    const fresh = w.take()
+    w.reply(fresh, 50)
+    const sign = Math.sign(rate)
+    const edge = sign > 0 ? fresh.start : fresh.end
+    expect((edge - target) / rate).toBe(200)
+    expect(p.at(edge - sign, rate)).toBeNull()
+    expect(p.depth).toBe(0)
+    expect(p.at(edge, rate)?.start).toBe(fresh.start)
+    expect(p.depth).toBe(1)
+    expect(w.take().seek).toBe(fresh.seek)
+    p.dispose()
+  })
+  it.each([-60, 0, 60])('cancels a pending forecast on a change to %i×', (rate) => {
+    const { p, w } = open(100_000)
+    p.at(DEMO_UTC, 0)
+    w.reply(w.take(), 320)
+    const target = DEMO_UTC + 2400000
+    p.cancel()
+    p.at(target, 120)
+    const pending = w.take()
+    expect(p.at(target, rate)).toBeNull()
+    const replacement = w.take()
+    expect(replacement.seek).toBeGreaterThan(pending.seek)
+    w.reply(pending)
+    expect(p.dropped).toBe(1)
+    w.reply(replacement)
+    if (rate) expect(p.at(target, rate)).toBeNull()
+    expect(p.at(target + rate * 200, rate)?.start).toBe(replacement.start)
     p.dispose()
   })
   it('does not count a previously displayed pair as a missed reply after pausing', () => {
