@@ -1,0 +1,38 @@
+{
+  "edition": "ct-b2bc040e2d146e230964e9a1dfffef52",
+  "generated": "2026-12-30T22:44:38.215Z",
+  "satcatUpdated": "2026-12-30T16:57:20.000Z",
+  "satcatSHA256": "69ed2e7781b2ded8b6ccd4fff8c60c1c5c0f41a69dcefa70b45091fe58fe7486",
+  "verifiedSatcat": 71843,
+  "orbiting": 35527,
+  "unplaced": 2966,
+  "noElementsAvailable": 1022,
+  "additionalElementIds": 580,
+  "provisionalAmongAdditional": 580,
+  "loaded": 33141,
+  "searchable": 72423,
+  "payloads": {
+    "active": 17016,
+    "inactive": 1444,
+    "unknown": 1410
+  },
+  "lostList": {
+    "asOf": "2026 Dec 30 16:57:20 UTC",
+    "sameReleaseTime": true,
+    "sha256": "a9bdc2d7cb7a3b4a47d3c7981c33adbce501dac728c6a4a5c8363549e7549f6c",
+    "identities": 1948,
+    "alsoTracked": 3,
+    "historical": 1,
+    "other": 0,
+    "missingWithoutNEA": 1944,
+    "matched": 1944,
+    "unexplained": 0
+  },
+  "independentGP": {
+    "sha256": "5994d0ee09d51d5e84d06b7c597d89753c1cdd0243d9b7e7ea623abffc6b0be5",
+    "identities": 32879,
+    "tracked": 32848,
+    "excludedByCatalog": 31,
+    "additionalIds": 0
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "time": "2026-12-30T23:08:11.839Z",
+  "method": "Replay of two retained publications on a production loopback service. A routed manifest supplies the earlier local metadata first. The normal refresh handler is invoked once to avoid a five-minute wait. Snapshot downloads, validation, clock, production browser workers, rendering and search run without mocks. The second manifest is the actual service response. Times are diagnostic and not a benchmark. Direct checks use the same satellite.js SGP4 solution outside the browser.",
+  "ids": [
+    "32210",
+    "35521",
+    "37996"
+  ],
+  "previous": "ct-5be73e3841b72f9db49984f7c0301ff7",
+  "latest": "ct-b2bc040e2d146e230964e9a1dfffef52",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "snapshots": [
+        "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "ct-b2bc040e2d146e230964e9a1dfffef52"
+      ],
+      "warnings": [],
+      "selected": [
+        {
+          "id": "32210",
+          "category": "Debris",
+          "epoch": 1798620483495.168,
+          "utc": 1798672100837.1,
+          "km": 803.0006434393163,
+          "deltaMetres": 0
+        },
+        {
+          "id": "35521",
+          "category": "Debris",
+          "epoch": 1798636985941.824,
+          "utc": 1798672101043.2,
+          "km": 960.6079495324348,
+          "deltaMetres": 0
+        },
+        {
+          "id": "37996",
+          "category": "Debris",
+          "epoch": 1798618876324.704,
+          "utc": 1798672101206.9,
+          "km": 713.0489221533426,
+          "deltaMetres": 0
+        }
+      ],
+      "before": {
+        "id": "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "time": "2026-12-30T23:08:17.297Z",
+        "loaded": 33138,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28437,
+        "visible": 18165,
+        "added": [
+          {
+            "id": "32210",
+            "state": "unplaced"
+          },
+          {
+            "id": "35521",
+            "state": "unplaced"
+          },
+          {
+            "id": "37996",
+            "state": "unplaced"
+          }
+        ],
+        "issues": []
+      },
+      "after": {
+        "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+        "time": "2026-12-30T23:08:20.358Z",
+        "loaded": 33141,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28446,
+        "visible": 18169,
+        "added": [
+          {
+            "id": "32210",
+            "state": "tracked",
+            "height": 803.007417397538,
+            "mask": 2
+          },
+          {
+            "id": "35521",
+            "state": "tracked",
+            "height": 960.5918265841091,
+            "mask": 2
+          },
+          {
+            "id": "37996",
+            "state": "tracked",
+            "height": 713.061023861058,
+            "mask": 2
+          }
+        ],
+        "issues": []
+      },
+      "transitions": [
+        {
+          "ms": 0,
+          "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28437
+        },
+        {
+          "ms": 2652,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": true,
+          "hasPair": false,
+          "matches": 0
+        },
+        {
+          "ms": 2985,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28446
+        }
+      ],
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "snapshots": [
+        "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "ct-b2bc040e2d146e230964e9a1dfffef52"
+      ],
+      "warnings": [],
+      "selected": [
+        {
+          "id": "32210",
+          "category": "Debris",
+          "epoch": 1798620483495.168,
+          "utc": 1798672116449.08,
+          "km": 802.7876796597757,
+          "deltaMetres": 9.094947017729282e-10
+        },
+        {
+          "id": "35521",
+          "category": "Debris",
+          "epoch": 1798636985941.824,
+          "utc": 1798672116794.54,
+          "km": 960.9714630673152,
+          "deltaMetres": 0
+        },
+        {
+          "id": "37996",
+          "category": "Debris",
+          "epoch": 1798618876324.704,
+          "utc": 1798672117115.74,
+          "km": 712.8410368906752,
+          "deltaMetres": 0
+        }
+      ],
+      "before": {
+        "id": "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "time": "2026-12-30T23:08:30.800Z",
+        "loaded": 33138,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28437,
+        "visible": 18164,
+        "added": [
+          {
+            "id": "32210",
+            "state": "unplaced"
+          },
+          {
+            "id": "35521",
+            "state": "unplaced"
+          },
+          {
+            "id": "37996",
+            "state": "unplaced"
+          }
+        ],
+        "issues": []
+      },
+      "after": {
+        "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+        "time": "2026-12-30T23:08:35.861Z",
+        "loaded": 33141,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28446,
+        "visible": 18170,
+        "added": [
+          {
+            "id": "32210",
+            "state": "tracked",
+            "height": 802.7954784681973,
+            "mask": 2
+          },
+          {
+            "id": "35521",
+            "state": "tracked",
+            "height": 960.950420044638,
+            "mask": 2
+          },
+          {
+            "id": "37996",
+            "state": "tracked",
+            "height": 712.8562637145053,
+            "mask": 2
+          }
+        ],
+        "issues": []
+      },
+      "transitions": [
+        {
+          "ms": 0,
+          "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28437
+        },
+        {
+          "ms": 4833,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": true,
+          "hasPair": false,
+          "matches": 0
+        },
+        {
+          "ms": 4971,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28446
+        }
+      ],
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "snapshots": [
+        "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "ct-b2bc040e2d146e230964e9a1dfffef52"
+      ],
+      "warnings": [],
+      "selected": [
+        {
+          "id": "32210",
+          "category": "Debris",
+          "epoch": 1798620483495.168,
+          "utc": 1798672127716,
+          "km": 802.646799720761,
+          "deltaMetres": 0
+        },
+        {
+          "id": "35521",
+          "category": "Debris",
+          "epoch": 1798636985941.824,
+          "utc": 1798672127988,
+          "km": 961.2242796863084,
+          "deltaMetres": 0
+        },
+        {
+          "id": "37996",
+          "category": "Debris",
+          "epoch": 1798618876324.704,
+          "utc": 1798672128166,
+          "km": 712.7156796027766,
+          "deltaMetres": 0
+        }
+      ],
+      "before": {
+        "id": "ct-5be73e3841b72f9db49984f7c0301ff7",
+        "time": "2026-12-30T23:08:43.194Z",
+        "loaded": 33138,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28437,
+        "visible": 18163,
+        "added": [
+          {
+            "id": "32210",
+            "state": "unplaced"
+          },
+          {
+            "id": "35521",
+            "state": "unplaced"
+          },
+          {
+            "id": "37996",
+            "state": "unplaced"
+          }
+        ],
+        "issues": []
+      },
+      "after": {
+        "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+        "time": "2026-12-30T23:08:47.256Z",
+        "loaded": 33141,
+        "searchable": 72423,
+        "scope": "leo",
+        "matched": 28446,
+        "visible": 18168,
+        "added": [
+          {
+            "id": "32210",
+            "state": "tracked",
+            "height": 802.6522785476534,
+            "mask": 2
+          },
+          {
+            "id": "35521",
+            "state": "tracked",
+            "height": 961.2079563407349,
+            "mask": 2
+          },
+          {
+            "id": "37996",
+            "state": "tracked",
+            "height": 712.7252273458247,
+            "mask": 2
+          }
+        ],
+        "issues": []
+      },
+      "transitions": [
+        {
+          "ms": 0,
+          "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28437
+        },
+        {
+          "ms": 2667,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": true,
+          "hasPair": false,
+          "matches": 0
+        },
+        {
+          "ms": 2785,
+          "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "computing": false,
+          "hasPair": true,
+          "matches": 28446
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "started": "2026-12-30T21:55:44.162Z",
+  "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
+  "publication": "2026-12-30T21:09:31.362Z",
+  "method": "Production build on loopback. Fresh browser context. Load the real verified public snapshot once, close the page, reopen a tab with an empty service manifest and no snapshot access. Static resources still come from the local service. No credentials or upstream calls.",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "emulatedTouch": false,
+      "onlineTransfers": 1,
+      "reopenedTransfers": 0,
+      "issues": [],
+      "first": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "replayedStage": {
+        "norad": "100608",
+        "epoch": "2026-12-03T00:20:19.453Z",
+        "heightKm": 5343.23681750432
+      },
+      "reopened": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "unplacedStage": {
+        "norad": "2260",
+        "historicalStageLink": true,
+        "canPlot": false
+      },
+      "fragment": {
+        "norad": "54262",
+        "stage": "54236"
+      },
+      "passed": true
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "emulatedTouch": false,
+      "onlineTransfers": 1,
+      "reopenedTransfers": 0,
+      "issues": [],
+      "first": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "replayedStage": {
+        "norad": "100608",
+        "epoch": "2026-12-03T00:20:19.453Z",
+        "heightKm": 5343.23681750432
+      },
+      "reopened": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "unplacedStage": {
+        "norad": "2260",
+        "historicalStageLink": true,
+        "canPlot": false
+      },
+      "fragment": {
+        "norad": "54262",
+        "stage": "54236"
+      },
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "emulatedTouch": true,
+      "onlineTransfers": 1,
+      "reopenedTransfers": 0,
+      "issues": [],
+      "first": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "replayedStage": {
+        "norad": "100608",
+        "epoch": "2026-12-03T00:20:19.453Z",
+        "heightKm": 5343.23681750432
+      },
+      "reopened": {
+        "byType": {
+          "Payload": 19870,
+          "Rocket body": 2228,
+          "Unknown": 587,
+          "Debris": 10453
+        },
+        "tracked": 33138,
+        "unplaced": 2969,
+        "searchable": 72423,
+        "issues": []
+      },
+      "unplacedStage": {
+        "norad": "2260",
+        "historicalStageLink": true,
+        "canPlot": false
+      },
+      "fragment": {
+        "norad": "54262",
+        "stage": "54236"
+      },
+      "passed": true
+    }
+  ]
+}

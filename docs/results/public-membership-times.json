@@ -1,0 +1,51 @@
+{
+  "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
+  "method": "Direct evaluation of every loaded record at each UTC using createOrbit, the catalog time limit and sampleAt. LEO membership uses the same mean-orbit rule as the app. The UTC samples come from the publication and two browser sessions. The difference between timestamps does not give an exact event time. A propagation failure does not establish physical reentry.",
+  "samples": [
+    {
+      "time": "2026-12-30T22:44:38.215Z",
+      "loaded": 33141,
+      "outside": 143,
+      "invalid": 0,
+      "modeled": 32998,
+      "leo": 28447
+    },
+    {
+      "time": "2026-12-30T23:08:56.394Z",
+      "loaded": 33141,
+      "outside": 144,
+      "invalid": 0,
+      "modeled": 32997,
+      "leo": 28446
+    },
+    {
+      "time": "2026-12-30T23:43:21.184Z",
+      "loaded": 33141,
+      "outside": 144,
+      "invalid": 1,
+      "modeled": 32996,
+      "leo": 28445
+    }
+  ],
+  "changes": [
+    {
+      "id": "38500",
+      "name": "FENGYUN 1C DEB",
+      "category": "Debris",
+      "epoch": "2026-12-16T22:59:57.551Z",
+      "from": "modeled",
+      "at": "2026-12-30T23:08:56.394Z",
+      "state": "outside"
+    },
+    {
+      "id": "59350",
+      "name": "STARLINK-31593",
+      "category": "Payload",
+      "epoch": "2026-12-30T12:00:02.000Z",
+      "from": "modeled",
+      "at": "2026-12-30T23:43:21.184Z",
+      "state": "invalid",
+      "sgp4Error": 1
+    }
+  ]
+}
