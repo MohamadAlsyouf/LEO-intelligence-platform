@@ -1,0 +1,286 @@
+{
+  "started": "2026-12-31T00:52:17.792Z",
+  "snapshot": "ct-fd43052af112e02fa433d052144419d5",
+  "chromium": "161.0.8219.4",
+  "delivery": "Production build over loopback, public cache only. Phone is a touch and viewport emulation.",
+  "checks": [
+    "Rankings → Rocket bodies → Unplaced, rocket-body filter selected and no unavailable position offered",
+    "Rankings → Rocket bodies → View rocket bodies on atlas",
+    "Earth, GEO and Fit all framing with unchanged membership",
+    "Payload status selection and debris parent → stage",
+    "Directory, mission dates and records without a status code",
+    "Historical fragment evidence, Westford needles and rocket-stage inspector"
+  ],
+  "issuesChecked": [
+    "uncaught page errors",
+    "HTTP statuses 400 and above",
+    "non-local resource requests",
+    "sampled horizontal overflow in the workspace, directory and rankings"
+  ],
+  "issues": [],
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "scenes": [
+        {
+          "label": "start",
+          "at": "2026-12-31T00:52:22.217Z",
+          "scope": "leo",
+          "modeled": 28445,
+          "matches": 28445,
+          "zoom": 1
+        },
+        {
+          "label": "rocket",
+          "at": "2026-12-31T00:52:22.217Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.17053206002728513
+        },
+        {
+          "label": "frame GEO",
+          "at": "2026-12-31T00:52:22.217Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.19
+        },
+        {
+          "label": "frame Earth",
+          "at": "2026-12-31T00:52:22.217Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 1
+        },
+        {
+          "label": "frame Fit all",
+          "at": "2026-12-31T00:52:30.220Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.017553446871304612
+        }
+      ],
+      "wording": [
+        "1 rocket body · <0.1% of this view",
+        "605 debris objects · 5.8% of this view"
+      ],
+      "additionalRocketBodies": 87,
+      "parents": "7,346 of 10,456 grouped · 70.3% coverage",
+      "selectedStage": "CZ-6A Y2 Stage 2",
+      "directory": {
+        "earthOrbit": 36107,
+        "tracked": 33141,
+        "unplaced": 2966,
+        "reentered": 35885,
+        "other": 431,
+        "total": 72423
+      },
+      "recordedEndOfContact": {
+        "earthOrbit": 718,
+        "tracked": 712,
+        "unplaced": 6,
+        "reentered": 0,
+        "other": 0,
+        "total": 718
+      },
+      "endOfContactWithoutStatus": {
+        "earthOrbit": 278,
+        "tracked": 273,
+        "unplaced": 5,
+        "reentered": 0,
+        "other": 0,
+        "total": 278
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "scenes": [
+        {
+          "label": "start",
+          "at": "2026-12-31T00:52:45.585Z",
+          "scope": "leo",
+          "modeled": 28445,
+          "matches": 28445,
+          "zoom": 1
+        },
+        {
+          "label": "rocket",
+          "at": "2026-12-31T00:52:45.585Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.17053206002728513
+        },
+        {
+          "label": "frame GEO",
+          "at": "2026-12-31T00:52:45.585Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.19
+        },
+        {
+          "label": "frame Earth",
+          "at": "2026-12-31T00:52:45.585Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 1
+        },
+        {
+          "label": "frame Fit all",
+          "at": "2026-12-31T00:52:53.590Z",
+          "scope": "all",
+          "modeled": 32996,
+          "matches": 2227,
+          "zoom": 0.017553446871304612
+        }
+      ],
+      "wording": [
+        "1 rocket body · <0.1% of this view",
+        "605 debris objects · 5.8% of this view"
+      ],
+      "additionalRocketBodies": 87,
+      "parents": "7,346 of 10,456 grouped · 70.3% coverage",
+      "selectedStage": "CZ-6A Y2 Stage 2",
+      "directory": {
+        "earthOrbit": 36107,
+        "tracked": 33141,
+        "unplaced": 2966,
+        "reentered": 35885,
+        "other": 431,
+        "total": 72423
+      },
+      "recordedEndOfContact": {
+        "earthOrbit": 718,
+        "tracked": 712,
+        "unplaced": 6,
+        "reentered": 0,
+        "other": 0,
+        "total": 718
+      },
+      "endOfContactWithoutStatus": {
+        "earthOrbit": 278,
+        "tracked": 273,
+        "unplaced": 5,
+        "reentered": 0,
+        "other": 0,
+        "total": 278
+      }
+    }
+  ],
+  "repeat": {
+    "engine": "161.0.8219.4",
+    "method": "Repeated both journeys on the release build after startup changes. Compared the first reading in each layout with direct SGP4 and the model time limit for all 33,141 records at the same UTC. The original session and gallery use an earlier instant of the same publication.",
+    "checks": [
+      {
+        "width": 1440,
+        "instant": "2026-12-31T01:32:31.788Z",
+        "leo": 28444,
+        "modeled": 32995,
+        "rocketBodies": 2227,
+        "directory": 72423,
+        "scenes": [
+          "activity",
+          "debris",
+          "dir-rb",
+          "dir",
+          "evidence",
+          "frame-Earth",
+          "frame-Fit-all",
+          "frame-GEO",
+          "history",
+          "inactive",
+          "inspector",
+          "missing-rb",
+          "needles",
+          "parents",
+          "rank",
+          "rb",
+          "rocket",
+          "stage",
+          "start"
+        ]
+      },
+      {
+        "width": 360,
+        "instant": "2026-12-31T01:32:54.278Z",
+        "leo": 28444,
+        "modeled": 32995,
+        "rocketBodies": 2227,
+        "directory": 72423,
+        "scenes": [
+          "activity",
+          "debris",
+          "dir-rb",
+          "dir",
+          "evidence",
+          "frame-Earth",
+          "frame-Fit-all",
+          "frame-GEO",
+          "history",
+          "inactive",
+          "inspector",
+          "missing-rb",
+          "needles",
+          "parents",
+          "rank",
+          "rb",
+          "rocket",
+          "stage",
+          "start"
+        ]
+      }
+    ],
+    "issues": [],
+    "direct": [
+      {
+        "time": "2026-12-31T00:44:46.681Z",
+        "loaded": 33141,
+        "outside": 144,
+        "invalid": 1,
+        "modeled": 32996,
+        "leo": 28445
+      },
+      {
+        "time": "2026-12-31T00:52:22.217Z",
+        "loaded": 33141,
+        "outside": 144,
+        "invalid": 1,
+        "modeled": 32996,
+        "leo": 28445
+      },
+      {
+        "time": "2026-12-31T01:32:31.788Z",
+        "loaded": 33141,
+        "outside": 145,
+        "invalid": 1,
+        "modeled": 32995,
+        "leo": 28444
+      },
+      {
+        "time": "2026-12-31T01:32:54.278Z",
+        "loaded": 33141,
+        "outside": 145,
+        "invalid": 1,
+        "modeled": 32995,
+        "leo": 28444
+      }
+    ],
+    "change": {
+      "id": "270253",
+      "name": "UNKNOWN",
+      "epoch": "2026-12-17T01:13:35.440Z",
+      "previous": "modeled",
+      "at": "2026-12-31T01:32:31.788Z",
+      "state": "outside"
+    }
+  }
+}

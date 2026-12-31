@@ -1,0 +1,38 @@
+{
+  "before": "ct-b2bc040e2d146e230964e9a1dfffef52",
+  "after": "ct-fd43052af112e02fa433d052144419d5",
+  "retained": 33141,
+  "advanced": 42,
+  "unchangedEpoch": 33098,
+  "earlier": 1,
+  "added": [],
+  "removed": [],
+  "changedCategory": [],
+  "advancedByTypeAndSource": {
+    "Payload celestrak": 42
+  },
+  "advanceSeconds": {
+    "min": 2748.73824,
+    "max": 948173.603328
+  },
+  "earlierEpochDetails": [
+    {
+      "id": "69570",
+      "name": "SHIJIAN-31 (SJ-31)",
+      "category": "Payload",
+      "previousSource": "celestrak",
+      "source": "celestrak",
+      "previousEpoch": "2026-12-30T14:49:34.440672",
+      "epoch": "2026-12-30T14:49:34.439808",
+      "deltaMicroseconds": -864,
+      "changed": [
+        "EPOCH",
+        "ECCENTRICITY"
+      ],
+      "previousEccentricity": 0.69396892,
+      "eccentricity": 0.6939689
+    }
+  ],
+  "unchangedElements": 33098,
+  "changedProvider": 0
+}

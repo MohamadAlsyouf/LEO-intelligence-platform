@@ -1,0 +1,146 @@
+{
+  "started": "2026-12-31T00:40:07.344Z",
+  "method": "Unattended Chromium tab against the running local app. The service clock, update ledger, polling cadence, providers and browser storage are unmodified. Only the service uses external sources.",
+  "before": {
+    "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+    "assembled": "2026-12-30T22:44:38.215Z",
+    "gp": "2026-12-30T22:05:23.000Z",
+    "satcat": "2026-12-30T16:57:20.000Z",
+    "loaded": 33141,
+    "rejected": 0,
+    "validFromSatTrack": "2026-12-30T1518Z",
+    "attempts": {
+      "gp": "2026-12-30T22:44:31.958Z",
+      "gp-active": "2026-12-30T22:44:33.224Z",
+      "gp-analyst": "2026-12-30T22:44:34.526Z",
+      "gp-rocket-bodies": "2026-12-30T22:44:34.738Z",
+      "gp-debris": "2026-12-30T22:44:35.002Z",
+      "gp-cosmos": "2026-12-30T22:44:35.734Z",
+      "gp-westford": "2026-12-30T22:44:36.175Z",
+      "gp-vela": "2026-12-30T22:44:36.357Z",
+      "satcat": "2026-12-30T18:58:16.562Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    },
+    "next": "2026-12-31T00:44:36.357Z"
+  },
+  "polls": [
+    {
+      "at": "2026-12-31T00:40:10.967Z",
+      "status": 200,
+      "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+      "refreshing": false
+    },
+    {
+      "at": "2026-12-31T00:40:11.044Z",
+      "status": 200,
+      "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+      "refreshing": false
+    },
+    {
+      "at": "2026-12-31T00:45:11.403Z",
+      "status": 200,
+      "id": "ct-fd43052af112e02fa433d052144419d5",
+      "refreshing": false
+    }
+  ],
+  "snapshots": [
+    {
+      "at": "2026-12-31T00:40:11.497Z",
+      "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+      "status": 200
+    },
+    {
+      "at": "2026-12-31T00:45:12.353Z",
+      "id": "ct-fd43052af112e02fa433d052144419d5",
+      "status": 200
+    }
+  ],
+  "issues": [],
+  "initial": {
+    "at": "2026-12-31T00:40:15.406Z",
+    "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+    "latest": "ct-b2bc040e2d146e230964e9a1dfffef52",
+    "loaded": 33141,
+    "searchable": 72423,
+    "byType": {
+      "Payload": 19870,
+      "Rocket body": 2228,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "hasPair": true,
+    "computing": false,
+    "scope": "leo",
+    "matched": 28445,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "checkedAt": "2026-12-31T00:44:53.476Z",
+  "final": {
+    "at": "2026-12-31T00:45:18.664Z",
+    "id": "ct-fd43052af112e02fa433d052144419d5",
+    "latest": "ct-fd43052af112e02fa433d052144419d5",
+    "loaded": 33141,
+    "searchable": 72423,
+    "byType": {
+      "Payload": 19870,
+      "Rocket body": 2228,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "hasPair": true,
+    "computing": false,
+    "scope": "leo",
+    "matched": 28445,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "frames": {
+    "samples": 48331,
+    "empty": 0,
+    "uncovered": 0,
+    "changes": [
+      {
+        "at": "2026-12-31T00:40:15.427Z",
+        "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+        "matched": 28445,
+        "loaded": 33141,
+        "computing": false
+      },
+      {
+        "at": "2026-12-31T00:45:17.863Z",
+        "id": "ct-fd43052af112e02fa433d052144419d5",
+        "matched": 28445,
+        "loaded": 33141,
+        "computing": false
+      }
+    ]
+  },
+  "after": {
+    "id": "ct-fd43052af112e02fa433d052144419d5",
+    "assembled": "2026-12-31T00:44:46.681Z",
+    "gp": "2026-12-31T00:05:29.000Z",
+    "satcat": "2026-12-30T16:57:20.000Z",
+    "loaded": 33141,
+    "rejected": 0,
+    "validFromSatTrack": "2026-12-30T1518Z",
+    "attempts": {
+      "gp": "2026-12-31T00:44:37.980Z",
+      "gp-active": "2026-12-31T00:44:38.503Z",
+      "gp-analyst": "2026-12-31T00:44:40.827Z",
+      "gp-rocket-bodies": "2026-12-31T00:44:41.000Z",
+      "gp-debris": "2026-12-31T00:44:41.372Z",
+      "gp-cosmos": "2026-12-31T00:44:42.558Z",
+      "gp-westford": "2026-12-31T00:44:43.077Z",
+      "gp-vela": "2026-12-31T00:44:44.795Z",
+      "satcat": "2026-12-30T18:58:16.562Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    },
+    "next": "2026-12-31T02:05:21.237Z"
+  },
+  "end": "2026-12-31T00:45:18.677Z",
+  "newEdition": true,
+  "verified": true
+}
