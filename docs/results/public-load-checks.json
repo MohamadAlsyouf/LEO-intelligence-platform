@@ -1,0 +1,1557 @@
+{
+  "entryOnlyMethod": "The isolated installation ran both entry profiles on their own before the full parallel startup measurement. This report predates the saved editions feature. This includes all three cold starts and three warm reloads per input. See public-parallel-bench.json for that full run and public-bench.json for the later release.",
+  "entryOnly": [
+    {
+      "profile": "wire-br",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 645,
+          "medianPick": 1984.9,
+          "medianCatalog": 1984.9,
+          "medianTransfer": 2090575,
+          "lcpP75": 1984,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 280.8,
+          "medianPick": 1308.1,
+          "medianCatalog": 1308,
+          "medianTransfer": 0,
+          "lcpP75": 1160,
+          "clsP75": 0.002
+        }
+      ],
+      "runs": [
+        {
+          "warm": false,
+          "globe": 823.8,
+          "pick": 2194.7,
+          "ready": 2194.7,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 322.7,
+          "pick": 1308.1,
+          "ready": 1308,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": false,
+          "globe": 642.9,
+          "pick": 1984.9,
+          "ready": 1984.9,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 279.1,
+          "pick": 1246,
+          "ready": 1246,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": false,
+          "globe": 645,
+          "pick": 1946.4,
+          "ready": 1946.4,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 280.8,
+          "pick": 1398.6,
+          "ready": 1398.6,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        }
+      ]
+    },
+    {
+      "profile": "public",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 626.4,
+          "medianPick": 826.2,
+          "medianCatalog": 4076.4,
+          "medianTransfer": 598694,
+          "lcpP75": 812,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 296.6,
+          "medianPick": 485.1,
+          "medianCatalog": 2016.2,
+          "medianTransfer": 795,
+          "lcpP75": 468,
+          "clsP75": 0.003
+        }
+      ],
+      "runs": [
+        {
+          "warm": false,
+          "globe": 626.4,
+          "pick": 826.2,
+          "ready": 4408.7,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 277.4,
+          "pick": 450.3,
+          "ready": 1786.6,
+          "workerRequests": 0,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": false,
+          "globe": 623.7,
+          "pick": 802.9,
+          "ready": 3892.8,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 296.6,
+          "pick": 485.1,
+          "ready": 2079.6,
+          "workerRequests": 0,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": false,
+          "globe": 644.8,
+          "pick": 847.7,
+          "ready": 4076.4,
+          "workerRequests": 1,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        },
+        {
+          "warm": true,
+          "globe": 306.6,
+          "pick": 510.6,
+          "ready": 2016.2,
+          "workerRequests": 0,
+          "workerAsset": "population.worker-aHWv9Q7m.js"
+        }
+      ]
+    }
+  ],
+  "trials": "Each build used the same deterministic 30k GP CSV on a shared 20 Mbps link with 40 ms request delay. Three cold starts and three reloads in Chromium. Order was initial, batching, streaming, first full run after streaming, and parallel startup. Batching also included fixed-shape OMM, worker scheduling and separation of the explanations from the tag classifier. The full runs add recovery on startup failure and release a CSV reader immediately on cancellation. The parallel startup build also starts the public load during demo preparation and validates a matching saved edition on reload.",
+  "traces": [
+    {
+      "label": "Initial",
+      "worker": "population.worker-DtAaN53m.js",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 665.9,
+          "medianPick": 2546.5,
+          "medianCatalog": 2546.5,
+          "medianTransfer": 2091390,
+          "lcpP75": 2508,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 336.5,
+          "medianPick": 1571.9,
+          "medianCatalog": 1571.9,
+          "medianTransfer": 0,
+          "lcpP75": 1440,
+          "clsP75": 0.002
+        }
+      ],
+      "observations": [
+        {
+          "run": 1,
+          "warm": false,
+          "ms": 2546.5,
+          "body": 2091390,
+          "endCsv": 1324.116
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "ms": 1624.7,
+          "body": 0
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "ms": 2717.5,
+          "body": 2091390,
+          "endCsv": 1378.45
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "ms": 1571.9,
+          "body": 0
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "ms": 2412.7,
+          "body": 2091390,
+          "endCsv": 1314.432
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "ms": 1499.8,
+          "body": 0
+        }
+      ]
+    },
+    {
+      "label": "Batching",
+      "worker": "population.worker-CPM3rx7x.js",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 646,
+          "medianPick": 2511,
+          "medianCatalog": 2510.9,
+          "medianTransfer": 2089605,
+          "lcpP75": 2720,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 341,
+          "medianPick": 1561.5,
+          "medianCatalog": 1561.4,
+          "medianTransfer": 0,
+          "lcpP75": 1388,
+          "clsP75": 0.002
+        }
+      ],
+      "observations": [
+        {
+          "run": 1,
+          "warm": false,
+          "ms": 2965.6,
+          "body": 2089605,
+          "endCsv": 1662.434
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "ms": 1543.1,
+          "body": 0
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "ms": 2474.1,
+          "body": 2089605,
+          "endCsv": 1304.95
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "ms": 1588.7,
+          "body": 0
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "ms": 2511,
+          "body": 2089605,
+          "endCsv": 1300.576
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "ms": 1561.5,
+          "body": 0
+        }
+      ]
+    },
+    {
+      "label": "Streaming",
+      "worker": "population.worker-CgKLcgX6.js",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 685.6,
+          "medianPick": 2169.6,
+          "medianCatalog": 2169.6,
+          "medianTransfer": 2089994,
+          "lcpP75": 2080,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 332.3,
+          "medianPick": 1590.5,
+          "medianCatalog": 1590.5,
+          "medianTransfer": 0,
+          "lcpP75": 1396,
+          "clsP75": 0.002
+        }
+      ],
+      "observations": [
+        {
+          "run": 1,
+          "warm": false,
+          "ms": 2313.3,
+          "body": 2089994,
+          "endCsv": 1543.094
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "ms": 1590.5,
+          "body": 0
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "ms": 2169.6,
+          "body": 2089994,
+          "endCsv": 1318.165
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "ms": 1500.8,
+          "body": 0
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "ms": 2096,
+          "body": 2089994,
+          "endCsv": 1344.949
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "ms": 1610.7,
+          "body": 0
+        }
+      ]
+    },
+    {
+      "label": "After CSV",
+      "worker": "population.worker-RCqRGqiv.js",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 686.6,
+          "medianPick": 2103.2,
+          "medianCatalog": 2103.2,
+          "medianTransfer": 2090227,
+          "lcpP75": 2084,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 330.1,
+          "medianPick": 1649.1,
+          "medianCatalog": 1649.1,
+          "medianTransfer": 0,
+          "lcpP75": 1720,
+          "clsP75": 0.003
+        }
+      ],
+      "observations": [
+        {
+          "run": 1,
+          "warm": false,
+          "ms": 2103.2,
+          "body": 2090227,
+          "endCsv": 1349.622
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "ms": 1649.1,
+          "body": 0
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "ms": 2088.2,
+          "body": 2090227,
+          "endCsv": 1343.663
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "ms": 1413.9,
+          "body": 0
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "ms": 2309,
+          "body": 2090227,
+          "endCsv": 1375.749
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "ms": 1985.3,
+          "body": 0
+        }
+      ]
+    },
+    {
+      "label": "Parallel startup",
+      "worker": "population.worker-aHWv9Q7m.js",
+      "summary": [
+        {
+          "warm": false,
+          "medianGlobe": 648.6,
+          "medianPick": 2040.9,
+          "medianCatalog": 2040.9,
+          "medianTransfer": 2090575,
+          "lcpP75": 1836,
+          "clsP75": 0.003
+        },
+        {
+          "warm": true,
+          "medianGlobe": 310.4,
+          "medianPick": 1360.4,
+          "medianCatalog": 1360.4,
+          "medianTransfer": 0,
+          "lcpP75": 1176,
+          "clsP75": 0.002
+        }
+      ],
+      "observations": [
+        {
+          "run": 1,
+          "warm": false,
+          "ms": 2010.7,
+          "body": 2090575,
+          "endCsv": 1308.748
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "ms": 1360.4,
+          "body": 0
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "ms": 2040.9,
+          "body": 2090575,
+          "endCsv": 1312.764
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "ms": 1347.4,
+          "body": 0
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "ms": 2042.9,
+          "body": 2090575,
+          "endCsv": 1296.191
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "ms": 1362.2,
+          "body": 0
+        }
+      ]
+    }
+  ],
+  "deliveryMethod": "Three local launches per version on the 33,141-track edition. An instrumented Worker.onmessage measured the synchronous duration including event.data deserialization for each public worker reply. The earlier ready reply included the entire directory. The new worker delivered 39 listing messages before ready. Different processor load between trials is possible. Timings in ms.",
+  "delivery": [
+    {
+      "tag": "before",
+      "result": [
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 155.2,
+              "maxDecode": 5.7,
+              "max": 6.3,
+              "start": 3678
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 39282,
+              "ms": 63,
+              "maxDecode": 62.5,
+              "max": 63,
+              "start": 4252.5
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 20.8,
+              "maxDecode": 0,
+              "max": 20.8,
+              "start": 4543.3
+            }
+          },
+          "long": [
+            {
+              "at": 519.3,
+              "ms": 182
+            },
+            {
+              "at": 703,
+              "ms": 242
+            },
+            {
+              "at": 996.2,
+              "ms": 225
+            },
+            {
+              "at": 1497.8,
+              "ms": 84
+            },
+            {
+              "at": 4252.3,
+              "ms": 63
+            }
+          ]
+        },
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 208.7,
+              "maxDecode": 6.6,
+              "max": 17.3,
+              "start": 2014.9
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 39282,
+              "ms": 48,
+              "maxDecode": 47.8,
+              "max": 48,
+              "start": 2694.8
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 37.9,
+              "maxDecode": 0.1,
+              "max": 37.8,
+              "start": 3077.2
+            }
+          },
+          "long": [
+            {
+              "at": 145.4,
+              "ms": 121
+            },
+            {
+              "at": 267.8,
+              "ms": 130
+            },
+            {
+              "at": 429.7,
+              "ms": 59
+            }
+          ]
+        },
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 192.7,
+              "maxDecode": 7.5,
+              "max": 8.4,
+              "start": 2335.4
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 39282,
+              "ms": 45.5,
+              "maxDecode": 45.3,
+              "max": 45.5,
+              "start": 2752.7
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 21.8,
+              "maxDecode": 0.1,
+              "max": 21.7,
+              "start": 3047.9
+            }
+          },
+          "long": [
+            {
+              "at": 147.6,
+              "ms": 143
+            },
+            {
+              "at": 293.5,
+              "ms": 141
+            },
+            {
+              "at": 478.8,
+              "ms": 63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "after",
+      "result": [
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 177.6,
+              "maxDecode": 5.8,
+              "max": 9,
+              "start": 3314.8
+            },
+            "listings": {
+              "batches": 39,
+              "rows": 39282,
+              "ms": 73.6,
+              "maxDecode": 3.6,
+              "max": 3.7,
+              "start": 3493.8
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 0,
+              "ms": 0.5,
+              "maxDecode": 0.3,
+              "max": 0.5,
+              "start": 3881.5
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 34.8,
+              "maxDecode": 0,
+              "max": 34.8,
+              "start": 4172.3
+            }
+          },
+          "long": [
+            {
+              "at": 193.9,
+              "ms": 195
+            },
+            {
+              "at": 389.8,
+              "ms": 166
+            },
+            {
+              "at": 594.3,
+              "ms": 258
+            },
+            {
+              "at": 1151,
+              "ms": 79
+            },
+            {
+              "at": 4172.2,
+              "ms": 53
+            }
+          ]
+        },
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 179.6,
+              "maxDecode": 5.8,
+              "max": 7.3,
+              "start": 2374.9
+            },
+            "listings": {
+              "batches": 39,
+              "rows": 39282,
+              "ms": 59.3,
+              "maxDecode": 2.4,
+              "max": 2.4,
+              "start": 2510.6
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 0,
+              "ms": 0.6,
+              "maxDecode": 0.3,
+              "max": 0.6,
+              "start": 2916.5
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 41.1,
+              "maxDecode": 0.1,
+              "max": 41,
+              "start": 3208
+            }
+          },
+          "long": [
+            {
+              "at": 148.4,
+              "ms": 149
+            },
+            {
+              "at": 299.1,
+              "ms": 142
+            },
+            {
+              "at": 480.7,
+              "ms": 66
+            }
+          ]
+        },
+        {
+          "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "loaded": 33141,
+          "directory": 39282,
+          "types": {
+            "entries": {
+              "batches": 44,
+              "rows": 33141,
+              "ms": 191.9,
+              "maxDecode": 7.3,
+              "max": 19.2,
+              "start": 1841.2
+            },
+            "listings": {
+              "batches": 39,
+              "rows": 39282,
+              "ms": 52.3,
+              "maxDecode": 2.2,
+              "max": 2.2,
+              "start": 2172.6
+            },
+            "ready": {
+              "batches": 1,
+              "rows": 0,
+              "ms": 0.3,
+              "maxDecode": 0.1,
+              "max": 0.3,
+              "start": 2441.1
+            },
+            "pair": {
+              "batches": 2,
+              "rows": 0,
+              "ms": 37.1,
+              "maxDecode": 0.1,
+              "max": 36.9,
+              "start": 2681.1
+            }
+          },
+          "long": [
+            {
+              "at": 157.2,
+              "ms": 134
+            },
+            {
+              "at": 295.1,
+              "ms": 126
+            },
+            {
+              "at": 452.3,
+              "ms": 54
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "description": "Worker-only diagnostic on local Chromium, production JavaScript instrumented with timers between phases. Alternating order with fresh contexts. From completed local transfer through production of a first position pair, excluding the globe. First repetition also compares the serialized accepted entries, ready reply and both position buffers byte for byte via digests.",
+    "chromium": "161.0.8219.4",
+    "workers": {
+      "before": "population.worker-DtAaN53m.js",
+      "after": "population.worker-CPM3rx7x.js"
+    },
+    "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+    "repeats": 4,
+    "rows": [
+      {
+        "source": "csv",
+        "version": "before",
+        "run": 1,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 524,
+          "sgp4": 495.9,
+          "send": 131.3,
+          "sort": 161.9,
+          "persist": 0.1,
+          "roundtrip": 7.8,
+          "pair": 223.9,
+          "processing": 1544.9
+        },
+        "digest": [
+          "99377b68f30fb36094d13a0df7fd8109f783848e451874e0c75fac5410371046",
+          "033f2a9de1db22f53397be59a71d49bb95d0d5a78a111afeac70f5ed40075652",
+          "c07fc6c01c23749303c2011e49ab7a7e83faa92589a661a44bbc257ba4b62d33"
+        ]
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "run": 1,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 369,
+          "sgp4": 294.8,
+          "send": 73.5,
+          "sort": 87.1,
+          "persist": 0.1,
+          "roundtrip": 1.2,
+          "pair": 351.3,
+          "processing": 1177
+        },
+        "digest": [
+          "99377b68f30fb36094d13a0df7fd8109f783848e451874e0c75fac5410371046",
+          "033f2a9de1db22f53397be59a71d49bb95d0d5a78a111afeac70f5ed40075652",
+          "c07fc6c01c23749303c2011e49ab7a7e83faa92589a661a44bbc257ba4b62d33"
+        ]
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "run": 1,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 619.7,
+          "sgp4": 428.8,
+          "send": 95,
+          "sort": 48.8,
+          "persist": 216.1,
+          "roundtrip": 82.5,
+          "pair": 215.7,
+          "processing": 1706.6
+        },
+        "digest": [
+          "b07166ef572927ceed7fccfa15392e2e7dbed1c1607b5a973ef6193a9841582f",
+          "280946b4af30c2d0c4eec3e62c40dce92068bb0d2f603b42c9b554c5b28252d5",
+          "7f87ad99e97c44db9ea008e7f3412f488f1b20ce282baae89101a5bca39330ce"
+        ]
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "run": 1,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 577.1,
+          "sgp4": 413.1,
+          "send": 120.4,
+          "sort": 54.5,
+          "persist": 201,
+          "roundtrip": 1,
+          "pair": 218.2,
+          "processing": 1585.3
+        },
+        "digest": [
+          "b07166ef572927ceed7fccfa15392e2e7dbed1c1607b5a973ef6193a9841582f",
+          "280946b4af30c2d0c4eec3e62c40dce92068bb0d2f603b42c9b554c5b28252d5",
+          "7f87ad99e97c44db9ea008e7f3412f488f1b20ce282baae89101a5bca39330ce"
+        ]
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "run": 2,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 702.2,
+          "sgp4": 467.3,
+          "send": 147.7,
+          "sort": 67.5,
+          "persist": 265.9,
+          "roundtrip": 1.9,
+          "pair": 510.4,
+          "processing": 2162.9
+        },
+        "digest": null
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "run": 2,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 673.9,
+          "sgp4": 438.4,
+          "send": 94.3,
+          "sort": 46.7,
+          "persist": 183.7,
+          "roundtrip": 85,
+          "pair": 211.4,
+          "processing": 1733.4
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "run": 2,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 336.5,
+          "sgp4": 299.5,
+          "send": 72.6,
+          "sort": 93.1,
+          "persist": 0.1,
+          "roundtrip": 0.8,
+          "pair": 174.3,
+          "processing": 976.9
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "before",
+        "run": 2,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 530.2,
+          "sgp4": 315.4,
+          "send": 82.4,
+          "sort": 85.8,
+          "persist": 0.2,
+          "roundtrip": 2.5,
+          "pair": 182.8,
+          "processing": 1199.3
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "before",
+        "run": 3,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 480.8,
+          "sgp4": 308.8,
+          "send": 80.2,
+          "sort": 80.3,
+          "persist": 0.1,
+          "roundtrip": 1.9,
+          "pair": 167.5,
+          "processing": 1119.6
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "run": 3,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 336.4,
+          "sgp4": 249.4,
+          "send": 62.2,
+          "sort": 78.2,
+          "persist": 0.1,
+          "roundtrip": 1.7,
+          "pair": 166.7,
+          "processing": 894.7
+        },
+        "digest": null
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "run": 3,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 678,
+          "sgp4": 417.6,
+          "send": 91.5,
+          "sort": 45.4,
+          "persist": 193.5,
+          "roundtrip": 79.7,
+          "pair": 199.3,
+          "processing": 1705
+        },
+        "digest": null
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "run": 3,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 567.5,
+          "sgp4": 419.5,
+          "send": 130.5,
+          "sort": 58.3,
+          "persist": 214.7,
+          "roundtrip": 1.2,
+          "pair": 250.3,
+          "processing": 1642
+        },
+        "digest": null
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "run": 4,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 616.8,
+          "sgp4": 439,
+          "send": 130.2,
+          "sort": 59.1,
+          "persist": 185.1,
+          "roundtrip": 0.9,
+          "pair": 211.5,
+          "processing": 1642.6
+        },
+        "digest": null
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "run": 4,
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "ms": {
+          "parse": 559,
+          "sgp4": 401.7,
+          "send": 96,
+          "sort": 66,
+          "persist": 201.4,
+          "roundtrip": 89.4,
+          "pair": 219.2,
+          "processing": 1632.7
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "run": 4,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 338.1,
+          "sgp4": 268.6,
+          "send": 63,
+          "sort": 81.1,
+          "persist": 0.1,
+          "roundtrip": 0.9,
+          "pair": 169.3,
+          "processing": 921.1
+        },
+        "digest": null
+      },
+      {
+        "source": "csv",
+        "version": "before",
+        "run": 4,
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "ms": {
+          "parse": 349.9,
+          "sgp4": 285.5,
+          "send": 73.2,
+          "sort": 86.6,
+          "persist": 0.1,
+          "roundtrip": 1.8,
+          "pair": 178.3,
+          "processing": 975.4
+        },
+        "digest": null
+      }
+    ],
+    "stats": [
+      {
+        "source": "csv",
+        "version": "before",
+        "parse": 502.4,
+        "sgp4": 312.1,
+        "send": 81.3,
+        "sort": 86.2,
+        "persist": 0.1,
+        "roundtrip": 2.2,
+        "pair": 180.55,
+        "processing": 1159.45
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "parse": 337.3,
+        "sgp4": 281.7,
+        "send": 67.8,
+        "sort": 84.1,
+        "persist": 0.1,
+        "roundtrip": 1.05,
+        "pair": 171.8,
+        "processing": 949
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "parse": 646.8,
+        "sgp4": 423.2,
+        "send": 94.65,
+        "sort": 47.75,
+        "persist": 197.45,
+        "roundtrip": 83.75,
+        "pair": 213.55,
+        "processing": 1705.8
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "parse": 596.95,
+        "sgp4": 429.25,
+        "send": 130.35,
+        "sort": 58.7,
+        "persist": 207.85,
+        "roundtrip": 1.1,
+        "pair": 234.25,
+        "processing": 1642.3
+      }
+    ]
+  },
+  "checks": {
+    "method": "Unmodified production population workers started in fresh local browser contexts, once each for the same 30,000 CSV rows and once for the public edition. The first digest covers the entries, the reassembled directory, manifest and index in message order. The next two cover both position and velocity buffers for the first interval. No fields filtered.",
+    "chromium": "161.0.8219.4",
+    "workers": {
+      "before": "population.worker-DtAaN53m.js",
+      "after": "population.worker-aHWv9Q7m.js"
+    },
+    "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+    "rows": [
+      {
+        "source": "csv",
+        "version": "before",
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "digest": [
+          "99377b68f30fb36094d13a0df7fd8109f783848e451874e0c75fac5410371046",
+          "033f2a9de1db22f53397be59a71d49bb95d0d5a78a111afeac70f5ed40075652",
+          "c07fc6c01c23749303c2011e49ab7a7e83faa92589a661a44bbc257ba4b62d33"
+        ]
+      },
+      {
+        "source": "csv",
+        "version": "after",
+        "elements": 30000,
+        "directory": 0,
+        "issues": [],
+        "digest": [
+          "99377b68f30fb36094d13a0df7fd8109f783848e451874e0c75fac5410371046",
+          "033f2a9de1db22f53397be59a71d49bb95d0d5a78a111afeac70f5ed40075652",
+          "c07fc6c01c23749303c2011e49ab7a7e83faa92589a661a44bbc257ba4b62d33"
+        ]
+      },
+      {
+        "source": "public",
+        "version": "before",
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "digest": [
+          "b07166ef572927ceed7fccfa15392e2e7dbed1c1607b5a973ef6193a9841582f",
+          "280946b4af30c2d0c4eec3e62c40dce92068bb0d2f603b42c9b554c5b28252d5",
+          "7f87ad99e97c44db9ea008e7f3412f488f1b20ce282baae89101a5bca39330ce"
+        ]
+      },
+      {
+        "source": "public",
+        "version": "after",
+        "elements": 33141,
+        "directory": 39282,
+        "issues": [],
+        "digest": [
+          "b07166ef572927ceed7fccfa15392e2e7dbed1c1607b5a973ef6193a9841582f",
+          "280946b4af30c2d0c4eec3e62c40dce92068bb0d2f603b42c9b554c5b28252d5",
+          "7f87ad99e97c44db9ea008e7f3412f488f1b20ce282baae89101a5bca39330ce"
+        ]
+      }
+    ]
+  },
+  "publicEntry": [
+    {
+      "file": "public-first-entry-public.json",
+      "rows": [
+        {
+          "run": 1,
+          "warm": false,
+          "pick": 897.5,
+          "catalog": 4886.8,
+          "manifestEnd": 527.5,
+          "snapshotBegin": 857,
+          "snapshotEnd": 2951.7,
+          "snapshotElapsed": 2094.7,
+          "remaining": 1935.1,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 5
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "pick": 521.9,
+          "catalog": 2272.1,
+          "manifestEnd": 298.3,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "pick": 869.9,
+          "catalog": 4280.8,
+          "manifestEnd": 531.6,
+          "snapshotBegin": 838.2,
+          "snapshotEnd": 2367.2,
+          "snapshotElapsed": 1529,
+          "remaining": 1913.6,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 5
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "pick": 488.3,
+          "catalog": 2293.5,
+          "manifestEnd": 251,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 2
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "pick": 836.9,
+          "catalog": 4347.3,
+          "manifestEnd": 500.9,
+          "snapshotBegin": 806.6,
+          "snapshotEnd": 2327.1,
+          "snapshotElapsed": 1520.5,
+          "remaining": 2020.2,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "pick": 537.7,
+          "catalog": 2472.4,
+          "manifestEnd": 267.2,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        }
+      ],
+      "median": {
+        "pick": 869.9,
+        "catalog": 4347.3,
+        "manifestEnd": 527.5,
+        "snapshotBegin": 838.2,
+        "snapshotEnd": 2367.2,
+        "snapshotElapsed": 1529,
+        "remaining": 1935.1
+      }
+    },
+    {
+      "file": "public-after-csv.json",
+      "rows": [
+        {
+          "run": 1,
+          "warm": false,
+          "pick": 947.3,
+          "catalog": 5418.6,
+          "manifestEnd": 456.7,
+          "snapshotBegin": 912.1,
+          "snapshotEnd": 3058,
+          "snapshotElapsed": 2145.9,
+          "remaining": 2360.6,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 5
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "pick": 517,
+          "catalog": 2448.4,
+          "manifestEnd": 207.9,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 6
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "pick": 902.8,
+          "catalog": 4661.4,
+          "manifestEnd": 440.4,
+          "snapshotBegin": 874.2,
+          "snapshotEnd": 2399.5,
+          "snapshotElapsed": 1525.2,
+          "remaining": 2261.9,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 7
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "pick": 557,
+          "catalog": 2651,
+          "manifestEnd": 218.5,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "pick": 947.6,
+          "catalog": 4443.6,
+          "manifestEnd": 480.7,
+          "snapshotBegin": 915.3,
+          "snapshotEnd": 2446.7,
+          "snapshotElapsed": 1531.3,
+          "remaining": 1996.9,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 5
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "pick": 472.4,
+          "catalog": 2293.7,
+          "manifestEnd": 194.2,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        }
+      ],
+      "median": {
+        "pick": 947.3,
+        "catalog": 4661.4,
+        "manifestEnd": 456.7,
+        "snapshotBegin": 912.1,
+        "snapshotEnd": 2446.7,
+        "snapshotElapsed": 1531.3,
+        "remaining": 2261.9
+      }
+    },
+    {
+      "file": "public-parallel-entry.json",
+      "rows": [
+        {
+          "run": 1,
+          "warm": false,
+          "pick": 878.6,
+          "catalog": 4625.3,
+          "manifestEnd": 468.2,
+          "snapshotBegin": 779.4,
+          "snapshotEnd": 2848.5,
+          "snapshotElapsed": 2069.1,
+          "remaining": 1776.8,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        },
+        {
+          "run": 1,
+          "warm": true,
+          "pick": 494.4,
+          "catalog": 1911.6,
+          "manifestEnd": 212.2,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": null,
+          "snapshotRequests": 0,
+          "bytes": 0,
+          "blocks": 4
+        },
+        {
+          "run": 2,
+          "warm": false,
+          "pick": 867,
+          "catalog": 4092.2,
+          "manifestEnd": 466.5,
+          "snapshotBegin": 776.9,
+          "snapshotEnd": 2303.9,
+          "snapshotElapsed": 1527,
+          "remaining": 1788.3,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 3
+        },
+        {
+          "run": 2,
+          "warm": true,
+          "pick": 512,
+          "catalog": 1925.3,
+          "manifestEnd": 216.8,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": null,
+          "snapshotRequests": 0,
+          "bytes": 0,
+          "blocks": 4
+        },
+        {
+          "run": 3,
+          "warm": false,
+          "pick": 854.3,
+          "catalog": 4142.1,
+          "manifestEnd": 459.8,
+          "snapshotBegin": 761.5,
+          "snapshotEnd": 2275.4,
+          "snapshotElapsed": 1513.9,
+          "remaining": 1866.7,
+          "decodedId": "ct-b2bc040e2d146e230964e9a1dfffef52",
+          "snapshotRequests": 1,
+          "bytes": 3613682,
+          "blocks": 4
+        },
+        {
+          "run": 3,
+          "warm": true,
+          "pick": 496.4,
+          "catalog": 1930.6,
+          "manifestEnd": 194.7,
+          "snapshotBegin": null,
+          "snapshotEnd": null,
+          "snapshotElapsed": null,
+          "remaining": null,
+          "decodedId": null,
+          "snapshotRequests": 0,
+          "bytes": 0,
+          "blocks": 4
+        }
+      ],
+      "median": {
+        "pick": 867,
+        "catalog": 4142.1,
+        "manifestEnd": 466.5,
+        "snapshotBegin": 776.9,
+        "snapshotEnd": 2303.9,
+        "snapshotElapsed": 1527,
+        "remaining": 1788.3
+      }
+    }
+  ]
+}

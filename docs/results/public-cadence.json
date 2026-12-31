@@ -1,0 +1,281 @@
+{
+  "started": "2026-12-31T02:01:47.485Z",
+  "browser": "161.0.8219.4",
+  "method": "Follow-up using the same production build, 30,000-object seed, camera path, DPR, quality, browser options and 2.7 s warmup as the release. Each group has a fresh context and three 30 s samples. A second animation-frame observer records frame timestamps and actual callback times. A 10 ms interval samples main-thread availability. Long Task and Long Animation Frame observers capture browser diagnostics. Times in ms. A timer gap can have several causes. Additional instrumentation may affect performance. This run is separate from the published benchmark.",
+  "groups": [
+    {
+      "group": 1,
+      "machine": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "quality": "auto",
+        "loaded": 30000,
+        "initial": {
+          "draws": 4,
+          "submitted": 30000,
+          "geometries": 3,
+          "textures": 4,
+          "dpr": 1,
+          "auto": 1,
+          "textured": true,
+          "frames": 109,
+          "visible": 18751,
+          "moving": false,
+          "center": [
+            720,
+            443
+          ],
+          "radius": 282.59
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "elapsed": 30000.1,
+          "advanced": 30006.2,
+          "rate": 1,
+          "renderedFrames": 4928,
+          "frame": {
+            "n": 4927,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.5,
+            "max": 54.6
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 23,
+          "timer": {
+            "n": 3004,
+            "p50": 9.9,
+            "p95": 12.3,
+            "p99": 13.2,
+            "max": 20.2
+          },
+          "jumps": [
+            {
+              "at": 581.7,
+              "browserInterval": 54.6,
+              "callbackInterval": 53.7,
+              "callbacksBetween": 6,
+              "phaseBefore": 1.8,
+              "phaseAfter": 0.9
+            },
+            {
+              "at": 716.3,
+              "browserInterval": 30.3,
+              "callbackInterval": 30.9,
+              "callbacksBetween": 3,
+              "phaseBefore": 1.5,
+              "phaseAfter": 2.1
+            }
+          ],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": [
+            {
+              "start": 530.3,
+              "duration": 53,
+              "blocked": 0,
+              "scripts": []
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "elapsed": 30000.2,
+          "advanced": 30006.2,
+          "rate": 1,
+          "renderedFrames": 4944,
+          "frame": {
+            "n": 4943,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.6,
+            "max": 12.1
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 8,
+          "timer": {
+            "n": 3004,
+            "p50": 9.9,
+            "p95": 12.4,
+            "p99": 13.4,
+            "max": 18.7
+          },
+          "jumps": [],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": []
+        },
+        {
+          "run": 3,
+          "elapsed": 30000.2,
+          "advanced": 30006.2,
+          "rate": 1,
+          "renderedFrames": 4942,
+          "frame": {
+            "n": 4941,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.7,
+            "max": 18
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 10,
+          "timer": {
+            "n": 3004,
+            "p50": 9.9,
+            "p95": 12.4,
+            "p99": 13,
+            "max": 16.5
+          },
+          "jumps": [],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": []
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "machine": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "quality": "auto",
+        "loaded": 30000,
+        "initial": {
+          "draws": 4,
+          "submitted": 30000,
+          "geometries": 3,
+          "textures": 4,
+          "dpr": 1,
+          "auto": 1,
+          "textured": true,
+          "frames": 97,
+          "visible": 18750,
+          "moving": false,
+          "center": [
+            720,
+            443
+          ],
+          "radius": 282.59
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "elapsed": 30000.3,
+          "advanced": 30006.2,
+          "rate": 1,
+          "renderedFrames": 4916,
+          "frame": {
+            "n": 4915,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.7,
+            "max": 121.1
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 36,
+          "timer": {
+            "n": 3005,
+            "p50": 9.9,
+            "p95": 12.4,
+            "p99": 13.3,
+            "max": 20.7
+          },
+          "jumps": [
+            {
+              "at": 15222.8,
+              "browserInterval": 121.1,
+              "callbackInterval": 122.1,
+              "callbacksBetween": 13,
+              "phaseBefore": 1,
+              "phaseAfter": 2
+            }
+          ],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": [
+            {
+              "start": 15101.9,
+              "duration": 121.5,
+              "blocked": 0,
+              "scripts": []
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "elapsed": 30000.2,
+          "advanced": 30006.2,
+          "rate": 1,
+          "renderedFrames": 4934,
+          "frame": {
+            "n": 4933,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.7,
+            "max": 18.2
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 18,
+          "timer": {
+            "n": 3004,
+            "p50": 10,
+            "p95": 12.4,
+            "p99": 13.6,
+            "max": 19.7
+          },
+          "jumps": [],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": []
+        },
+        {
+          "run": 3,
+          "elapsed": 30000.2,
+          "advanced": 30006.3,
+          "rate": 1,
+          "renderedFrames": 4940,
+          "frame": {
+            "n": 4939,
+            "p50": 6.1,
+            "p95": 6.2,
+            "p99": 6.5,
+            "max": 18.2
+          },
+          "missing": 0,
+          "long": [],
+          "missedRefreshes": 13,
+          "timer": {
+            "n": 3003,
+            "p50": 9.9,
+            "p95": 12.5,
+            "p99": 13.4,
+            "max": 20.6
+          },
+          "jumps": [],
+          "late": [],
+          "animationFrameObserver": true,
+          "slowAnimationFrames": []
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finished": "2026-12-31T02:05:07.973Z"
+}
