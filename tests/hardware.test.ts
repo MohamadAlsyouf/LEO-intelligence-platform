@@ -14,6 +14,8 @@ describe('object artwork', () => {
   it('recognizes payload types from stable IDs and specific constellation names', () => {
     const payload = (id: string, name: string) => hardwareKind({ id, name, category: 'Payload' })
     expect(payload('25544', 'ISS (demo)')).toBe('station')
+    expect(payload('48274', 'CSS (TIANHE)')).toBe('station')
+    expect(payload('53239', 'CSS (WENTIAN)')).toBe('satellite')
     expect(payload('20580', 'NORAD 20580')).toBe('telescope')
     expect(payload('100001', 'STARLINK-1234')).toBe('constellation')
     expect(payload('100002', 'TEST STARLINK-1234')).toBe('satellite')
@@ -24,6 +26,7 @@ describe('object artwork', () => {
       const kind = categoryKind(category)
       expect(hardwareKind({ id: '100003', name: 'STARLINK-1234', category })).toBe(kind)
       expect(hardwareKind({ id: '25544', name: 'ISS (ZARYA)', category })).toBe(kind)
+      expect(hardwareKind({ id: '48274', name: 'CSS (TIANHE)', category })).toBe(kind)
     }
   })
 

@@ -1,3 +1,4 @@
+import { stationById } from '../catalog/stations'
 import type { Category, Entry } from '../shared'
 import satellite from './art/satellite.webp'
 import constellation from './art/constellation.webp'
@@ -33,7 +34,7 @@ export const categoryKind = (category: Category) => byCategory[category]
 // confirmed payloads. Artwork conveys type, never measured attitude or scale.
 export function hardwareKind(entry: Pick<Entry, 'id' | 'name' | 'category'>): HardwareKind {
   if (entry.category !== 'Payload') return categoryKind(entry.category)
-  if (entry.id === '25544') return 'station'
+  if (stationById.has(entry.id)) return 'station'
   if (entry.id === '20580') return 'telescope'
   if (/^STARLINK[- ]\d+\b/i.test(entry.name)) return 'constellation'
   return 'satellite'

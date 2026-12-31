@@ -43,6 +43,34 @@ describe('catalog search', () => {
   test('the result cap does not exclude late exact matches', () => {
     expect(searchMatches(index, 'iss', 1)).toEqual([{ index: 3, context: 'Alias' }])
   })
+  test('a station ID on a local fragment is searchable without a station alias', () => {
+    const rows = searchIndex([
+      { id: '48274', name: 'TEST FRAGMENT', designator: null, category: 'Debris' },
+    ])
+    expect(searchMatches(rows, 'Tiangong')).toEqual([])
+    expect(searchMatches(rows, '48274')).toEqual([{ index: 0, context: 'NORAD ID' }])
+  })
+  test('station aliases resolve both reference objects ahead of similarly named modules', () => {
+    const rows = [
+      { id: '53239', name: 'CSS (WENTIAN)', designator: '2022-085A' },
+      ...catalog,
+      { id: '48274', name: 'CSS (TIANHE)', designator: '2021-035A' },
+    ]
+    const stations = searchIndex(rows)
+    const matches = (query: string) => searchMatches(stations, query).map(({ index }) => rows[index].id)
+    for (const query of [
+      'Tiangong',
+      'Tianhe',
+      'CSS',
+      'China space station',
+      'Chinese space station',
+      '天宫',
+    ]) {
+      expect(matches(query)[0]).toBe('48274')
+    }
+    expect(matches('space stations')).toEqual(['25544', '48274'])
+    expect(matches('space station')).toEqual(['25544', '48274'])
+  })
 })
 
 describe('shared UTC scale', () => {

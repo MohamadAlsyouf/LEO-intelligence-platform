@@ -1,18 +1,29 @@
+import { iss, stations, tiangong } from '../catalog/stations'
 import type { Entry } from '../shared'
 
-type SearchEntry = Pick<Entry, 'id' | 'name' | 'designator' | 'alternateName'>
+type SearchEntry = Pick<Entry, 'id' | 'name' | 'designator' | 'alternateName'> &
+  Partial<Pick<Entry, 'category'>>
 
+const stationIds = stations.map(({ id }) => id)
 const aliases = new Map([
-  ['ISS', '25544'],
-  ['ISS ZARYA', '25544'],
-  ['ZARYA', '25544'],
-  ['INTERNATIONAL SPACE STATION', '25544'],
-  ['SPACE STATION', '25544'],
-  ['HST', '20580'],
-  ['HUBBLE', '20580'],
-  ['HUBBLE SPACE TELESCOPE', '20580'],
-  ['TIANGONG', '48274'],
-  ['TIANHE', '48274'],
+  ['SPACE STATION', stationIds],
+  ['SPACE STATIONS', stationIds],
+  ['ISS', [iss.id]],
+  ['ISS ZARYA', [iss.id]],
+  ['ZARYA', [iss.id]],
+  ['INTERNATIONAL SPACE STATION', [iss.id]],
+  ['CSS', [tiangong.id]],
+  ['CSS TIANHE', [tiangong.id]],
+  ['CHINA SPACE STATION', [tiangong.id]],
+  ['CHINESE SPACE STATION', [tiangong.id]],
+  ['TIANGONG', [tiangong.id]],
+  ['TIANGONG SPACE STATION', [tiangong.id]],
+  ['TIANHE', [tiangong.id]],
+  ['天宫', [tiangong.id]],
+  ['天和', [tiangong.id]],
+  ['HST', ['20580']],
+  ['HUBBLE', ['20580']],
+  ['HUBBLE SPACE TELESCOPE', ['20580']],
 ])
 
 const normalize = (text: string) =>
@@ -20,6 +31,13 @@ const normalize = (text: string) =>
     .trim()
     .replace(/\s{2,}|[\t\n\r]/gu, ' ')
     .toUpperCase()
+
+export const aliasIds = (query: string) => aliases.get(normalize(query))
+
+// Compact imports can omit the type. An explicit stage or fragment should
+// only match its own name and identifiers, even if its ID is familiar.
+export const matchesAlias = (entry: SearchEntry, ids: string[] | undefined) =>
+  ids?.includes(entry.id) && entry.category !== 'Debris' && entry.category !== 'Rocket body'
 
 interface SearchRow {
   entry: SearchEntry
@@ -70,7 +88,7 @@ export function searchMatches(index: readonly SearchRow[], query: string, limit 
     } else if (designator === text) {
       rank = 1
       context = designator
-    } else if (entry.id === alias) {
+    } else if (matchesAlias(entry, alias)) {
       rank = 2
       context = 'Alias'
     } else if (name === text) {

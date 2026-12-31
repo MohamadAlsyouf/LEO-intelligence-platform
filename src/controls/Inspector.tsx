@@ -1,4 +1,5 @@
 import { elementFetch, elementSources, provisional } from '../catalog/origins'
+import { stationById } from '../catalog/stations'
 import { Bookmark, ChevronDown, Orbit, Telescope } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { hardwareImage, hardwareKind, hardwareLabel } from '../scene/hardware'
@@ -231,6 +232,7 @@ export function Inspector(props: InspectorProps) {
   )
   const watchText = watched ? 'Remove from watchlist' : 'Add to watchlist'
   const kind = hardwareKind(entry)
+  const station = kind === 'station' ? stationById.get(entry.id) : undefined
   const orbitText =
     orbit === 'playing' ? 'Stop orbit' : orbit === 'ended' ? 'Return to start' : 'Play one orbit'
   return (
@@ -238,6 +240,9 @@ export function Inspector(props: InspectorProps) {
       <div className="ap-object">
         <div className="ap-identity">
           <h3 ref={name} tabIndex={-1} data-object={entry.id}>
+            {station &&
+              !entry.name.toUpperCase().includes(station.name.toUpperCase()) &&
+              `${station.name} · `}
             {entry.name}
           </h3>
           <button
