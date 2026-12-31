@@ -6,6 +6,7 @@ import { hasOrbitTag, orbitInfo, orbitTags, type OrbitCode } from '../physics/re
 import { count } from '../core/policy'
 import { hardwareImage, hardwareKind } from '../scene/hardware'
 import type { Entry } from '../shared'
+import { geoActivity } from './content/orbits'
 import type { Lesson, StudyAction } from './lessons'
 import type { Band } from './two-body'
 
@@ -37,7 +38,7 @@ function orbitView(code: OrbitCode): Filters {
 }
 
 export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; band?: Band }) {
-  const activity = item.activity
+  const activity = band === 'GEO' ? geoActivity : item.activity
   const target = activity.action
   const type = band ?? types[target]
   const category =
@@ -106,11 +107,9 @@ export function StudyActivity({ a, s, item, band }: WorkProps & { item: Lesson; 
       a.open(target)
     } else if (types[target]) a.showPopulation(orbitView(types[target]))
   }
-  const required = types[target]
   const missing =
     (target === 'iss' && iss === undefined) ||
-    ((target === 'debris' || (target === 'filters' && category)) && !match.total) ||
-    (required && (type === required ? !match.total : !entries.some((e) => hasOrbitTag(e, required))))
+    ((target === 'debris' || (target === 'filters' && category) || types[target]) && !match.total)
   const separate = type && type !== types[target]
   const kind = subject && hardwareKind(subject)
   const label = type ?? (category === 'Debris' ? 'debris' : category ? 'rocket bodies' : 'objects')

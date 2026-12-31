@@ -3,15 +3,19 @@ import {
   argumentOfPerigee,
   low,
   nodalRate,
+  orbitCodes,
   type OrbitCode,
   sidereal,
   stationary,
   sun,
 } from './orbit-tags'
 
-// Explanations are only needed by the inspector, study and filter views.
-// Startup callers can import the classifier alone from orbit-tags.
 export { hasOrbitTag, isLeo, nodalRate, type OrbitCode, orbitCodes, orbitTags } from './orbit-tags'
+
+// Keep the selector and teaching examples in the same order. Classification
+// still prefers the more specific GEO tag for objects that also match GSO.
+export const primaryOrbits = ['LEO', 'MEO', 'GSO', 'GEO', 'Polar', 'SSO', 'HEO'] as const
+export const orbitMenu = [...new Set<OrbitCode>([...primaryOrbits, ...orbitCodes])]
 
 export const orbitInfo = {
   LEO: {

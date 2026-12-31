@@ -27,6 +27,7 @@ import { chapters, getLesson, glossary, lessons, searchLessons, type Lesson } fr
 import { readProgress, writeProgress, type Progress } from './progress'
 import { Cards, Question, Review, type StudyMode, type StudyProps } from './Practice'
 import { exampleFor, OrbitLab } from './OrbitLab'
+import { lessonFor } from './orbit-lessons'
 import { Anatomy } from './Anatomy'
 import { LinkGeometry } from './LinkGeometry'
 import { StudyActivity } from './Activity'
@@ -40,15 +41,31 @@ const number = (n: number) => String(n).padStart(2, '0')
 type Section = 'contents' | 'terms' | 'saved'
 type Nav = StudyProps & {
   item: Lesson
+  view: StudyMode
   section: Section
   setSection: (next: Section) => void
+  chapter: string
+  show: (chapter: string) => void
+  q: string
+  search: (query: string) => void
   collapse: () => void
   session: boolean
 }
-function Contents({ item, progress, open, mode, collapse, section, setSection, session }: Nav) {
-  const [chapter, show] = useState(item.chapter)
-  const [q, search] = useState('')
-  const input = useRef<HTMLInputElement>(null)
+function Contents({
+  item,
+  view,
+  progress,
+  open,
+  mode,
+  collapse,
+  section,
+  setSection,
+  session,
+  chapter,
+  show,
+  q,
+  search,
+}: Nav) {
   const right = lessons.filter((l) => isCorrect(progress, l)).length
   const results = useMemo(() => searchLessons(q), [q])
   const terms = useMemo(() => {
@@ -61,9 +78,8 @@ function Contents({ item, progress, open, mode, collapse, section, setSection, s
     )
   }, [q])
   const items = section === 'saved' ? results.filter((l) => progress.saved.includes(l.id)) : results
-  useEffect(() => show(item.chapter), [item.chapter])
   function title(l: Lesson) {
-    const here = item.id === l.id
+    const here = view === 'read' && item.id === l.id
     const answered = progress.answers[l.id] !== undefined
     return (
       <button
@@ -71,10 +87,7 @@ function Contents({ item, progress, open, mode, collapse, section, setSection, s
         key={l.id}
         className="icon lesson-index"
         aria-current={here ? 'page' : undefined}
-        onClick={() => {
-          open(l.id)
-          search('')
-        }}
+        onClick={() => open(l.id, q)}
       >
         <span>{l.title}</span>
         {answered && (
@@ -100,7 +113,6 @@ function Contents({ item, progress, open, mode, collapse, section, setSection, s
       <label className="study-search">
         <Search size={16} />
         <input
-          ref={input}
           aria-label="Search field guide"
           type="search"
           value={q}
@@ -151,7 +163,7 @@ function Contents({ item, progress, open, mode, collapse, section, setSection, s
                   </summary>
                   {t.name !== t.term && <strong>{t.name}</strong>}
                   <p>{t.definition}</p>
-                  <button type="button" className="flat-link" onClick={() => open(t.lesson)}>
+                  <button type="button" className="flat-link" onClick={() => open(t.lesson, t.term)}>
                     Read lesson <ArrowRight size={14} />
                   </button>
                 </details>
@@ -223,11 +235,7 @@ function LessonPage({
   change,
   mode,
 }: WorkProps & StudyProps & { item: Lesson }) {
-  const [band, changeBand] = useState(() => {
-    if (item.id === 'geo' && s.workspace?.page === 'guide' && s.workspace.comparison)
-      return s.workspace.comparison
-    return exampleFor(item.id)
-  })
+  const band = progress.comparison ?? exampleFor(item.id)
   const idx = lessons.indexOf(item)
   const group = chapterNumber(item)
   const pinned = progress.saved.includes(item.id)
@@ -261,10 +269,10 @@ function LessonPage({
             <Bookmark size={18} fill={pinned ? 'currentColor' : 'none'} />
           </button>
         </div>
-        <h1>{item.title}</h1>
+        <h1 aria-live="polite">{item.title}</h1>
         <p className="guide-lede">{item.summary}</p>
         {orbits ? (
-          <OrbitLab band={band} change={changeBand} units={s.prefs.units} />
+          <OrbitLab band={band} change={(code) => open(lessonFor[code], code)} units={s.prefs.units} />
         ) : item.id === 'hardware' || item.id === 'rocket' ? (
           <Anatomy vehicle={item.id === 'hardware' ? 'satellite' : 'rocket'} />
         ) : item.chapter === 'missions' ? (
@@ -298,7 +306,7 @@ function LessonPage({
           </section>
         )}
       </div>
-      <div className="guide-after">
+      <div className="guide-after" key={item.id}>
         <Question
           item={item}
           choice={progress.answers[item.id]}
@@ -359,7 +367,10 @@ function LessonPage({
 export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { lesson?: string }) {
   const [progress, setProgress] = useState<Progress>(() => {
     const saved = readProgress()
-    return lesson && getLesson(lesson) ? { ...saved, current: lesson } : saved
+    if (!lesson || !getLesson(lesson)) return saved
+    const comparison =
+      lesson === 'geo' && s.workspace?.page === 'guide' ? s.workspace.comparison : undefined
+    return { ...saved, current: lesson, comparison }
   })
   const [session, setSession] = useState(false)
   const [view, setView] = useState<StudyMode>('read')
@@ -369,6 +380,8 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
   const lastPage = useRef('')
   const scroll = useRef<HTMLDivElement>(null)
   const item = getLesson(progress.current) ?? lessons[0]
+  const [chapter, show] = useState(item.chapter)
+  const [q, search] = useState('')
   const collapse = useCallback(() => {
     setNav(false)
   }, [])
@@ -379,9 +392,15 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     setView(next)
     collapse()
   }
-  function open(id: string) {
-    if (!getLesson(id)) return
-    change({ current: id })
+  function open(id: string, term?: string) {
+    const next = getLesson(id)
+    if (!next) return
+    const code = term?.trim().toUpperCase()
+    const comparison = code === 'GSO' || code === 'GEO' ? code : progress.comparison
+    change({ current: id, comparison: id === 'geo' ? comparison : undefined })
+    show(next.chapter)
+    search('')
+    setSection('contents')
     mode('read')
   }
   useEffect(() => {
@@ -392,6 +411,9 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
   useLayoutEffect(() => {
     const root = main.current
     if (!root) return
+    scroll.current
+      ?.querySelector('.chapter-lessons [aria-current]')
+      ?.scrollIntoView({ block: 'nearest' })
     if (nav) {
       scroll.current?.querySelector<HTMLButtonElement>('.guide-hide')?.focus({ preventScroll: true })
       return
@@ -399,7 +421,8 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     const page = view + item.id
     if (lastPage.current !== page) root.scrollTop = 0
     lastPage.current = page
-    if (!preserveFocus?.()) root.focus({ preventScroll: true })
+    if (!root.querySelector('.lab-bands :focus') && !preserveFocus?.())
+      root.focus({ preventScroll: true })
   }, [view, item.id, nav, preserveFocus])
   useEffect(() => {
     if (!nav) return
@@ -447,21 +470,32 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
         <Contents
           {...tools}
           item={item}
+          view={view}
           section={section}
           setSection={setSection}
+          chapter={chapter}
+          show={show}
+          q={q}
+          search={search}
           session={session}
           collapse={collapse}
         />
       </nav>
       <div tabIndex={-1} ref={main} className="guide-main">
         {view !== 'read' && (
-          <button type="button" className="flat-link read-again" onClick={() => mode('read')}>
+          <button type="button" className="flat-link read-again" onClick={() => open(item.id)}>
             <ArrowLeft size={16} />
             Return to lesson
           </button>
         )}
         {view === 'read' ? (
-          <LessonPage a={a} s={s} {...tools} key={item.id} item={item} />
+          <LessonPage
+            a={a}
+            s={s}
+            {...tools}
+            key={item.chapter === 'orbits' ? 'orbits' : item.id}
+            item={item}
+          />
         ) : view === 'review' ? (
           <Review {...tools} />
         ) : (

@@ -1,6 +1,7 @@
 import { constants } from 'satellite.js'
+import { primaryOrbits } from '../physics/regimes'
 
-export const bands = ['LEO', 'MEO', 'GSO', 'GEO', 'Polar', 'SSO', 'HEO'] as const
+export const bands = primaryOrbits
 export type Band = (typeof bands)[number]
 export const { mu, earthRadius: radius, deg2rad: rad, twoPi: turn } = constants
 export const sidereal = 86164.09054

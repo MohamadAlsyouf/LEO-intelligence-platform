@@ -84,12 +84,13 @@ export function OrbitLab({
   return (
     <div className="orbit-lab">
       <div className="lab-toolbar">
-        <fieldset className="lab-bands" aria-label="Compare orbit examples">
+        <fieldset className="lab-bands" aria-label="Orbit lessons and examples">
           {bands.map((code) => (
             <button
               className="icon"
               type="button"
               key={code}
+              title={`Study ${orbitInfo[code].name}`}
               aria-pressed={code === band}
               onClick={() => change(code)}
             >

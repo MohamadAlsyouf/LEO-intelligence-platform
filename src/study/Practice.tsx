@@ -55,7 +55,7 @@ export function Question({
 export type StudyMode = 'read' | 'review' | 'cards'
 export type StudyProps = {
   progress: Progress
-  open: (id: string) => void
+  open: (id: string, term?: string) => void
   change: (patch: Partial<Progress>) => void
   mode: (next: StudyMode) => void
 }
@@ -236,7 +236,7 @@ export function Cards({ open, mode }: Pick<StudyProps, 'open' | 'mode'>) {
         </button>
       </div>
       <div className="flash-links">
-        <button type="button" className="flat-link" onClick={() => open(card.lesson)}>
+        <button type="button" className="flat-link" onClick={() => open(card.lesson, card.term)}>
           Related lesson <ArrowRight size={15} />
         </button>
         {missed.length > 0 && (

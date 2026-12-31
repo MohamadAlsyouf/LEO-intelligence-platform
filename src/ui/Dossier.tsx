@@ -9,22 +9,7 @@ import type { Atlas } from '../core/atlas'
 import type { Dimension } from '../core/entities'
 import { orbitEvidence, orbitInfo, orbitRule, orbitTags, type OrbitCode } from '../physics/regimes'
 import type { Entry, Manifest, Units } from '../shared'
-
-const lessonFor: Record<OrbitCode, string> = {
-  LEO: 'leo',
-  MEO: 'meo',
-  GSO: 'geo',
-  GEO: 'geo',
-  SSO: 'sso',
-  HEO: 'heo',
-  GTO: 'heo',
-  Molniya: 'heo',
-  Polar: 'polar',
-  Retrograde: 'polar',
-  High: 'orbit',
-  Crossing: 'orbit',
-  Unknown: 'orbit',
-}
+import { lessonFor } from '../study/orbit-lessons'
 
 // Keep a plain-language definition in the collapsed inspector. The disclosure
 // supplies the measurement, full meaning and evidence for every overlapping tag.

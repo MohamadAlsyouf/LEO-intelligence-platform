@@ -3,6 +3,7 @@ import { getLesson, lessons } from './lessons'
 
 export type Progress = {
   current: string
+  comparison?: 'GSO' | 'GEO'
   saved: string[]
   answers: Record<string, number>
 }
@@ -11,7 +12,7 @@ export function startStudy(): Progress {
   return { current: lessons[0].id, saved: [], answers: {} }
 }
 
-// Keep only recognized lesson identifiers and choice indices. Object names,
+// Keep only recognized lessons, orbit examples and answer indices. Object names,
 // catalog data, observer coordinates and searches never enter this store.
 export function restoreProgress(raw: string | null) {
   const progress = startStudy()
@@ -23,6 +24,8 @@ export function restoreProgress(raw: string | null) {
     return progress
   }
   if (data?.current && getLesson(data.current)) progress.current = data.current
+  if (progress.current === 'geo' && (data?.comparison === 'GSO' || data?.comparison === 'GEO'))
+    progress.comparison = data.comparison
   for (const { id, quiz } of lessons) {
     if (Array.isArray(data?.saved) && data.saved.includes(id)) progress.saved.push(id)
     const answer = data?.answers?.[id]

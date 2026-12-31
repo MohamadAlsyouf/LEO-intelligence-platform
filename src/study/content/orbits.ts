@@ -13,6 +13,13 @@ const kepler = {
   url: 'https://science.nasa.gov/solar-system/orbits-and-keplers-laws/',
 }
 
+// The synchronous lesson has two examples, each with its own atlas filter.
+export const geoActivity: Lesson['activity'] = {
+  action: 'geo',
+  label: 'Explore GEO',
+  text: 'Choose a geostationary satellite and inspect its ground track. How far does it move from one point on the equator?',
+}
+
 export const orbits: Lesson[] = [
   {
     id: 'orbit',
@@ -154,7 +161,7 @@ export const orbits: Lesson[] = [
     ],
     activity: {
       action: 'gso',
-      label: 'Compare synchronous orbits',
+      label: 'Explore GSO',
       text: 'Find an object with a period near 1,436 minutes. Check its inclination. Would a fixed antenna see it drift north and south?',
     },
     quiz: {
