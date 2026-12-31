@@ -159,7 +159,9 @@ test('debris parent ranking separates fragments from the same event, with a dire
   await expect(desk(page).locator('.rank-coverage')).toContainText('4 of 5 grouped')
   await expect(desk(page).locator('.rank-foot')).toContainText('Unknown parent · 1')
   await expect(desk(page).locator('.fragment-event')).toContainText('NORAD 25730')
+  await expect(desk(page).locator('.detail-heading p')).toContainText('2 debris objects ·')
   await rows.filter({ hasText: 'Cosmos 2251' }).click()
+  await expect(desk(page).locator('.detail-heading p')).toContainText('1 debris object ·')
   await expect(desk(page).locator('.fragment-event')).toContainText('2009 collision with Iridium 33')
   await action(page, 'Study space debris').click()
   await expect(desk(page).locator('.catalog-case')).toContainText('COSMOS 2251 DEB')
@@ -216,6 +218,7 @@ test('public association ranks, exact category counts, red debris, object lineag
   await action(page, 'Source codes').click()
   await action(page, 'Unknown 1').click()
   await desk(page).locator('.rank-foot button').click()
+  await expect(desk(page).locator('.detail-heading p')).toContainText('1 object of unknown type ·')
   await action(page, 'Browse objects').click()
   await expect(desk(page).locator('.roster-rows')).toContainText('TEST UNRESOLVED')
   await action(page, 'Companies').click()
@@ -420,6 +423,24 @@ test('original version of the offline demo remains reproducible alongside the ne
 
 test.describe('phone study and rankings', () => {
   test.use({ viewport: { width: 360, height: 800 }, hasTouch: true })
+  test('counts a single rocket body and distinguishes one fragment from several', async ({ page }) => {
+    await loadKnown(page, true)
+    await enter(page, 'Rankings')
+    const row = desk(page).locator('.rank-result')
+    const detail = desk(page).locator('.detail-heading p')
+    await action(page, 'Rockets 1').tap()
+    await row.first().tap()
+    await expect(detail).toContainText('1 rocket body ·')
+    await action(page, 'All countries').tap()
+    await action(page, 'Debris 5').tap()
+    await action(page, 'Parents').tap()
+    await row.filter({ hasText: 'Fengyun 1C' }).tap()
+    await expect(detail).toContainText('2 debris objects ·')
+    await action(page, 'All parents').tap()
+    await row.filter({ hasText: 'Cosmos 2251' }).tap()
+    await expect(detail).toContainText('1 debris object ·')
+  })
+
   test('opens interactive diagrams and turns a ranking into a real selection', async ({ page }) => {
     await loadKnown(page)
     await enter(page, 'Field guide')

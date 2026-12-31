@@ -428,7 +428,7 @@ export function Catalog({ a, s }: BodyProps) {
       )}
       <div className="row">
         <strong>
-          {count(total)} {s.manifest?.catalog ? 'on atlas' : 'objects'}
+          {count(total)} {s.manifest?.catalog ? 'on atlas' : total === 1 ? 'object' : 'objects'}
         </strong>
         <button
           type="button"

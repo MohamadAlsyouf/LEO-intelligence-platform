@@ -58,6 +58,23 @@ const objectLabels: Record<Category, string> = {
   Debris: 'Debris',
   Unknown: 'Unknown',
 }
+
+function objectCountLabel(
+  total: number,
+  { category, operation }: Pick<Query, 'category' | 'operation'> = {},
+) {
+  const object = total === 1 ? 'object' : 'objects'
+  const payload = total === 1 ? 'payload' : 'payloads'
+  const n = count(total)
+  if (operation === 'unknown') return `${n} ${payload} with unknown status`
+  if (operation) return `${n} ${operationLabels[operation].toLowerCase()} ${payload}`
+  if (category === 'Payload') return `${n} ${payload}`
+  if (category === 'Rocket body') return `${n} rocket ${total === 1 ? 'body' : 'bodies'}`
+  if (category === 'Debris') return `${n} debris ${object}`
+  if (category === 'Unknown') return `${n} ${object} of unknown type`
+  return `${n} ${object}`
+}
+
 const dimensionDescription: Record<Dimension, string> = {
   country: 'Catalog countries and historical groups. Multinational sources stay separate.',
   parent:
@@ -245,15 +262,8 @@ function GroupDetail({
         <div className="kicker">{summary}</div>
         <h2>{title}</h2>
         <p>
-          {count(group.total)}{' '}
-          {query.operation === 'unknown'
-            ? `payload${group.total === 1 ? '' : 's'} with unknown status`
-            : query.operation
-              ? `${operationLabels[query.operation].toLowerCase()} payload${group.total === 1 ? '' : 's'}`
-              : query.category
-                ? objectLabels[query.category].toLowerCase()
-                : 'objects'}{' '}
-          <span>·</span> {percent(group.total, total)} of this view
+          {objectCountLabel(group.total, query)} <span>·</span> {percent(group.total, total)} of this
+          view
         </p>
       </div>
       {roster ? (
@@ -294,7 +304,7 @@ function GroupDetail({
           )}
           {query.category && by !== 'parent' && (
             <p className="small">
-              Breakdown covers all {count(objectCount)} objects in the group. The plot and actions use
+              The group has {objectCountLabel(objectCount)} across all types. The plot and actions use
               the selected type{query.operation ? ' and payload status' : ''}.
             </p>
           )}

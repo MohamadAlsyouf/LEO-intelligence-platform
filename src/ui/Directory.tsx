@@ -303,7 +303,8 @@ export function Directory({
             Object directory
           </h1>
           <p className="small">
-            {s.manifest?.source ?? 'Loading catalog'} · {count(records.length)} records
+            {s.manifest?.source ?? 'Loading catalog'} · {count(records.length)}{' '}
+            {records.length === 1 ? 'record' : 'records'}
           </p>
         </div>
         <div className="dir-search">
