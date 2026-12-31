@@ -113,6 +113,7 @@ type Replay = { accept: (m: Manifest, pop: Population) => boolean; fail: () => v
 type FetchPlan = {
   source: Source
   scene?: SceneSpec
+  substitution?: boolean
   auto?: boolean
   startup?: boolean
   replay?: Replay
@@ -469,12 +470,12 @@ export class Atlas {
         if (plan.startup && plan.source.kind === 'demo' && this.activatePending()) return
         const missing = () => {
           if (generation !== this.sourceGeneration || this.stopped) return
+          // Explicit local replay failures returned above. An unavailable shared
+          // link has the same fallback on initial load and on a hash change.
           if (plan.scene && plan.source.kind !== 'demo') {
-            this.patch({
-              sourceMessage: 'Linked snapshot unavailable. Showing a synthetic demo at its own epoch.',
-            })
             this.load({
               source: { kind: 'demo' },
+              substitution: true,
               scene: {
                 ...plan.scene,
                 snapshot: DEMO_ID,
@@ -622,7 +623,10 @@ export class Atlas {
       preview: undefined,
       layers: preserve ? this.s.layers : defaultLayers(),
       locating: false,
-      sourceMessage: plan.scene && !plan.replay ? this.s.sourceMessage : '',
+      // Only describe a substitution when the replacement actually opened.
+      sourceMessage: plan.substitution
+        ? 'Linked snapshot unavailable. Showing a synthetic demo at its own epoch.'
+        : '',
       workspace: plan.replay ? undefined : this.s.workspace,
       revision: this.s.revision + 1,
     })

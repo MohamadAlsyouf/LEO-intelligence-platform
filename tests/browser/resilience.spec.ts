@@ -13,6 +13,7 @@ import {
   sentinel,
 } from './model'
 import { decodeScene, encodeScene } from '../../src/core/preferences'
+import type { WorkerRequest } from '../../src/core/buffers'
 import { SPAN } from '../../src/core/policy'
 import { DEMO_ID } from '../../src/core/generate'
 import { readFile } from 'node:fs/promises'
@@ -43,7 +44,10 @@ test('existing profiles, lessons and shared scenes survive the name change', asy
   await expect(page.locator('dialog.workspace h1')).toContainText('SSO')
   const stored = await page.evaluate(() => ({ ...localStorage }))
   expect(JSON.parse(stored['leo-to-geo.profile.1'])).toMatchObject({ profile: 'Luna', watch: ['25544'] })
-  expect(JSON.parse(stored['leo-to-geo.study.1'])).toMatchObject({ saved: ['orbit'], answers: { orbit: 1 } })
+  expect(JSON.parse(stored['leo-to-geo.study.1'])).toMatchObject({
+    saved: ['orbit'],
+    answers: { orbit: 1 },
+  })
   expect(stored[`${previous}.profile.1`]).toBeUndefined()
   expect(stored[`${previous}.study.1`]).toBeUndefined()
 })
@@ -100,12 +104,63 @@ test('invalid and missing links, fallback without storage, unavailable clipboard
   const url = await field.inputValue()
   expect(await field.evaluate((el) => (el as HTMLTextAreaElement).selectionEnd)).toBe(url.length)
   const spec = decodeScene(new URL(url).hash)
-  await page.goto(`/?lab=1${encodeScene({ ...spec, snapshot: `ct-${'1'.repeat(32)}` })}`)
-  await expect(page.getByText(/Linked snapshot unavailable/)).toBeVisible()
+  const missing = encodeScene({ ...spec, snapshot: `ct-${'1'.repeat(32)}` })
+  const checkFallback = async () => {
+    await expect(
+      page.getByText('Linked snapshot unavailable. Showing a synthetic demo at its own epoch.', {
+        exact: true,
+      }),
+    ).toBeVisible()
+    await ready(page)
+    await expect(button(page, 'Play')).toBeVisible()
+    await expect(field).toHaveCount(0)
+    expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toBe(DEMO_ID)
+    expect(await page.evaluate(() => window.__leoToGeo.atlas.t)).toBe(wall)
+    expect(await page.evaluate(() => window.__leoToGeo.atlas.s.selected)).toBeNull()
+  }
+  // Exercise the existing document and a fresh startup independently.
+  await page.evaluate((hash) => {
+    location.hash = hash
+  }, missing)
+  await checkFallback()
+  await page.reload()
+  await checkFallback()
+})
+
+test('a missing shared edition labels the substitute only after the demo is ready', async ({ page }) => {
+  await open(page, true)
+  await pause(page)
+  await station(page)
+  const scene = await page.evaluate(() => window.__leoToGeo.atlas.scene())
+  const link = encodeScene({ ...scene, snapshot: `ct-${'2'.repeat(32)}`, t: wall + 3600_000 })
+  await page.evaluate((hash) => {
+    const post = Worker.prototype.postMessage
+    Worker.prototype.postMessage = function (this: Worker, msg: WorkerRequest, ...args: unknown[]) {
+      if (msg.type !== 'load' || msg.source.kind !== 'demo')
+        return Reflect.apply(post, this, [msg, ...args])
+      Worker.prototype.postMessage = post
+      window.addEventListener('release-substitute', () => Reflect.apply(post, this, [msg, ...args]), {
+        once: true,
+      })
+      document.documentElement.dataset.demoHeld = '1'
+    }
+    location.hash = hash
+  }, link)
+  await expect(page.locator('html')).toHaveAttribute('data-demo-held', '1')
+  const message = page.getByText(/Linked snapshot unavailable/)
+  await expect(message).toHaveCount(0)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toBe(scene.snapshot)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.selected?.id)).toBe('25544')
+  await page.evaluate(() => window.dispatchEvent(new Event('release-substitute')))
   await ready(page)
+  await expect(message).toContainText('Showing a synthetic demo at its own epoch')
   await expect(button(page, 'Play')).toBeVisible()
   expect(await page.evaluate(() => window.__leoToGeo.atlas.t)).toBe(wall)
   expect(await page.evaluate(() => window.__leoToGeo.atlas.s.selected)).toBeNull()
+  await button(page, 'Current data ready').click()
+  await ready(page, 'public')
+  await expect(message).toHaveCount(0)
+  expect(await page.evaluate(() => window.__leoToGeo.atlas.s.manifest?.id)).toBe(scene.snapshot)
 })
 
 test('profile, saved filter and scene survive local export/import and reject unrelated fields', async ({
