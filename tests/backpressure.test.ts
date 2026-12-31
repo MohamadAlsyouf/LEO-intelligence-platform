@@ -239,13 +239,41 @@ describe('worker backpressure', () => {
     expect(read()).toBe(current)
     w.reply(next)
     expect(read()).toBe(current)
-    wall = 505
+    wall = (first.end - first.start) / Math.abs(rate) + 5
     const following = read()
     expect(following?.start).toBe(next.start)
-    expect(first.end - first.start).toBe(30_000)
     expect(sign > 0 ? next.start : next.end).toBe(sign > 0 ? first.end : first.start)
     expect(p.depth).toBe(1)
     expect(p.sustainableRate(rate)).toBe(rate)
+    p.dispose()
+  })
+  it.each([-120, -60, 60, 120])('keeps the first large pair until the next delivery at %i×', (rate) => {
+    const { p, w } = open(100_000)
+    let wall = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => wall)
+    const read = () => p.at(DEMO_UTC + rate * wall, rate)
+    p.cancel()
+    expect(read()).toBeNull()
+    const initial = w.take()
+    // The 60× trial needed 594 ms to deliver two new endpoints and the
+    // adjacent one. The 120× case exercises two faster deliveries.
+    const scale = 60 / Math.abs(rate)
+    wall = 383 * scale
+    w.reply(initial)
+    const pair = read()
+    expect(pair).not.toBeNull()
+    const adjacent = w.take()
+    for (const ms of [425, 505, 594]) {
+      wall = ms * scale
+      expect(read()).toBe(pair)
+      expect(p.depth).toBe(1)
+    }
+    w.reply(adjacent)
+    expect(read()).toBe(pair)
+    wall = 667 * scale
+    expect(read()?.start).toBe(adjacent.start)
+    expect(p.sustainableRate(rate)).toBe(rate)
+    expect(p.depth).toBe(1)
     p.dispose()
   })
   it('does not count a previously displayed pair as a missed reply after pausing', () => {

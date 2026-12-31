@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
+import { pairInterval } from '../../src/core/buffers'
 import { generated, randomSource } from '../../src/core/generate'
 import { SPAN } from '../../src/core/policy'
 import { surface } from '../../src/physics/index'
@@ -34,7 +35,8 @@ describe('Production buffers, display rotation and camera projection', () => {
 
   it('keeps the ordinary LEO population within 100 m at p99 and subpixel on screen', () => {
     const { leo, deep, intervalMs, large } = displayReport()
-    expect([intervalMs, large.intervalMs]).toEqual([20_000, 30_000])
+    expect([intervalMs, large.intervalMs]).toEqual([20_000, 40_000])
+    expect([pairInterval(60_000), pairInterval(60_001)]).toEqual([intervalMs, large.intervalMs])
     for (const group of [leo, large.leo]) expect(group.shaderMetres.count).toBe(34_816)
     for (const group of [deep, large.deep]) expect(group.shaderMetres.count).toBe(2048)
     for (const group of [leo, deep, large.leo, large.deep]) {

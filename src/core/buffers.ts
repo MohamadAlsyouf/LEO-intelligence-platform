@@ -36,10 +36,10 @@ export type Pair = {
 } & Generation
 
 export const largeCatalog = (count: number) => count > 60_000
-// At 60× the worker needs time for two fresh endpoints after a seek and
-// one adjacent endpoint before the first pair expires. Both spans are
-// verified against direct SGP4, including the production vertex shader.
-export const pairInterval = (count: number) => (largeCatalog(count) ? 30_000 : 20_000)
+// At 60× the large catalog has 667 ms to deliver two fresh endpoints
+// after a seek and the next adjacent one. The 100k trial needed 594 ms.
+// Both spans are checked against direct SGP4 and the production shader.
+export const pairInterval = (count: number) => (largeCatalog(count) ? 40_000 : 20_000)
 export function inside(pair: Pair | null, t: number): pair is Pair {
   return Boolean(pair && t >= pair.start && t <= pair.end)
 }
