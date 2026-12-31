@@ -4,7 +4,7 @@ import { parseBulk } from '../../server/providers/expanded'
 import { DAY } from '../../src/core/policy'
 import { button, expect, pause, ready, records, test, wall } from './model'
 
-type Scenario = 'default' | 'fragment' | 'legacy' | 'stage'
+type Scenario = 'default' | 'fragment' | 'legacy' | 'stage' | 'batches'
 const oldEpoch = wall - 30 * DAY
 
 // Synthetic GP and metadata. The duplicate ISS has newer CelesTrak elements.
@@ -83,6 +83,11 @@ async function loadExpanded(page: Page, scenario: Scenario = 'default') {
     ),
     wall,
   )
+  // Three catalog-only identities plus 1,022 more cross a worker message boundary.
+  const extra = scenario === 'batches' ? 1022 : 0
+  for (let i = 0; i < extra; i++) {
+    rows.push([String(960000 + i), `LISTED ${i}`, '', 'DEB', '', 'US', '', '', 'EA', 'ORB'])
+  }
   catalog.fullCatalog(
     [
       'NORAD_CAT_ID,OBJECT_NAME,OBJECT_ID,OBJECT_TYPE,OPS_STATUS_CODE,OWNER,LAUNCH_DATE,DECAY_DATE,ORBIT_CENTER,ORBIT_TYPE,DATA_STATUS_CODE',
@@ -95,7 +100,7 @@ async function loadExpanded(page: Page, scenario: Scenario = 'default') {
   expect(manifest).toMatchObject({
     valid: 7,
     rejected: 0,
-    catalog: { satcatRows: 10, merged: 1, retired: 1, unplaced: 1, decayed: 1, other: 1 },
+    catalog: { satcatRows: rows.length, merged: 1, retired: 1, unplaced: 1 + extra, decayed: 1, other: 1 },
   })
   await page.clock.setFixedTime(wall)
   await page.route('**/api/manifest', (route) =>
@@ -109,7 +114,32 @@ async function loadExpanded(page: Page, scenario: Scenario = 'default') {
   await page.goto('/?lab=1')
   await ready(page, 'public')
   await pause(page)
+  return bytes
 }
+
+test('directory preserves order across a worker batch boundary and an offline reload', async ({
+  page,
+}) => {
+  const bytes = await loadExpanded(page, 'batches')
+  const expected = JSON.parse(bytes.toString('utf8')).directory as { id: string }[]
+  expect(expected).toHaveLength(1025)
+  const ids = expected.map((row) => row.id)
+  expect(new Set(ids).size).toBe(ids.length)
+  const read = () => page.evaluate(() => window.__leoToGeo.atlas.s.directory.map((row) => row.id))
+  expect(await read()).toEqual(ids)
+
+  await page.unrouteAll()
+  await page.route('**/api/manifest', (r) => r.fulfill({ json: { manifest: null, status: 'Offline' } }))
+  let snapshots = 0
+  await page.route('**/api/snapshots/*', (r) => {
+    snapshots++
+    return r.fulfill({ status: 404 })
+  })
+  await page.reload()
+  await ready(page, 'public')
+  expect(await read()).toEqual(ids)
+  expect(snapshots).toBe(0)
+})
 
 async function openDirectory(page: Page, scenario: Scenario = 'default') {
   await loadExpanded(page, scenario)

@@ -78,6 +78,48 @@ describe('worker backpressure', () => {
     expect(p.at(first.end - 975, 1)?.start).toBe(first.start)
     p.dispose()
   })
+  it.each([1, 2, 3])('commits only a complete, ordered directory with %i rows received', (size) => {
+    vi.stubGlobal('Worker', SlowWorker)
+    const commit = vi.fn()
+    const fail = vi.fn()
+    const p = new Population({ kind: 'demo' }, commit, fail)
+    const w = p.worker as unknown as SlowWorker
+    const { records, manifest } = generated(1)
+    const entries = records.map((r) => ({ ...r, ...meanOrbit(r) }))
+    const coverage = { satcatRows: 3, unplaced: 2, decayed: 0, other: 0, merged: 0, retired: 0 }
+    const catalog = p.catalog
+    const row = {
+      name: 'Listed',
+      state: 'unplaced',
+      category: 'Unknown',
+      designator: null,
+      owner: null,
+    } as const
+    w.send({ type: 'entries', catalog, entries })
+    w.send({ type: 'listings', catalog: catalog - 1, listings: [{ ...row, id: '99' }] })
+    for (let i = 1; i <= size; i++) {
+      w.send({ type: 'listings', catalog, listings: [{ ...row, id: String(i) }] })
+      expect(p.directory).toEqual([])
+    }
+    w.send({
+      type: 'ready',
+      catalog,
+      manifest: { ...manifest, kind: 'public', catalog: coverage },
+      issues: [],
+      index: catalogIndex(entries),
+    })
+    if (size === 2) {
+      expect(commit).toHaveBeenCalledOnce()
+      expect(fail).not.toHaveBeenCalled()
+      w.send({ type: 'listings', catalog, listings: [{ ...row, id: '3' }] })
+      expect(p.directory.map((r) => r.id)).toEqual(['1', '2'])
+    } else {
+      expect(commit).not.toHaveBeenCalled()
+      expect(fail).toHaveBeenCalledWith(expect.stringContaining('incomplete'))
+      expect(p.directory).toEqual([])
+    }
+    p.dispose()
+  })
   it('rejects an incomplete name index before committing the active population', () => {
     vi.stubGlobal('Worker', SlowWorker)
     const commit = vi.fn()

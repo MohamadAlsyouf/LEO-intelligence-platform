@@ -39,6 +39,7 @@ export class Population {
     commit: (m: Manifest, issues: string[]) => void,
     fail: (msg: string) => void,
   ) {
+    const directory: CatalogListing[] = []
     this.worker.onerror = () => fail('The catalog worker stopped. Reopen the data menu to try again.')
     this.worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
       if (data.catalog !== this.catalog) return
@@ -52,17 +53,23 @@ export class Population {
             this.entries.push(entry)
           }
           break
-        case 'ready':
-          if (data.index.byName.length !== this.entries.length) {
+        case 'listings':
+          if (!this.ready) directory.push(...data.listings)
+          break
+        case 'ready': {
+          const coverage = data.manifest.catalog
+          const expected = coverage ? coverage.unplaced + coverage.decayed + coverage.other : 0
+          if (data.index.byName.length !== this.entries.length || directory.length !== expected) {
             fail('Catalog index is incomplete. Load the source again.')
             return
           }
           this.index = data.index
-          this.directory = data.directory ?? []
+          this.directory = directory
           this.interval = pairInterval(this.entries.length)
           this.ready = true
           commit(data.manifest, data.issues)
           break
+        }
         case 'pair':
           if (!current(data, this)) {
             this.dropped++

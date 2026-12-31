@@ -124,6 +124,13 @@ async function index(source: Source) {
   if (satellites.length < records.length)
     issues.push(`${String(records.length - satellites.length)} orbits failed SGP4 initialization.`)
   if (sent < entries.length) send({ type: 'entries', catalog, entries: entries.slice(sent) })
+  // A full SATCAT directory can be larger than the orbital population.
+  // Bound each main-thread deserialization, as we do for the tracked rows.
+  if (directory) {
+    for (let i = 0; i < directory.length; i += 1024) {
+      send({ type: 'listings', catalog, listings: directory.slice(i, i + 1024) })
+    }
+  }
   const index = catalogIndex(entries)
   if (storeAfterIndex) {
     await saveSnapshot(manifest, storeAfterIndex).catch(() =>
@@ -131,7 +138,7 @@ async function index(source: Source) {
     )
     storeAfterIndex = undefined
   }
-  send({ type: 'ready', catalog, manifest, issues, index, directory }, [index.byName.buffer])
+  send({ type: 'ready', catalog, manifest, issues, index }, [index.byName.buffer])
 }
 
 const acquire = () => pool.pop() ?? new Float32Array(satellites.length * 6)

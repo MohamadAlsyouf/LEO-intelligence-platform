@@ -15,13 +15,13 @@ export type WorkerRequest =
   | { type: 'cancel'; seek: number }
 export type WorkerReply =
   | { type: 'entries'; catalog: number; entries: Entry[] }
+  | { type: 'listings'; catalog: number; listings: CatalogListing[] }
   | {
       type: 'ready'
       catalog: number
       manifest: Manifest
       issues: string[]
       index: CatalogIndex
-      directory?: CatalogListing[]
     }
   | { type: 'error'; catalog: number; message: string }
   | Pair
