@@ -1,6 +1,6 @@
 # Study Space 101 in LEO to GEO
 
-Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the PDF to the current catalog, including the offline demo. The lesson bookmark, most recent lesson and quiz answers stay in this browser. Practice shows missed questions and 70 glossary flashcards.
+Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the briefing book to the current catalog, including the offline demo. Bookmarks, the most recent lesson and quiz answers stay in this browser. **Practice** revisits missed questions. **Glossary** offers 70 flashcards, and **Acronyms** has its own study deck.
 
 Try one question before opening a lesson. **If a satellite circles Earth once a day, can I aim a dish at it and leave the dish alone?**
 
@@ -25,15 +25,22 @@ The lessons accompany Space Foundation’s *The Space Briefing Book* (2019). The
 
 Each of the 24 lessons includes a question with feedback, a local activity, related lessons and references. The glossary includes all 32 abbreviations from printed page 26. Try searching for **GPS**, **Sun-synchronous**, **Kibo**, **R/B** or **liability**. The course text and questions are bundled with the app. Following a reference to another website requires connectivity.
 
+## Study acronyms
+
+Open **Field guide → Acronyms** for 41 cards covering 45 meanings from the April 2024 LeoLabs handout *You Are Speaking My Language…*. Search for a short form or words in its meaning or explanation. Expand a row to read the context and find the handout page. **Multiple meanings** isolates CA, IC, OD and SDA. Try **OD** to compare orbital debris with orbit determination.
+
+Choose **Study** to practice just the matching cards. Recall the meaning, select **Show answer**, then choose **Got it** or **Review later**. The bookmark beside a term also adds it to **To review**, which stays in this browser. **Got it** removes it from that list. At the end of a round, **Practice missed cards** repeats the terms you marked for review.
+
 ## Three short investigations
 
-1. **Time a low orbit.** Open the ISS and find its period in minutes. Divide 1,440 by that number. After one lap the station returns near its starting point in space while Earth turns under it. Expect the ground track to shift. Compare your answer with the two daily laps of a [GPS satellite](https://www.gps.gov/space-segment).
+1. **Time a low orbit.** Choose **LEO** on the atlas, then **ISS** or **Tiangong**. Find its period in minutes and divide 1,440 by that number. After one lap the station returns near its starting point in space while Earth turns under it. Expect the ground track to shift. Compare your answer with the two daily laps of a [GPS satellite](https://www.gps.gov/space-segment).
 2. **Try to see a pass.** Keep the same observer and time window. Raise the minimum elevation from 10° to 30°. A peak at 24° now falls below the cutoff. Even a high pass needs good lighting for a bright sighting. [NASA’s observing guide](https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/) explains why twilight often helps.
 3. **Read a catalog critically.** Compare the download time with the range of element epochs. Check a debris entry, a rocket body and a payload. The debris count omits untracked fragments, and intact objects may keep their original class after retirement. [ESA’s debris guide](https://www.esa.int/articles/space-debris-faq-frequently-asked-questions) explains the limits of observation.
 
 ## Use the diagrams
 
-- In the [orbit lab](gallery/study.webp), pick one of seven examples. Switch between space and ground track, move the time slider, and compare altitude, speed and inclination. The ideal orbit completes in 24 playback seconds. The readout uses simulated elapsed time. Scale and viewpoint adapt to the example. A hollow marker on a dashed arc can be behind Earth.
+- In the [orbit lab](gallery/study.webp), pick **LEO**, **MEO**, **GSO**, **GEO**, **Polar**, **SSO** or **HEO**. The lesson, highlighted menu entry and catalog example follow your choice. **GSO** and **GEO** share a lesson with separate examples and atlas filters.
+- Switch between space and ground track, move the time slider, and compare altitude, speed and inclination. Changing orbits preserves the slider position and keeps the ground track open if you selected it. The ideal orbit completes in 24 playback seconds. The readout uses simulated elapsed time. Scale and viewpoint adapt to the example. A hollow marker on a dashed arc can be behind Earth.
 - In [Inside a satellite](gallery/hardware.webp), choose a numbered part. Compare its job with a [launch vehicle](../src/study/Anatomy.tsx). The bus keeps the mission hardware powered, pointed and connected. These are annotated examples. The tracker has no data about deployed configuration or attitude.
 - In the [observer diagram](gallery/link.webp), leave the spacecraft’s height fixed and change the elevation angle. Compare altitude, straight-line distance to the observer and one-way light time. The geometric horizon assumes a spherical Earth without terrain, atmosphere or obstructions.
 - Try **Rankings → Debris → Parents**. Open **Cosmos 2251**, then **Browse objects**. Inspect a fragment and open **Study space debris**. Compare its original spacecraft with one from Iridium 33. [NASA describes the two breakups](https://orbitaldebris.jsc.nasa.gov/faq/) that produced the three debris groups. An identified parent can still lack a company match. [Attribution notes](attribution.md) describe those differences.
@@ -66,7 +73,7 @@ These rounded observations use the [09:25 UTC edition](results/catalog.json). Fo
 
 ## Try three catalog investigations
 
-Open **Rankings → Directory** in the public catalog. Search by the NORAD number and check the exact number in the first row. Each case below uses the [30 December 2026 snapshot](results/world-catalog.json). Newer data can change the result.
+Open **Directory** from the atlas header with the public catalog loaded. Search by the NORAD number and check the exact number in the first row. Each case below uses the [30 December 2026 snapshot](results/world-catalog.json). Newer data can change the result.
 
 1. **Can a satellite be tracked after contact ends?** Search for **573**, Telstar 2. Expand the row. [Compare the dates](gallery/catalog-phone-history.webp) for the orbital elements and the end of contact. GCAT dates the latter to 7 May 1965. The December 2026 elements still support a position. SATCAT supplied no operating status for this payload. That is why it appeared under **Unknown**. Find a second example with the **End of contact** filter. See PDF pages 10–11.
 2. **Which stage is linked to this fragment?** Search for **54262**. Check the parent record, then find **54236**. One is a piece of debris and the other is a rocket stage. Open **Rankings → Debris → Parents** and find [CZ-6A Y2 Stage 2](gallery/catalog-fragment.webp). The 605 pieces in this group each count once. The parent stage belongs to a different object type. The count cannot tell you how many smaller fragments escaped detection. See PDF pages 11–13.
@@ -83,4 +90,4 @@ Open **Rankings → Directory** in the public catalog. Search by the NORAD numbe
 
 The [lesson index](../src/study/lessons.ts) assembles the [chapter files and glossary](../src/study/content/). Keep lesson IDs stable for navigation. Use physical PDF page numbers and a zero-based correct answer. Search indexes the lessons and glossary, excluding quiz choices that present common mistakes. An exact acronym takes priority over partial word matches.
 
-Run `npm test -- tests/study.test.ts` for offline checks of chapter ordering, coverage, references, topic links, glossary routing, answer keys and search. These checks validate link structure without contacting external sites.
+Run `npm test -- tests/study.test.ts tests/acronyms.test.ts` for offline checks of chapter ordering, coverage, references, topic links, glossary routing, answer keys, acronym cards and search. These checks validate link structure without contacting external sites.
