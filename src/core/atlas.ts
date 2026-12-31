@@ -736,7 +736,7 @@ export class Atlas {
       const accelerated = dynamic && Math.abs(this.t - members.instant) >= 60_000
       if (!this.clock.rate || boundary || due || accelerated) this.dirtyHeights = true
     }
-    if (this.pair && (this.dirtyHeights || this.dirtyMask)) {
+    if (this.pair && (this.dirtyHeights || this.dirtyMask || this.dirtyColors)) {
       this.updateMembers(this.dirtyHeights, now)
     }
     if (
@@ -756,10 +756,13 @@ export class Atlas {
     const color = layers.color
     const safe = prefs.palette === 'safe'
     const legend = color === 'owner' || color === 'group' ? this.population?.index?.[color] : undefined
-    let m =
-      !this.dirtyMask && !filters.altitude && preview === undefined
-        ? resampleStatic(this.s.members, heights, this.t)
-        : null
+    let m: Membership | null = null
+    if (!this.dirtyMask) {
+      // Recolor the same sample without changing its timestamp or expiry.
+      if (!resample) m = this.s.members
+      else if (!filters.altitude && preview === undefined)
+        m = resampleStatic(this.s.members, heights, this.t)
+    }
     if (!m) {
       m = membership(
         entries,
@@ -1074,7 +1077,11 @@ export class Atlas {
       layers: { ...this.s.layers, ...fields },
       legend: fields.color ? undefined : this.s.legend,
     })
-    if (fields.color) this.dirtyColors = this.dirtyHeights = true
+    if (fields.color) {
+      this.dirtyColors = true
+      if (fields.color === 'altitude' || this.s.filters.altitude || this.s.preview !== undefined)
+        this.dirtyHeights = true
+    }
   }
   preferences = (fields: Partial<Preferences>) => {
     let prefs: Preferences

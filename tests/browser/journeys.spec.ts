@@ -18,6 +18,45 @@ import {
 import { decodeScene, encodeScene } from '../../src/core/preferences'
 import { createOrbit, sampleAt, eclipses, meanOrbit } from '../../src/physics'
 
+test('static color changes reuse positions while altitude and seeks resample', async ({ page }) => {
+  await open(page)
+  await pause(page)
+  await settle(page)
+  const result = await page.evaluate(async () => {
+    const a = window.__leoToGeo.atlas
+    const frame = () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())))
+    const initial = a.s.members
+    a.layer({ color: 'inclination' })
+    await frame()
+    const colored = a.s.members
+    a.layer({ color: 'altitude' })
+    await frame()
+    const altitude = a.s.members
+    a.seek(a.t + 1_000)
+    a.layer({ color: 'category' })
+    return {
+      heights: colored.heights === initial.heights,
+      instant: colored.instant === initial.instant,
+      matches: colored.matches === initial.matches && colored.mask === initial.mask,
+      changed: colored.rgba.some((v, i) => v !== initial.rgba[i]),
+      resampled: altitude.heights !== colored.heights && altitude.instant === initial.instant,
+      target: initial.instant + 1_000,
+    }
+  })
+  expect(result).toMatchObject({
+    heights: true,
+    instant: true,
+    matches: true,
+    changed: true,
+    resampled: true,
+  })
+  await page.waitForFunction((t) => {
+    const a = window.__leoToGeo.atlas
+    return !a.s.computing && a.s.members.instant === t && a.t === t
+  }, result.target)
+})
+
 test('Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene', async ({
   page,
   browser,
