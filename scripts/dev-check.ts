@@ -42,6 +42,8 @@ async function delayedFocus(page: Page, view: 'Guide' | 'Rankings') {
     await dialog.getByRole('status').waitFor()
     await dialog.getByRole('button', { name: 'Rankings', exact: true }).focus()
     await page.keyboard.press('Tab')
+    await expect(dialog.getByRole('button', { name: 'Directory', exact: true })).toBeFocused()
+    await page.keyboard.press('Tab')
     const tab = dialog.getByRole('button', { name: 'Field guide', exact: true })
     await expect(tab).toBeFocused()
     resume()
