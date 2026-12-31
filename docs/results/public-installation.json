@@ -1,0 +1,304 @@
+{
+  "verifiedUtc": "2026-12-31T06:31:02.232Z",
+  "platform": "win32 x64",
+  "cleanInstall": {
+    "node": "22.24.0",
+    "npm": "10.9.0",
+    "settings": {
+      "CI": true,
+      "LEO_TO_GEO_OFFLINE": true
+    },
+    "commands": [
+      "npm ci --offline --no-fund --no-audit",
+      "npm run check",
+      "npm run verify:dev",
+      "npm run verify:restart",
+      "npm run verify:catalog",
+      "npm test -- --reporter=json --outputFile=unit-raw.json",
+      "npm run test:browser",
+      "npm run report:browser",
+      "node --import tsx tests/physics/report.ts",
+      "npm run verify:gpu",
+      "npm run verify:contrast",
+      "npm run verify:orbit"
+    ],
+    "passedChecks": [
+      "clean install",
+      "lint",
+      "strict typecheck",
+      "unit and contracts",
+      "production build and distribution scan",
+      "development smoke check",
+      "concurrent and interrupted server restart",
+      "browser suite",
+      "synthetic catalog totals and handoffs",
+      "physics reports",
+      "three-browser WebGL2 vertex readback",
+      "sampled contrast",
+      "one-period historical ISS replay"
+    ],
+    "lockfileSha256": "7f2ad9930e25b1bc197bd6d7f8ccb67cabf7c53ab8ef7d7288beb8774f3d4e24",
+    "unit": "public-unit.json",
+    "browsers": "public-browsers.json"
+  },
+  "workspace": {
+    "node": "v22.12.0",
+    "matchingInputFiles": 244,
+    "matchingDistributionFiles": 49,
+    "checksWithLocalCache": [
+      "npm run verify:gpu -- --public",
+      "npm run capture -- --catalog",
+      "node --import tsx scripts/catalog-check.ts",
+      "node --import tsx scripts/coverage.ts"
+    ]
+  },
+  "earlierLocalRun": "One ingestion fixture took 5.12 seconds in the sandbox during concurrent browser work. It exceeded the 5-second timeout. The 408-test rerun with four workers passed. During a later concurrent browser run, a multi-restart fixture hit the same timeout at 5.084 s, interrupting its temporary-directory cleanup. Its isolated measurement was 558 ms. With Vitest limited to two workers, all 433 tests passed twice, including the unchanged deadlines and simultaneous writer checks.",
+  "comparison": "Source, fixture, configuration and distribution bytes and file lists matched. The isolated build had its own node_modules outside the repository and no public cache. An earlier Chromium run reported ERR_NETWORK_IO_SUSPENDED fetching a loopback image. A subsequent rename made the artificial import owner longer than the permitted 24 characters. Its shared test marker was shortened, preserving import validation. The results here are from a new full suite on the combined public-catalog and LEO to GEO build.",
+  "files": [
+    {
+      "file": "assets/Directory-Bcn3XVnW.js",
+      "bytes": 15219,
+      "sha256": "e0e4119888ca3f767fdb73ba8138ff2908f35e73cc4e8940ed8f1c3515c0ea52"
+    },
+    {
+      "file": "assets/Directory-DUGMKRgC.css",
+      "bytes": 8416,
+      "sha256": "3a4468d1a990d5ddbd561eb6810520664e1b9047cfd2a9a303c51c4d33eb4140"
+    },
+    {
+      "file": "assets/Editions-CIiVqsuC.css",
+      "bytes": 1608,
+      "sha256": "9b675408e28cbbdbbbe4c4f0a6a47e4ed5cad8576e8cd722341afa995d58b791"
+    },
+    {
+      "file": "assets/Editions-D1mdXbXR.js",
+      "bytes": 8768,
+      "sha256": "7c70d8d6d7117b35a2ba2cff7536cb67be431cce624698d8df4b9fe4dfbe97ba"
+    },
+    {
+      "file": "assets/Guide-BMEEXn3E.js",
+      "bytes": 112529,
+      "sha256": "e3d0e16448a2c943f7b31bdc2f2c015a5580bc160dcba09777f82c3e3d45a875"
+    },
+    {
+      "file": "assets/Guide-CkdFFMsD.css",
+      "bytes": 23352,
+      "sha256": "06e137e9e62d165373880d5b6d37f0bf4022351db10d317d7e1b594c6f458e36"
+    },
+    {
+      "file": "assets/MissionHistory-B3GGdnCJ.css",
+      "bytes": 380,
+      "sha256": "9fbaba8380efe68819150d2a38df7876d72c32bcf37a82142c3d114d148d4eb3"
+    },
+    {
+      "file": "assets/MissionHistory-DHmwrjyg.js",
+      "bytes": 40732,
+      "sha256": "6ea263de021718d291e1c4faa45558079f403e61c026f3119b293b9da8c9a612"
+    },
+    {
+      "file": "assets/ObjectInspector-BqF6nhJ3.css",
+      "bytes": 5520,
+      "sha256": "02109f22e25138ede5dc1eda22809872e4b203ec91317f0fc4c472be5b995fb0"
+    },
+    {
+      "file": "assets/ObjectInspector-DI46WsfR.js",
+      "bytes": 15394,
+      "sha256": "3f4c8711654ac3eb07ddedec6ac4d9ae41461ce6eb7bc3e9a09b5a2fb1848632"
+    },
+    {
+      "file": "assets/Panels-Ctu8jwhU.css",
+      "bytes": 9047,
+      "sha256": "a597069d9d79e2a2e41142c59f398a8447b0aff34a49401654b749963ba657c8"
+    },
+    {
+      "file": "assets/Panels-DOmcdLW1.js",
+      "bytes": 44695,
+      "sha256": "9224aa180f45a9b881903bb688396156a97f4fbf2e0af6329ce8e71b0a0c6ddc"
+    },
+    {
+      "file": "assets/Rankings-CuU0QyRn.css",
+      "bytes": 16289,
+      "sha256": "150b1d13c208791e13dc81d018d5da5d63ffec340aa6e0b55108dde5233de49b"
+    },
+    {
+      "file": "assets/Rankings-DteznzCd.js",
+      "bytes": 24884,
+      "sha256": "b0b9d8f44c68d37dad58b2ff892518b3c9599e86e4368eb6a4b84ad5d3fe2fa5"
+    },
+    {
+      "file": "assets/Workspace-CMnZ2kSn.js",
+      "bytes": 4024,
+      "sha256": "4fe751bc28db8f243f1a74f2c95ebd5faec76922c630ac9aed0801ac7c1cde27"
+    },
+    {
+      "file": "assets/Workspace-COiOvCl4.css",
+      "bytes": 4423,
+      "sha256": "aaae85a7e2d635e591c55eea263f9782e3f985707627c7e5f08ad1772b1eaada"
+    },
+    {
+      "file": "assets/analysis.worker-DEyB_PmF.js",
+      "bytes": 27819,
+      "sha256": "30b3a0245215d6010faf1dfcddbc9a915ca65cbd47605a3d3ca2976c35d9a827"
+    },
+    {
+      "file": "assets/bookmark-CziehrpR.js",
+      "bytes": 260,
+      "sha256": "39cf5b31223246b6e5bd909b4537989aae0999653064892fc86af46db78d08a4"
+    },
+    {
+      "file": "assets/check-B3b39Nvj.js",
+      "bytes": 154,
+      "sha256": "1dad00373748e4514696a10add3f0066b2884f1a34f81401c841ff2e2595a185"
+    },
+    {
+      "file": "assets/chevron-left-Uw3THnsg.js",
+      "bytes": 160,
+      "sha256": "245b09d94d056fa287b9c1b9741c172184f3982e3757d862ec8951e320f5f5b4"
+    },
+    {
+      "file": "assets/constellation-DSVFMbPZ.webp",
+      "bytes": 32038,
+      "sha256": "b2975aae607bcc7e79256392408c722a3eea673766754f1cc511e678af3af9ee"
+    },
+    {
+      "file": "assets/debris-B9I51_cj.webp",
+      "bytes": 44052,
+      "sha256": "3b5b5fbdd498181f8324e997c6ac7734e1d1d98dbb0e1b03416acf5463d4323e"
+    },
+    {
+      "file": "assets/debris-jnC2ypEg.webp",
+      "bytes": 5808,
+      "sha256": "a4cb4b263721bb87eb0a8a36719261eea9fe51447b65417385b4296f1f7df84e"
+    },
+    {
+      "file": "assets/geist-latin-wght-normal-BQdwXu15.woff2",
+      "bytes": 28384,
+      "sha256": "d1be403247b5ee7cb136b88a600508b6a6f5ffd8076c26d34547624fb16818ee"
+    },
+    {
+      "file": "assets/geist-mono-latin-wght-normal-E5rQOB5N.woff2",
+      "bytes": 22152,
+      "sha256": "c78bb3035ab0693ebba08f31d5eb6c98afd7aedc587a8d5d46f2d9d6e5d80c9c"
+    },
+    {
+      "file": "assets/index-BG9IXZdj.js",
+      "bytes": 431589,
+      "sha256": "9476c8ecd5119fd64f14edda002c62b10d5d47e4825662e3dbdc3b7be7d2078f"
+    },
+    {
+      "file": "assets/index-CVmeLzNK.css",
+      "bytes": 38632,
+      "sha256": "fda455ef6ddde72f151d323ef4d80db8c938f91f3ccb503890df86c59faae85a"
+    },
+    {
+      "file": "assets/orbit-B-c4YTX_.js",
+      "bytes": 385,
+      "sha256": "38a89b136b2f7a80b6eefbf1b7d4ba8d7eae69236882fea7fa501f0d54e2e0f0"
+    },
+    {
+      "file": "assets/population.worker-DanJEJyp.js",
+      "bytes": 45022,
+      "sha256": "fce8e0f642f4be25815785b382a0880718b7ac15d8ccde66ea5a7e5c9646fda9"
+    },
+    {
+      "file": "assets/regimes-BQ3uqkfc.js",
+      "bytes": 5156,
+      "sha256": "9628db4dbc76b775d318fcff47e50db30210b79e7c56618cb0087b75f12bb877"
+    },
+    {
+      "file": "assets/rocket-BHMYUhOn.webp",
+      "bytes": 27166,
+      "sha256": "08c7e5920a3bd6d7bd06bd89f2d0dab9cb758b57985c496808830b45ce8e0b64"
+    },
+    {
+      "file": "assets/rocket-CM15pLqH.webp",
+      "bytes": 3962,
+      "sha256": "d607aab20a6484d8059e235709b7985aa455b14bd5cea9211819c2262219ac70"
+    },
+    {
+      "file": "assets/satellite-BJSPMtpL.webp",
+      "bytes": 27254,
+      "sha256": "db24cb4f170abb58f0b090ff612e988ee8ab912bfd496be9c979a76cfb2a493d"
+    },
+    {
+      "file": "assets/satellite-BR0Tu02a.js",
+      "bytes": 775,
+      "sha256": "0a4274dd2f90e6cc86afbb639efc7a4a94d858db38d8a60412de529643af4340"
+    },
+    {
+      "file": "assets/satellite-B_X-FlOd.webp",
+      "bytes": 3700,
+      "sha256": "9232f8c85f30b0fa612166454015128ca9598b605a711ae023d8e56dbbaeb20c"
+    },
+    {
+      "file": "assets/station-DxCuDa4d.webp",
+      "bytes": 43282,
+      "sha256": "cc9e83b04bcea2b6b824afea311b76faaa5620cbee160b69b53196a877b2d9d4"
+    },
+    {
+      "file": "assets/telescope-DjJlSwEF.webp",
+      "bytes": 38744,
+      "sha256": "383cc639df7b05f73fad6f7a84f2500072d34e2a26a01632a20060562f4c5f03"
+    },
+    {
+      "file": "assets/three-Dc0qKAvt.js",
+      "bytes": 545575,
+      "sha256": "28951b58f2cb95cd1cb8adb6aae693ab6807c174560c3a9b38e439366cdfde0a"
+    },
+    {
+      "file": "index.html",
+      "bytes": 1095,
+      "sha256": "f791c04239099a1de914f9a906eaa59e511ddf0bac57a11cc74ee15afbff978e"
+    },
+    {
+      "file": "leo-to-geo.svg",
+      "bytes": 281,
+      "sha256": "dba9845156e1b10950ac00a742400f85caa9de64ffdf1e43f9120f6d22134d4d"
+    },
+    {
+      "file": "licenses/geist-mono.txt",
+      "bytes": 4388,
+      "sha256": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4"
+    },
+    {
+      "file": "licenses/geist.txt",
+      "bytes": 4388,
+      "sha256": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4"
+    },
+    {
+      "file": "licenses/third-party.txt",
+      "bytes": 9226,
+      "sha256": "9310a94047fc0f4b8d655ab7e06d688f47a3e1ccfe4b733cbdc58d0bc4b84366"
+    },
+    {
+      "file": "maps/clouds-detail.webp",
+      "bytes": 679708,
+      "sha256": "618db30d08bb4cc2deda87e23b7ee353baf5d0b61d0624ca43e54ab4928d19c5"
+    },
+    {
+      "file": "maps/clouds.webp",
+      "bytes": 154742,
+      "sha256": "2927d09ff70c5063a22fa7d3d0c2f45ea722af9f62ae22b3c7a610df53769e3c"
+    },
+    {
+      "file": "maps/day-detail.webp",
+      "bytes": 743990,
+      "sha256": "b49254089201c336363d3a4c946f935ab905efe9432e95e7f708060c47742025"
+    },
+    {
+      "file": "maps/day.webp",
+      "bytes": 44364,
+      "sha256": "9b321055b4716e0959d25e2a9d553d9cc2f5fa6157f49482f8fae88501389f7b"
+    },
+    {
+      "file": "maps/night-detail.webp",
+      "bytes": 445538,
+      "sha256": "0648f54da2b8aaffce2bad29c6a21a368055924ace0c3f9f334a3a53103f2c5b"
+    },
+    {
+      "file": "maps/night.webp",
+      "bytes": 24838,
+      "sha256": "f67e67ef35d22e4952d53479a66740c2b5d906a7bb4a67da5bf2b87e0fcfe4c5"
+    }
+  ]
+}

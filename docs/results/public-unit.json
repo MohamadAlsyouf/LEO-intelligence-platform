@@ -1,0 +1,2603 @@
+{
+  "summary": {
+    "node": "22.24.0",
+    "npm": "10.9.0",
+    "vitest": "5.1.2",
+    "started": "2026-12-31T05:28:57.929Z",
+    "source": "Isolated offline npm ci. Paths relative to the project root. The production outputs matched the local build.",
+    "files": 29,
+    "passed": 483,
+    "total": 483
+  },
+  "tests": [
+    {
+      "file": "tests/backpressure.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "worker backpressure holds an early ready until activation or disposal",
+          "status": "passed",
+          "ms": 10.831
+        },
+        {
+          "title": "worker backpressure holds an early error until activation or disposal",
+          "status": "passed",
+          "ms": 0.948
+        },
+        {
+          "title": "worker backpressure holds an early discard until activation or disposal",
+          "status": "passed",
+          "ms": 0.896
+        },
+        {
+          "title": "worker backpressure replaces a live interval with just 0 ms remaining",
+          "status": "passed",
+          "ms": 4.824
+        },
+        {
+          "title": "worker backpressure replaces a live interval with just 1 ms remaining",
+          "status": "passed",
+          "ms": 1.825
+        },
+        {
+          "title": "worker backpressure replaces a live interval with just 999 ms remaining",
+          "status": "passed",
+          "ms": 2.26
+        },
+        {
+          "title": "worker backpressure keeps the initial pair when it has a full second available for the handoff",
+          "status": "passed",
+          "ms": 1.393
+        },
+        {
+          "title": "worker backpressure commits only a complete, ordered directory with 1 rows received",
+          "status": "passed",
+          "ms": 2.337
+        },
+        {
+          "title": "worker backpressure commits only a complete, ordered directory with 2 rows received",
+          "status": "passed",
+          "ms": 2.516
+        },
+        {
+          "title": "worker backpressure commits only a complete, ordered directory with 3 rows received",
+          "status": "passed",
+          "ms": 1.604
+        },
+        {
+          "title": "worker backpressure rejects an incomplete name index before committing the active population",
+          "status": "passed",
+          "ms": 1.47
+        },
+        {
+          "title": "worker backpressure preserves direction 1 and recovers from consecutive late pairs",
+          "status": "passed",
+          "ms": 4.692
+        },
+        {
+          "title": "worker backpressure preserves direction -1 and recovers from consecutive late pairs",
+          "status": "passed",
+          "ms": 1.796
+        },
+        {
+          "title": "worker backpressure includes queue and delivery time when setting a sustainable playback rate",
+          "status": "passed",
+          "ms": 2.192
+        },
+        {
+          "title": "worker backpressure gives a fresh request a full interval at 60× in direction 1",
+          "status": "passed",
+          "ms": 1.996
+        },
+        {
+          "title": "worker backpressure gives a fresh request a full interval at 60× in direction -1",
+          "status": "passed",
+          "ms": 0.984
+        },
+        {
+          "title": "worker backpressure prefetches through a large seek at 60× in direction -1",
+          "status": "passed",
+          "ms": 66.324
+        },
+        {
+          "title": "worker backpressure prefetches through a large seek at 60× in direction 1",
+          "status": "passed",
+          "ms": 48.398
+        },
+        {
+          "title": "worker backpressure keeps the first large pair until the next delivery at -120×",
+          "status": "passed",
+          "ms": 50.859
+        },
+        {
+          "title": "worker backpressure keeps the first large pair until the next delivery at -60×",
+          "status": "passed",
+          "ms": 56.405
+        },
+        {
+          "title": "worker backpressure keeps the first large pair until the next delivery at 60×",
+          "status": "passed",
+          "ms": 46.113
+        },
+        {
+          "title": "worker backpressure keeps the first large pair until the next delivery at 120×",
+          "status": "passed",
+          "ms": 35.143
+        },
+        {
+          "title": "worker backpressure covers a measured 716 ms rebuild at -60× after a seek",
+          "status": "passed",
+          "ms": 42.067
+        },
+        {
+          "title": "worker backpressure covers a measured 716 ms rebuild at 60× after a seek",
+          "status": "passed",
+          "ms": 61.668
+        },
+        {
+          "title": "worker backpressure covers three endpoint calculations after a fast seek at -120×",
+          "status": "passed",
+          "ms": 52.302
+        },
+        {
+          "title": "worker backpressure covers three endpoint calculations after a fast seek at 120×",
+          "status": "passed",
+          "ms": 57.205
+        },
+        {
+          "title": "worker backpressure never extrapolates an early delivery or blocks a pause at -120×",
+          "status": "passed",
+          "ms": 47.691
+        },
+        {
+          "title": "worker backpressure never extrapolates an early delivery or blocks a pause at -60×",
+          "status": "passed",
+          "ms": 39.023
+        },
+        {
+          "title": "worker backpressure never extrapolates an early delivery or blocks a pause at 60×",
+          "status": "passed",
+          "ms": 40.242
+        },
+        {
+          "title": "worker backpressure never extrapolates an early delivery or blocks a pause at 120×",
+          "status": "passed",
+          "ms": 56.3
+        },
+        {
+          "title": "worker backpressure reuses the forecast after a short seek at -120× and a 300 ms reply",
+          "status": "passed",
+          "ms": 54.39
+        },
+        {
+          "title": "worker backpressure reuses the forecast after a short seek at 120× and a 300 ms reply",
+          "status": "passed",
+          "ms": 43.331
+        },
+        {
+          "title": "worker backpressure reuses the forecast after a short seek at -120× and a 75 ms reply",
+          "status": "passed",
+          "ms": 51.365
+        },
+        {
+          "title": "worker backpressure reuses the forecast after a short seek at 120× and a 75 ms reply",
+          "status": "passed",
+          "ms": 43.088
+        },
+        {
+          "title": "worker backpressure activates a fast interval at its first usable instant at -120×",
+          "status": "passed",
+          "ms": 49.237
+        },
+        {
+          "title": "worker backpressure activates a fast interval at its first usable instant at 120×",
+          "status": "passed",
+          "ms": 47.061
+        },
+        {
+          "title": "worker backpressure cancels a pending forecast on a change to -60×",
+          "status": "passed",
+          "ms": 42.733
+        },
+        {
+          "title": "worker backpressure cancels a pending forecast on a change to 0×",
+          "status": "passed",
+          "ms": 47.874
+        },
+        {
+          "title": "worker backpressure cancels a pending forecast on a change to 60×",
+          "status": "passed",
+          "ms": 43.342
+        },
+        {
+          "title": "worker backpressure does not count a previously displayed pair as a missed reply after pausing",
+          "status": "passed",
+          "ms": 1.942
+        },
+        {
+          "title": "worker backpressure replaces an unfinished paused seek when resuming in direction -1",
+          "status": "passed",
+          "ms": 1.249
+        },
+        {
+          "title": "worker backpressure replaces an unfinished paused seek when resuming in direction 1",
+          "status": "passed",
+          "ms": 1.041
+        },
+        {
+          "title": "worker backpressure accepts a paused reply before resuming the clock in direction -1",
+          "status": "passed",
+          "ms": 1.84
+        },
+        {
+          "title": "worker backpressure accepts a paused reply before resuming the clock in direction 1",
+          "status": "passed",
+          "ms": 1.17
+        },
+        {
+          "title": "worker backpressure uses a completed paused seek immediately when the new time is still in range",
+          "status": "passed",
+          "ms": 2.173
+        },
+        {
+          "title": "worker backpressure retains the last interval when reversing direction 1 before a prefetch arrives",
+          "status": "passed",
+          "ms": 1.733
+        },
+        {
+          "title": "worker backpressure retains the last interval when reversing direction -1 before a prefetch arrives",
+          "status": "passed",
+          "ms": 1.286
+        },
+        {
+          "title": "worker backpressure discards old replies after reversing across the interval edge",
+          "status": "passed",
+          "ms": 0.969
+        },
+        {
+          "title": "worker backpressure allows one adjacent interval to catch up at 60× in direction 1",
+          "status": "passed",
+          "ms": 1.147
+        },
+        {
+          "title": "worker backpressure allows one adjacent interval to catch up at 60× in direction -1",
+          "status": "passed",
+          "ms": 1.065
+        },
+        {
+          "title": "worker backpressure caps the extra catch-up attempt even if the worker slows again",
+          "status": "passed",
+          "ms": 2.01
+        },
+        {
+          "title": "worker backpressure returns old buffers, never treats cancelled jobs as evidence of a slow device",
+          "status": "passed",
+          "ms": 5.137
+        },
+        {
+          "title": "worker backpressure keeps an exact preview endpoint and resume point when slowing down",
+          "status": "passed",
+          "ms": 1.641
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/attribution.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "SATCAT attribution preserves direct catalog source links alongside stage identity and unclear parentage",
+          "status": "passed",
+          "ms": 8.033
+        },
+        {
+          "title": "SATCAT attribution uses the object source code independently of the launch or operating organization",
+          "status": "passed",
+          "ms": 2.059
+        },
+        {
+          "title": "SATCAT attribution keeps former groupings explicit, with no reassignment to modern Russia",
+          "status": "passed",
+          "ms": 1.508
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source ESA out of country totals",
+          "status": "passed",
+          "ms": 1.135
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source EUME out of country totals",
+          "status": "passed",
+          "ms": 0.675
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source NATO out of country totals",
+          "status": "passed",
+          "ms": 0.542
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source SES out of country totals",
+          "status": "passed",
+          "ms": 0.343
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source O3B out of country totals",
+          "status": "passed",
+          "ms": 0.364
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source ISS out of country totals",
+          "status": "passed",
+          "ms": 0.964
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source FRIT out of country totals",
+          "status": "passed",
+          "ms": 0.504
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source PRES out of country totals",
+          "status": "passed",
+          "ms": 0.65
+        },
+        {
+          "title": "SATCAT attribution keeps the non-national source CHBZ out of country totals",
+          "status": "passed",
+          "ms": 0.192
+        },
+        {
+          "title": "SATCAT attribution distinguishes a missing source from an unmapped code and never manufactures a country",
+          "status": "passed",
+          "ms": 2.341
+        },
+        {
+          "title": "SATCAT attribution treats local imports as supplied evidence, including recognizable names",
+          "status": "passed",
+          "ms": 0.451
+        },
+        {
+          "title": "SATCAT attribution requires independent support for the unlisted code JOR on JY1SAT",
+          "status": "passed",
+          "ms": 0.552
+        },
+        {
+          "title": "SATCAT attribution requires independent support for the unlisted code KWT on KUWAITSAT-1",
+          "status": "passed",
+          "ms": 0.343
+        },
+        {
+          "title": "SATCAT attribution requires independent support for the unlisted code KWT on QMR-KWT-2",
+          "status": "passed",
+          "ms": 0.313
+        },
+        {
+          "title": "SATCAT attribution requires independent support for the unlisted code SVK on GRBBETA",
+          "status": "passed",
+          "ms": 0.506
+        },
+        {
+          "title": "SATCAT attribution requires independent support for the unlisted code SVK on MARINA",
+          "status": "passed",
+          "ms": 0.404
+        },
+        {
+          "title": "SATCAT attribution keeps the JOR source label stable across mixed missions in either order",
+          "status": "passed",
+          "ms": 1.736
+        },
+        {
+          "title": "SATCAT attribution keeps the KWT source label stable across mixed missions in either order",
+          "status": "passed",
+          "ms": 2.323
+        },
+        {
+          "title": "SATCAT attribution keeps the SVK source label stable across mixed missions in either order",
+          "status": "passed",
+          "ms": 1.027
+        },
+        {
+          "title": "SATCAT attribution requires compatible identity fields for the historic station, even when names match",
+          "status": "passed",
+          "ms": 5.02
+        },
+        {
+          "title": "SATCAT attribution never joins synthetic rows to a matching public NORAD id, name or source code",
+          "status": "passed",
+          "ms": 1.525
+        },
+        {
+          "title": "SATCAT attribution keeps an observatory partnership distinct from a US source code",
+          "status": "passed",
+          "ms": 1.096
+        },
+        {
+          "title": "mission and vehicle evidence associates the STARLINK-987654 [DTC] family with named evidence",
+          "status": "passed",
+          "ms": 0.71
+        },
+        {
+          "title": "mission and vehicle evidence associates the KUIPER-987654 family with named evidence",
+          "status": "passed",
+          "ms": 0.231
+        },
+        {
+          "title": "mission and vehicle evidence associates the FLOCK 99A-987 family with named evidence",
+          "status": "passed",
+          "ms": 0.155
+        },
+        {
+          "title": "mission and vehicle evidence associates the LEMUR-2-TEST family with named evidence",
+          "status": "passed",
+          "ms": 0.132
+        },
+        {
+          "title": "mission and vehicle evidence associates the ICEYE-X999 family with named evidence",
+          "status": "passed",
+          "ms": 0.139
+        },
+        {
+          "title": "mission and vehicle evidence associates the HULIANWANG DIGUI-999 family with named evidence",
+          "status": "passed",
+          "ms": 0.221
+        },
+        {
+          "title": "mission and vehicle evidence associates the QIANFAN-987654 family with named evidence",
+          "status": "passed",
+          "ms": 0.192
+        },
+        {
+          "title": "mission and vehicle evidence associates the IRIDIUM 987654 family with named evidence",
+          "status": "passed",
+          "ms": 0.194
+        },
+        {
+          "title": "mission and vehicle evidence associates the NAVSTAR 99 (USA 9999) family with named evidence",
+          "status": "passed",
+          "ms": 0.273
+        },
+        {
+          "title": "mission and vehicle evidence associates the TDRS 99 family with named evidence",
+          "status": "passed",
+          "ms": 0.316
+        },
+        {
+          "title": "mission and vehicle evidence associates the GSAT-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.261
+        },
+        {
+          "title": "mission and vehicle evidence associates the GSAT9999 (GALILEO 999) family with named evidence",
+          "status": "passed",
+          "ms": 0.145
+        },
+        {
+          "title": "mission and vehicle evidence associates the GOES 99 family with named evidence",
+          "status": "passed",
+          "ms": 0.219
+        },
+        {
+          "title": "mission and vehicle evidence associates the RASSVET-9 99 family with named evidence",
+          "status": "passed",
+          "ms": 0.243
+        },
+        {
+          "title": "mission and vehicle evidence associates the COSMOS 9999 [GLONASS-K] family with named evidence",
+          "status": "passed",
+          "ms": 0.397
+        },
+        {
+          "title": "mission and vehicle evidence associates the BEIDOU-3 IGSO-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.394
+        },
+        {
+          "title": "mission and vehicle evidence associates the AETHER-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.174
+        },
+        {
+          "title": "mission and vehicle evidence associates the SITRO-AIS 999 family with named evidence",
+          "status": "passed",
+          "ms": 0.093
+        },
+        {
+          "title": "mission and vehicle evidence associates the QPS-SAR-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.114
+        },
+        {
+          "title": "mission and vehicle evidence associates the KINEIS-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.111
+        },
+        {
+          "title": "mission and vehicle evidence associates the JILIN-01 GAOFEN 09D family with named evidence",
+          "status": "passed",
+          "ms": 0.268
+        },
+        {
+          "title": "mission and vehicle evidence associates the TEVEL2-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.168
+        },
+        {
+          "title": "mission and vehicle evidence associates the FENGYUN 3Z family with named evidence",
+          "status": "passed",
+          "ms": 0.284
+        },
+        {
+          "title": "mission and vehicle evidence associates the FORMOSAT 7-99 family with named evidence",
+          "status": "passed",
+          "ms": 0.318
+        },
+        {
+          "title": "mission and vehicle evidence associates the CARTOSAT-9Z family with named evidence",
+          "status": "passed",
+          "ms": 0.206
+        },
+        {
+          "title": "mission and vehicle evidence associates the LANDSAT 8 family with named evidence",
+          "status": "passed",
+          "ms": 0.173
+        },
+        {
+          "title": "mission and vehicle evidence associates the ICEYE-X900 family with named evidence",
+          "status": "passed",
+          "ms": 0.099
+        },
+        {
+          "title": "mission and vehicle evidence associates the SUPERVIEW NEO-2 999 family with named evidence",
+          "status": "passed",
+          "ms": 0.168
+        },
+        {
+          "title": "mission and vehicle evidence associates the SAUDISAT 1C family with named evidence",
+          "status": "passed",
+          "ms": 0.22
+        },
+        {
+          "title": "mission and vehicle evidence associates the TURKSAT 99A family with named evidence",
+          "status": "passed",
+          "ms": 0.211
+        },
+        {
+          "title": "mission and vehicle evidence associates the JCSAT-99B family with named evidence",
+          "status": "passed",
+          "ms": 0.283
+        },
+        {
+          "title": "mission and vehicle evidence associates the AEROCUBE 99Z family with named evidence",
+          "status": "passed",
+          "ms": 0.314
+        },
+        {
+          "title": "mission and vehicle evidence associates the HERMES-4 family with named evidence",
+          "status": "passed",
+          "ms": 0.715
+        },
+        {
+          "title": "mission and vehicle evidence associates the CYGFM07 family with named evidence",
+          "status": "passed",
+          "ms": 0.43
+        },
+        {
+          "title": "mission and vehicle evidence associates the KOREASAT 6A family with named evidence",
+          "status": "passed",
+          "ms": 0.366
+        },
+        {
+          "title": "mission and vehicle evidence associates the AEHF-99 (USA 999) family with named evidence",
+          "status": "passed",
+          "ms": 0.395
+        },
+        {
+          "title": "mission and vehicle evidence associates the UMBRA-999 family with named evidence",
+          "status": "passed",
+          "ms": 0.201
+        },
+        {
+          "title": "mission and vehicle evidence rejects placeholders, generic labels, substring matches and source or category conflicts",
+          "status": "passed",
+          "ms": 2.025
+        },
+        {
+          "title": "mission and vehicle evidence ties Iridium fragments to the named parent only when the launch agrees",
+          "status": "passed",
+          "ms": 1.736
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for COSMOS 2251 DEB",
+          "status": "passed",
+          "ms": 2.086
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for KOSMOS 2251 DEBRIS",
+          "status": "passed",
+          "ms": 1.781
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for COSMOS 1408 DEB",
+          "status": "passed",
+          "ms": 0.555
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for FENGYUN 1C DEB",
+          "status": "passed",
+          "ms": 0.749
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for FENGYUN-1C DEBRIS",
+          "status": "passed",
+          "ms": 0.394
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for  fy-1c deb ",
+          "status": "passed",
+          "ms": 0.263
+        },
+        {
+          "title": "mission and vehicle evidence preserves the parent without inventing its operating agency for FY1C DEB",
+          "status": "passed",
+          "ms": 0.143
+        },
+        {
+          "title": "mission and vehicle evidence keeps the two collision parents separate even when a source code is missing",
+          "status": "passed",
+          "ms": 1.969
+        },
+        {
+          "title": "mission and vehicle evidence matches a documented parent without manufacturing a missing country or organization",
+          "status": "passed",
+          "ms": 0.944
+        },
+        {
+          "title": "mission and vehicle evidence rejects similar names, conflict with the launch or source, and parent records",
+          "status": "passed",
+          "ms": 1.357
+        },
+        {
+          "title": "mission and vehicle evidence identifies the MINOTAUR 4 R/B vehicle company separately from payloads",
+          "status": "passed",
+          "ms": 0.787
+        },
+        {
+          "title": "mission and vehicle evidence identifies the FREGAT R/B vehicle company separately from payloads",
+          "status": "passed",
+          "ms": 0.252
+        },
+        {
+          "title": "mission and vehicle evidence identifies the FALCON 9 R/B vehicle company separately from payloads",
+          "status": "passed",
+          "ms": 0.205
+        },
+        {
+          "title": "mission and vehicle evidence keeps index alignment and shares constellation results without leaking between source kinds",
+          "status": "passed",
+          "ms": 1.014
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/cache-files.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Atomic publication under local file contention recognizes a live token even if the directory entry mislabels a synced file",
+          "status": "passed",
+          "ms": 33.621
+        },
+        {
+          "title": "Atomic publication under local file contention keeps the existing ledger readable, retries the same local file and never repeats an upstream request",
+          "status": "passed",
+          "ms": 143.636
+        },
+        {
+          "title": "Atomic publication under local file contention bounds retries for EACCES and preserves the old cache",
+          "status": "passed",
+          "ms": 27.41
+        },
+        {
+          "title": "Atomic publication under local file contention bounds retries for ENOSPC and preserves the old cache",
+          "status": "passed",
+          "ms": 16.048
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/edition-history.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "saved public edition responses only compares complete permanent matches and accounts for every shared number",
+          "status": "passed",
+          "ms": 7.991
+        },
+        {
+          "title": "saved public edition responses requires subsecond counts to fit within their respective exact totals",
+          "status": "passed",
+          "ms": 2.706
+        },
+        {
+          "title": "saved public edition responses accepts zero, one, two or three editions and preserves all four directory states",
+          "status": "passed",
+          "ms": 2.535
+        },
+        {
+          "title": "saved public edition responses requires a comparison only for the two newest editions in chronological direction",
+          "status": "passed",
+          "ms": 1.54
+        },
+        {
+          "title": "saved public edition responses rejects duplicate or malformed public IDs, reversed dates and invalid population counts",
+          "status": "passed",
+          "ms": 1.662
+        },
+        {
+          "title": "saved public edition responses rejects a directory event inferred from a provisional number",
+          "status": "passed",
+          "ms": 1.151
+        },
+        {
+          "title": "saved public edition responses rejects invalid object identities in changes and explicit lookup matches",
+          "status": "passed",
+          "ms": 5.673
+        },
+        {
+          "title": "saved public edition responses requires the requested object and at most one match per retained edition",
+          "status": "passed",
+          "ms": 2.074
+        },
+        {
+          "title": "saved public edition responses requires exactly the correct side of a sampled added record in the lookup",
+          "status": "passed",
+          "ms": 2.186
+        },
+        {
+          "title": "saved public edition responses requires exactly the correct side of a sampled removed record in the lookup",
+          "status": "passed",
+          "ms": 1.022
+        },
+        {
+          "title": "saved public edition responses rejects a lookup identity that disagrees with the sampled track for that exact edition",
+          "status": "passed",
+          "ms": 1.803
+        },
+        {
+          "title": "saved public edition responses permits a track in both editions but rejects a missing change in a complete sample",
+          "status": "passed",
+          "ms": 1.377
+        },
+        {
+          "title": "saved public edition responses rejects impossible totals, overlapping changes, duplicates and unsupported directory states",
+          "status": "passed",
+          "ms": 2.12
+        },
+        {
+          "title": "saved public edition responses accepts exactly twelve sampled rows per large change set and unsampled object matches",
+          "status": "passed",
+          "ms": 2.88
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/editions.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "read-only saved public editions does no work until requested and reports an empty or single edition without a comparison",
+          "status": "passed",
+          "ms": 83.661
+        },
+        {
+          "title": "read-only saved public editions uses the opposite directory for each GP change and never returns elements or private data",
+          "status": "passed",
+          "ms": 102.776
+        },
+        {
+          "title": "read-only saved public editions distinguishes subsecond epoch shifts from changes of exactly a second",
+          "status": "passed",
+          "ms": 54.025
+        },
+        {
+          "title": "read-only saved public editions does not attribute reentry to a reassigned piece or an analyst number",
+          "status": "passed",
+          "ms": 63.188
+        },
+        {
+          "title": "read-only saved public editions skips a single unavailable file and retries it without caching a partial result",
+          "status": "passed",
+          "ms": 45.473
+        },
+        {
+          "title": "read-only saved public editions omits an out-of-range publication without blocking access to a supported edition",
+          "status": "passed",
+          "ms": 36.163
+        },
+        {
+          "title": "read-only saved public editions limits samples to twelve while counting all changed IDs and looking up unsampled IDs",
+          "status": "passed",
+          "ms": 68.604
+        },
+        {
+          "title": "read-only saved public editions uses only retained IDs, keeps per-edition provisional flags and coalesces independent lookups",
+          "status": "passed",
+          "ms": 85.979
+        },
+        {
+          "title": "read-only saved public editions rechecks changed files and skips missing or corrupt editions without inventing a change",
+          "status": "passed",
+          "ms": 79.667
+        },
+        {
+          "title": "read-only saved public editions rejects a digest-consistent but invalid record and never resets a damaged ledger",
+          "status": "passed",
+          "ms": 77.407
+        },
+        {
+          "title": "read-only saved public editions reconciles an atomic publication arriving during a scan before comparing",
+          "status": "passed",
+          "ms": 49.067
+        },
+        {
+          "title": "read-only saved public editions stops after two unstable scans and recovers once the retained files settle",
+          "status": "passed",
+          "ms": 73.649
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/fragment-evidence.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "GCAT reference and public catalog identity checks retains source attribution, edition and both input hashes",
+          "status": "passed",
+          "ms": 19.912
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks distinguishes two breakups of the same rocket family and preserves every input field",
+          "status": "passed",
+          "ms": 10.082
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks keeps conflicting Long March variants out of the individual stage labels",
+          "status": "passed",
+          "ms": 4.173
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks allows a historical stage to identify a fragment still in orbit",
+          "status": "passed",
+          "ms": 3.318
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks links a named spacecraft only after corroborating the GCAT pair in the directory",
+          "status": "passed",
+          "ms": 16.32
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks leaves contradictory IDs, designators, types, source codes and names unmatched",
+          "status": "passed",
+          "ms": 35.478
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks never calls a component a spacecraft fragment or confuses two numeric designations",
+          "status": "passed",
+          "ms": 4.821
+        },
+        {
+          "title": "GCAT reference and public catalog identity checks preserves explicit unknown IDs and conflicting GCAT launch tags only on the exact debris rows",
+          "status": "passed",
+          "ms": 6.515
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/gp.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "streamed GP inputs matches complete parsing in 1-byte blocks",
+          "status": "passed",
+          "ms": 51.444
+        },
+        {
+          "title": "streamed GP inputs matches complete parsing in 2-byte blocks",
+          "status": "passed",
+          "ms": 19.977
+        },
+        {
+          "title": "streamed GP inputs matches complete parsing in 7-byte blocks",
+          "status": "passed",
+          "ms": 7.005
+        },
+        {
+          "title": "streamed GP inputs matches complete parsing in 47-byte blocks",
+          "status": "passed",
+          "ms": 4.443
+        },
+        {
+          "title": "streamed GP inputs matches complete parsing in 211-byte blocks",
+          "status": "passed",
+          "ms": 5.056
+        },
+        {
+          "title": "streamed GP inputs matches complete parsing in 64000-byte blocks",
+          "status": "passed",
+          "ms": 3.001
+        },
+        {
+          "title": "streamed GP inputs rejects a broken final block without accepting a partial file (0)",
+          "status": "passed",
+          "ms": 5.262
+        },
+        {
+          "title": "streamed GP inputs rejects a broken final block without accepting a partial file (1)",
+          "status": "passed",
+          "ms": 1.402
+        },
+        {
+          "title": "streamed GP inputs rejects a broken final block without accepting a partial file (2)",
+          "status": "passed",
+          "ms": 3.755
+        },
+        {
+          "title": "streamed GP inputs rejects a broken final block without accepting a partial file (3)",
+          "status": "passed",
+          "ms": 1.356
+        },
+        {
+          "title": "streamed GP inputs rejects a broken final block without accepting a partial file (4)",
+          "status": "passed",
+          "ms": 0.912
+        },
+        {
+          "title": "streamed GP inputs stops an oversized stream and releases its reader",
+          "status": "passed",
+          "ms": 167.01
+        },
+        {
+          "title": "streamed GP inputs releases a failed read before the producer finishes canceling",
+          "status": "passed",
+          "ms": 1.283
+        },
+        {
+          "title": "streamed GP inputs rejects a truncated UTF-8 sequence even after a complete GP row",
+          "status": "passed",
+          "ms": 16.09
+        },
+        {
+          "title": "CelesTrak GP normalization parses equivalent CSV and OMM JSON and keeps sub-millisecond precision",
+          "status": "passed",
+          "ms": 4.372
+        },
+        {
+          "title": "CelesTrak GP normalization interprets ISO suffixless epochs as UTC in a non-UTC host, even across DST gaps",
+          "status": "passed",
+          "ms": 355.641
+        },
+        {
+          "title": "CelesTrak GP normalization preserves stale and future UTC epochs for separate freshness policy",
+          "status": "passed",
+          "ms": 1.122
+        },
+        {
+          "title": "CelesTrak GP normalization handles a BOM, CRLF, commas, doubled quotes and line breaks inside quotes",
+          "status": "passed",
+          "ms": 0.545
+        },
+        {
+          "title": "CelesTrak GP normalization keeps CSV rows independent, including across a rejected or shorter row",
+          "status": "passed",
+          "ms": 1.581
+        },
+        {
+          "title": "CelesTrak GP normalization applies the byte limit to multibyte GP inputs before parsing",
+          "status": "passed",
+          "ms": 63.151
+        },
+        {
+          "title": "CelesTrak GP normalization initializes all accepted classifications without mutating the source elements",
+          "status": "passed",
+          "ms": 8.832
+        },
+        {
+          "title": "CelesTrak GP normalization retains the newest epoch and combines group membership on duplicate IDs",
+          "status": "passed",
+          "ms": 1.24
+        },
+        {
+          "title": "CelesTrak GP normalization keeps unknown ownership distinct from site, operator, country and category",
+          "status": "passed",
+          "ms": 1.344
+        },
+        {
+          "title": "CelesTrak GP normalization requires explicit source conventions on full OMM and rejects incompatible state models",
+          "status": "passed",
+          "ms": 2.574
+        },
+        {
+          "title": "CelesTrak GP normalization isolates bad numeric, ID and calendar values, never coercing blanks or booleans",
+          "status": "passed",
+          "ms": 1.288
+        },
+        {
+          "title": "CelesTrak GP normalization rejects ambiguous, empty or oversized files without accepting a partial catalog",
+          "status": "passed",
+          "ms": 37.257
+        },
+        {
+          "title": "validates legacy TLE checksums, widths and identity without converting GP to TLE",
+          "status": "passed",
+          "ms": 4.15
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/ingest.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "expanded CelesTrak debris coverage requests each group once and keeps GP and SATCAT on separate schedules",
+          "status": "passed",
+          "ms": 769.308
+        },
+        {
+          "title": "expanded CelesTrak debris coverage checks SATCAT on time after a late GP refresh, including a saved GP-only deadline",
+          "status": "passed",
+          "ms": 298.443
+        },
+        {
+          "title": "expanded CelesTrak debris coverage wakes for staggered SATCAT groups without repeating the directory or other files",
+          "status": "passed",
+          "ms": 1069.067
+        },
+        {
+          "title": "expanded CelesTrak debris coverage preserves an explicit wait when upgrading coverage true",
+          "status": "passed",
+          "ms": 218.799
+        },
+        {
+          "title": "expanded CelesTrak debris coverage preserves an explicit wait when upgrading coverage false",
+          "status": "passed",
+          "ms": 124.268
+        },
+        {
+          "title": "expanded CelesTrak debris coverage preserves an explicit wait when upgrading coverage iridium",
+          "status": "passed",
+          "ms": 140.935
+        },
+        {
+          "title": "expanded CelesTrak debris coverage upgrades a warm v1 ledger without replaying the old groups or losing the old edition",
+          "status": "passed",
+          "ms": 389.674
+        },
+        {
+          "title": "expanded CelesTrak debris coverage merges shared IDs and uses metadata only from a matching GP group",
+          "status": "passed",
+          "ms": 187.613
+        },
+        {
+          "title": "expanded CelesTrak debris coverage keeps the published edition when a metadata group contains only unrelated IDs",
+          "status": "passed",
+          "ms": 372.195
+        },
+        {
+          "title": "expanded CelesTrak debris coverage publishes only the successful GP groups on a first run and keeps the stop across modes",
+          "status": "passed",
+          "ms": 193.44
+        },
+        {
+          "title": "expanded CelesTrak debris coverage labels partial SATCAT coverage and waits for a new marker after a stop",
+          "status": "passed",
+          "ms": 483.371
+        },
+        {
+          "title": "expanded CelesTrak debris coverage recovers an interrupted final debris request without redownloading its marker",
+          "status": "passed",
+          "ms": 1039.385
+        },
+        {
+          "title": "durable public ingestion with an injected transport fetches each enabled dataset once across concurrent jobs and many readers",
+          "status": "passed",
+          "ms": 183.533
+        },
+        {
+          "title": "durable public ingestion with an injected transport honors directory and dataset cadence, reuses SATCAT, and distinguishes fetch and metadata ages",
+          "status": "passed",
+          "ms": 331.834
+        },
+        {
+          "title": "durable public ingestion with an injected transport reports bounded aggregate rejection reasons for the actual served version across restarts",
+          "status": "passed",
+          "ms": 211.6
+        },
+        {
+          "title": "durable public ingestion with an injected transport keeps action messages readable, never displaying arbitrary rejection labels or inconsistent counts",
+          "status": "passed",
+          "ms": 1.492
+        },
+        {
+          "title": "durable public ingestion with an injected transport ignores unrelated directory metadata and rejects unverifiable updates",
+          "status": "passed",
+          "ms": 2.724
+        },
+        {
+          "title": "durable public ingestion with an injected transport prevents a directory rollback from redownloading an earlier dataset",
+          "status": "passed",
+          "ms": 177.056
+        },
+        {
+          "title": "durable public ingestion with an injected transport resumes a directory schema review from saved FILE_MTIME metadata with zero duplicate requests",
+          "status": "passed",
+          "ms": 268.274
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 301, including across restarts",
+          "status": "passed",
+          "ms": 292.191
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 403, including across restarts",
+          "status": "passed",
+          "ms": 290.498
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 404, including across restarts",
+          "status": "passed",
+          "ms": 253.27
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 429, including across restarts",
+          "status": "passed",
+          "ms": 212.118
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 500, including across restarts",
+          "status": "passed",
+          "ms": 233.986
+        },
+        {
+          "title": "durable public ingestion with an injected transport stops all datasets on HTTP 503, including across restarts",
+          "status": "passed",
+          "ms": 232.667
+        },
+        {
+          "title": "durable public ingestion with an injected transport keeps a valid initial GP snapshot when optional SATCAT fails, without inventing owner metadata",
+          "status": "passed",
+          "ms": 91.577
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after html failures",
+          "status": "passed",
+          "ms": 235.635
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after empty failures",
+          "status": "passed",
+          "ms": 175.588
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after misquoted failures",
+          "status": "passed",
+          "ms": 170.281
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after truncated failures",
+          "status": "passed",
+          "ms": 183.205
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after length failures",
+          "status": "passed",
+          "ms": 231.903
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after offline failures",
+          "status": "passed",
+          "ms": 143.62
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after status failures",
+          "status": "passed",
+          "ms": 132.688
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after oversized failures",
+          "status": "passed",
+          "ms": 136.897
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves the exact last good snapshot after metadata failures",
+          "status": "passed",
+          "ms": 205.055
+        },
+        {
+          "title": "durable public ingestion with an injected transport detects interrupted work, enforces a recovery interval and avoids replaying the same dataset",
+          "status": "passed",
+          "ms": 206.879
+        },
+        {
+          "title": "durable public ingestion with an injected transport persists an HTTP stop even when canceling the body stalls",
+          "status": "passed",
+          "ms": 43.424
+        },
+        {
+          "title": "durable public ingestion with an injected transport recovers a stopped directory request at startup, retaining its timeout and GP cadence",
+          "status": "passed",
+          "ms": 196.032
+        },
+        {
+          "title": "durable public ingestion with an injected transport allows exactly one new writer after a dead legacy lock",
+          "status": "passed",
+          "ms": 185.115
+        },
+        {
+          "title": "durable public ingestion with an injected transport allows exactly one new writer after a dead directory lock",
+          "status": "passed",
+          "ms": 344.158
+        },
+        {
+          "title": "durable public ingestion with an injected transport cleans up a release interrupted after unlink without repeating a fresh update",
+          "status": "passed",
+          "ms": 68.715
+        },
+        {
+          "title": "durable public ingestion with an injected transport preserves an unrecognized lock directory",
+          "status": "passed",
+          "ms": 18.833
+        },
+        {
+          "title": "durable public ingestion with an injected transport does not take over a token-shaped directory even for a stopped owner",
+          "status": "passed",
+          "ms": 13.41
+        },
+        {
+          "title": "durable public ingestion with an injected transport cannot remove a live, inaccessible or malformed lock even on manual resume",
+          "status": "passed",
+          "ms": 26.856
+        },
+        {
+          "title": "durable public ingestion with an injected transport retains only the latest three snapshot versions and evicts superseded staging bytes",
+          "status": "passed",
+          "ms": 317.954
+        },
+        {
+          "title": "durable public ingestion with an injected transport refuses invalid, replayed or tampered data before use",
+          "status": "passed",
+          "ms": 67.167
+        },
+        {
+          "title": "durable public ingestion with an injected transport serves an earlier verified publication if the latest file disappears, with no extra requests",
+          "status": "passed",
+          "ms": 124.489
+        },
+        {
+          "title": "durable public ingestion with an injected transport refuses to reset damaged rate-limit metadata or to call an upstream host from CI",
+          "status": "passed",
+          "ms": 19.397
+        },
+        {
+          "title": "durable public ingestion with an injected transport keeps rate limits in force when changing group settings and losing the ledger",
+          "status": "passed",
+          "ms": 210.146
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/leolabs.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "unconfigured LeoLabs access and normalized contracts denies read operations, fan-out and all display or retention, without touching the network",
+          "status": "passed",
+          "ms": 10.832
+        },
+        {
+          "title": "unconfigured LeoLabs access and normalized contracts keeps provider keys and NORAD IDs separate and rejects mismatched identities",
+          "status": "passed",
+          "ms": 3.726
+        },
+        {
+          "title": "unconfigured LeoLabs access and normalized contracts accepts only exact states or covered ephemeris instants without exposing extra fields",
+          "status": "passed",
+          "ms": 1.064
+        },
+        {
+          "title": "unconfigured LeoLabs access and normalized contracts rejects unsupported frames, SI and ambiguous unit conventions, unsorted or nonfinite states",
+          "status": "passed",
+          "ms": 2.554
+        },
+        {
+          "title": "unconfigured LeoLabs access and normalized contracts checks a known historical TLE without treating it as a provider response",
+          "status": "passed",
+          "ms": 3.202
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/mission-history.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "historical mission evidence has unique catalog numbers, designators and ordered day-resolution dates",
+          "status": "passed",
+          "ms": 71.509
+        },
+        {
+          "title": "historical mission evidence keeps a historical last-contact date separate from activity reporting",
+          "status": "passed",
+          "ms": 0.79
+        },
+        {
+          "title": "historical mission evidence withholds dates on conflict, provisional tracks, private and synthetic data",
+          "status": "passed",
+          "ms": 0.543
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/operations.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "SATCAT payload operations interprets + as active with the label Operational",
+          "status": "passed",
+          "ms": 6.567
+        },
+        {
+          "title": "SATCAT payload operations interprets P as active with the label Partially operational",
+          "status": "passed",
+          "ms": 0.649
+        },
+        {
+          "title": "SATCAT payload operations interprets B as active with the label Backup or standby",
+          "status": "passed",
+          "ms": 0.415
+        },
+        {
+          "title": "SATCAT payload operations interprets S as active with the label Spare",
+          "status": "passed",
+          "ms": 0.783
+        },
+        {
+          "title": "SATCAT payload operations interprets X as active with the label Extended mission",
+          "status": "passed",
+          "ms": 0.768
+        },
+        {
+          "title": "SATCAT payload operations interprets - as inactive with the label Nonoperational",
+          "status": "passed",
+          "ms": 1.068
+        },
+        {
+          "title": "SATCAT payload operations interprets D as inactive with the label Decayed or deorbited",
+          "status": "passed",
+          "ms": 0.582
+        },
+        {
+          "title": "SATCAT payload operations interprets ? as unknown with the label Unknown",
+          "status": "passed",
+          "ms": 0.412
+        },
+        {
+          "title": "SATCAT payload operations keeps absent or unsupported codes distinct from an explicit unknown",
+          "status": "passed",
+          "ms": 2.823
+        },
+        {
+          "title": "SATCAT payload operations rejects coercion, Unicode lookalikes and inherited property names",
+          "status": "passed",
+          "ms": 1.394
+        },
+        {
+          "title": "SATCAT payload operations keeps a nonoperational payload separate from one that has left orbit",
+          "status": "passed",
+          "ms": 0.827
+        },
+        {
+          "title": "SATCAT payload operations leaves older snapshots unclassified, including payloads supplied by the Active group",
+          "status": "passed",
+          "ms": 0.386
+        },
+        {
+          "title": "SATCAT payload operations returns no payload status for Rocket body even if a code is present",
+          "status": "passed",
+          "ms": 0.358
+        },
+        {
+          "title": "SATCAT payload operations returns no payload status for Debris even if a code is present",
+          "status": "passed",
+          "ms": 1.671
+        },
+        {
+          "title": "SATCAT payload operations returns no payload status for Unknown even if a code is present",
+          "status": "passed",
+          "ms": 0.328
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/public.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "public GP and complete SATCAT validates parent evidence against this edition and limits it to public data",
+          "status": "passed",
+          "ms": 332.065
+        },
+        {
+          "title": "public GP and complete SATCAT unifies overlapping batches and keeps unplaced, decayed and non-Earth entries out of the orbit model",
+          "status": "passed",
+          "ms": 236.223
+        },
+        {
+          "title": "public GP and complete SATCAT adds names missed by DEB without guessing the object type from a query",
+          "status": "passed",
+          "ms": 225.541
+        },
+        {
+          "title": "public GP and complete SATCAT reuses a warm snapshot, honors the six-hour ETag check and preserves the actual download date",
+          "status": "passed",
+          "ms": 1062.978
+        },
+        {
+          "title": "public GP and complete SATCAT keeps the last valid bulk export after a temporary stop, with Retry-After and no repeated sends on boot",
+          "status": "passed",
+          "ms": 632.618
+        },
+        {
+          "title": "public GP and complete SATCAT upgrades a warm previous release across a GP window and only obtains missing data",
+          "status": "passed",
+          "ms": 431.519
+        },
+        {
+          "title": "public GP and complete SATCAT waits for a fresh GP directory before expanding a warm cache without SatTrack",
+          "status": "passed",
+          "ms": 445.067
+        },
+        {
+          "title": "public GP and complete SATCAT keeps new GP groups deferred through an earlier SATCAT wake after upgrading",
+          "status": "passed",
+          "ms": 793.369
+        },
+        {
+          "title": "public GP and complete SATCAT waits on a failed upgrade group when a later group has no prior attempt",
+          "status": "passed",
+          "ms": 1247.123
+        },
+        {
+          "title": "public GP and complete SATCAT stops all CelesTrak requests after a non-200 and retains the verified catalog",
+          "status": "passed",
+          "ms": 322.159
+        },
+        {
+          "title": "public GP and complete SATCAT preserves the full catalog when one family failed on an aging directory marker",
+          "status": "passed",
+          "ms": 792.034
+        },
+        {
+          "title": "public GP and complete SATCAT publishes surviving data after a mid-batch stop if the only saved snapshot is missing",
+          "status": "passed",
+          "ms": 432.07
+        },
+        {
+          "title": "public GP and complete SATCAT publishes surviving data after a mid-batch stop if the only saved snapshot is damaged",
+          "status": "passed",
+          "ms": 399.422
+        },
+        {
+          "title": "public GP and complete SATCAT falls back to verified elements alone if the saved metadata no longer matches its hash",
+          "status": "passed",
+          "ms": 260.981
+        },
+        {
+          "title": "public GP and complete SATCAT keeps the intact predecessor when a refresh stops with a missing latest snapshot",
+          "status": "passed",
+          "ms": 525.864
+        },
+        {
+          "title": "public GP and complete SATCAT keeps a reduced first source functional when network coverage is incomplete",
+          "status": "passed",
+          "ms": 88.126
+        },
+        {
+          "title": "public GP and complete SATCAT accepts static CSV as a binary attachment, treats a padded D as historical, and floors fractional publication time",
+          "status": "passed",
+          "ms": 238.836
+        },
+        {
+          "title": "public GP and complete SATCAT preserves verified expanded coverage and replaces missing SatTrack raw data without a stale ETag",
+          "status": "passed",
+          "ms": 507.218
+        },
+        {
+          "title": "public GP and complete SATCAT never retries a refused static file from the scheduler, even across boots or a manual resume for the same update",
+          "status": "passed",
+          "ms": 448.93
+        },
+        {
+          "title": "public GP and complete SATCAT does not downgrade to an earlier bulk run or a truncated directory and follows no redirects",
+          "status": "passed",
+          "ms": 637.364
+        },
+        {
+          "title": "public GP and complete SATCAT retains a useful alternate name from matching bulk elements even if SATCAT agrees with GP",
+          "status": "passed",
+          "ms": 186.499
+        },
+        {
+          "title": "public GP and complete SATCAT finds alternate catalog names when both IDs agree and retains the winning epoch",
+          "status": "passed",
+          "ms": 182.075
+        },
+        {
+          "title": "public GP and complete SATCAT rejects incomplete exports, duplicate IDs and non-SGP4 model fields without trusting inferred status",
+          "status": "passed",
+          "ms": 2.087
+        }
+      ]
+    },
+    {
+      "file": "tests/catalog/rocket-lineage.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Rocket stages and launch programs recognizes ARIANE 5 R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 9.254
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes ELECTRON KICK STAGE R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 1.793
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes ELECTRON R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.972
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes PSLV R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.96
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes GSLV R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.819
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes BREEZE-M R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 1.401
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes BREEZE M R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.815
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes FALCON HEAVY R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.681
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes FALCON-9 R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 1.305
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes CZ-2C R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.763
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes CZ-3B R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.466
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes CZ-2D R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.447
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes CZ-4C R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.394
+        },
+        {
+          "title": "Rocket stages and launch programs recognizes CZ-6A R/B by exact stage name and corroborating source",
+          "status": "passed",
+          "ms": 0.355
+        },
+        {
+          "title": "Rocket stages and launch programs separates launch eras for ATLAS 5 CENTAUR R/B using the designator year",
+          "status": "passed",
+          "ms": 1.348
+        },
+        {
+          "title": "Rocket stages and launch programs separates launch eras for DELTA 4 R/B using the designator year",
+          "status": "passed",
+          "ms": 1.937
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-3 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.608
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-6 R/B(2) without inferring an organization",
+          "status": "passed",
+          "ms": 0.237
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-6 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.141
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-8 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.176
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-12 R/B(2) without inferring an organization",
+          "status": "passed",
+          "ms": 0.116
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-12 R/B(AUX MOTOR) without inferring an organization",
+          "status": "passed",
+          "ms": 0.122
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-14 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.1
+        },
+        {
+          "title": "Rocket stages and launch programs explains SL-16 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.099
+        },
+        {
+          "title": "Rocket stages and launch programs explains BREEZE-KM R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.091
+        },
+        {
+          "title": "Rocket stages and launch programs explains H-2A R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.166
+        },
+        {
+          "title": "Rocket stages and launch programs explains ARIANE 44LP R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.093
+        },
+        {
+          "title": "Rocket stages and launch programs explains ARIANE 3 R/B without inferring an organization",
+          "status": "passed",
+          "ms": 0.084
+        },
+        {
+          "title": "Rocket stages and launch programs explains DELTA 1 R/B(1) without inferring an organization",
+          "status": "passed",
+          "ms": 0.081
+        },
+        {
+          "title": "Rocket stages and launch programs explains DELTA 2 R/B(2) without inferring an organization",
+          "status": "passed",
+          "ms": 0.077
+        },
+        {
+          "title": "Rocket stages and launch programs stops attributing Delta launches after the final flight",
+          "status": "passed",
+          "ms": 0.215
+        },
+        {
+          "title": "Rocket stages and launch programs does not extend one model’s identification to similar stage names",
+          "status": "passed",
+          "ms": 0.79
+        },
+        {
+          "title": "Rocket stages and launch programs isolates simulated catalogs and qualifies unverified imports",
+          "status": "passed",
+          "ms": 1.087
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for YAOGAN-50 02 DEB",
+          "status": "passed",
+          "ms": 1.114
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for COSMOS 1823 DEB",
+          "status": "passed",
+          "ms": 0.583
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for METEOR 2-17 DEB",
+          "status": "passed",
+          "ms": 0.477
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for USA 32 DEB",
+          "status": "passed",
+          "ms": 0.47
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for SATCOM 3 DEB",
+          "status": "passed",
+          "ms": 0.323
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for RESURS O1 DEB",
+          "status": "passed",
+          "ms": 0.267
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory requires a complete name, source and launch for SOLWIND DEB",
+          "status": "passed",
+          "ms": 0.253
+        },
+        {
+          "title": "Parent spacecraft identified from the SATCAT directory keeps rocket fragments and multi-payload launch candidates out of this directory rule",
+          "status": "passed",
+          "ms": 0.306
+        },
+        {
+          "title": "Documented debris events joins NOAA 16 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.666
+        },
+        {
+          "title": "Documented debris events joins NOAA 17 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.281
+        },
+        {
+          "title": "Documented debris events joins COSMOS 1275 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.356
+        },
+        {
+          "title": "Documented debris events joins COSMOS 970 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.564
+        },
+        {
+          "title": "Documented debris events joins DMSP 5D-2 F13 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.645
+        },
+        {
+          "title": "Documented debris events joins DMSP 5D-2 F11 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.582
+        },
+        {
+          "title": "Documented debris events joins OPS 4682 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.612
+        },
+        {
+          "title": "Documented debris events joins NIMBUS 2 DEB to its launch and excludes conflicting identities",
+          "status": "passed",
+          "ms": 0.747
+        }
+      ]
+    },
+    {
+      "file": "tests/controls/controls.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "catalog search an alias resolves the station even with exact-name, prefix and substring decoys",
+          "status": "passed",
+          "ms": 9.343
+        },
+        {
+          "title": "catalog search exact ID and designator precede matching names",
+          "status": "passed",
+          "ms": 1.654
+        },
+        {
+          "title": "catalog search the result cap does not exclude late exact matches",
+          "status": "passed",
+          "ms": 0.683
+        },
+        {
+          "title": "shared UTC scale civil-time forms always mean UTC and reject invalid rollovers",
+          "status": "passed",
+          "ms": 4.92
+        },
+        {
+          "title": "shared UTC scale display, pointer and UTC agree over midnight",
+          "status": "passed",
+          "ms": 1.246
+        },
+        {
+          "title": "shared UTC scale zoom and screen size preserve useful label spacing",
+          "status": "passed",
+          "ms": 4.512
+        },
+        {
+          "title": "shared UTC scale wide view keeps both day boundaries accessible, including after a seek",
+          "status": "passed",
+          "ms": 0.66
+        },
+        {
+          "title": "shared UTC scale arrows, fine step and paging preserve bounds",
+          "status": "passed",
+          "ms": 0.648
+        },
+        {
+          "title": "shared UTC scale eclipse preview interpolates 50% crossings and preserves partial intervals",
+          "status": "passed",
+          "ms": 2.758
+        },
+        {
+          "title": "inspector line uses sample times rather than sample index",
+          "status": "passed",
+          "ms": 2.304
+        },
+        {
+          "title": "inspector flat heights remain drawable while bad states suppress the chart",
+          "status": "passed",
+          "ms": 0.551
+        },
+        {
+          "title": "inspector sheet ignores jitter and caps overshoot at the end stops",
+          "status": "passed",
+          "ms": 0.332
+        }
+      ]
+    },
+    {
+      "file": "tests/core.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "simulation clock rebases at rate changes, crosses midnight backwards and handles suspension",
+          "status": "passed",
+          "ms": 6.797
+        },
+        {
+          "title": "simulation clock finishes one orbit at exactly one period, with interruption",
+          "status": "passed",
+          "ms": 1.617
+        },
+        {
+          "title": "simulation clock keeps wall age apart from simulation limits",
+          "status": "passed",
+          "ms": 0.622
+        },
+        {
+          "title": "simulation clock holds a timed orbit through a long brush, respects both date limits and delayed frames",
+          "status": "passed",
+          "ms": 1.031
+        },
+        {
+          "title": "catalog to display indexes only the accepted order, including equal names and unknown owners",
+          "status": "passed",
+          "ms": 1.457
+        },
+        {
+          "title": "catalog to display can recolor an existing membership without altering visibility or source order",
+          "status": "passed",
+          "ms": 4.365
+        },
+        {
+          "title": "catalog to display updates all heights while matching a fresh build of every time-independent color mode",
+          "status": "passed",
+          "ms": 2.965
+        },
+        {
+          "title": "catalog to display rebuilds masks across epoch cutoffs, size changes, model failures and recoveries",
+          "status": "passed",
+          "ms": 1.072
+        },
+        {
+          "title": "catalog to display retains the other-filter baseline, inclusive bounds, ghost members and unique bin edges",
+          "status": "passed",
+          "ms": 3.692
+        },
+        {
+          "title": "catalog to display rejects old replies and forbids extrapolation",
+          "status": "passed",
+          "ms": 1.427
+        },
+        {
+          "title": "catalog to display tracks the nearest validity boundary independently of the height refresh cadence",
+          "status": "passed",
+          "ms": 0.847
+        },
+        {
+          "title": "catalog to display generates deterministic physically valid low and mixed shells without merging feeds",
+          "status": "passed",
+          "ms": 22.858
+        },
+        {
+          "title": "catalog to display ranks overlapping tile-boundary points, excluding masked, hidden and clipped positions",
+          "status": "passed",
+          "ms": 6.324
+        },
+        {
+          "title": "catalog to display keeps Earth fixed or applies the sidereal change exactly once",
+          "status": "passed",
+          "ms": 2.687
+        },
+        {
+          "title": "catalog to display refits follow in the first frame after resizing and still eases opening a panel",
+          "status": "passed",
+          "ms": 3.045
+        },
+        {
+          "title": "catalog to display fits high orbits in follow at maximum zoom and reveals over the inspector and time strip",
+          "status": "passed",
+          "ms": 209.816
+        },
+        {
+          "title": "bounded public links and preferences round trips strictly whitelisted fields",
+          "status": "passed",
+          "ms": 6.879
+        }
+      ]
+    },
+    {
+      "file": "tests/hardware.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "object artwork uses the same four silhouettes in the legend and on ordinary catalog entries",
+          "status": "passed",
+          "ms": 5.204
+        },
+        {
+          "title": "object artwork recognizes payload types from stable IDs and specific constellation names",
+          "status": "passed",
+          "ms": 1.787
+        },
+        {
+          "title": "object artwork keeps non-payload classifications even with a familiar name or ID",
+          "status": "passed",
+          "ms": 0.712
+        },
+        {
+          "title": "object artwork supplies distinct artwork and readable labels for every supported type",
+          "status": "passed",
+          "ms": 1.095
+        }
+      ]
+    },
+    {
+      "file": "tests/link-geometry.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "One-way spherical Earth link recovers a vertical path and a single GEO leg",
+          "status": "passed",
+          "ms": 4.923
+        },
+        {
+          "title": "One-way spherical Earth link matches a right triangle with hypotenuse twice Earth’s radius",
+          "status": "passed",
+          "ms": 0.765
+        },
+        {
+          "title": "One-way spherical Earth link recovers the isosceles 30°–120°–30° triangle at a 30° elevation",
+          "status": "passed",
+          "ms": 0.753
+        },
+        {
+          "title": "One-way spherical Earth link agrees with the independent NASA coverage angle and cosine law at each slider step",
+          "status": "passed",
+          "ms": 17.866
+        },
+        {
+          "title": "One-way spherical Earth link rejects invalid heights and angles below the horizon or beyond the zenith",
+          "status": "passed",
+          "ms": 2.877
+        }
+      ]
+    },
+    {
+      "file": "tests/operation-filters.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Payload status in the current view counts only matching, modeled payloads for active",
+          "status": "passed",
+          "ms": 5.762
+        },
+        {
+          "title": "Payload status in the current view counts only matching, modeled payloads for inactive",
+          "status": "passed",
+          "ms": 1.246
+        },
+        {
+          "title": "Payload status in the current view counts only matching, modeled payloads for unknown",
+          "status": "passed",
+          "ms": 0.684
+        },
+        {
+          "title": "Payload status in the current view enables payloads on selection and respects subsequent type edits",
+          "status": "passed",
+          "ms": 1.644
+        },
+        {
+          "title": "Payload status in the current view makes a new object type visible when switching away from a payload status",
+          "status": "passed",
+          "ms": 2.473
+        },
+        {
+          "title": "Payload status in the current view uses the same status restriction for altitude previews and committed filters",
+          "status": "passed",
+          "ms": 0.719
+        },
+        {
+          "title": "Payload status in the current view shows the status chooser only for supported data or an applied filter",
+          "status": "passed",
+          "ms": 25.626
+        },
+        {
+          "title": "Payload status in saved searches and public scenes retains active alongside other filters",
+          "status": "passed",
+          "ms": 4.149
+        },
+        {
+          "title": "Payload status in saved searches and public scenes retains inactive alongside other filters",
+          "status": "passed",
+          "ms": 1.577
+        },
+        {
+          "title": "Payload status in saved searches and public scenes retains unknown alongside other filters",
+          "status": "passed",
+          "ms": 0.755
+        },
+        {
+          "title": "Payload status in saved searches and public scenes accepts older searches and rejects invalid status values",
+          "status": "passed",
+          "ms": 5.342
+        }
+      ]
+    },
+    {
+      "file": "tests/overview.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "atlas framing keeps the geostationary region legible with a distant outlier, while Fit all still includes it",
+          "status": "passed",
+          "ms": 4.578
+        },
+        {
+          "title": "atlas framing respects sparse, high and filtered results and expired elements",
+          "status": "passed",
+          "ms": 2.459
+        }
+      ]
+    },
+    {
+      "file": "tests/physics/display.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Production buffers, display rotation and camera projection includes both sides of LEO, distinguishes expired records from a boundary and replays their epochs",
+          "status": "passed",
+          "ms": 102.439
+        },
+        {
+          "title": "Production buffers, display rotation and camera projection keeps the ordinary LEO population within 100 m at p99 and subpixel on screen",
+          "status": "passed",
+          "ms": 884.434
+        },
+        {
+          "title": "Finite rays against an oblate Earth distinguishes an occluded point from a near endpoint on the same ray",
+          "status": "passed",
+          "ms": 0.582
+        },
+        {
+          "title": "Finite rays against an oblate Earth resolves near-tangent rays, including the polar flattening",
+          "status": "passed",
+          "ms": 0.955
+        },
+        {
+          "title": "Finite rays against an oblate Earth agrees with independent closest-approach distances over 10,000 finite segments",
+          "status": "passed",
+          "ms": 17.548
+        },
+        {
+          "title": "Finite rays against an oblate Earth recovers geodetic latitudes and east-positive longitudes from observer picks",
+          "status": "passed",
+          "ms": 2.561
+        }
+      ]
+    },
+    {
+      "file": "tests/physics/geometry.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "WGS84 axes and time-dependent transforms agrees with USNO approximate J2000 sidereal time and rotates toward the west",
+          "status": "passed",
+          "ms": 5.409
+        },
+        {
+          "title": "WGS84 axes and time-dependent transforms places Greenwich on +X, 90°E on +Y and poles at the ellipsoid minor radius",
+          "status": "passed",
+          "ms": 2.765
+        },
+        {
+          "title": "WGS84 axes and time-dependent transforms round-trips known east/west coastlines and the antimeridian",
+          "status": "passed",
+          "ms": 2.31
+        },
+        {
+          "title": "WGS84 axes and time-dependent transforms matches inspector and population heights across inclinations and orbital regimes",
+          "status": "passed",
+          "ms": 28.33
+        },
+        {
+          "title": "WGS84 axes and time-dependent transforms separates geometric visibility from height, sunlight and camera direction",
+          "status": "passed",
+          "ms": 4.499
+        },
+        {
+          "title": "WGS84 axes and time-dependent transforms puts the equinoctial Sun over Greenwich at noon and opposite at midnight",
+          "status": "passed",
+          "ms": 1.218
+        },
+        {
+          "title": "Propagation and selected trajectory preserves full epoch precision across explicit and suffixless UTC, and nine-digit IDs",
+          "status": "passed",
+          "ms": 3.665
+        },
+        {
+          "title": "Propagation and selected trajectory rejects unsupported frames, non-finite values and out-of-range elements",
+          "status": "passed",
+          "ms": 5.06
+        },
+        {
+          "title": "Propagation and selected trajectory updates all six bulk floats and invalidates them together on decay",
+          "status": "passed",
+          "ms": 8.608
+        },
+        {
+          "title": "Propagation and selected trajectory refines a bounded path through UTC midnight and reuses same-window probes",
+          "status": "passed",
+          "ms": 19.845
+        },
+        {
+          "title": "Propagation and selected trajectory adapts to eccentric motion and reproduces deep-space positions in reverse",
+          "status": "passed",
+          "ms": 41.936
+        }
+      ]
+    },
+    {
+      "file": "tests/physics/passes.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Pass event search distinguishes a fully modeled ISS day with two passes from one with no passes",
+          "status": "passed",
+          "ms": 51.946
+        },
+        {
+          "title": "Pass event search retains verified passes but flags an interior gap and a wholly unavailable span",
+          "status": "passed",
+          "ms": 14.538
+        },
+        {
+          "title": "Pass event search places rise/set on the requested threshold and finds a local peak",
+          "status": "passed",
+          "ms": 1.745
+        },
+        {
+          "title": "Pass event search brackets a grazing pass missed by every 20 s sample",
+          "status": "passed",
+          "ms": 2.673
+        },
+        {
+          "title": "Pass event search keeps clipped boundaries absent and reports an in-window maximum",
+          "status": "passed",
+          "ms": 3.6
+        },
+        {
+          "title": "Pass event search handles inverted windows and out-of-range elevation inputs",
+          "status": "passed",
+          "ms": 5.565
+        },
+        {
+          "title": "Pass event search chooses the highest culmination in a continuously visible window",
+          "status": "passed",
+          "ms": 1.572
+        },
+        {
+          "title": "Pass event search finds a short below-threshold gap and never bridges invalid propagation",
+          "status": "passed",
+          "ms": 2.712
+        },
+        {
+          "title": "Pass event search reports endpoints exactly when crossings land on window boundaries",
+          "status": "passed",
+          "ms": 2.045
+        },
+        {
+          "title": "Eclipse ruler finds a short grazing eclipse entirely between regular samples",
+          "status": "passed",
+          "ms": 5.888
+        },
+        {
+          "title": "Eclipse ruler brackets 50% modeled obscuration with direct SGP4 and clips at both ends",
+          "status": "passed",
+          "ms": 59.006
+        }
+      ]
+    },
+    {
+      "file": "tests/physics/reference.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Vallado verification package, WGS72 improved mode checks all published valid TEME rows, including backward propagation and resonance",
+          "status": "passed",
+          "ms": 7.201
+        },
+        {
+          "title": "Vallado verification package, WGS72 improved mode rejects the three deliberately altered checksum pairs at the archival boundary",
+          "status": "passed",
+          "ms": 5.469
+        },
+        {
+          "title": "Vallado verification package, WGS72 improved mode returns no geometry at each first failing minute and matches published error codes",
+          "status": "passed",
+          "ms": 2.287
+        },
+        {
+          "title": "Independent Skyfield January 2014 ISS example uses exactly the supplied elements and preserves the fractional UTC epoch",
+          "status": "passed",
+          "ms": 2.014
+        },
+        {
+          "title": "Independent Skyfield January 2014 ISS example matches look angles, slant range and published subpoint",
+          "status": "passed",
+          "ms": 1.895
+        },
+        {
+          "title": "Independent Skyfield January 2014 ISS example matches both passes, all six events, and the independent sunlight classifications",
+          "status": "passed",
+          "ms": 3.066
+        }
+      ]
+    },
+    {
+      "file": "tests/physics/regimes.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Mean orbit tags classifies the supplied ISS example and preserves the existing LEO ceiling",
+          "status": "passed",
+          "ms": 5.568
+        },
+        {
+          "title": "Mean orbit tags uses Vallado elements without looking at the name, category, group or mission",
+          "status": "passed",
+          "ms": 2.64
+        },
+        {
+          "title": "Mean orbit tags uses a sidereal day for GSO and reserves GEO for near-circular, near-equatorial fits",
+          "status": "passed",
+          "ms": 0.719
+        },
+        {
+          "title": "Mean orbit tags distinguishes high altitude from high eccentricity and keeps crossing paths visible",
+          "status": "passed",
+          "ms": 0.556
+        },
+        {
+          "title": "Mean orbit tags recognizes a northern Molniya shape even where broad transfer bounds overlap",
+          "status": "passed",
+          "ms": 1.46
+        },
+        {
+          "title": "Mean orbit tags requires a low perigee, near-GEO apogee and prograde motion for a GTO-like shape",
+          "status": "passed",
+          "ms": 0.528
+        },
+        {
+          "title": "Mean orbit tags rejects impossible elements without promoting a suborbital or incomplete record",
+          "status": "passed",
+          "ms": 0.624
+        },
+        {
+          "title": "J₂ and the Sun-synchronous estimate recovers the published FreeFlyer 7,000 km circular example and detects a height mismatch",
+          "status": "passed",
+          "ms": 1.226
+        },
+        {
+          "title": "J₂ and the Sun-synchronous estimate accounts for eccentricity when the average of the two apsides stays fixed",
+          "status": "passed",
+          "ms": 0.911
+        },
+        {
+          "title": "J₂ and the Sun-synchronous estimate handles exact polar and equatorial planes and respects the retrograde boundary",
+          "status": "passed",
+          "ms": 0.721
+        },
+        {
+          "title": "J₂ and the Sun-synchronous estimate agrees in sign and within 1% with week-long nodal drift from SGP4 state vectors",
+          "status": "passed",
+          "ms": 6.409
+        },
+        {
+          "title": "Study guide and filters keeps selection, evidence and filtering consistent for every code",
+          "status": "passed",
+          "ms": 40.899
+        },
+        {
+          "title": "Study guide and filters converts both measured distances and screening limits to the selected units",
+          "status": "passed",
+          "ms": 0.385
+        }
+      ]
+    },
+    {
+      "file": "tests/quality.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Auto drawing resolution ignores isolated delays and a suspended tab, then responds to missed deadlines",
+          "status": "passed",
+          "ms": 5.026
+        },
+        {
+          "title": "Auto drawing resolution makes one adjustment under severe load and takes two clean windows per recovery step",
+          "status": "passed",
+          "ms": 1.715
+        },
+        {
+          "title": "Auto drawing resolution keeps a stable 30 fps phone at native cap and avoids immediately upscaling near the limit",
+          "status": "passed",
+          "ms": 0.783
+        }
+      ]
+    },
+    {
+      "file": "tests/rankings.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Catalog rankings and coverage accounts for missing, stale and invalid positions separately, even in the unmatched group",
+          "status": "passed",
+          "ms": 9.107
+        },
+        {
+          "title": "Catalog rankings and coverage ranks spacecraft independently of operator codes, preserves ties and separates both sides of a collision",
+          "status": "passed",
+          "ms": 5.343
+        },
+        {
+          "title": "Catalog rankings and coverage keeps unknown parents restricted to real fragments even after changing the type filter",
+          "status": "passed",
+          "ms": 4.417
+        },
+        {
+          "title": "Catalog rankings and coverage orders tied countries by name, shares competition ranks and leaves joint sources unranked",
+          "status": "passed",
+          "ms": 3.365
+        },
+        {
+          "title": "Catalog rankings and coverage groups by stable IDs even when names coincide and row order changes",
+          "status": "passed",
+          "ms": 1.198
+        },
+        {
+          "title": "Catalog rankings and coverage retains the full group breakdown while a type narrows totals and drill-down rows",
+          "status": "passed",
+          "ms": 3.957
+        },
+        {
+          "title": "Catalog rankings and coverage distinguishes agencies, joint projects, source codes and absent metadata",
+          "status": "passed",
+          "ms": 1.782
+        },
+        {
+          "title": "Catalog rankings and coverage does not infer real affiliations from demo or benchmark names and identifiers",
+          "status": "passed",
+          "ms": 4.302
+        },
+        {
+          "title": "Catalog rankings and coverage keeps an empty foreground empty and rejects a metadata index from a different population size",
+          "status": "passed",
+          "ms": 3.663
+        },
+        {
+          "title": "Rankings and the modeled globe counts overlapping tags independently and checks both ends of an orbit",
+          "status": "passed",
+          "ms": 2.389
+        },
+        {
+          "title": "Rankings and the modeled globe separates loaded records from valid positions and ignores dim altitude preview context",
+          "status": "passed",
+          "ms": 2.356
+        },
+        {
+          "title": "Rankings and the modeled globe intersects a ranked group with existing globe filters, including the unmatched group",
+          "status": "passed",
+          "ms": 4.454
+        },
+        {
+          "title": "Rankings and the modeled globe retains the visible types and LEO scope when drilling into a new orbit tag",
+          "status": "passed",
+          "ms": 1.074
+        },
+        {
+          "title": "Rankings and the modeled globe does not treat unavailable metadata as an affirmative unmatched result",
+          "status": "passed",
+          "ms": 0.643
+        },
+        {
+          "title": "Rankings and the modeled globe starts a catalog drill-down from all orbits and drops incompatible globe restrictions",
+          "status": "passed",
+          "ms": 1.143
+        },
+        {
+          "title": "Rankings and the modeled globe partitions every type and dimension exactly once and reproduces each foreground roster",
+          "status": "passed",
+          "ms": 8.293
+        },
+        {
+          "title": "Ranking filters in saved searches and share links persists only group selectors, never the current roster, source evidence or profile",
+          "status": "passed",
+          "ms": 5.428
+        },
+        {
+          "title": "Ranking filters in saved searches and share links supports old scenes without tags and round-trips all current orbit and dimension selectors",
+          "status": "passed",
+          "ms": 1.874
+        },
+        {
+          "title": "Ranking filters in saved searches and share links rejects ambiguous, unsupported and malformed selectors before saving or sharing",
+          "status": "passed",
+          "ms": 7.246
+        }
+      ]
+    },
+    {
+      "file": "tests/study-orbits.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "preserves the original demo and both benchmark distributions byte for byte",
+          "status": "passed",
+          "ms": 19.34
+        },
+        {
+          "title": "names v2 demo objects consistently with their orbit tags",
+          "status": "passed",
+          "ms": 38.221
+        },
+        {
+          "title": "keeps LEO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 27.935
+        },
+        {
+          "title": "keeps MEO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 21.904
+        },
+        {
+          "title": "keeps GSO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 25.153
+        },
+        {
+          "title": "keeps GEO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 14.755
+        },
+        {
+          "title": "keeps Polar on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 19.301
+        },
+        {
+          "title": "keeps SSO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 18.655
+        },
+        {
+          "title": "keeps HEO on a closed two-body ellipse and inside its diagram",
+          "status": "passed",
+          "ms": 17.114
+        },
+        {
+          "title": "matches reference magnitudes for LEO, GPS and geostationary orbit",
+          "status": "passed",
+          "ms": 1.967
+        },
+        {
+          "title": "distinguishes a fixed GEO subpoint from a tilted, repeating GSO and a polar crossing",
+          "status": "passed",
+          "ms": 4.391
+        },
+        {
+          "title": "splits polar tracks at both poles without drawing a lateral line or inventing a longitude",
+          "status": "passed",
+          "ms": 10.113
+        },
+        {
+          "title": "persists only known lessons and valid answer indices",
+          "status": "passed",
+          "ms": 2.408
+        }
+      ]
+    },
+    {
+      "file": "tests/study.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "Space 101 reading paths groups all lessons in chapter order and preserves unique navigation targets",
+          "status": "passed",
+          "ms": 6.941
+        },
+        {
+          "title": "Space 101 reading paths covers the substantive PDF spreads using physical reader page numbers",
+          "status": "passed",
+          "ms": 4.08
+        },
+        {
+          "title": "Space 101 reading paths connects the course through valid, distinct related lessons",
+          "status": "passed",
+          "ms": 5.208
+        },
+        {
+          "title": "Space 101 reading paths supplies readable sections, an activity and direct reference links for every lesson",
+          "status": "passed",
+          "ms": 11.718
+        },
+        {
+          "title": "Space 101 reading paths offers three distinct choices with a zero-based key and explanatory feedback",
+          "status": "passed",
+          "ms": 5.713
+        },
+        {
+          "title": "Space 101 lookup covers the full page 14 acronym list and routes each glossary term to its lesson",
+          "status": "passed",
+          "ms": 23.88
+        },
+        {
+          "title": "Space 101 lookup finds normalized multi-word and partial terms across course and glossary text",
+          "status": "passed",
+          "ms": 1.862
+        },
+        {
+          "title": "Space 101 lookup prioritizes exact glossary terms and avoids substring matches inside unrelated words",
+          "status": "passed",
+          "ms": 1.851
+        }
+      ]
+    },
+    {
+      "file": "tests/track.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "title": "projected orbit and ground line strips uses physical centers and relative times across midnight (ground false)",
+          "status": "passed",
+          "ms": 16.016
+        },
+        {
+          "title": "projected orbit and ground line strips uses physical centers and relative times across midnight (ground true)",
+          "status": "passed",
+          "ms": 9.631
+        }
+      ]
+    }
+  ]
+}

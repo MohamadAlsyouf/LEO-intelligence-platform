@@ -1,0 +1,2343 @@
+{
+  "stats": {
+    "startTime": "2026-12-31T06:00:32.024Z",
+    "duration": 1661031.776,
+    "expected": 309,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "engines": {
+    "chromium": "161.0.8219.4",
+    "firefox": "162.0.1",
+    "webkit": "27.2"
+  },
+  "axe": {
+    "chromium": [
+      {
+        "name": "Overview",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Inspector",
+        "passes": 30,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Observer",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Settings",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Mobile brush",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    ],
+    "firefox": [
+      {
+        "name": "Overview",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Inspector",
+        "passes": 30,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Observer",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Settings",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Mobile brush",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    ],
+    "webkit": [
+      {
+        "name": "Overview",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Inspector",
+        "passes": 30,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Observer",
+        "passes": 26,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Settings",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "name": "Mobile brush",
+        "passes": 27,
+        "manual": [
+          "color-contrast"
+        ],
+        "violations": []
+      }
+    ]
+  },
+  "textures": {
+    "chromium": {
+      "decoded": [
+        "[object ImageBitmap]",
+        "[object ImageBitmap]",
+        "[object ImageBitmap]"
+      ],
+      "channels": 780300,
+      "changedOver12": 0,
+      "light": 146228,
+      "dark": 250480
+    },
+    "firefox": {
+      "decoded": [
+        "[object ImageBitmap]",
+        "[object ImageBitmap]",
+        "[object ImageBitmap]"
+      ],
+      "channels": 780300,
+      "changedOver12": 0,
+      "light": 146271,
+      "dark": 250469
+    },
+    "webkit": {
+      "decoded": [
+        "[object ImageBitmap]",
+        "[object ImageBitmap]",
+        "[object ImageBitmap]"
+      ],
+      "channels": 780300,
+      "changedOver12": 0,
+      "light": 146235,
+      "dark": 250604
+    }
+  },
+  "checks": [
+    {
+      "engine": "chromium",
+      "section": "accessibility.spec.ts",
+      "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
+      "status": "passed",
+      "ms": 3640
+    },
+    {
+      "engine": "firefox",
+      "section": "accessibility.spec.ts",
+      "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
+      "status": "passed",
+      "ms": 6236
+    },
+    {
+      "engine": "webkit",
+      "section": "accessibility.spec.ts",
+      "test": "globe and time controls leave browser zoom and navigation shortcuts alone",
+      "status": "passed",
+      "ms": 4274
+    },
+    {
+      "engine": "chromium",
+      "section": "accessibility.spec.ts",
+      "test": "altitude axes separate adjacent labels at full size and on narrow screens",
+      "status": "passed",
+      "ms": 3457
+    },
+    {
+      "engine": "firefox",
+      "section": "accessibility.spec.ts",
+      "test": "altitude axes separate adjacent labels at full size and on narrow screens",
+      "status": "passed",
+      "ms": 5639
+    },
+    {
+      "engine": "webkit",
+      "section": "accessibility.spec.ts",
+      "test": "altitude axes separate adjacent labels at full size and on narrow screens",
+      "status": "passed",
+      "ms": 3885
+    },
+    {
+      "engine": "chromium",
+      "section": "accessibility.spec.ts",
+      "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
+      "status": "passed",
+      "ms": 8421
+    },
+    {
+      "engine": "firefox",
+      "section": "accessibility.spec.ts",
+      "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
+      "status": "passed",
+      "ms": 15409
+    },
+    {
+      "engine": "webkit",
+      "section": "accessibility.spec.ts",
+      "test": "WCAG rules on overview, inspector, altitude, settings and observer form",
+      "status": "passed",
+      "ms": 19212
+    },
+    {
+      "engine": "chromium",
+      "section": "accessibility.spec.ts",
+      "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
+      "status": "passed",
+      "ms": 4308
+    },
+    {
+      "engine": "firefox",
+      "section": "accessibility.spec.ts",
+      "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
+      "status": "passed",
+      "ms": 8671
+    },
+    {
+      "engine": "webkit",
+      "section": "accessibility.spec.ts",
+      "test": "reduced motion, focus restoration and keyboard operation at 200% zoom",
+      "status": "passed",
+      "ms": 5535
+    },
+    {
+      "engine": "chromium",
+      "section": "accessibility.spec.ts / touch landscape",
+      "test": "transport, search, inspector and header keep 44px targets after rotation",
+      "status": "passed",
+      "ms": 4231
+    },
+    {
+      "engine": "firefox",
+      "section": "accessibility.spec.ts / touch landscape",
+      "test": "transport, search, inspector and header keep 44px targets after rotation",
+      "status": "passed",
+      "ms": 5642
+    },
+    {
+      "engine": "webkit",
+      "section": "accessibility.spec.ts / touch landscape",
+      "test": "transport, search, inspector and header keep 44px targets after rotation",
+      "status": "passed",
+      "ms": 4286
+    },
+    {
+      "engine": "chromium",
+      "section": "brand.spec.ts",
+      "test": "LEO to GEO shares the two-tone wordmark across the atlas and workspaces",
+      "status": "passed",
+      "ms": 3456
+    },
+    {
+      "engine": "firefox",
+      "section": "brand.spec.ts",
+      "test": "LEO to GEO shares the two-tone wordmark across the atlas and workspaces",
+      "status": "passed",
+      "ms": 6444
+    },
+    {
+      "engine": "webkit",
+      "section": "brand.spec.ts",
+      "test": "LEO to GEO shares the two-tone wordmark across the atlas and workspaces",
+      "status": "passed",
+      "ms": 3847
+    },
+    {
+      "engine": "chromium",
+      "section": "brand.spec.ts",
+      "test": "the atlas name and navigation fit between desktop and phone layouts",
+      "status": "passed",
+      "ms": 7379
+    },
+    {
+      "engine": "firefox",
+      "section": "brand.spec.ts",
+      "test": "the atlas name and navigation fit between desktop and phone layouts",
+      "status": "passed",
+      "ms": 10727
+    },
+    {
+      "engine": "webkit",
+      "section": "brand.spec.ts",
+      "test": "the atlas name and navigation fit between desktop and phone layouts",
+      "status": "passed",
+      "ms": 6105
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "a saved edition opens paused, the current file is retained, and a latest track opens at epoch",
+      "status": "passed",
+      "ms": 3951
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "a saved edition opens paused, the current file is retained, and a latest track opens at epoch",
+      "status": "passed",
+      "ms": 7406
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "a saved edition opens paused, the current file is retained, and a latest track opens at epoch",
+      "status": "passed",
+      "ms": 3861
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "the stale edition label fits beside the action tray on a short phone",
+      "status": "passed",
+      "ms": 2201
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "the stale edition label fits beside the action tray on a short phone",
+      "status": "passed",
+      "ms": 3100
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "the stale edition label fits beside the action tray on a short phone",
+      "status": "passed",
+      "ms": 2019
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "unplaced stage opens only an exact earlier match and returns through the phone time strip",
+      "status": "passed",
+      "ms": 3784
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "unplaced stage opens only an exact earlier match and returns through the phone time strip",
+      "status": "passed",
+      "ms": 5691
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "unplaced stage opens only an exact earlier match and returns through the phone time strip",
+      "status": "passed",
+      "ms": 3738
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "a removed provisional track opens only in its own edition and its unplaced row cannot link it",
+      "status": "passed",
+      "ms": 3416
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "a removed provisional track opens only in its own edition and its unplaced row cannot link it",
+      "status": "passed",
+      "ms": 4028
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "a removed provisional track opens only in its own edition and its unplaced row cannot link it",
+      "status": "passed",
+      "ms": 3023
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "a changed designator, a provisional match or a different type cannot supply a directory track",
+      "status": "passed",
+      "ms": 2976
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "a changed designator, a provisional match or a different type cannot supply a directory track",
+      "status": "passed",
+      "ms": 3823
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "a changed designator, a provisional match or a different type cannot supply a directory track",
+      "status": "passed",
+      "ms": 3427
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "an expired or mismatched replay preserves the active catalog, time and directory until retry",
+      "status": "passed",
+      "ms": 3389
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "an expired or mismatched replay preserves the active catalog, time and directory until retry",
+      "status": "passed",
+      "ms": 4999
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "an expired or mismatched replay preserves the active catalog, time and directory until retry",
+      "status": "passed",
+      "ms": 3790
+    },
+    {
+      "engine": "chromium",
+      "section": "editions.spec.ts",
+      "test": "closing the history while loading a stage cannot replace a newer selection",
+      "status": "passed",
+      "ms": 2748
+    },
+    {
+      "engine": "firefox",
+      "section": "editions.spec.ts",
+      "test": "closing the history while loading a stage cannot replace a newer selection",
+      "status": "passed",
+      "ms": 3916
+    },
+    {
+      "engine": "webkit",
+      "section": "editions.spec.ts",
+      "test": "closing the history while loading a stage cannot replace a newer selection",
+      "status": "passed",
+      "ms": 3440
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "a blocked worker shows an actionable startup message",
+      "status": "passed",
+      "ms": 694
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "a blocked worker shows an actionable startup message",
+      "status": "passed",
+      "ms": 1030
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "a blocked worker shows an actionable startup message",
+      "status": "passed",
+      "ms": 722
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "a blocked canvas releases the catalog worker and offers a working reload",
+      "status": "passed",
+      "ms": 2266
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "a blocked canvas releases the catalog worker and offers a working reload",
+      "status": "passed",
+      "ms": 3466
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "a blocked canvas releases the catalog worker and offers a working reload",
+      "status": "passed",
+      "ms": 2867
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
+      "status": "passed",
+      "ms": 5756
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
+      "status": "passed",
+      "ms": 8817
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "2D fallback keeps catalog, follow, ground trace, observer picking, time and details usable",
+      "status": "passed",
+      "ms": 8313
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "a far-side seek can reveal the subject without following or changing the instant",
+      "status": "passed",
+      "ms": 4302
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "a far-side seek can reveal the subject without following or changing the instant",
+      "status": "passed",
+      "ms": 5953
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "a far-side seek can reveal the subject without following or changing the instant",
+      "status": "passed",
+      "ms": 5093
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "a partially clipped selection can be recentered without starting Follow",
+      "status": "passed",
+      "ms": 3186
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "a partially clipped selection can be recentered without starting Follow",
+      "status": "passed",
+      "ms": 4557
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "a partially clipped selection can be recentered without starting Follow",
+      "status": "passed",
+      "ms": 4231
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "decoded detail textures match the image fallback in orientation, light and color",
+      "status": "passed",
+      "ms": 3116
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "decoded detail textures match the image fallback in orientation, light and color",
+      "status": "passed",
+      "ms": 4842
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "decoded detail textures match the image fallback in orientation, light and color",
+      "status": "passed",
+      "ms": 4548
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts",
+      "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
+      "status": "passed",
+      "ms": 4075
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts",
+      "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
+      "status": "passed",
+      "ms": 6058
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts",
+      "test": "lost WebGL context falls back, recovers and preserves the selected ID and clock",
+      "status": "passed",
+      "ms": 4747
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
+      "status": "passed",
+      "ms": 2656
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
+      "status": "passed",
+      "ms": 4743
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / phone inspector header",
+      "test": "Reveal stays clear of the marker above an expanded sheet",
+      "status": "passed",
+      "ms": 3694
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 4900
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 6014
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / DPR 1",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 5253
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 4858
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 6258
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / DPR 2",
+      "test": "on-canvas dense picks agree with the ranked chooser, label survives keyboard zoom and resize",
+      "status": "passed",
+      "ms": 7581
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8446
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8601
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / 390 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8547
+    },
+    {
+      "engine": "chromium",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8602
+    },
+    {
+      "engine": "firefox",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8675
+    },
+    {
+      "engine": "webkit",
+      "section": "graphics.spec.ts / 360 px touch input",
+      "test": "mobile ISS, sheet stops, UTC controls, altitude cancel and apply, landscape",
+      "status": "passed",
+      "ms": 8488
+    },
+    {
+      "engine": "chromium",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · wait",
+      "status": "passed",
+      "ms": 2605
+    },
+    {
+      "engine": "firefox",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · wait",
+      "status": "passed",
+      "ms": 3938
+    },
+    {
+      "engine": "webkit",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · wait",
+      "status": "passed",
+      "ms": 2971
+    },
+    {
+      "engine": "chromium",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · pause",
+      "status": "passed",
+      "ms": 2788
+    },
+    {
+      "engine": "firefox",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · pause",
+      "status": "passed",
+      "ms": 3439
+    },
+    {
+      "engine": "webkit",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · pause",
+      "status": "passed",
+      "ms": 3214
+    },
+    {
+      "engine": "chromium",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · boundary",
+      "status": "passed",
+      "ms": 2720
+    },
+    {
+      "engine": "firefox",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · boundary",
+      "status": "passed",
+      "ms": 3210
+    },
+    {
+      "engine": "webkit",
+      "section": "handoff.spec.ts",
+      "test": "keep positions during a slow public update · boundary",
+      "status": "passed",
+      "ms": 3061
+    },
+    {
+      "engine": "chromium",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · adopt",
+      "status": "passed",
+      "ms": 3072
+    },
+    {
+      "engine": "firefox",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · adopt",
+      "status": "passed",
+      "ms": 4003
+    },
+    {
+      "engine": "webkit",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · adopt",
+      "status": "passed",
+      "ms": 3274
+    },
+    {
+      "engine": "chromium",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · search",
+      "status": "passed",
+      "ms": 2953
+    },
+    {
+      "engine": "firefox",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · search",
+      "status": "passed",
+      "ms": 3250
+    },
+    {
+      "engine": "webkit",
+      "section": "handoff.spec.ts",
+      "test": "public worker can finish before the first demo · search",
+      "status": "passed",
+      "ms": 3398
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "static color changes reuse positions while altitude and seeks resample",
+      "status": "passed",
+      "ms": 2133
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "static color changes reuse positions while altitude and seeks resample",
+      "status": "passed",
+      "ms": 2827
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "static color changes reuse positions while altitude and seeks resample",
+      "status": "passed",
+      "ms": 2943
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 12233
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 12263
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "Guest to ISS, UTC, orbit path, bookmark, Now and private shared scene",
+      "status": "passed",
+      "ms": 14636
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 8086
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 7204
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "brush preview is reversible, chart/list/pins agree with independent membership, keyboard recovers",
+      "status": "passed",
+      "ms": 7367
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 6369
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 6235
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "late feed preserves historical scene and interval, checks Skyfield pass and URL privacy",
+      "status": "passed",
+      "ms": 5660
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 4374
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 4714
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "private import, invalid data and delayed selection cannot leak into a scene",
+      "status": "passed",
+      "ms": 4353
+    },
+    {
+      "engine": "chromium",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 4775
+    },
+    {
+      "engine": "firefox",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 5490
+    },
+    {
+      "engine": "webkit",
+      "section": "journeys.spec.ts",
+      "test": "keyboard focus, stale search reveal, reverse playback, scope, color dimensions and shortcuts",
+      "status": "passed",
+      "ms": 5305
+    },
+    {
+      "engine": "chromium",
+      "section": "load-views.spec.ts",
+      "test": "the first workspace download is modal and cancellable by keyboard or button",
+      "status": "passed",
+      "ms": 3746
+    },
+    {
+      "engine": "firefox",
+      "section": "load-views.spec.ts",
+      "test": "the first workspace download is modal and cancellable by keyboard or button",
+      "status": "passed",
+      "ms": 4227
+    },
+    {
+      "engine": "webkit",
+      "section": "load-views.spec.ts",
+      "test": "the first workspace download is modal and cancellable by keyboard or button",
+      "status": "passed",
+      "ms": 4038
+    },
+    {
+      "engine": "chromium",
+      "section": "load-views.spec.ts",
+      "test": "moving focus during a download keeps it on the chosen control",
+      "status": "passed",
+      "ms": 2674
+    },
+    {
+      "engine": "firefox",
+      "section": "load-views.spec.ts",
+      "test": "moving focus during a download keeps it on the chosen control",
+      "status": "passed",
+      "ms": 3740
+    },
+    {
+      "engine": "webkit",
+      "section": "load-views.spec.ts",
+      "test": "moving focus during a download keeps it on the chosen control",
+      "status": "passed",
+      "ms": 3166
+    },
+    {
+      "engine": "chromium",
+      "section": "load-views.spec.ts",
+      "test": "a delayed Rankings module cannot steal a newer guide selection or keyboard focus",
+      "status": "passed",
+      "ms": 2838
+    },
+    {
+      "engine": "firefox",
+      "section": "load-views.spec.ts",
+      "test": "a delayed Rankings module cannot steal a newer guide selection or keyboard focus",
+      "status": "passed",
+      "ms": 3952
+    },
+    {
+      "engine": "webkit",
+      "section": "load-views.spec.ts",
+      "test": "a delayed Rankings module cannot steal a newer guide selection or keyboard focus",
+      "status": "passed",
+      "ms": 3859
+    },
+    {
+      "engine": "chromium",
+      "section": "load-views.spec.ts",
+      "test": "an unavailable workspace module leaves the atlas usable and reports the problem",
+      "status": "passed",
+      "ms": 2608
+    },
+    {
+      "engine": "firefox",
+      "section": "load-views.spec.ts",
+      "test": "an unavailable workspace module leaves the atlas usable and reports the problem",
+      "status": "passed",
+      "ms": 3733
+    },
+    {
+      "engine": "webkit",
+      "section": "load-views.spec.ts",
+      "test": "an unavailable workspace module leaves the atlas usable and reports the problem",
+      "status": "passed",
+      "ms": 3327
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 2646
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 3783
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "globe renders a visible station silhouette",
+      "status": "passed",
+      "ms": 3751
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 2752
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 3895
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "globe hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 4064
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 2038
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 2935
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "map renders a visible station silhouette",
+      "status": "passed",
+      "ms": 3432
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 2299
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 4175
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts",
+      "test": "map hover marks the object center and an off-center click selects it",
+      "status": "passed",
+      "ms": 3412
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 2442
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3093
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts / globe touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3313
+    },
+    {
+      "engine": "chromium",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 2306
+    },
+    {
+      "engine": "firefox",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 2913
+    },
+    {
+      "engine": "webkit",
+      "section": "markers.spec.ts / map touch picking",
+      "test": "a tap 20 CSS pixels from a marker selects the object",
+      "status": "passed",
+      "ms": 3693
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 2627
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 3568
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "resampling preserves static colors but updates filters and restored scenes",
+      "status": "passed",
+      "ms": 4254
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 4348
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 5180
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "both UTC cursors and the second readout match the direct marker at high rates",
+      "status": "passed",
+      "ms": 5334
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 3305
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 3996
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "catalog keeps virtual rows separate at 200% text, paging and sorting use the same members",
+      "status": "passed",
+      "ms": 4398
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 3508
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 4135
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts",
+      "test": "zoomed high-orbit follow keeps its effective camera on stop and link replay",
+      "status": "passed",
+      "ms": 5090
+    },
+    {
+      "engine": "chromium",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 2693
+    },
+    {
+      "engine": "firefox",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 3700
+    },
+    {
+      "engine": "webkit",
+      "section": "precision.spec.ts / direct globe manipulation",
+      "test": "a double tap zooms the globe and a Chromium two-touch pinch does not select objects",
+      "status": "passed",
+      "ms": 3382
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "directory preserves order across a worker batch boundary and an offline reload",
+      "status": "passed",
+      "ms": 3141
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "directory preserves order across a worker batch boundary and an offline reload",
+      "status": "passed",
+      "ms": 4487
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "directory preserves order across a worker batch boundary and an offline reload",
+      "status": "passed",
+      "ms": 4937
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "directory searches all identities without offering positions for catalog-only records",
+      "status": "passed",
+      "ms": 3783
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "directory searches all identities without offering positions for catalog-only records",
+      "status": "passed",
+      "ms": 4799
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "directory searches all identities without offering positions for catalog-only records",
+      "status": "passed",
+      "ms": 5350
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "an unplaced fragment retains its origin, catalog status and references on a phone",
+      "status": "passed",
+      "ms": 2887
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "an unplaced fragment retains its origin, catalog status and references on a phone",
+      "status": "passed",
+      "ms": 3872
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "an unplaced fragment retains its origin, catalog status and references on a phone",
+      "status": "passed",
+      "ms": 4104
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "a cataloged fragment links back to the exact rocket stage through directory, atlas, rankings and study",
+      "status": "passed",
+      "ms": 3601
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "a cataloged fragment links back to the exact rocket stage through directory, atlas, rankings and study",
+      "status": "passed",
+      "ms": 4945
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "a cataloged fragment links back to the exact rocket stage through directory, atlas, rankings and study",
+      "status": "passed",
+      "ms": 5273
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "mission history is distinct from the reported status and provisional IDs cannot be bookmarked",
+      "status": "passed",
+      "ms": 3776
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "mission history is distinct from the reported status and provisional IDs cannot be bookmarked",
+      "status": "passed",
+      "ms": 5325
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "mission history is distinct from the reported status and provisional IDs cannot be bookmarked",
+      "status": "passed",
+      "ms": 5188
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "directory filters by SATCAT activity independently of GP, source and object type",
+      "status": "passed",
+      "ms": 3405
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "directory filters by SATCAT activity independently of GP, source and object type",
+      "status": "passed",
+      "ms": 4908
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "directory filters by SATCAT activity independently of GP, source and object type",
+      "status": "passed",
+      "ms": 4922
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "phone rankings distinguish the expired track from the catalog-only payload and open the matching directory",
+      "status": "passed",
+      "ms": 2760
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "phone rankings distinguish the expired track from the catalog-only payload and open the matching directory",
+      "status": "passed",
+      "ms": 4246
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "phone rankings distinguish the expired track from the catalog-only payload and open the matching directory",
+      "status": "passed",
+      "ms": 3970
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "tracked archive stays inspectable when its epoch falls outside the globe window",
+      "status": "passed",
+      "ms": 3044
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "tracked archive stays inspectable when its epoch falls outside the globe window",
+      "status": "passed",
+      "ms": 5342
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "tracked archive stays inspectable when its epoch falls outside the globe window",
+      "status": "passed",
+      "ms": 11358
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "ranking a payload status filters the atlas, keeps unknowns separate and exposes element origin",
+      "status": "passed",
+      "ms": 3667
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "ranking a payload status filters the atlas, keeps unknowns separate and exposes element origin",
+      "status": "passed",
+      "ms": 6676
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "ranking a payload status filters the atlas, keeps unknowns separate and exposes element origin",
+      "status": "passed",
+      "ms": 18367
+    },
+    {
+      "engine": "chromium",
+      "section": "public.spec.ts",
+      "test": "the search box hands off a missing orbit to the full catalog and history",
+      "status": "passed",
+      "ms": 2557
+    },
+    {
+      "engine": "firefox",
+      "section": "public.spec.ts",
+      "test": "the search box hands off a missing orbit to the full catalog and history",
+      "status": "passed",
+      "ms": 4168
+    },
+    {
+      "engine": "webkit",
+      "section": "public.spec.ts",
+      "test": "the search box hands off a missing orbit to the full catalog and history",
+      "status": "passed",
+      "ms": 8796
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a previous installation can open and migrate its verified public catalog offline",
+      "status": "passed",
+      "ms": 3037
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a previous installation can open and migrate its verified public catalog offline",
+      "status": "passed",
+      "ms": 4720
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a previous installation can open and migrate its verified public catalog offline",
+      "status": "passed",
+      "ms": 10526
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 2425
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 3375
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "manifest polls leave an in-flight public transfer intact and refuse automatic downgrades",
+      "status": "passed",
+      "ms": 8983
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · download",
+      "status": "passed",
+      "ms": 1874
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · download",
+      "status": "passed",
+      "ms": 3239
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · download",
+      "status": "passed",
+      "ms": 4332
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · cached fallback",
+      "status": "passed",
+      "ms": 3198
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · cached fallback",
+      "status": "passed",
+      "ms": 5387
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · cached fallback",
+      "status": "passed",
+      "ms": 12512
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · pause",
+      "status": "passed",
+      "ms": 2463
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · pause",
+      "status": "passed",
+      "ms": 3277
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · pause",
+      "status": "passed",
+      "ms": 3423
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · search",
+      "status": "passed",
+      "ms": 2345
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · search",
+      "status": "passed",
+      "ms": 3485
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · search",
+      "status": "passed",
+      "ms": 3607
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · seek",
+      "status": "passed",
+      "ms": 1789
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · seek",
+      "status": "passed",
+      "ms": 4389
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a failed startup demo releases the pending public catalog · seek",
+      "status": "passed",
+      "ms": 5984
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "matching saved bytes skip a second transfer, damaged bytes are repaired once",
+      "status": "passed",
+      "ms": 4728
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "matching saved bytes skip a second transfer, damaged bytes are repaired once",
+      "status": "passed",
+      "ms": 9757
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "matching saved bytes skip a second transfer, damaged bytes are repaired once",
+      "status": "passed",
+      "ms": 24000
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a changed copy",
+      "status": "passed",
+      "ms": 5795
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a changed copy",
+      "status": "passed",
+      "ms": 9097
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a changed copy",
+      "status": "passed",
+      "ms": 14069
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a missing copy",
+      "status": "passed",
+      "ms": 5993
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a missing copy",
+      "status": "passed",
+      "ms": 8743
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a missing copy",
+      "status": "passed",
+      "ms": 12093
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a mismatched copy",
+      "status": "passed",
+      "ms": 6157
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a mismatched copy",
+      "status": "passed",
+      "ms": 8496
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "restart prefers newer verified browser data and repairs a mismatched copy",
+      "status": "passed",
+      "ms": 11994
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "opening an older edition leaves an intact newer offline copy in place",
+      "status": "passed",
+      "ms": 3428
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "opening an older edition leaves an intact newer offline copy in place",
+      "status": "passed",
+      "ms": 5274
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "opening an older edition leaves an intact newer offline copy in place",
+      "status": "passed",
+      "ms": 7407
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 4001
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 5405
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a broken new public edition preserves the last verified stored edition on untouched startup",
+      "status": "passed",
+      "ms": 9165
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 3418
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 4214
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "a later object selection supersedes an explicit source switch",
+      "status": "passed",
+      "ms": 5376
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 2959
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 3827
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "short desktop shows a stale warning, source and epoch together before scrolling",
+      "status": "passed",
+      "ms": 4963
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 3085
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 4834
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "an expired public snapshot offers an explicit jump near epoch without changing Now",
+      "status": "passed",
+      "ms": 6214
+    },
+    {
+      "engine": "chromium",
+      "section": "recovery.spec.ts",
+      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "status": "passed",
+      "ms": 3033
+    },
+    {
+      "engine": "firefox",
+      "section": "recovery.spec.ts",
+      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "status": "passed",
+      "ms": 5369
+    },
+    {
+      "engine": "webkit",
+      "section": "recovery.spec.ts",
+      "test": "map picking uses the edited elevation and refreshes the prediction after leaving its time span",
+      "status": "passed",
+      "ms": 6350
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "existing profiles, lessons and shared scenes survive the name change",
+      "status": "passed",
+      "ms": 3437
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "existing profiles, lessons and shared scenes survive the name change",
+      "status": "passed",
+      "ms": 5570
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "existing profiles, lessons and shared scenes survive the name change",
+      "status": "passed",
+      "ms": 7881
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
+      "status": "passed",
+      "ms": 3618
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
+      "status": "passed",
+      "ms": 5724
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "an offline restart reads IndexedDB without re-requesting the snapshot and preserves an explicit choice",
+      "status": "passed",
+      "ms": 7863
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+      "status": "passed",
+      "ms": 5486
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+      "status": "passed",
+      "ms": 7454
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+      "status": "passed",
+      "ms": 8682
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "a missing shared edition labels the substitute only after the demo is ready",
+      "status": "passed",
+      "ms": 3371
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "a missing shared edition labels the substitute only after the demo is ready",
+      "status": "passed",
+      "ms": 4857
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "a missing shared edition labels the substitute only after the demo is ready",
+      "status": "passed",
+      "ms": 6089
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
+      "status": "passed",
+      "ms": 6615
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
+      "status": "passed",
+      "ms": 8068
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "profile, saved filter and scene survive local export/import and reject unrelated fields",
+      "status": "passed",
+      "ms": 10559
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
+      "status": "passed",
+      "ms": 5679
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
+      "status": "passed",
+      "ms": 8738
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "paused fast playback, exact model boundary, midnight and interrupted orbit preview agree",
+      "status": "passed",
+      "ms": 13681
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "manual observer wins over a delayed device callback and Home protects the camera",
+      "status": "passed",
+      "ms": 2987
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "manual observer wins over a delayed device callback and Home protects the camera",
+      "status": "passed",
+      "ms": 4970
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "manual observer wins over a delayed device callback and Home protects the camera",
+      "status": "passed",
+      "ms": 6554
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "restoring the active saved scene supersedes an explicit source request in flight",
+      "status": "passed",
+      "ms": 3261
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "restoring the active saved scene supersedes an explicit source request in flight",
+      "status": "passed",
+      "ms": 4526
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "restoring the active saved scene supersedes an explicit source request in flight",
+      "status": "passed",
+      "ms": 5902
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
+      "status": "passed",
+      "ms": 2035
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
+      "status": "passed",
+      "ms": 3043
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "a failed import before startup cannot strand an empty globe and startup preserves pause",
+      "status": "passed",
+      "ms": 4252
+    },
+    {
+      "engine": "chromium",
+      "section": "resilience.spec.ts",
+      "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
+      "status": "passed",
+      "ms": 516
+    },
+    {
+      "engine": "firefox",
+      "section": "resilience.spec.ts",
+      "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
+      "status": "passed",
+      "ms": 1720
+    },
+    {
+      "engine": "webkit",
+      "section": "resilience.spec.ts",
+      "test": "same-origin service denies undocumented endpoints, cross-site reads, secrets and uploads",
+      "status": "passed",
+      "ms": 955
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 5656
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 7197
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "orbit indicators, guided comparisons, Earth rotation and exact catalog filtering",
+      "status": "passed",
+      "ms": 10198
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 5574
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 8080
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "debris parent ranking separates fragments from the same event, with a direct return to the source",
+      "status": "passed",
+      "ms": 11507
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 6539
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 8292
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "public association ranks, exact category counts, red debris, object lineage and scene restoration",
+      "status": "passed",
+      "ms": 17004
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 2875
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 4150
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "globe rankings carry an unapplied altitude window into the selected group",
+      "status": "passed",
+      "ms": 7110
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 3559
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 4649
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "a roster selection keeps the chosen preview instead of disappearing at the previous bounds",
+      "status": "passed",
+      "ms": 6181
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 3687
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 4992
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "a saved organization search does not silently expand on a different source",
+      "status": "passed",
+      "ms": 6488
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 3680
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 4964
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "study links distinguish inclined GSO from GEO, account for missing rows and split the polar track",
+      "status": "passed",
+      "ms": 7191
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 6622
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 7825
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "study guide links, glossary, answer feedback, bookmarks, and private local progress",
+      "status": "passed",
+      "ms": 10313
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 2125
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 2868
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "original version of the offline demo remains reproducible alongside the new deep orbit examples",
+      "status": "passed",
+      "ms": 3737
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "phone ranking panels return keyboard focus to their own opener",
+      "status": "passed",
+      "ms": 2597
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "phone ranking panels return keyboard focus to their own opener",
+      "status": "passed",
+      "ms": 3439
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "phone ranking panels return keyboard focus to their own opener",
+      "status": "passed",
+      "ms": 4496
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 8557
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 9191
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "large text and narrow workspaces keep counts, labels and lessons readable",
+      "status": "passed",
+      "ms": 10052
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 7312
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 10749
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts",
+      "test": "keyboard and WCAG inspection across desktop and mobile workspaces",
+      "status": "passed",
+      "ms": 21578
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "counts a single rocket body and distinguishes one fragment from several",
+      "status": "passed",
+      "ms": 2538
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "counts a single rocket body and distinguishes one fragment from several",
+      "status": "passed",
+      "ms": 4203
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "counts a single rocket body and distinguishes one fragment from several",
+      "status": "passed",
+      "ms": 4707
+    },
+    {
+      "engine": "chromium",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 4031
+    },
+    {
+      "engine": "firefox",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 4615
+    },
+    {
+      "engine": "webkit",
+      "section": "workspace.spec.ts / phone study and rankings",
+      "test": "opens interactive diagrams and turns a ranking into a real selection",
+      "status": "passed",
+      "ms": 6706
+    }
+  ]
+}
