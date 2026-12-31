@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { networkInterfaces, tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Ledger } from '../server/providers/cache'
@@ -205,6 +205,22 @@ try {
   assert.equal(saved.comparison?.added.total, 0)
   assert.equal(saved.comparison?.removed.total, 0)
   assert.deepEqual(saved.comparison?.epochs, { newer: 1042, older: 0, same: 0, excluded: 0 })
+  const names = ['localhost']
+  if (
+    Object.values(networkInterfaces())
+      .flat()
+      .some((ip) => ip?.internal && ip.address === '::1')
+  )
+    names.push('[::1]')
+  for (const address of names) {
+    const local = peer.origin.replace('127.0.0.1', address)
+    const response = await fetch(`${local}/api/manifest`, {
+      headers: { Origin: local },
+      redirect: 'error',
+    })
+    assert.equal(response.status, 200)
+    assert.deepEqual((await response.json()).manifest, latest.manifest)
+  }
   const endpoint = `${peer.origin}/api/editions`
   for (const term of [
     '?object=',

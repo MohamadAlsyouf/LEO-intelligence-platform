@@ -1,11 +1,12 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { createHash } from 'node:crypto'
+import { once } from 'node:events'
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { resolve, extname, sep } from 'node:path'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { extname, resolve, sep } from 'node:path'
+import { loadEnvFile } from 'node:process'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
-import { loadEnvFile } from 'node:process'
-import { existsSync } from 'node:fs'
 import type { createProvider } from './providers'
 
 if (existsSync('.env')) loadEnvFile()
@@ -16,13 +17,17 @@ const disabled = process.env.LEO_TO_GEO_OFFLINE === '1' || Boolean(process.env.C
 const cacheOnly = process.env.LEO_TO_GEO_CACHE_ONLY === '1'
 const port = Number(process.env.PORT ?? (dev ? 5173 : 4173))
 const host = '127.0.0.1'
+const loopback = new Set([`http://localhost:${port}`, `http://${host}:${port}`, `http://[::1]:${port}`])
 const compress = promisify(gzip)
 const baseline = process.argv.includes('--baseline')
 const dist = resolve(baseline ? '.cache/baseline' : 'dist')
 const favicon = baseline ? `${(await import('../src/core/legacy')).legacyPrefix}.svg` : 'leo-to-geo.svg'
 const cacheDir = resolve(process.env.LEO_TO_GEO_CACHE_DIR || '.cache/catalog')
 const additional = process.env.LEO_TO_GEO_ORIGIN ? new URL(process.env.LEO_TO_GEO_ORIGIN) : undefined
-if (additional && (additional.origin !== process.env.LEO_TO_GEO_ORIGIN || additional.protocol !== 'https:'))
+if (
+  additional &&
+  (additional.origin !== process.env.LEO_TO_GEO_ORIGIN || additional.protocol !== 'https:')
+)
   throw Error('LEO_TO_GEO_ORIGIN must be an HTTPS origin with no path or trailing slash.')
 for (const folder of [resolve('public'), resolve('dist'), dist]) {
   if ((cacheDir + sep).toLowerCase().startsWith((folder + sep).toLowerCase()))
@@ -45,7 +50,8 @@ if (!disabled) {
   provider = createProvider({
     cacheDir,
     catalog: process.env.LEO_TO_GEO_CATALOG === 'groups' ? 'groups' : 'public',
-    debris: process.env.LEO_TO_GEO_DEBRIS === 'iridium' ? 'iridium' : process.env.LEO_TO_GEO_DEBRIS !== '0',
+    debris:
+      process.env.LEO_TO_GEO_DEBRIS === 'iridium' ? 'iridium' : process.env.LEO_TO_GEO_DEBRIS !== '0',
     satcat: process.env.LEO_TO_GEO_SATCAT !== '0',
   })
 }
@@ -155,7 +161,7 @@ async function start() {
     const proxy = additional && !dev && additional.host === req.headers.host
     const origin = proxy ? additional.origin : `http://${req.headers.host}`
     if (
-      (!proxy && ![`http://localhost:${port}`, `http://${host}:${port}`].includes(origin)) ||
+      (!proxy && !loopback.has(origin)) ||
       (req.headers.origin && req.headers.origin !== origin) ||
       (req.headers['sec-fetch-site'] === 'cross-site' && req.url?.startsWith('/api/'))
     ) {
@@ -250,16 +256,35 @@ async function start() {
       local.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
     )
   }
-  server.on('request', (req, res) =>
+  const respond = (req: IncomingMessage, res: ServerResponse) =>
     handler(req, res).catch(() => {
       if (!res.headersSent) res.writeHead(500)
       res.end('Local service error')
-    }),
-  )
-  server.listen(port, host, () => {
-    console.log(`LEO to GEO  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
-    if (provider && !cacheOnly) void update()
-  })
+    })
+  server.on('request', respond)
+  // Some hosts resolve localhost exclusively to ::1. Keep both listeners
+  // on explicit loopback addresses and share the one provider and scheduler.
+  server.listen(port, host)
+  await once(server, 'listening')
+  const ipv6 = createServer(respond)
+  if (vite) {
+    ipv6.on('upgrade', (request, socket, head) => {
+      if (!server.emit('upgrade', request, socket, head)) socket.destroy()
+    })
+  }
+  try {
+    ipv6.listen({ port, host: '::1', ipv6Only: true })
+    await once(ipv6, 'listening')
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    if (
+      !['EAFNOSUPPORT', 'EADDRNOTAVAIL', 'EPROTONOSUPPORT', 'EADDRINUSE', 'EACCES'].includes(code ?? '')
+    )
+      throw error
+    console.warn('IPv6 loopback unavailable. Use the IPv4 address below.')
+  }
+  console.log(`LEO to GEO  http://${host}:${port}/  ${dev ? 'development' : 'production'}`)
+  if (provider && !cacheOnly) void update()
 }
 
 let updating = false
