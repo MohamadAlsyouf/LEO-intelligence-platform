@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_IMPORT_BYTES, parseGP } from '../../src/catalog'
 import { insertGP } from '../../src/catalog/gp'
 import { validateTLE } from '../../src/catalog/tle'
+import { createOrbit, stateAt } from '../../src/physics/orbit'
 import type { GPRecord } from '../../src/shared'
 
 const file = readFileSync('tests/fixtures/tiny.csv', 'utf8').trimEnd()
@@ -91,6 +92,19 @@ describe('CelesTrak GP normalization', () => {
     )
     expect(parsed.records.map((v) => v.name)).toEqual(['LEO to GEO, "TEST" B', 'LEO to GEO, TEST'])
     expect(parsed.rejected).toBe(0)
+  })
+
+  it('initializes all accepted classifications without mutating the source elements', () => {
+    const states = ['U', 'C', 'S'].map((classification) => {
+      const [record] = parseRows({ CLASSIFICATION_TYPE: classification }).records
+      Object.freeze(record.omm)
+      const state = stateAt(createOrbit(record), record.epoch)
+      expect(state).not.toBeNull()
+      expect(record.omm.CLASSIFICATION_TYPE).toBe(classification)
+      return state
+    })
+    expect(states[1]).toEqual(states[0])
+    expect(states[2]).toEqual(states[0])
   })
 
   it('retains the newest epoch and combines group membership on duplicate IDs', () => {

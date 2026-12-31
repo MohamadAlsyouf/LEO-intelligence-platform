@@ -8,6 +8,7 @@ import {
   geodeticToEcf,
   gstime,
   json2satrec,
+  type OMMJsonObject,
   type PositionAndVelocity,
   radiansLat,
   radiansLong,
@@ -44,11 +45,13 @@ export function createOrbit({ omm, id, epoch }: GPRecord): SatRec {
   )
     throw new RangeError('Invalid mean elements')
   const cls = omm.CLASSIFICATION_TYPE
-  const sat = json2satrec({
-    ...omm,
-    EPHEMERIS_TYPE: 0,
-    CLASSIFICATION_TYPE: cls === 'U' || cls === 'C' ? cls : undefined,
-  })
+  // The frame and ephemeris type are checked above. satellite.js reads the
+  // elements into a separate SatRec. Only strip unsupported classifications.
+  const sat = json2satrec(
+    cls === 'U' || cls === 'C'
+      ? (omm as OMMJsonObject)
+      : { ...omm, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: undefined },
+  )
   if (
     sat.error ||
     !Number.isFinite(sat.jdsatepoch + sat.a) ||
