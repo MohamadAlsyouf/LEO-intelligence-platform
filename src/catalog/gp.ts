@@ -1,5 +1,5 @@
 import type { Category, GPRecord, Omm } from '../shared'
-import { csvObjects } from './csv'
+import { CsvReader } from './csv'
 import { validateTLE } from './tle'
 import { operationCode } from './operations'
 
@@ -96,8 +96,12 @@ export function normalizeOmm(row: Fields, compact: boolean): Omm {
   }
   const classification = cleanLabel(row.CLASSIFICATION_TYPE, 1)
   if (!/^[UCS]$/.test(classification)) throw new Error('Invalid CLASSIFICATION_TYPE')
+  // Materialize the complete shape at once on both the GP and snapshot paths.
   const omm: Omm = {
-    ...celesTrakDefaults,
+    CENTER_NAME: celesTrakDefaults.CENTER_NAME,
+    REF_FRAME: celesTrakDefaults.REF_FRAME,
+    TIME_SYSTEM: celesTrakDefaults.TIME_SYSTEM,
+    MEAN_ELEMENT_THEORY: celesTrakDefaults.MEAN_ELEMENT_THEORY,
     OBJECT_NAME: cleanLabel(row.OBJECT_NAME, 160),
     OBJECT_ID: cleanLabel(row.OBJECT_ID, 40),
     NORAD_CAT_ID: id,
@@ -153,42 +157,105 @@ export function insertGP(index: Map<string, GPRecord>, record: GPRecord): boolea
   return false
 }
 
-export function parseGP(text: string, group: string): ParsedGP {
-  if (text.length > MAX_IMPORT_BYTES || new TextEncoder().encode(text).length > MAX_IMPORT_BYTES) {
-    throw new Error('GP file exceeds 32 MiB')
+function jsonRows(input: string): unknown[] {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(input)
+  } catch {
+    throw new Error('Invalid GP JSON')
   }
-  const input = text.trimStart()
-  if (!input) throw new Error('Empty GP file')
-  if (!cleanLabel(group, 64)) throw new Error('Missing group')
-  let items: Iterable<unknown>
-  if (input.startsWith('[') || input.startsWith('{')) {
-    let parsed: unknown
-    try {
-      parsed = JSON.parse(input)
-    } catch {
-      throw new Error('Invalid GP JSON')
-    }
-    if (Array.isArray(parsed) && parsed.length > MAX_RECORDS)
-      throw new Error('GP file exceeds 125,000 rows')
-    items = Array.isArray(parsed) ? parsed : [parsed]
-  } else {
-    items = csvObjects(input)
+  if (Array.isArray(parsed) && parsed.length > MAX_RECORDS)
+    throw new Error('GP file exceeds 125,000 rows')
+  return Array.isArray(parsed) ? parsed : [parsed]
+}
+
+// Both local files and server downloads use the same validation, rejection
+// counts and newest-epoch rule, including duplicates in different blocks.
+class GPReader {
+  private index = new Map<string, GPRecord>()
+  private reasons: Record<string, number> = {}
+  private count = 0
+  private csv?: CsvReader
+  private json?: string
+
+  constructor(private group: string) {
+    if (!cleanLabel(group, 64)) throw new Error('Missing group')
   }
 
-  const index = new Map<string, GPRecord>()
-  const reasons: Record<string, number> = {}
-  let count = 0
-  for (const item of items) {
-    if (++count > MAX_RECORDS) throw new Error('GP file exceeds 125,000 rows')
-    try {
-      if (!insertGP(index, gpRecord(item, group))) {
-        reasons['Duplicate NORAD ID'] = (reasons['Duplicate NORAD ID'] ?? 0) + 1
+  read(text: string, final: boolean) {
+    if (!this.csv && this.json === undefined) {
+      text = text.trimStart()
+      if (!text) {
+        if (final) throw new Error('Empty GP file')
+        return
       }
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : 'Invalid GP row'
-      reasons[reason] = (reasons[reason] ?? 0) + 1
+      if (text.startsWith('[') || text.startsWith('{')) this.json = ''
+      else this.csv = new CsvReader({ reuseRow: true })
+    }
+    let items: Iterable<unknown>
+    if (this.csv) {
+      items = this.csv.read(text, final)
+    } else {
+      this.json = (this.json ?? '') + text
+      if (!final) return
+      items = jsonRows(this.json)
+    }
+    const { index, group, reasons } = this
+    for (const item of items) {
+      if (++this.count > MAX_RECORDS) throw new Error('GP file exceeds 125,000 rows')
+      try {
+        if (!insertGP(index, gpRecord(item, group))) {
+          reasons['Duplicate NORAD ID'] = (reasons['Duplicate NORAD ID'] ?? 0) + 1
+        }
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : 'Invalid GP row'
+        reasons[reason] = (reasons[reason] ?? 0) + 1
+      }
     }
   }
-  if (!count) throw new Error('No GP rows')
-  return { records: Array.from(index.values()), rejected: count - index.size, reasons }
+
+  finish(): ParsedGP {
+    if (!this.count) throw new Error('No GP rows')
+    return {
+      records: Array.from(this.index.values()),
+      rejected: this.count - this.index.size,
+      reasons: this.reasons,
+    }
+  }
+}
+
+export function parseGP(text: string, group: string): ParsedGP {
+  // One UTF-16 code unit takes at most three UTF-8 bytes, including replacements.
+  if (
+    text.length > MAX_IMPORT_BYTES ||
+    (text.length * 3 > MAX_IMPORT_BYTES && new TextEncoder().encode(text).length > MAX_IMPORT_BYTES)
+  ) {
+    throw new Error('GP file exceeds 32 MiB')
+  }
+  const reader = new GPReader(group)
+  reader.read(text, true)
+  return reader.finish()
+}
+
+/** Decode complete CSV records while bytes arrive. No partial catalog is published. */
+export async function parseGPStream(stream: ReadableStream<Uint8Array>, group: string) {
+  const gp = new GPReader(group)
+  const reader = stream.getReader()
+  const decoder = new TextDecoder('utf-8', { fatal: true })
+  let bytes = 0
+  try {
+    for (;;) {
+      const { value, done } = await reader.read()
+      bytes += value?.byteLength ?? 0
+      if (bytes > MAX_IMPORT_BYTES) throw new Error('GP file exceeds 32 MiB')
+      gp.read(decoder.decode(value, { stream: !done }), done)
+      if (done) return { ...gp.finish(), bytes }
+    }
+  } catch (error) {
+    // Reporting a malformed file cannot depend on a remote producer closing.
+    void reader.cancel().catch(() => {})
+    throw error
+  } finally {
+    reader.releaseLock()
+  }
 }

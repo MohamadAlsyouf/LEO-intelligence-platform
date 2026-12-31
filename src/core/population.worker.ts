@@ -1,5 +1,5 @@
 import type { SatRec } from 'satellite.js'
-import { MAX_IMPORT_BYTES, MAX_SNAPSHOT_BYTES, parseGP, validatePublicBytes } from '../catalog'
+import { MAX_IMPORT_BYTES, MAX_SNAPSHOT_BYTES, parseGPStream, validatePublicBytes } from '../catalog'
 import { createOrbit, meanOrbit, stateInto } from '../physics'
 import type { Entry, Snapshot } from '../shared'
 import type { Source, WorkerReply, WorkerRequest } from './buffers'
@@ -34,9 +34,9 @@ async function load(source: Source): Promise<Snapshot> {
         redirect: 'error',
         signal: AbortSignal.timeout(20000),
       })
-      if (!response.ok) throw Error('The transfer benchmark requires the local benchmark runner.')
-      const csv = await response.text()
-      const { records, rejected } = parseGP(csv, 'Synthetic benchmark')
+      if (!response.ok || !response.body)
+        throw Error('The transfer benchmark requires the local benchmark runner.')
+      const { records, rejected, bytes } = await parseGPStream(response.body, 'Synthetic benchmark')
       if (rejected || records.length !== source.count) throw Error('Incomplete benchmark snapshot.')
       return fromRecords(
         records,
@@ -48,12 +48,12 @@ async function load(source: Source): Promise<Snapshot> {
           fetched: DEMO_UTC,
         },
         0,
-        csv.length,
+        bytes,
       )
     }
     case 'import': {
       if (source.file.size > MAX_IMPORT_BYTES) throw Error('File exceeds the 32 MiB import limit.')
-      const { records, rejected, reasons } = parseGP(await source.file.text(), 'Local import')
+      const { records, rejected, reasons } = await parseGPStream(source.file.stream(), 'Local import')
       if (!records.length)
         throw Error('No usable GP elements. Check the CSV or OMM JSON fields and frame.')
       for (const [reason, n] of Object.entries(reasons)) issues.push(`${n} × ${reason}`)

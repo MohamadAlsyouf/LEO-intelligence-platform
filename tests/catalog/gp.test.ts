@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { MAX_IMPORT_BYTES, parseGP } from '../../src/catalog'
+import { MAX_IMPORT_BYTES, parseGP, parseGPStream } from '../../src/catalog'
+import { csvObjects } from '../../src/catalog/csv'
 import { insertGP } from '../../src/catalog/gp'
 import { validateTLE } from '../../src/catalog/tle'
 import { createOrbit, stateAt } from '../../src/physics/orbit'
@@ -31,6 +32,92 @@ const example = {
 function parseRows(...overrides: Record<string, unknown>[]) {
   return parseGP(JSON.stringify(overrides.map((fields) => ({ ...example, ...fields }))), 'import')
 }
+
+function chunks(text: string, size: number) {
+  const bytes = new TextEncoder().encode(text)
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (let i = 0; i < bytes.length; i += size) controller.enqueue(bytes.subarray(i, i + size))
+      controller.close()
+    },
+  })
+}
+
+describe('streamed GP inputs', () => {
+  it.each([1, 2, 7, 47, 211, 64_000])('matches complete parsing in %i-byte blocks', async (size) => {
+    const quoted = row.replace('"LEO to GEO, TEST"', '"Diego, ""Lúnă"" 🛰\r\nB"')
+    const later = quoted.replace('123456', '223456')
+    const csv = [
+      `\uFEFF  \r\n${header}`,
+      quoted,
+      'bad,row',
+      row.replace('900000001', '2'),
+      later,
+      row.replace('900000001', '3').replace('15.06', 'NaN'),
+    ].join('\r\n')
+    const json = ` \n${JSON.stringify([example, { ...example, NORAD_CAT_ID: '2', OBJECT_NAME: 'Lūna' }])}`
+    for (const input of [csv, csv.replaceAll('\r\n', '\r'), json, JSON.stringify(example)]) {
+      const parsed = await parseGPStream(chunks(input, size), 'import')
+      expect(parsed).toEqual({ ...parseGP(input, 'import'), bytes: Buffer.byteLength(input) })
+    }
+  })
+
+  it.each([
+    [`${file}\n"broken`, 'Unterminated CSV quote'],
+    [`${file}\n"unexpected"suffix`, 'Malformed CSV quote'],
+    [`${file}\n${'x'.repeat(4097)}`, 'CSV field too long'],
+    ['[{', 'Invalid GP JSON'],
+    ['  \t\n', 'Empty GP file'],
+  ])('rejects a broken final block without accepting a partial file (%#)', async (text, reason) => {
+    await expect(parseGPStream(chunks(text, 19), 'import')).rejects.toThrow(reason)
+  })
+
+  it('stops an oversized stream and releases its reader', async () => {
+    let canceled = false
+    const block = new Uint8Array(1024 * 1024).fill(32)
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        controller.enqueue(block)
+      },
+      cancel() {
+        canceled = true
+      },
+    })
+    await expect(parseGPStream(stream, 'import')).rejects.toThrow('GP file exceeds 32 MiB')
+    expect(canceled).toBe(true)
+    expect(stream.locked).toBe(false)
+  })
+
+  it('releases a failed read before the producer finishes canceling', async () => {
+    let finish!: () => void
+    const closing = new Promise<void>((resolve) => {
+      finish = resolve
+    })
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('BAD HEADER\n'))
+      },
+      cancel: () => closing,
+    })
+    try {
+      await expect(parseGPStream(stream, 'import')).rejects.toThrow('Expected a GP CSV header')
+      expect(stream.locked).toBe(false)
+    } finally {
+      finish()
+    }
+  })
+
+  it('rejects a truncated UTF-8 sequence even after a complete GP row', async () => {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(`${file}\n`))
+        controller.enqueue(new Uint8Array([0xe2, 0x82]))
+        controller.close()
+      },
+    })
+    await expect(parseGPStream(stream, 'import')).rejects.toThrow()
+  })
+})
 
 describe('CelesTrak GP normalization', () => {
   it('parses equivalent CSV and OMM JSON and keeps sub-millisecond precision', () => {
@@ -92,6 +179,32 @@ describe('CelesTrak GP normalization', () => {
     )
     expect(parsed.records.map((v) => v.name)).toEqual(['LEO to GEO, "TEST" B', 'LEO to GEO, TEST'])
     expect(parsed.rejected).toBe(0)
+  })
+
+  it('keeps CSV rows independent, including across a rejected or shorter row', () => {
+    const input = [
+      `${header},OBJECT_TYPE,OWNER,__proto__`,
+      `${row},PAYLOAD,US,A`,
+      'invalid,row',
+      `${row.replace('900000001', '2')},DEB,,B`,
+    ].join('\n')
+    const [first, bad, last] = Array.from(csvObjects(input))
+    expect(bad).toBeNull()
+    expect(first).not.toBe(last)
+    expect(first?.OWNER).toBe('US')
+    expect(last?.OWNER).toBe('')
+    expect(Object.getPrototypeOf(first)).toBeNull()
+    const result = parseGP(input, 'test')
+    expect(result.rejected).toBe(1)
+    expect(result.records).toMatchObject([
+      { id: '900000001', owner: 'US', category: 'Payload', omm: { NORAD_CAT_ID: '900000001' } },
+      { id: '2', owner: null, category: 'Debris', omm: { NORAD_CAT_ID: '2' } },
+    ])
+  })
+
+  it('applies the byte limit to multibyte GP inputs before parsing', () => {
+    const wide = '€'.repeat(Math.floor(MAX_IMPORT_BYTES / 3) + 1)
+    expect(() => parseGP(wide, 'import')).toThrow('GP file exceeds 32 MiB')
   })
 
   it('initializes all accepted classifications without mutating the source elements', () => {
