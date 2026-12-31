@@ -193,6 +193,26 @@ describe('SATCAT attribution', () => {
     }
   })
 
+  it('identifies Tiangong only for compatible Tianhe records', () => {
+    const core = sample({
+      id: '48274',
+      name: 'CSS (TIANHE)',
+      designator: '2021-035A',
+      owner: 'PRC',
+    })
+    expect(publicRow(core)).toMatchObject({
+      evidence: 'identity',
+      organization: { id: 'cmsa', kind: 'agency' },
+      country: { name: 'China' },
+    })
+    expect(publicRow({ ...core, name: 'CSS (TIANHE-1)' }).organization?.id).toBe('cmsa')
+    expect(attribution(core, 'demo').organization).toBeNull()
+    expect(publicRow({ ...core, category: 'Debris' }).organization).toBeNull()
+    expect(publicRow({ ...core, owner: 'US' }).organization).toBeNull()
+    expect(publicRow({ ...core, designator: '2021-035B' }).organization).toBeNull()
+    expect(publicRow({ ...core, id: '100012' }).organization).toBeNull()
+  })
+
   it('keeps an observatory partnership distinct from a US source code', () => {
     const row = publicRow({ name: 'HST', id: '20580', designator: '1990-037B' })
     expect(row.country?.id).toBe('US')

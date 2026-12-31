@@ -1,3 +1,4 @@
+import { iss, tiangong } from '../catalog/stations'
 import { iridium, spacex } from './lineage'
 import type { Association, AttributionSource, ObjectIdentity, Organization } from './types'
 
@@ -659,7 +660,7 @@ const hubble: Association = {
   ],
 }
 
-const station: Association = {
+const issMission: Association = {
   evidence: 'identity',
   organization: { id: 'iss', name: 'ISS partnership', kind: 'joint' },
   organizationRole: 'mission',
@@ -673,15 +674,41 @@ const station: Association = {
   ],
 }
 
+const tiangongMission: Association = {
+  evidence: 'identity',
+  organization: { id: 'cmsa', name: 'China Manned Space Agency', kind: 'agency' },
+  organizationRole: 'mission',
+  lineage: null,
+  note: 'Tianhe is the core module of China’s Tiangong space station. The catalog uses its orbit to track the assembled station.',
+  sources: [
+    {
+      label: 'China Manned Space Agency · Tiangong and Tianhe',
+      url: 'https://en.cmse.gov.cn/news/201310/t20131031_44562.html',
+    },
+    {
+      label: 'CelesTrak · Space stations',
+      url: 'https://celestrak.org/Norad/elements/table.php?FORMAT=tle&GROUP=stations',
+    },
+  ],
+}
+
 export function mission(entry: ObjectIdentity, name: string, code: string): Association | undefined {
   if (entry.category !== 'Payload' && entry.category !== 'Unknown') return
   if (
-    entry.id === '25544' &&
-    entry.designator === '1998-067A' &&
+    entry.id === iss.id &&
+    entry.designator === iss.designator &&
     (!code || code === 'ISS') &&
     /^(?:ISS(?: \(ZARYA\))?|INTERNATIONAL SPACE STATION)$/.test(name)
   ) {
-    return station
+    return issMission
+  }
+  if (
+    entry.id === tiangong.id &&
+    entry.designator === tiangong.designator &&
+    (!code || code === 'PRC') &&
+    /^(?:CSS(?: \(TIANHE(?:-1)?\))?|TIANGONG|TIANHE(?:-1)?|CHINA SPACE STATION)$/.test(name)
+  ) {
+    return tiangongMission
   }
   if (
     entry.id === '20580' &&
