@@ -1,0 +1,261 @@
+{
+  "publication": "ct-a575a4028b9299906ce657dfddb35342",
+  "editions": [
+    {
+      "id": "ct-a575a4028b9299906ce657dfddb35342",
+      "at": "2026-12-31T02:05:25.709Z",
+      "tracks": 33142
+    },
+    {
+      "id": "ct-fd43052af112e02fa433d052144419d5",
+      "at": "2026-12-31T00:44:46.681Z",
+      "tracks": 33141
+    },
+    {
+      "id": "ct-b2bc040e2d146e230964e9a1dfffef52",
+      "at": "2026-12-30T22:44:38.215Z",
+      "tracks": 33141
+    }
+  ],
+  "stage": {
+    "id": "101779",
+    "current": "unplaced",
+    "earlierMatches": 2,
+    "epochUTC": "2026-12-29T13:10:31.955Z"
+  },
+  "provisional": {
+    "id": "270205",
+    "current": "absent",
+    "earlierMatches": 2
+  },
+  "epochs": {
+    "newer": 1610,
+    "older": 90,
+    "same": 30860,
+    "excluded": 579
+  },
+  "added": [
+    "69475",
+    "101845",
+    "101846"
+  ],
+  "removed": [
+    "101779",
+    "270205"
+  ],
+  "method": "Read-only calls to the local Node service using three identical retained editions. Each group timed the first history lookup and two repeat calls for stage 101779 and temporary number 270205. A second client requested the current manifest every 160 ms after the previous response until the first history read finished. First connection time is shown separately. The early runs overlapped other local development or browser work, so these single samples show service behavior, not a controlled comparison of scan times. No provider requests were made by the archive API. The last observation is a new production server in cache-only mode.",
+  "probes": [
+    {
+      "at": "2026-12-31T02:29:36.067Z",
+      "service": "Development loopback service",
+      "version": "on HTTP thread",
+      "lookupMs": [
+        4240,
+        11,
+        10
+      ],
+      "responseBytes": [
+        1235,
+        1613,
+        1605
+      ],
+      "manifestMs": [
+        115,
+        1419,
+        1112,
+        1164
+      ],
+      "firstMs": 115,
+      "maximumSubsequentMs": 1419
+    },
+    {
+      "at": "2026-12-31T02:31:07.298Z",
+      "service": "Local production service, pinned editions",
+      "version": "separate worker, full maps",
+      "lookupMs": [
+        5415,
+        11,
+        10
+      ],
+      "responseBytes": [
+        1235,
+        1613,
+        1605
+      ],
+      "manifestMs": [
+        167,
+        13,
+        11,
+        13,
+        14,
+        14,
+        13,
+        14,
+        15,
+        13,
+        12,
+        13,
+        10,
+        11,
+        12,
+        13,
+        9,
+        14,
+        10,
+        12,
+        18,
+        16,
+        14,
+        14,
+        11,
+        11,
+        12,
+        368
+      ],
+      "firstMs": 167,
+      "maximumSubsequentMs": 368
+    },
+    {
+      "at": "2026-12-31T02:31:59.263Z",
+      "service": "Local production service, pinned editions",
+      "version": "separate worker, compact index",
+      "lookupMs": [
+        5071,
+        12,
+        10
+      ],
+      "responseBytes": [
+        1235,
+        1613,
+        1605
+      ],
+      "manifestMs": [
+        283,
+        32,
+        14,
+        13,
+        14,
+        12,
+        13,
+        13,
+        15,
+        12,
+        15,
+        13,
+        9,
+        13,
+        11,
+        21,
+        14,
+        11,
+        12,
+        15,
+        12,
+        12,
+        10,
+        10,
+        10,
+        17,
+        9
+      ],
+      "firstMs": 283,
+      "maximumSubsequentMs": 32
+    },
+    {
+      "at": "2026-12-31T02:33:40.868Z",
+      "service": "Development loopback service",
+      "version": "compact index in development",
+      "lookupMs": [
+        6730,
+        6,
+        5
+      ],
+      "responseBytes": [
+        1235,
+        1613,
+        1605
+      ],
+      "manifestMs": [
+        156,
+        13,
+        15,
+        19,
+        10,
+        11,
+        13,
+        10,
+        12,
+        16,
+        9,
+        7,
+        8,
+        6,
+        7,
+        6,
+        11,
+        6,
+        17,
+        10,
+        12,
+        10,
+        14,
+        10,
+        11,
+        11,
+        11,
+        13,
+        8,
+        6,
+        16,
+        11,
+        12,
+        5,
+        5,
+        5,
+        7,
+        5
+      ],
+      "firstMs": 156,
+      "maximumSubsequentMs": 19
+    },
+    {
+      "at": "2026-12-31T03:01:21.497Z",
+      "service": "Local production service, pinned editions",
+      "version": "release verification",
+      "lookupMs": [
+        3573,
+        7,
+        5
+      ],
+      "responseBytes": [
+        1271,
+        1649,
+        1641
+      ],
+      "manifestMs": [
+        145,
+        24,
+        15,
+        19,
+        11,
+        9,
+        12,
+        13,
+        12,
+        11,
+        10,
+        8,
+        7,
+        10,
+        8,
+        9,
+        7,
+        7,
+        6,
+        8
+      ],
+      "firstMs": 145,
+      "maximumSubsequentMs": 24
+    }
+  ]
+}

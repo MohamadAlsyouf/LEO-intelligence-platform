@@ -1,0 +1,105 @@
+{
+  "prior": "ct-fd43052af112e02fa433d052144419d5",
+  "updated": "ct-a575a4028b9299906ce657dfddb35342",
+  "priorRun": "2026-12-30T1518Z",
+  "updatedRun": "2026-12-31T0114Z",
+  "assembled": "2026-12-31T02:05:25.709Z",
+  "comparison": {
+    "dataVersion": "2026-12-30.37cda64e8a",
+    "asOf": "2026-12-30T03:24:26Z",
+    "checked": "2026-12-31T02:07:55.074Z"
+  },
+  "retained": 33139,
+  "advanced": 1613,
+  "advancedByType": {
+    "Payload": 1570,
+    "Rocket body": 33,
+    "Debris": 1,
+    "Unknown": 9
+  },
+  "earlier": 90,
+  "earlierByType": {
+    "Payload": 86,
+    "Rocket body": 4,
+    "Debris": 0,
+    "Unknown": 0
+  },
+  "sameEpoch": 31436,
+  "added": [
+    {
+      "id": "69475",
+      "name": "TBA - TO BE ASSIGNED",
+      "type": "Unknown",
+      "status": null,
+      "epoch": "2026-12-30T14:44:15.615168",
+      "formerlyListed": false
+    },
+    {
+      "id": "101845",
+      "name": "OBJECT F",
+      "type": "Payload",
+      "status": null,
+      "epoch": "2026-12-30T11:11:00.189888",
+      "formerlyListed": false
+    },
+    {
+      "id": "101846",
+      "name": "OBJECT G",
+      "type": "Payload",
+      "status": null,
+      "epoch": "2026-12-30T11:21:26.049024",
+      "formerlyListed": false
+    }
+  ],
+  "removed": [
+    {
+      "id": "101779",
+      "name": "ELECTRON R/B",
+      "type": "Rocket body",
+      "provisional": false,
+      "listedNow": "unplaced",
+      "prior": {
+        "epoch": "2026-12-29T13:10:31.955808",
+        "perigeeKm": 152.5405334831912,
+        "apogeeKm": 264.99942084884424,
+        "epochHeightKm": 185.20076980146496,
+        "projectedHeightKm": 154.91464158218514,
+        "sgp4Error": 0
+      },
+      "comparison": {
+        "epoch": "2026-12-29T07:15:54.587232Z",
+        "perigeeKm": 155.55729691988836,
+        "apogeeKm": 282.63407803436803,
+        "epochHeightKm": 194.35257342677141,
+        "projectedHeightKm": 165.56186490000982,
+        "sgp4Error": 0
+      },
+      "comparisonNewer": false
+    },
+    {
+      "id": "270205",
+      "name": "TBA - TO BE ASSIGNED",
+      "type": "Unknown",
+      "provisional": true,
+      "listedNow": null,
+      "prior": {
+        "epoch": "2026-12-20T20:14:13.890048",
+        "perigeeKm": 1493.1756801310758,
+        "apogeeKm": 1643.9843049678839,
+        "epochHeightKm": 1497.1727120824007,
+        "projectedHeightKm": 1641.1286783328205,
+        "sgp4Error": 0
+      },
+      "comparison": {
+        "epoch": "2026-12-20T20:14:13.890048Z",
+        "perigeeKm": 1493.1756801310758,
+        "apogeeKm": 1643.9843049678839,
+        "epochHeightKm": 1497.1727120824007,
+        "projectedHeightKm": 1641.1286783328205,
+        "sgp4Error": 0
+      },
+      "comparisonNewer": false
+    }
+  ],
+  "note": "Compared two local snapshots from the scheduled bulk update and a separately published earlier GP file. The height at publication for a missing object is an extrapolation from archived elements for diagnosis only. This neither verifies its continued presence nor confirms reentry. Provisional identifiers can change and are not merged into permanent identities."
+}

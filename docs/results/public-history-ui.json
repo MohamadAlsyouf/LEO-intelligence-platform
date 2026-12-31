@@ -1,0 +1,315 @@
+{
+  "date": "2026-12-31T03:01:35.458Z",
+  "engine": "161.0.8219.4",
+  "clock": "2026-12-31T02:16:00.000Z",
+  "method": "Production listener, three retained publications and an anchored wall clock. The app reads the pinned local service with no provider traffic. A user selects history, searches the public directory, inspects an archived orbit at its epoch and returns to the latest edition. On the final reload the manifest is unavailable and the app must still restore the latest edition from browser storage.",
+  "latest": "ct-a575a4028b9299906ce657dfddb35342",
+  "prior": "ct-fd43052af112e02fa433d052144419d5",
+  "observations": [
+    {
+      "width": 1440,
+      "height": 900,
+      "phone": false,
+      "requests": [
+        "/api/manifest",
+        "/api/snapshots/ct-a575a4028b9299906ce657dfddb35342",
+        "/api/editions",
+        "/api/editions?object=101779",
+        "/api/snapshots/ct-fd43052af112e02fa433d052144419d5",
+        "/api/snapshots/ct-a575a4028b9299906ce657dfddb35342",
+        "/api/manifest"
+      ],
+      "captures": [
+        "editions",
+        "changes",
+        "removed",
+        "directory",
+        "orbit",
+        "archived-ranks",
+        "archived-search",
+        "archived-guide",
+        "paused",
+        "latest"
+      ],
+      "errors": [],
+      "current": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360142,
+        "rate": 0,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360000,
+          1798683380000
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      },
+      "openMs": 3985,
+      "replayMs": 2361,
+      "earlier": {
+        "id": "ct-fd43052af112e02fa433d052144419d5",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": "101779",
+        "time": 1798549831955.808,
+        "rate": 0,
+        "altitudeKm": 185.20076980146496,
+        "scope": "all",
+        "loaded": 33141,
+        "records": 72423,
+        "pair": [
+          1798549820000,
+          1798549840000
+        ],
+        "earlier": true,
+        "context": "globe",
+        "matches": 33027
+      },
+      "back": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360282,
+        "rate": 1,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360001,
+          1798683380001
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      },
+      "restored": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360040,
+        "rate": 1,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360000,
+          1798683380000
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "phone": true,
+      "requests": [
+        "/api/manifest",
+        "/api/snapshots/ct-a575a4028b9299906ce657dfddb35342",
+        "/api/editions",
+        "/api/editions?object=101779",
+        "/api/snapshots/ct-fd43052af112e02fa433d052144419d5",
+        "/api/snapshots/ct-a575a4028b9299906ce657dfddb35342",
+        "/api/manifest"
+      ],
+      "captures": [
+        "editions",
+        "changes",
+        "removed",
+        "directory",
+        "orbit",
+        "archived-ranks",
+        "archived-search",
+        "archived-guide",
+        "paused",
+        "latest"
+      ],
+      "errors": [],
+      "current": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360149,
+        "rate": 0,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360000,
+          1798683380000
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      },
+      "openMs": 295,
+      "replayMs": 2272,
+      "earlier": {
+        "id": "ct-fd43052af112e02fa433d052144419d5",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": "101779",
+        "time": 1798549831955.808,
+        "rate": 0,
+        "altitudeKm": 185.20076980146496,
+        "scope": "all",
+        "loaded": 33141,
+        "records": 72423,
+        "pair": [
+          1798549820000,
+          1798549840000
+        ],
+        "earlier": true,
+        "context": "globe",
+        "matches": 33027
+      },
+      "back": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360407,
+        "rate": 1,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360000,
+          1798683380000
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      },
+      "restored": {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "latest": "ct-a575a4028b9299906ce657dfddb35342",
+        "selected": null,
+        "time": 1798683360030,
+        "rate": 1,
+        "scope": "leo",
+        "loaded": 33142,
+        "records": 72425,
+        "pair": [
+          1798683360000,
+          1798683380000
+        ],
+        "earlier": false,
+        "context": "globe",
+        "matches": 28443
+      }
+    }
+  ],
+  "issues": [],
+  "files": {
+    "history-editions.webp": {
+      "width": 1440,
+      "height": 900,
+      "lossless": true
+    },
+    "history-orbit.webp": {
+      "width": 1440,
+      "height": 900,
+      "lossless": true
+    },
+    "history-phone-directory.webp": {
+      "width": 360,
+      "height": 800,
+      "lossless": true
+    },
+    "history-phone-orbit.webp": {
+      "width": 360,
+      "height": 800,
+      "lossless": true
+    },
+    "history-phone-ranks.webp": {
+      "width": 360,
+      "height": 800,
+      "lossless": true
+    }
+  },
+  "layout": {
+    "method": "First and second tours at 320 × 568, 390 × 844, 820 × 1040 and 1280 × 720 CSS pixels. Each used a separate browser context, the same public files as the original desktop and phone pair and the same anchored wall time. The first two profiles emulated phones with touch and DPR 2. No physical phone. At each stop the test checked for horizontal content overflow in the sampled controls, edition, summary, sheet and directory elements. It measured edition controls against a minimum height of 44 CSS pixels. Separate browser tests also verify a gap beside the mobile action tray. These observations include concurrent build activity. They are functional checks, not performance benchmarks.",
+    "first": "2026-12-31T02:55:23.353Z",
+    "firstIssue": [
+      320,
+      [
+        "320-paused.png",
+        {
+          "excess": [
+            "icon source stale+8"
+          ],
+          "short": []
+        }
+      ]
+    ],
+    "fix": "The oldest edition label on the 320px screen could extend under Catalog. The short layout now allows two lines and reserves a gap next to the controls.",
+    "second": "2026-12-31T02:58:51.167Z",
+    "cases": [
+      {
+        "width": 320,
+        "height": 568,
+        "phone": true,
+        "captures": 10,
+        "altitudeKm": 185.20076980146496,
+        "returned": "ct-a575a4028b9299906ce657dfddb35342",
+        "restored": "ct-a575a4028b9299906ce657dfddb35342",
+        "errors": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "phone": true,
+        "captures": 10,
+        "altitudeKm": 185.20076980146496,
+        "returned": "ct-a575a4028b9299906ce657dfddb35342",
+        "restored": "ct-a575a4028b9299906ce657dfddb35342",
+        "errors": []
+      },
+      {
+        "width": 820,
+        "height": 1040,
+        "phone": false,
+        "captures": 10,
+        "altitudeKm": 185.20076980146496,
+        "returned": "ct-a575a4028b9299906ce657dfddb35342",
+        "restored": "ct-a575a4028b9299906ce657dfddb35342",
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "phone": false,
+        "captures": 10,
+        "altitudeKm": 185.20076980146496,
+        "returned": "ct-a575a4028b9299906ce657dfddb35342",
+        "restored": "ct-a575a4028b9299906ce657dfddb35342",
+        "errors": []
+      }
+    ],
+    "issues": []
+  },
+  "ordinaryLinks": {
+    "method": "New Chromium pages on the local development server at 1440 × 900, no lab flag. Opened two saved scene URLs at the 02:44:51 UTC publication. Verified one successful request for the chosen file, exact URL, pause state, the stage total or the selected Fengyun 1C fragment marker and label. Both checks use the normal app without a route override.",
+    "checks": [
+      {
+        "key": "stages",
+        "snapshot": "ct-c852acf6aa7451e703ea443024c872c3",
+        "instant": "2026-12-31T02:44:51.635Z",
+        "matches": 2226,
+        "errors": []
+      },
+      {
+        "key": "fragment",
+        "snapshot": "ct-c852acf6aa7451e703ea443024c872c3",
+        "instant": "2026-12-31T02:44:51.635Z",
+        "matches": 28442,
+        "selection": "32210",
+        "errors": []
+      }
+    ]
+  }
+}

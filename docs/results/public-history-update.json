@@ -1,0 +1,188 @@
+{
+  "started": "2026-12-31T02:40:08.942Z",
+  "method": "An isolated Chromium tab opens localhost using its default resolution and selects an earlier stage at epoch before a normal scheduled GP check. No clock override, direct refresh, route substitution, cache mutation or edits to the publication schedule. Captures the next manifest poll and returns to the latest file via the UI.",
+  "before": {
+    "id": "ct-a575a4028b9299906ce657dfddb35342",
+    "assembled": "2026-12-31T02:05:25.709Z",
+    "gp": "2026-12-31T00:05:29.000Z",
+    "satcat": "2026-12-30T16:57:20.000Z",
+    "loaded": 33142,
+    "rejected": 0,
+    "run": "2026-12-31T0114Z",
+    "attempts": {
+      "gp": "2026-12-31T00:44:37.980Z",
+      "gp-active": "2026-12-31T00:44:38.503Z",
+      "gp-analyst": "2026-12-31T00:44:40.827Z",
+      "gp-rocket-bodies": "2026-12-31T00:44:41.000Z",
+      "gp-debris": "2026-12-31T00:44:41.372Z",
+      "gp-cosmos": "2026-12-31T00:44:42.558Z",
+      "gp-westford": "2026-12-31T00:44:43.077Z",
+      "gp-vela": "2026-12-31T00:44:44.795Z",
+      "satcat": "2026-12-30T18:58:16.562Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    },
+    "next": "2026-12-31T02:44:44.795Z"
+  },
+  "polls": [
+    {
+      "at": "2026-12-31T02:40:11.894Z",
+      "status": 200,
+      "id": "ct-a575a4028b9299906ce657dfddb35342",
+      "refreshing": false
+    },
+    {
+      "at": "2026-12-31T02:40:11.947Z",
+      "status": 200,
+      "id": "ct-a575a4028b9299906ce657dfddb35342",
+      "refreshing": false
+    },
+    {
+      "at": "2026-12-31T02:45:12.084Z",
+      "status": 200,
+      "id": "ct-c852acf6aa7451e703ea443024c872c3",
+      "refreshing": false
+    }
+  ],
+  "snapshots": [
+    {
+      "at": "2026-12-31T02:40:12.869Z",
+      "id": "ct-a575a4028b9299906ce657dfddb35342",
+      "status": 200
+    },
+    {
+      "at": "2026-12-31T02:40:22.290Z",
+      "id": "ct-fd43052af112e02fa433d052144419d5",
+      "status": 200
+    },
+    {
+      "at": "2026-12-31T02:45:13.646Z",
+      "id": "ct-c852acf6aa7451e703ea443024c872c3",
+      "status": 200
+    }
+  ],
+  "issues": [],
+  "initial": {
+    "at": "2026-12-31T02:40:15.728Z",
+    "id": "ct-a575a4028b9299906ce657dfddb35342",
+    "latest": "ct-a575a4028b9299906ce657dfddb35342",
+    "loaded": 33142,
+    "searchable": 72425,
+    "byType": {
+      "Payload": 19872,
+      "Rocket body": 2227,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "t": 1798684815702.6,
+    "rate": 1,
+    "selected": null,
+    "earlier": false,
+    "hasPair": true,
+    "computing": false,
+    "scope": "leo",
+    "matched": 28442,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "replay": {
+    "at": "2026-12-31T02:40:25.882Z",
+    "id": "ct-fd43052af112e02fa433d052144419d5",
+    "latest": "ct-a575a4028b9299906ce657dfddb35342",
+    "loaded": 33141,
+    "searchable": 72423,
+    "byType": {
+      "Payload": 19870,
+      "Rocket body": 2228,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "t": 1798549831955.808,
+    "rate": 0,
+    "selected": "101779",
+    "earlier": true,
+    "hasPair": true,
+    "computing": false,
+    "scope": "all",
+    "matched": 33027,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "after": {
+    "id": "ct-c852acf6aa7451e703ea443024c872c3",
+    "assembled": "2026-12-31T02:44:51.635Z",
+    "gp": "2026-12-31T02:05:29.000Z",
+    "satcat": "2026-12-30T16:57:20.000Z",
+    "loaded": 33142,
+    "rejected": 0,
+    "run": "2026-12-31T0114Z",
+    "attempts": {
+      "gp": "2026-12-31T02:44:45.544Z",
+      "gp-active": "2026-12-31T02:44:46.010Z",
+      "gp-analyst": "2026-12-31T02:44:48.413Z",
+      "gp-rocket-bodies": "2026-12-31T02:44:48.594Z",
+      "gp-debris": "2026-12-31T02:44:48.920Z",
+      "gp-cosmos": "2026-12-31T02:44:49.915Z",
+      "gp-westford": "2026-12-31T02:44:50.240Z",
+      "gp-vela": "2026-12-31T02:44:50.369Z",
+      "satcat": "2026-12-30T18:58:16.562Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    },
+    "next": "2026-12-31T04:44:50.369Z"
+  },
+  "preserved": {
+    "at": "2026-12-31T02:45:13.459Z",
+    "id": "ct-fd43052af112e02fa433d052144419d5",
+    "latest": "ct-c852acf6aa7451e703ea443024c872c3",
+    "loaded": 33141,
+    "searchable": 72423,
+    "byType": {
+      "Payload": 19870,
+      "Rocket body": 2228,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "t": 1798549831955.808,
+    "rate": 0,
+    "selected": "101779",
+    "earlier": true,
+    "hasPair": true,
+    "computing": false,
+    "scope": "all",
+    "matched": 33027,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "observer": {
+    "events": 2,
+    "changes": 0,
+    "missing": 0
+  },
+  "returned": {
+    "at": "2026-12-31T02:45:16.997Z",
+    "id": "ct-c852acf6aa7451e703ea443024c872c3",
+    "latest": "ct-c852acf6aa7451e703ea443024c872c3",
+    "loaded": 33142,
+    "searchable": 72425,
+    "byType": {
+      "Payload": 19872,
+      "Rocket body": 2227,
+      "Unknown": 587,
+      "Debris": 10456
+    },
+    "t": 1798685116989.1,
+    "rate": 1,
+    "selected": null,
+    "earlier": false,
+    "hasPair": true,
+    "computing": false,
+    "scope": "leo",
+    "matched": 28442,
+    "auto": true,
+    "status": "CelesTrak and SatTrack snapshot available",
+    "issues": []
+  },
+  "finished": "2026-12-31T02:45:16.999Z"
+}

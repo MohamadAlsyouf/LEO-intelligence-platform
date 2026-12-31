@@ -15,9 +15,13 @@ The header opens **Rankings** and **Field guide**. On narrow screens use the bar
 - Use **Rankings → Payloads → Inactive** to isolate confirmed inactive satellites. Unknown includes both missing codes and explicit question marks. To explore mission dates independently, choose **Directory → Payload activity → End of contact**.
 - Use **Rankings → Debris → Parents** to compare fragments. The icons distinguish spacecraft from stages. Choose a row and **Browse objects** to inspect the individual evidence. **Unknown parent** shows the records left out of the ranking.
 - In **Directory**, select **Earth orbit**, **Tracked**, **Unplaced**, **Reentered**, **Other** or **All records**. Narrow the result by source, type or mission status. Expand a row for details. The arrow opens the inspector and clears globe filters only for records with orbital elements. A time-limited orbit can be inspected at its own epoch.
+- Open the source label, then **Saved editions**, to compare the two latest local files. A newer epoch means the reference time advanced. It does not establish that the object maneuvered. Select an edition to pause at publication, or a changed object to inspect its orbit at epoch.
+- From an **Unplaced** record with a designator, choose **Check earlier editions**. If its identity matches a retained orbit, **View earlier orbit** opens that earlier file. Use **Latest** in the time strip to return to current data. The oldest file may have rotated out by your next visit.
 - When atlas search finds no orbit, press Enter to look for a directory record. Temporary numbers marked **Provisional** can be reassigned and cannot go on a persistent watchlist.
 
 ## Search, navigation and time
+
+A shared link names an exact edition. If that edition is no longer available, the app opens a paused synthetic demo at the demo’s own time and explains the substitution. For current public data, open the source label and choose the public catalog. If a lookup in **Saved editions** fails, your existing view stays in place.
 
 The header searches the loaded snapshot entirely in memory. Results rank exact NORAD IDs, exact international designators, curated aliases, names, then partial identifiers. Only loaded identities can match an alias. The station's alias resolves to 25544. Additional aliases include [Hubble](https://n2yo.com/satellite/?s=20580) and [Tianhe](https://www.n2yo.com/satellite/?s=48274). Ties keep catalog order. A filtered result requires an explicit **Reveal** action before filters clear.
 

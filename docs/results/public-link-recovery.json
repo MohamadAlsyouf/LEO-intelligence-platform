@@ -1,0 +1,198 @@
+{
+  "time": "2026-12-31T03:42:17.091Z",
+  "method": "Before and after on separate production builds using the same local HTTP service code. Chromium first reproduces the same-tab failure using the previous build. For each corrected engine, open Share on a selected demo object with local storage, IndexedDB and clipboard denied, change just the fragment to a missing edition and then reload it. On a second page, open a real local public edition and hold the first replacement demo request until confirming the existing selection remains and the page does not claim it has loaded the demo. Release that request, verify the substitute is paused and return to the latest public edition. The public clock starts at the assembly date. All browser requests stay local. The missing edition is a synthetic ID. No third-party requests.",
+  "before": "cea49b67e4b0be3d17c07da7b323712ab8533004df15531103f581110a7e7eba",
+  "after": "45bdb3dd8f6ed9675d2f91eeba094f32b5573f00d1b1b37f672fdbaba4252e17",
+  "publication": "ct-c852acf6aa7451e703ea443024c872c3",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "original": true,
+      "failedLookups": 2,
+      "hash": {
+        "id": "demo-20260712-v2",
+        "selected": "25544",
+        "panel": "share",
+        "t": 1783866966376,
+        "rate": 1,
+        "message": "Linked snapshot unavailable. Keeping the current view."
+      },
+      "reload": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "original": false,
+      "failedLookups": 3,
+      "hash": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "reload": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "held": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": "32210",
+        "panel": "inspect",
+        "t": 1798685094648,
+        "rate": 0,
+        "message": null
+      },
+      "substitute": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "returned": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": null,
+        "panel": null,
+        "t": 1798685092445,
+        "rate": 1,
+        "message": null
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "original": false,
+      "failedLookups": 3,
+      "hash": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "reload": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "held": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": "32210",
+        "panel": "inspect",
+        "t": 1798685096176,
+        "rate": 0,
+        "message": null
+      },
+      "substitute": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "returned": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": null,
+        "panel": null,
+        "t": 1798685092192,
+        "rate": 1,
+        "message": null
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "original": false,
+      "failedLookups": 3,
+      "hash": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "reload": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "held": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": "32210",
+        "panel": "inspect",
+        "t": 1798685099204,
+        "rate": 0,
+        "message": null
+      },
+      "substitute": {
+        "id": "demo-20260712-v2",
+        "selected": null,
+        "panel": null,
+        "t": 1783866960000,
+        "rate": 0,
+        "message": "Linked snapshot unavailable. Showing a synthetic demo at its own epoch."
+      },
+      "returned": {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "selected": null,
+        "panel": null,
+        "t": 1798685092504,
+        "rate": 1,
+        "message": null
+      }
+    }
+  ],
+  "errors": [],
+  "earlierSuite": {
+    "startTime": "2026-12-31T03:31:03.608Z",
+    "duration": 2008750.5229999998,
+    "expected": 300,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0,
+    "failures": [
+      {
+        "engine": "chromium",
+        "file": "tests/browser/resilience.spec.ts",
+        "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+        "assertion": "The Play button did not appear after the unavailable shared link."
+      },
+      {
+        "engine": "firefox",
+        "file": "tests/browser/resilience.spec.ts",
+        "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+        "assertion": "The Play button did not appear after the unavailable shared link."
+      },
+      {
+        "engine": "webkit",
+        "file": "tests/browser/resilience.spec.ts",
+        "test": "invalid and missing links, fallback without storage, unavailable clipboard and snapshot substitution",
+        "assertion": "The Play button did not appear after the unavailable shared link."
+      }
+    ]
+  }
+}

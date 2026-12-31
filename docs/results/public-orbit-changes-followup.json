@@ -1,0 +1,54 @@
+{
+  "prior": "ct-a575a4028b9299906ce657dfddb35342",
+  "updated": "ct-c852acf6aa7451e703ea443024c872c3",
+  "assembled": "2026-12-31T02:44:51.635Z",
+  "method": "Independent comparison of the two local GP files. Exact epoch counts use fractional milliseconds. A piece requires the same permanent tracking number, object type and complete international designator in both editions. The subsecond counts are a subset of the exact totals. The running service was checked against these calculations. Only the latest three local files are retained.",
+  "before": 33142,
+  "after": 33142,
+  "added": 0,
+  "removed": 0,
+  "byNumber": {
+    "same": 26554,
+    "newer": 2,
+    "older": 6586
+  },
+  "epochs": {
+    "newer": 2,
+    "older": 6586,
+    "same": 25975,
+    "excluded": 579
+  },
+  "subsecond": {
+    "newer": 1,
+    "older": 6586
+  },
+  "largestShiftSeconds": {
+    "newer": 21085.278047851563,
+    "older": 0.654048095703125
+  },
+  "changesOfOneSecondOrMore": [
+    {
+      "id": "53183",
+      "name": "STARLINK-4268",
+      "changeSeconds": 21085.278047851563
+    }
+  ],
+  "changedSource": 66,
+  "sameEpochChangedElements": 5216,
+  "expired": [
+    {
+      "id": "37439",
+      "name": "FENGYUN 1C DEB",
+      "windowEndUTC": "2026-12-31T02:35:30.155Z"
+    }
+  ],
+  "backInWindow": [],
+  "stage": {
+    "id": "101779",
+    "matchingEditions": 1,
+    "prior": "ct-fd43052af112e02fa433d052144419d5",
+    "classification": "Rocket body",
+    "internationalDesignator": "2026-293B"
+  },
+  "issues": []
+}
