@@ -637,7 +637,21 @@ async function soak(browser: Browser) {
     p.worker.addEventListener('message', delivery)
     let previousRate = 60
     const reductions: { ms: number; rate: number; receipts: Delivery[] }[] = []
-    const gaps: { ms: number; duration: number; afterSeek: boolean }[] = []
+    const gaps: {
+      ms: number
+      duration: number
+      afterSeek: boolean
+      receipts?: Delivery[]
+    }[] = []
+    function finishGap(elapsed: number) {
+      if (!gap) return
+      gap.duration = elapsed - gap.ms
+      // Include the recovery delivery and preceding requests, relative
+      // to measurement start so the receipt times align with the gap.
+      if (!gap.afterSeek)
+        gap.receipts = last.slice(-4).map((r) => ({ ...r, ms: r.ms - (start - origin) }))
+      gap = undefined
+    }
     const tasks: { ms: number; duration: number; panel: string | null; color: string }[] = []
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
@@ -683,8 +697,7 @@ async function soak(browser: Browser) {
           gaps.push(gap)
         }
       } else {
-        if (gap) gap.duration = now - start - gap.ms
-        gap = undefined
+        if (gap) finishGap(now - start)
         seeking = false
       }
     }
@@ -702,7 +715,7 @@ async function soak(browser: Browser) {
         cancelAnimationFrame(request)
         observer.disconnect()
         p.worker.removeEventListener('message', delivery)
-        if (gap) gap.duration = performance.now() - start - gap.ms
+        if (gap) finishGap(performance.now() - start)
         return {
           warmupMs: start - origin,
           warmup,
