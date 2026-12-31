@@ -65,13 +65,12 @@ export class Rig {
     const { left, right, top, bottom, width, mobile } = box
     const w = Math.max(60, right - left),
       h = Math.max(60, bottom - top)
-    this.targetRadius = mobile ? Math.min(w * 0.385, h * 0.39) : Math.min(w * 0.4, h * 0.367)
-    this.targetX =
-      right === width
-        ? width / 2
-        : mobile
-          ? left + w * 0.5
-          : clamp(width * 0.44, left + w * 0.4, left + w * 0.52)
+    this.targetRadius = mobile ? Math.min(w * 0.385, h * 0.39) : Math.min(w * 0.37, h * 0.367)
+    // Keep the normal window center when possible. The outer LEO shell at
+    // 2,000 km sits about 1.32 Earth radii from the center at overview zoom.
+    const edge = this.targetRadius * 1.32
+    const preferred = right === width ? width / 2 : clamp(width * 0.44, left + w * 0.4, left + w * 0.52)
+    this.targetX = mobile ? left + w * 0.5 : clamp(preferred, left + edge, right - edge)
     this.targetY = top + h * 0.5
     // Interpolate panel changes in the same viewport. Old screen coordinates
     // can be completely outside a resized window or a rotated phone.
@@ -109,7 +108,9 @@ export class Rig {
     const dir = direction(this.state.lon, this.state.lat, new Vector3())
     const dot = dir.dot(p) / p.length()
     const subject = p.clone().normalize()
-    if (!follow && p.length() < 1.35 && dot < 0.54) {
+    // A limb reveal can clip the selection ring between two open panels.
+    const center = follow || (!this.box.mobile && this.box.right - this.box.left < 256)
+    if (!center && p.length() < 1.35 && dot < 0.54) {
       // Approach along the shortest great-circle arc and retain the
       // foreground geography when the spacecraft clears the limb.
       const tangent = dir.addScaledVector(subject, -dot)
@@ -118,7 +119,7 @@ export class Rig {
     }
     const subjectLat = latitude(subject)
     const subjectLon = longitude(subject)
-    if (follow || dot < 0.54 || this.state.zoom > 1.1 || p.length() > 1.23) {
+    if (center || dot < 0.54 || this.state.zoom > 1.1 || p.length() > 1.23) {
       // Fit high orbits too, so zooming to a GEO spacecraft cannot put the eye inside it.
       this.go({
         lon: subjectLon,

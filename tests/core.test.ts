@@ -229,6 +229,24 @@ describe('catalog to display', () => {
     expect((rig.radius * 2) / 770).toBeGreaterThan(0.65)
     expect((rig.radius * 2) / 770).toBeLessThan(0.75)
   })
+  it('keeps the LEO overview between desktop controls and preserves wide-screen centering', () => {
+    const rig = new Rig()
+    rig.reduced = true
+    for (const [width, left, right] of [
+      [761, 252, 761],
+      [761, 0, 386],
+      [1050, 268, 675],
+      [1050, 268, 1050],
+      [1280, 270, 1280],
+    ]) {
+      rig.fit({ width, height: 800, left, right, top: 58, bottom: 728, mobile: false })
+      rig.update(1, 0, false, null, false)
+      const shell = rig.radius * (1 + 2000 / R)
+      expect(rig.cx - shell).toBeGreaterThan(left)
+      expect(rig.cx + shell).toBeLessThan(right)
+      if (width === 1280) expect(rig.cx).toBe(width / 2)
+    }
+  })
   it('refits follow in the first frame after resizing and still eases opening a panel', () => {
     const rig = new Rig()
     const desktop = {
@@ -259,6 +277,8 @@ describe('catalog to display', () => {
   it('fits high orbits in follow at maximum zoom and reveals over the inspector and time strip', () => {
     const target = new Vector3()
     for (const box of [
+      { width: 761, height: 800, left: 252, right: 386, top: 58, bottom: 728, mobile: false },
+      { width: 1050, height: 800, left: 268, right: 675, top: 58, bottom: 728, mobile: false },
       { width: 1440, height: 900, left: 210, right: 1080, top: 58, bottom: 828, mobile: false },
       { width: 390, height: 844, left: 0, right: 390, top: 107, bottom: 413, mobile: true },
       { width: 1280, height: 720, left: 193, right: 923, top: 58, bottom: 648, mobile: false },
@@ -281,8 +301,8 @@ describe('catalog to display', () => {
               !projected(p, rig.view, target) ||
               target.y <= box.top ||
               target.y >= box.bottom ||
-              target.x <= box.left ||
-              target.x >= box.right
+              target.x <= box.left + 24 ||
+              target.x >= box.right - 24
             )
               throw Error(`Obscured reveal ${JSON.stringify({ radius, lat, lon, target, box })}`)
             rig.zoom(100)
