@@ -865,12 +865,25 @@ dialog.toast {
   .source-block {
     bottom: var(--deck);
     left: var(--inset);
-    width: 190px;
+    /* Leave room for the 108px tray and an 8px gap, even at 320px wide. */
+    width: min(240px, calc(100% - 2 * var(--inset) - 116px));
     transform: none;
     justify-content: start;
   }
   .source-block .source {
     font-size: 0.68rem;
+  }
+  .atlas:not([data-panel]) .source-block .source {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    padding-inline: 0;
+  }
+  .atlas:not([data-panel]) .source-title {
+    display: block;
+  }
+  .atlas:not([data-panel]) .source-title i {
+    display: none;
   }
   .mobile-tray {
     bottom: calc(var(--deck) + 7px);

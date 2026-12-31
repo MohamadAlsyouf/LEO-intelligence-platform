@@ -8,7 +8,7 @@ import { button, expect, pause, ready, records, test, wall } from './model'
 const stage = '950002'
 const temporary = '950006'
 const fragment = '950003'
-const oldTime = wall - 4 * 3600_000
+const oldTime = wall - 8 * 3600_000
 const epoch = wall - DAY + 1213
 const description = [
   ['25544', 'ISS (ZARYA)', '1998-067A', 'PAY'],
@@ -189,6 +189,35 @@ test('a saved edition opens paused, the current file is retained, and a latest t
   await history.getByRole('button', { name: /SAMPLE DEB/ }).click()
   await replayed(page, latest.manifest.id, match.epoch, fragment)
   await expect(button(page, 'Now')).toBeVisible()
+})
+
+test('the stale edition label fits beside the action tray on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  const { prior } = await setup(page)
+  await sources(page)
+  await page
+    .locator('.edition-list')
+    .getByRole('button', { name: new RegExp(utc(oldTime)) })
+    .click()
+  await replayed(page, prior.manifest.id, oldTime)
+  const label = page.locator('.source-block button.source')
+  await expect(label).toContainText('Earlier GP')
+  await expect(label).toContainText('Stale')
+  await expect(label).toContainText('Modeled')
+  const bounds = await label.evaluate((node) => {
+    const box = node.getBoundingClientRect()
+    const tray = document.querySelector('.mobile-tray')?.getBoundingClientRect()
+    return {
+      overflow: node.scrollWidth - node.clientWidth,
+      gap: (tray?.left ?? 0) - box.right,
+      height: box.height,
+    }
+  })
+  expect(bounds.overflow).toBeLessThanOrEqual(1)
+  expect(bounds.gap).toBeGreaterThanOrEqual(7)
+  expect(bounds.height).toBeGreaterThanOrEqual(44)
+  await label.click()
+  await expect(button(page, 'Saved editions')).toBeVisible()
 })
 
 test('unplaced stage opens only an exact earlier match and returns through the phone time strip', async ({
