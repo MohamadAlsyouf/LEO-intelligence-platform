@@ -158,7 +158,7 @@ function Sources({ a, s, panel }: BodyProps) {
           )}
           {m.kind === 'historical' && (
             <p>
-              Archived January 2014 ISS elements from Brandon Rhodes’s Skyfield example. Reset demo
+              Archived January 2014 ISS elements from Brandon Rhodes’s Skyfield example. The replay
               starts at January 23, 00:00 UTC.
             </p>
           )}
@@ -183,9 +183,11 @@ function Sources({ a, s, panel }: BodyProps) {
         Check local cache
       </button>
       <hr />
-      <button type="button" className="full" onClick={() => a.switchSource({ kind: 'demo' })}>
-        Synthetic demo
-      </button>
+      {!a.publicCatalogOnly && (
+        <button type="button" className="full" onClick={() => a.switchSource({ kind: 'demo' })}>
+          Synthetic demo
+        </button>
+      )}
       <button type="button" className="full" onClick={() => a.switchSource({ kind: 'historical' })}>
         Historical ISS · 2014
       </button>

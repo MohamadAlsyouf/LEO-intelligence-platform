@@ -31,8 +31,8 @@ export function Share({ a, s }: BodyProps) {
   if (!scene)
     return (
       <p>
-        Private files and benchmark objects cannot be shared. Open a public or demo snapshot to create a
-        link.
+        Private files and benchmark objects cannot be shared. Open a public
+        {a.publicCatalogOnly ? '' : ' or demo'} snapshot to create a link.
       </p>
     )
   async function copy() {

@@ -1,6 +1,12 @@
 # Operating a single LEO to GEO service
 
-Local review needs only `npm ci` and `npm start`. The following is an operating design. No service has been deployed.
+Local review needs only `npm ci` and `npm start`.
+
+## Start with real orbital data
+
+Set `VITE_PUBLIC_CATALOG_ONLY=1` when running `npm run build` to open the public catalog directly. This build disables the synthetic demo and benchmark populations. If the service and verified browser cache are both unavailable, the atlas offers a retry. Historical ISS replay and private file imports remain available by explicit selection.
+
+Check that `/api/manifest` returns a public edition with a positive `valid` count and that its snapshot opens before routing traffic. The build flag controls the browser only. The server still needs a populated catalog or a working provider. Run local development and the regular offline test suite with the flag unset.
 
 ## Build and configure
 

@@ -135,7 +135,9 @@ export class Atlas {
       this.cursors.delete(paint)
     }
   }
-  readonly clock = new OrbitClock(DEMO_UTC)
+  readonly publicCatalogOnly = import.meta.env.VITE_PUBLIC_CATALOG_ONLY === '1'
+  anchor = this.publicCatalogOnly ? Date.now() : DEMO_UTC
+  readonly clock = new OrbitClock(this.anchor)
   readonly rig = new Rig()
   readonly analysis = new Analysis(() => {
     this.lastUi = 0
@@ -180,13 +182,12 @@ export class Atlas {
   private markedCatalog = 0
   private publicSequence = 0
   private sourceGeneration = 0
-  anchor = DEMO_UTC
   sample: Sample | null = null
   selectedIndex = -1
   pair: Pair | null = null
   reveal = false
   scrubbing = false
-  t = DEMO_UTC
+  t = this.anchor
   constructor() {
     const { prefs, warning } = readPreferences()
     this.model = new Signal<Model>({
@@ -198,7 +199,7 @@ export class Atlas {
       status: 'Reading local cache…',
       issues: [],
       sourceMessage: '',
-      busy: 'Preparing orbit models…',
+      busy: this.publicCatalogOnly ? 'Checking public catalog…' : 'Preparing orbit models…',
       computing: false,
       context: 'globe',
       selected: null,
@@ -218,9 +219,9 @@ export class Atlas {
       revision: 0,
     })
     this.reading = new Signal<Reading>({
-      t: DEMO_UTC,
+      t: this.anchor,
       rate: 1,
-      reference: DEMO_UTC,
+      reference: this.anchor,
       sample: null,
       samples: [],
       intervals: [],
@@ -243,6 +244,7 @@ export class Atlas {
     this.media.addEventListener('change', this.configure)
     const bench = new URLSearchParams(location.search).get('bench')
     if (
+      !this.publicCatalogOnly &&
       ['127.0.0.1', 'localhost'].includes(location.hostname) &&
       (bench === '30000' || bench === '100000')
     ) {
@@ -255,7 +257,7 @@ export class Atlas {
       return
     }
     if (location.hash) this.openHash()
-    if (!this.loading) this.load({ source: { kind: 'demo' }, startup: true })
+    if (!this.publicCatalogOnly && !this.loading) this.load({ source: { kind: 'demo' }, startup: true })
     void this.refresh()
     window.addEventListener('hashchange', this.openHash)
   }
@@ -334,6 +336,12 @@ export class Atlas {
   }
   refresh = async (manual = false) => {
     if (this.stopped || this.benchmark) return
+    if (this.publicCatalogOnly && manual && !this.s.manifest && !this.loading) {
+      // Allow an explicit retry of the same edition after a failed download or shared link.
+      this.guardSwitch = false
+      this.attemptedPublic = undefined
+      this.patch({ busy: 'Checking public catalog…', notice: '' })
+    }
     clearTimeout(this.refreshTimer)
     const sequence = ++this.publicSequence
     let updating = false
@@ -390,6 +398,7 @@ export class Atlas {
       }
     }
     if (service) this.consider(service, false, preferStored)
+    if (this.publicCatalogOnly && !this.s.manifest && !this.loading) this.patch({ busy: '' })
     if (!updating) this.recheck = 0
     if (this.stopped || sequence !== this.publicSequence || !this.s.prefs.autoRefresh) return
     const delay = updating && this.recheck++ < 45 ? 2500 : 300_000
@@ -472,7 +481,9 @@ export class Atlas {
           if (generation !== this.sourceGeneration || this.stopped) return
           // Explicit local replay failures returned above. An unavailable shared
           // link has the same fallback on initial load and on a hash change.
-          if (plan.scene && plan.source.kind !== 'demo') {
+          if (this.publicCatalogOnly) {
+            this.notice(message + (this.s.manifest ? ' Keeping the current view.' : ''), 8500)
+          } else if (plan.scene && plan.source.kind !== 'demo') {
             this.load({
               source: { kind: 'demo' },
               substitution: true,
@@ -641,6 +652,7 @@ export class Atlas {
     this.activatePending()
   }
   switchSource = (source: Source) => {
+    if (this.publicCatalogOnly && (source.kind === 'demo' || source.kind === 'benchmark')) return
     this.touch()
     this.guardSwitch = true
     this.patch({ sourceMessage: '' })
@@ -1165,6 +1177,10 @@ export class Atlas {
     }
   }
   restore = (scene: SceneSpec) => {
+    if (this.publicCatalogOnly && isDemoId(scene.snapshot)) {
+      this.notice('This link uses simulated data. Only real orbital data is available here.')
+      return
+    }
     this.touch()
     this.guardSwitch = true
     this.restored = true

@@ -120,11 +120,13 @@ function Deck({ a, s }: Part) {
       resetLabel={
         a.earlier
           ? 'Latest'
-          : kind === 'public'
+          : kind === 'public' || (!kind && a.publicCatalogOnly)
             ? 'Now'
             : kind === 'import'
               ? 'Reset file'
-              : 'Reset demo'
+              : kind === 'historical' && a.publicCatalogOnly
+                ? 'Reset replay'
+                : 'Reset demo'
       }
       eclipses={r.intervals.length ? r.intervals : undefined}
       onWindow={a.analysis.eclipseWindow}
@@ -172,7 +174,7 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
     )
   return (
     <div className="source-block">
-      {a.canSwitch && (
+      {a.canSwitch && (!a.publicCatalogOnly || m) && (
         <button type="button" className="fresh" onClick={a.current}>
           {a.retryPublic
             ? 'Retry public data'
@@ -486,6 +488,11 @@ function Hud({ a, s }: Part) {
           </span>
         )}
         {s.sourceMessage && <span>{s.sourceMessage}</span>}
+        {a.publicCatalogOnly && !s.manifest && !s.busy && (
+          <button type="button" onClick={() => void a.refresh(true)}>
+            Public catalog unavailable · Retry
+          </button>
+        )}
         {s.locating && (
           <button type="button" onClick={a.close}>
             Pick a point on Earth <X size={16} />
