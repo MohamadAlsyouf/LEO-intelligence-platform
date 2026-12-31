@@ -2,6 +2,16 @@
 
 The [scene log](index.json) records the catalog edition, simulation time and object count for each view. Run `npm run capture` after building to replace the production screenshots and log. Chromium captures CSS pixels at desktop DPR 1 and emulated phone DPR 2. The capture clock starts at publication and advances, with explicit simulation seeks for comparisons. The stale case offsets the wall clock by eight hours. No external service is contacted. Without a public cache the script uses the installed demo and skips the delayed public transfer.
 
+## Inspect an earlier orbit
+
+On 31 December 2026 the directory still listed Electron stage **101779** as 2026-293B after the latest orbit file dropped the number. Open **Data sources → Saved editions** to compare publications. From the unplaced directory record, choose **Check earlier editions** and then **View earlier orbit**. The atlas pauses at the older element epoch. **Latest** returns to the current catalog. A new publication can rotate older orbits out of the local cache.
+
+| [Compare two editions](history-editions.webp) | [Inspect the stage](history-orbit.webp) |
+|---|---|
+| ![Three saved public files and the counts of newer, older and unchanged epochs](history-editions.webp) | ![Electron stage at its earlier element epoch with the modeled altitude and return control](history-orbit.webp) |
+
+The [360 px directory](history-phone-directory.webp), [paused phone view](history-phone-orbit.webp) and [earlier ranking counts](history-phone-ranks.webp) show the same sequence. The [browser record](../results/public-history-ui.json) checks publication IDs, timestamps, positions and the subsequent offline copy. The [service record](../results/public-history-service.json) includes response times and the [change audit](../results/public-orbit-changes-bulk.json) describes the independent comparison.
+
 ## Follow one count from the catalog to the globe
 
 On 30 December 2026 the public feed contained 2,228 rocket bodies with orbital elements. At publication 2,227 had a valid modeled position. The directory listed 87 additional bodies with no usable elements. In Rankings, choose **Rocket bodies** and use either **View rocket bodies on atlas** or **+87 unplaced**. The count changes with the data.
@@ -15,6 +25,20 @@ On 30 December 2026 the public feed contained 2,228 rocket bodies with orbital e
 Compare the [directory](catalog-directory.webp), [unplaced records](catalog-unplaced.webp), [dated mission evidence](catalog-history.webp) and [debris parents](catalog-parents.webp). The 360 px phone views cover [stages](catalog-phone-stages.webp), [atlas](catalog-phone-orbits.webp), [unplaced](catalog-phone-unplaced.webp), [inactive](catalog-phone-inactive.webp), [debris](catalog-phone-parents.webp), [parent stage](catalog-phone-fragment.webp), [directory](catalog-phone-directory.webp) and [history](catalog-phone-history.webp).
 
 Run `npm run capture -- --catalog` with the production build and a verified public cache to recreate this section and its [scene log](catalog-index.json). The log's `count` is the underlying atlas selection, which stays in place while you browse a different group in Rankings or Directory. See the [catalog totals](../results/world-catalog.json) for the full population. That command leaves the earlier gallery intact. No provider calls are made during capture.
+
+The [31 December checks](../results/public-latest-journeys.json) used the 00:44 UTC publication. The [desktop view](latest-stages.webp) ranks rocket bodies by country. The [360 px phone view](latest-stage-phone.webp) shows 605 debris objects linked to CZ-6A Y2 Stage 2, NORAD 54236. The [debris parent ranking](latest-parents.webp) links 7,346 of the 10,456 tracked debris records to 100 spacecraft and rocket stages. The remaining 3,110 have no supported parent. A parent link identifies the likely source of a piece. It does not assign responsibility for the event.
+
+## Follow a fragment through a catalog update
+
+Search for **#32210** in Directory. This piece of Fengyun 1C illustrates the difference between identifying an object and predicting its position.
+
+| [Before the update](recovery-listed.webp) | [After the update](recovery-inspect.webp) |
+|---|---|
+| ![NORAD 32210 listed with its parent spacecraft and no usable orbital elements](recovery-listed.webp) | ![The same object selected as a red debris marker with four orbit tags and an altitude profile](recovery-inspect.webp) |
+
+Both editions identify the parent spacecraft as NORAD 25730. At 21:09 UTC there were no usable elements for the fragment. The 22:44 UTC release supplied them. In the [new directory record](recovery-tracked.webp), choose **Inspect**. The tags describe separate properties. **LEO** describes altitude. **Polar** and **Retrograde** describe inclination and direction. **SSO** means that the model estimates a drift close to the Sun-synchronous rate. Debris can inherit that orbit from a spacecraft without performing any controlled mission.
+
+The [phone directory](phone-recovery-listed.webp), [updated record](phone-recovery-tracked.webp) and [phone inspector](phone-recovery-inspect.webp) show the same identity. The [capture log](recovery-index.json) records the real local editions, a shared test clock set to 23:08:56 UTC on 30 December 2026, and the modeled instants. [The automatic update](../providers.md#the-next-automatic-update) explains how three objects became trackable.
 
 ## Explore a fleet or study a mission
 

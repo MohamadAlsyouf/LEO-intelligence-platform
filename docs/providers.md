@@ -38,7 +38,105 @@ The [independent source audit](results/public-coverage.json) accounted for all 7
 - A separate [GP export](https://satellitedata.dev/) dated 03:24:26 UTC had 32,879 identities. Of these, 32,848 were already tracked and SATCAT excluded the remaining 31. The comparison added no new IDs. It checks coverage of published elements only. It cannot count pieces below detection thresholds or infer withheld tracks.
 - [Space-Track analyst IDs](https://www.space-track.org/documentation) can be reassigned. The inspector flags provisional numbers and the watchlist requires a permanent ID. A saved scene links to one snapshot while that snapshot is retained.
 
-Run `npm run verify:catalog` to check the current edition. `node --import tsx scripts/coverage.ts` compares the edition against its original, locally cached SATCAT bytes. With a saved CelesTrak Lost List HTML file and a GP CSV you can add `--lost path/to/lost.html --gp path/to/gp.csv`. The [audit](../scripts/coverage.ts) reads local files only and reports aggregate results, source hashes and any additional IDs. Raw catalogs stay out of the project distribution.
+Run `npm run verify:catalog` to check the current edition. For an expanded public catalog the command replaces `docs/results/world-catalog.json` with the local result. Save the previous report first if you want to compare editions. `node --import tsx scripts/coverage.ts` compares the edition against its original, locally cached SATCAT bytes. With a saved CelesTrak Lost List HTML file and a GP CSV you can add `--lost path/to/lost.html --gp path/to/gp.csv`. The [audit](../scripts/coverage.ts) reads local files only and reports aggregate results, source hashes and any additional IDs. Raw catalogs stay out of the project distribution.
+
+### The next automatic update
+
+The [running service](results/public-turnover.json) checked for data at 22:44:31 UTC, 1.7 seconds after its scheduled time. All seven GP batches respected the two-hour interval. CelesTrak's GP marker moved from 20:05:27 to 22:05:23 UTC. The service reused the same SATCAT and SatTrack releases. It published the [new catalog](results/world-refresh.json) at 22:44:38 with zero rejected rows. An untouched tab requested its manifest at 22:45:17 and had adopted the new records by 22:45:32. No manual request, restart, clock change or lock removal was needed.
+
+The [ID comparison](results/public-orbit-changes.json) found a newer epoch for 21,370 objects and an unchanged epoch for 11,768. No ID was removed or moved to an earlier epoch. Three objects formerly listed without elements gained published orbits. Search for **32210** (Fengyun 1C debris), **35521** (SL-14 debris) and **37996** (Cosmos 2251 debris).
+
+| Type | With orbital elements | Modeled at 22:44:38 | Listed in Earth orbit without elements |
+|---|---:|---:|---:|
+| Payload | 19,870 | 19,863 | 810 |
+| Rocket body | 2,228 | 2,227 | 87 |
+| Debris | 10,456 | 10,331 | 2,068 |
+| Unknown | 587 | 577 | 1 |
+| **Total** | **33,141** | **32,998** | **2,966** |
+
+The [source comparison](results/public-coverage-refresh.json) still accounts for 72,423 unique records. The earlier Lost List includes the three objects with new elements. The remaining gaps include 1,022 entries marked `NEA` plus 1,944 more on that list. This is why a historical lost designation cannot permanently suppress a newer, verified orbit. The number of tracked debris records with a supported parent rose to 7,346. The number of tracked payloads marked inactive stayed at 1,444.
+
+The initial observation ended just after the catalog changed. The app was still computing positions, so the last sample showed zero matches. A [production replay](results/public-exchange-before.json) reproduced this transient gap for 333 ms in Chromium, 138 ms in Firefox and 118 ms in WebKit.
+
+The updated controller keeps the previous catalog available until the replacement has positions for the current UTC with at least one second left in the interval. A reply at the exact end of an interval triggers a new calculation. This reserve applies only to an automatic live switch. It leaves the simulation time and interpolation limits unchanged. In the [same replay after the fix](results/public-exchange.json), all three engines went directly from 28,437 to 28,445 LEO matches with no empty sample. [Three propagation times](results/public-membership-times.json) explain why the count can change within one publication. The replay used the original catalog files and called the normal refresh handler early. It then searched for the three new numbers and compared each selected height with direct propagation. A [delayed worker test](../tests/browser/handoff.spec.ts) verifies that a pause takes precedence and that a late response outside the current interval cannot displace a usable scene.
+
+The [desktop and mobile checks](results/public-refresh-journeys.json) also exercised inactive payloads, rocket stages, missing orbits and debris parents. [All three browsers](results/public-refresh-reopen.json) reopened the complete directory from IndexedDB with no additional snapshot request.
+
+## Live check on 31 December 2026
+
+The server started its CelesTrak check 1.62 seconds after the scheduled 00:44:36.357 UTC deadline. An [open Chromium tab](results/public-turnover-latest.json) picked up the new edition at 00:45:17.863 UTC on its normal polling interval. It sampled 48,331 animation frames. Every sample had matches and the active interval covered the displayed UTC. No manual refresh, clock override or change to the update ledger was used.
+
+All 33,141 NORAD IDs remained in the catalog. The [element comparison](results/public-orbit-changes-latest.json) found 42 payloads with later epochs and 33,098 unchanged element sets. The latest CelesTrak entry for SHIJIAN-31 (NORAD 69570) moved its epoch back 864 microseconds and changed its eccentricity from 0.69396892 to 0.69396890. The app uses the current publication and compares duplicate rows within that publication.
+
+At 00:44:46.681 UTC the [public catalog](results/world-latest.json) had 33,141 tracks. The ±14-day limit excluded 144. SGP4 could not return a valid state for one other payload. That left 32,996 modeled positions, including 2,227 rocket bodies. The [source audit](results/public-coverage-latest.json) counted 72,423 searchable IDs.
+
+| Type | With elements | Modeled at publication | Earth orbit without elements |
+|---|---:|---:|---:|
+| Payload | 19,870 | 19,862 | 810 |
+| Rocket body | 2,228 | 2,227 | 87 |
+| Debris | 10,456 | 10,330 | 2,068 |
+| Unknown | 587 | 577 | 1 |
+| **Total** | **33,141** | **32,996** | **2,966** |
+
+The payload figures include 17,016 marked active, 1,444 explicitly inactive and 1,410 with other or unknown status. Supported parent links cover 7,346 of 10,456 tracked debris records. Of the 2,966 Earth-orbit records without usable elements, SATCAT marked 1,022 as having no elements available. The Lost List from the same SATCAT release accounted for the other 1,944. A separate 32,879-ID GP comparison yielded no additional eligible identity. The directory also includes 35,885 reentered objects and 431 other records.
+
+A [second check of the same publication](results/public-latest-journeys.json) at 01:32 UTC showed 28,444 LEO positions and 32,995 positions in all. Provisional analyst ID 270253 crossed its 14-day cutoff at about 01:13:35 UTC. It remained in the directory. Direct propagation and the time limit reproduced the new counts on both layouts. The number of modeled rocket bodies stayed at 2,227.
+
+### Why the rocket-body count changed
+
+The [02:05:25 UTC edition](results/world-bulk.json) on 31 December used the next SatTrack release, `2026-12-31T0114Z`. The old Active and breakup feeds had just **two** rocket bodies. The expanded service found **2,227** in the orbit files and another **88** in the Earth-orbit directory. It matched 2,034 tracked stages to vehicle families. A stage name or rocket family alone cannot establish who operates the object today.
+
+| Object type | With elements | Modeled at publication | Outside 14 days | Failed in SGP4 | Listed without elements |
+|---|---:|---:|---:|---:|---:|
+| Payload | 19,872 | 19,864 | 7 | 1 | 810 |
+| Rocket body | 2,227 | 2,226 | 1 | 0 | 88 |
+| Debris | 10,456 | 10,329 | 127 | 0 | 2,068 |
+| Unknown | 587 | 576 | 11 | 0 | 1 |
+| **Total** | **33,142** | **32,995** | **146** | **1** | **2,967** |
+
+Of the payloads with elements, 17,016 were marked active, 1,444 inactive and 1,412 had unknown status. A usable orbit cannot establish that the payload is functioning. SATCAT supplied status for records it included. The [source comparison](results/public-coverage-bulk.json) counts 1,410 unknown payloads from that list. The assembled edition has two more payloads outside it. The full directory contains 72,425 distinct IDs, including 35,885 reentry records and 431 other entries.
+
+The [comparison with the previous edition](results/public-orbit-changes-bulk.json) found 33,139 shared numbers, three additions and two removals. NORAD 101779, an Electron stage, still appeared in SATCAT without elements. Temporary number 270205 no longer appeared in either part of the catalog. A separate GP export had both numbers, but its elements for the stage were older and the temporary record had the same epoch. The software keeps these earlier orbits out of current totals. Neither a withdrawn record nor the ability to extrapolate an old orbit can establish reentry.
+
+Of the 2,967 unplaced records, 1,022 had the SATCAT code `NEA` and 1,944 more appeared on the corresponding CelesTrak Lost List. The remaining record was the Electron stage. A loss of current elements can happen between catalog publications.
+
+### Checking a newer file against its predecessor
+
+During the [02:44 UTC automatic update](results/public-history-update.json) the local server began checking CelesTrak 749 ms after its deadline. An open page had paused the Electron stage at its earlier element epoch. The normal manifest poll detected the new edition without moving the time or dropping the selection. Choosing **Latest** restored the new publication at 1× with 28,442 LEO positions.
+
+The [02:44:51 UTC catalog](results/world-followup.json) retained all 33,142 tracks. At publication 32,994 positions were available. Fengyun 1C fragment 37439 had crossed its 14-day cutoff at 02:35:30 UTC. That left 10,328 modeled debris records and 147 records across all types outside the validity window. One payload failed propagation. The [directory audit](results/public-coverage-followup.json) still found 72,425 unique IDs and 2,967 Earth-orbit objects without current elements. The two additional numbers in the independent GP export were still the withdrawn stage and the temporary record described above.
+
+[Comparing individual orbits](results/public-orbit-changes-followup.json) is more informative than comparing file dates. Among confirmed identities, two epochs advanced, 6,586 moved back and 25,975 were unchanged. Every backward shift and one forward shift were smaller than a second. The one larger change was Starlink-4268 (53183), which advanced about 5 h 51 min. Another 5,216 matched records kept their epoch while at least one numerical GP field changed. A new file can revise small details without substantially advancing observation times.
+
+### Reading saved editions
+
+Open the source label and choose **Saved editions**. The local service keeps the latest three public files. The dates show when the local service assembled each file. The newest two intact files supply the comparison. Gains and losses count tracking numbers. Each list shows at most 12 examples. Every tracked record in an available edition remains searchable by opening that edition.
+
+A directory event is only attributed to a track after checking its identity. A reused number can otherwise produce a misleading reentry label. The epoch comparison requires a matching NORAD number, complete international designator and object type. It omits provisional tracks. At 02:05 UTC, 1,610 matched orbits had later epochs, 90 earlier epochs and 30,860 the same epoch. The other 579 shared numbers did not meet the match rules. Counting numbers alone would have shown 1,613 later epochs. The view calls out changes smaller than a second as a subset of the exact totals. Reissued elements can change even if their epoch is unchanged.
+
+Choosing a date pauses the globe at publication. Choosing a specific gain or loss opens its own edition at the element epoch. **Directory → Unplaced → Check earlier editions** looks for an older match on this computer. It only offers records with a stable identity. An individual ID lookup can find a match outside the 12 examples. **Latest** on the time strip returns to the latest available public catalog and the live clock. File rotation can retire a link.
+
+The optional read-only `GET /api/editions` route works on loopback only. Configuring an additional production origin disables history on that service. The optional `object` parameter takes one canonical decimal tracking number. A lookup sends no request to the upstream providers. No local import, profile, location or credential enters the response. The service checks file sizes, digests and records on demand. Concurrent lookups share the scan. A changed file or publication invalidates the two-minute in-memory index. Large scans run in a short-lived [worker](../server/providers/edition-worker.mjs). The browser checks the chosen edition and object against the actual file and stages the first position interval before switching. A failed open leaves the active population intact.
+
+The [production service test](results/public-history-service.json) read three retained files in 3.57 seconds. Two later lookups on the same index took 7 and 5 ms. A [desktop and phone replay](results/public-history-ui.json) took 2.36 and 2.27 seconds respectively to load the archived orbit after selecting it. See [the gallery](gallery/README.md#inspect-an-earlier-orbit) for the exact controls.
+
+### Refresh at 04:44 UTC on 31 December
+
+The [unattended check](results/public-rollover.json) started 941 ms after the scheduled time. The seven GP datasets each met the two-hour minimum, and the existing SATCAT file remained in use. The [04:44:55 UTC publication](results/world-release.json) added three previously unplaced debris objects. CelesTrak supplied the winning elements for 29,233 tracks and Space-Track via SatTrack for 3,912. No tracked ID disappeared. The [independent directory audit](results/public-coverage-release.json) reconciled every one of the 71,843 SATCAT IDs and all 582 additional element IDs.
+
+| Object type | With elements | Modeled at publication | Outside 14 days | Unavailable in SGP4 | Listed without elements |
+|---|---:|---:|---:|---:|---:|
+| Payload | 19,872 | 19,863 | 7 | 2 | 810 |
+| Rocket body | 2,227 | 2,226 | 1 | 0 | 88 |
+| Debris | 10,459 | 10,330 | 129 | 0 | 2,065 |
+| Unknown | 587 | 576 | 11 | 0 | 1 |
+| **Total** | **33,145** | **32,995** | **148** | **2** | **2,964** |
+
+For the full rocket-body inventory, add 2,227 with elements and 88 without them. This gives **2,315 listed in Earth orbit**. The globe showed 2,226 at publication because one element epoch was too far away. The default LEO filter narrows the result further. The payloads included 17,016 marked active, 1,444 inactive and 1,412 with unresolved status. The 36,109 Earth-orbit entries plus 35,885 reentries and 431 other records account for the entire 72,425-record directory.
+
+The [edition comparison](results/public-orbit-changes-release.json) identifies the new tracks as Cosmos 1823 debris 39825, Titan 3C Transtage debris 43515 and SL-8 debris 56999. The first two gained links to a specific parent, bringing the total to 7,348 of the 10,459 tracked fragments. An SL-8 family name alone does not identify the particular stage. The public directory still lists 1,022 records marked `NEA`, 1,941 other unplaced objects on the dated Lost List and the Electron stage 101779. The only saved edition with an orbit for that stage fell outside the three-file history during this update. Its entry now offers no earlier orbit. The [gallery](gallery/README.md#inspect-an-earlier-orbit) preserves the earlier demonstration.
+
+For matching permanent objects, 15,154 epochs advanced, 17,408 were unchanged and one moved earlier by 2.592 ms. The comparison excluded 579 temporary numbers. Four records crossed the 14-day cutoff and three returned inside it. Both Starlink payloads 52634 and 59350 yielded valid states at their own epochs but failed propagation at publication. The app withholds those positions. A failed model evaluation does not establish a reentry.
 
 ## Dated mission and debris evidence
 
@@ -87,7 +185,7 @@ Keep all LEO to GEO processes using a single directory on the same server versio
 
 ## Local GP import
 
-Load a UTF-8 CelesTrak CSV, a JSON array of GP objects or a single GP object. The [tiny synthetic CSV](../tests/fixtures/tiny.csv) shows the expected fields. Files stay in the browser worker. LEO to GEO limits them to 32 MiB and 125,000 rows. Labels can be absent. Use decimal NORAD IDs of 1–9 digits. Numeric strings must represent finite decimal numbers. Use UTC calendar epochs with optional fractions and an optional `Z`. The parser retains the original fraction in `EPOCH` and carries fractional milliseconds to the SGP4 boundary.
+Load a UTF-8 CelesTrak CSV, a JSON array of GP objects or a single GP object. The [tiny synthetic CSV](../tests/fixtures/tiny.csv) shows the expected fields. The browser reads files locally in a worker. A CSV row can span several blocks, even inside a quoted name. A JSON file is parsed as one document. The worker checks the entire input before replacing the catalog. Limits are 32 MiB and 125,000 rows. Labels can be absent. Use decimal NORAD IDs of 1–9 digits. Numeric strings must represent finite decimal numbers. Use UTC calendar epochs with optional fractions and an optional `Z`. The parser retains the original fraction in `EPOCH` and carries fractional milliseconds to the SGP4 boundary.
 
 Only the compact GP profile can omit the four model fields. Full OMM records identifying their producer must explicitly declare them. Only ephemeris type 0 is accepted. Any contradictory body, reference frame, time system or model is rejected. The importer does not offer raw TLE upload. Embedded legacy TLE pairs must pass line width, matching ID and modulo-10 checksum checks. GP data goes directly to the OMM initializer.
 
@@ -97,7 +195,9 @@ The latest epoch for a repeated ID wins. At equal epochs, the first source wins.
 
 No manual cleanup is needed after a normal restart. A second LEO to GEO process sharing the cache sees an active writer in the manifest response. The browser polls the local service briefly while publication is in progress. If that publication finishes during the read, the next poll picks up the new edition. Browser polling never triggers upstream downloads.
 
-On launch the browser compares the service’s publication time with the locally retained public edition. A newer stored snapshot must pass the same worker validation as a download. A damaged copy cannot displace the verified server fallback. Once that fallback is stored, a later offline restart can reuse it. Deliberate scene links still require the exact requested edition.
+On launch the browser compares the service’s publication time with the locally retained public edition. If they identify the same retained snapshot, a worker checks the local bytes against the requested ID and validates the contents. A missing or damaged copy sends the worker back to the service for that exact edition. A newer saved edition goes through the same validation. When the app saves a verified fallback, it checks the existing header and body together inside one IndexedDB transaction. This protects newer data from another tab while allowing the app to replace an orphaned header.
+
+The public worker can run alongside the initial demo. A repeated poll for the same ID leaves that work in progress, and an older response cannot supersede a newer incoming edition. If you start using an existing scene, you decide when to switch. If the demo cannot start, the first usable catalog opens with the current search and time controls. A failed download can still fall back to a verified stored edition. A scene link requires the exact requested edition.
 
 Run `npm run verify:restart` for a [two-process recovery test](../scripts/restart-check.ts). It terminates its own fixture writer during a request and observes recovery on the next startup. It uses a temporary cache and a simulated clock and makes no upstream requests. [Browser regression tests](../tests/browser/recovery.spec.ts) cover an older service response, broken local bytes, fresh arrivals, manual retries and a subsequent offline reload.
 

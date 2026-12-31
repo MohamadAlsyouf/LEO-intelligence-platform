@@ -1,0 +1,153 @@
+{
+  "prior": "ct-c852acf6aa7451e703ea443024c872c3",
+  "updated": "ct-57a3f25cdbe15db08a932c72793ac4ba",
+  "assembled": "2026-12-31T04:44:55.381Z",
+  "method": "Independent comparison of the two local GP files. Exact epoch counts use fractional milliseconds. A piece requires the same permanent tracking number, object type and complete international designator in both editions. The subsecond counts are a subset of the exact totals. The running service was checked against these calculations. Only the latest three local files are retained. For permanent pieces, only the count and the three largest epoch changes of at least one second are included.",
+  "before": 33142,
+  "after": 33145,
+  "added": 3,
+  "removed": 0,
+  "byNumber": {
+    "same": 17930,
+    "newer": 15211,
+    "older": 1
+  },
+  "epochs": {
+    "newer": 15154,
+    "older": 1,
+    "same": 17408,
+    "excluded": 579
+  },
+  "subsecond": {
+    "newer": 105,
+    "older": 1
+  },
+  "largestShiftSeconds": {
+    "newer": 1431875.4739199218,
+    "older": 0.002592041015625
+  },
+  "changesOfOneSecondOrMore": 15049,
+  "changedSource": 2029,
+  "sameEpochChangedElements": 1677,
+  "expired": [
+    {
+      "id": "81921",
+      "name": "UNKNOWN",
+      "windowEndUTC": "2026-12-31T03:10:10.256Z"
+    },
+    {
+      "id": "41503",
+      "name": "NOAA 16 DEB",
+      "windowEndUTC": "2026-12-31T04:14:30.615Z"
+    },
+    {
+      "id": "42198",
+      "name": "COSMOS 1275 DEB",
+      "windowEndUTC": "2026-12-31T03:47:47.677Z"
+    },
+    {
+      "id": "42650",
+      "name": "DELTA 1 DEB",
+      "windowEndUTC": "2026-12-31T03:07:56.076Z"
+    }
+  ],
+  "backInWindow": [
+    {
+      "id": "270253",
+      "name": "UNKNOWN",
+      "windowEndUTC": "2027-01-13T17:56:13.997Z"
+    },
+    {
+      "id": "42498",
+      "name": "THORAD AGENA D DEB",
+      "windowEndUTC": "2027-01-13T22:19:42.103Z"
+    },
+    {
+      "id": "43985",
+      "name": "ATLAS 5 CENTAUR DEB",
+      "windowEndUTC": "2027-01-13T09:24:22.688Z"
+    }
+  ],
+  "stage": {
+    "id": "101779",
+    "matchingEditions": 0,
+    "retained": [
+      {
+        "id": "ct-57a3f25cdbe15db08a932c72793ac4ba",
+        "stage": "unplaced"
+      },
+      {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "stage": "unplaced"
+      },
+      {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "stage": "unplaced"
+      }
+    ]
+  },
+  "issues": [],
+  "largestChanges": [
+    {
+      "id": "42498",
+      "name": "THORAD AGENA D DEB",
+      "changeSeconds": 1431875.4739199218
+    },
+    {
+      "id": "43985",
+      "name": "ATLAS 5 CENTAUR DEB",
+      "changeSeconds": 1367998.5775678712
+    },
+    {
+      "id": "42601",
+      "name": "THORAD DELTA 1 DEB",
+      "changeSeconds": 1169068.2013439941
+    }
+  ],
+  "gains": [
+    {
+      "id": "39825",
+      "name": "COSMOS 1823 DEB",
+      "category": "Debris",
+      "epoch": "2026-12-30T15:04:20.056Z",
+      "source": "celestrak",
+      "prior": "unplaced",
+      "association": "Cosmos 1823"
+    },
+    {
+      "id": "43515",
+      "name": "TITAN 3C TRANSTAGE DEB",
+      "category": "Debris",
+      "epoch": "2026-12-28T06:31:58.166Z",
+      "source": "celestrak",
+      "prior": "unplaced",
+      "association": "Transtage 17"
+    },
+    {
+      "id": "56999",
+      "name": "SL-8 DEB",
+      "category": "Debris",
+      "epoch": "2026-12-29T22:34:24.148Z",
+      "source": "celestrak",
+      "prior": "unplaced"
+    }
+  ],
+  "unavailableAtPublication": [
+    {
+      "id": "52634",
+      "name": "STARLINK-3974",
+      "category": "Payload",
+      "elementEpoch": "2026-12-30T22:00:01.999Z",
+      "sgp4Error": 1,
+      "availableAtEpoch": true
+    },
+    {
+      "id": "59350",
+      "name": "STARLINK-31593",
+      "category": "Payload",
+      "elementEpoch": "2026-12-30T12:00:02.000Z",
+      "sgp4Error": 1,
+      "availableAtEpoch": true
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "source": "CelesTrak + SatTrack",
+  "coverage": "Space-Track GP + CelesTrak Active, Analyst, R/B, DEB, Cosmos, Westford, Vela · SATCAT + GCAT",
+  "snapshot": "ct-57a3f25cdbe15db08a932c72793ac4ba",
+  "modeledAt": "2026-12-31T04:44:55.381Z",
+  "loaded": 33145,
+  "modeled": 32995,
+  "rejected": 0,
+  "types": {
+    "Payload": 19872,
+    "Rocket body": 2227,
+    "Debris": 10459,
+    "Unknown": 587
+  },
+  "availability": {
+    "Payload": {
+      "modeled": 19863,
+      "outside": 7,
+      "failed": 2,
+      "unplaced": 810
+    },
+    "Rocket body": {
+      "modeled": 2226,
+      "outside": 1,
+      "failed": 0,
+      "unplaced": 88
+    },
+    "Debris": {
+      "modeled": 10330,
+      "outside": 129,
+      "failed": 0,
+      "unplaced": 2065
+    },
+    "Unknown": {
+      "modeled": 576,
+      "outside": 11,
+      "failed": 0,
+      "unplaced": 1
+    }
+  },
+  "publicCatalog": {
+    "satcatRows": 71843,
+    "unplaced": 2964,
+    "decayed": 35885,
+    "other": 431,
+    "merged": 32835,
+    "retired": 24,
+    "gcatEdition": "2026-12-29",
+    "satTrack": {
+      "published": 1798679990000,
+      "fetched": 1798682721402,
+      "run": "2026-12-31T0114Z",
+      "rows": 32919
+    },
+    "gpFetched": 1798692291801
+  },
+  "searchable": 72425,
+  "earthOrbit": 36109,
+  "withoutElements": {
+    "Payload": 810,
+    "Rocket body": 88,
+    "Debris": 2065,
+    "Unknown": 1
+  },
+  "unavailableInSATCAT": 1022,
+  "provisional": 579,
+  "alternateNames": 3672,
+  "identifiedStages": 2034,
+  "spacecraftParents": 4749,
+  "rocketParents": 2599,
+  "spacecraftLinksGCAT": 1928,
+  "stageLinksGCAT": 2599,
+  "debrisCautions": 864,
+  "withheldDebrisLinks": 68,
+  "namedStagesGCAT": 1887,
+  "stageOrganizations": 690,
+  "stageCatalogOrganizations": 37,
+  "stageVehicleOrganizations": 653,
+  "missionHistory": {
+    "source": "J. McDowell, GCAT",
+    "edition": "2026-12-29",
+    "url": "https://planet4589.org/space/gcat/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "withContactEnd": 712,
+    "withoutActivityCode": 273,
+    "unplaced": 6,
+    "unplacedWithoutActivityCode": 5
+  },
+  "modeledByType": {
+    "Payload": 19863,
+    "Rocket body": 2226,
+    "Debris": 10330,
+    "Unknown": 576
+  },
+  "outsideModelWindow": 148,
+  "otherModelFailures": 2,
+  "payloadStatus": {
+    "active": {
+      "loaded": 17016,
+      "modeled": 17009
+    },
+    "inactive": {
+      "loaded": 1444,
+      "modeled": 1444
+    },
+    "unknown": {
+      "loaded": 1412,
+      "modeled": 1410
+    }
+  },
+  "statusChecks": 15,
+  "orbitSources": {
+    "celestrak": 29233,
+    "spacetrack": 3912,
+    "supgp": 0
+  },
+  "orbits": {
+    "LEO": {
+      "loaded": 28546,
+      "modeled": 28441
+    },
+    "MEO": {
+      "loaded": 1005,
+      "modeled": 998
+    },
+    "GEO": {
+      "loaded": 327,
+      "modeled": 327
+    },
+    "GSO": {
+      "loaded": 774,
+      "modeled": 772
+    },
+    "Molniya": {
+      "loaded": 77,
+      "modeled": 77
+    },
+    "GTO": {
+      "loaded": 432,
+      "modeled": 429
+    },
+    "HEO": {
+      "loaded": 1390,
+      "modeled": 1381
+    },
+    "High": {
+      "loaded": 708,
+      "modeled": 707
+    },
+    "Crossing": {
+      "loaded": 2112,
+      "modeled": 2077
+    },
+    "SSO": {
+      "loaded": 4895,
+      "modeled": 4884
+    },
+    "Polar": {
+      "loaded": 13259,
+      "modeled": 13184
+    },
+    "Retrograde": {
+      "loaded": 10163,
+      "modeled": 10088
+    },
+    "Unknown": {
+      "loaded": 0,
+      "modeled": 0
+    }
+  },
+  "note": "Orbit tags can overlap. Catalog associations describe evidence for each selected dimension. Model availability is evaluated at the publication time or the synthetic epoch.",
+  "breakdown": {
+    "country": {
+      "groups": 80,
+      "assigned": 31715,
+      "unmatched": 1430,
+      "leading": [
+        {
+          "label": "United States",
+          "total": 17201,
+          "rank": 1
+        },
+        {
+          "label": "China",
+          "total": 5848,
+          "rank": 2
+        },
+        {
+          "label": "CIS / former USSR",
+          "total": 5827,
+          "rank": 3
+        },
+        {
+          "label": "United Kingdom",
+          "total": 757,
+          "rank": 4
+        },
+        {
+          "label": "France",
+          "total": 504,
+          "rank": 5
+        }
+      ]
+    },
+    "parent": {
+      "groups": 100,
+      "assigned": 7348,
+      "unmatched": 3111,
+      "leading": [
+        {
+          "label": "Fengyun 1C",
+          "total": 1983,
+          "rank": 1
+        },
+        {
+          "label": "CZ-6A Y2 Stage 2",
+          "total": 605,
+          "rank": 2
+        },
+        {
+          "label": "Cosmos 2251",
+          "total": 580,
+          "rank": 3
+        },
+        {
+          "label": "CZ-6A Y21 Stage 2",
+          "total": 564,
+          "rank": 4
+        },
+        {
+          "label": "Cosmos 1275",
+          "total": 368,
+          "rank": 5
+        }
+      ]
+    },
+    "company": {
+      "groups": 56,
+      "assigned": 14600,
+      "unmatched": 18545,
+      "leading": [
+        {
+          "label": "SpaceX",
+          "total": 11218,
+          "rank": 1
+        },
+        {
+          "label": "Eutelsat",
+          "total": 715,
+          "rank": 2
+        },
+        {
+          "label": "Amazon",
+          "total": 452,
+          "rank": 3
+        },
+        {
+          "label": "China SatNet",
+          "total": 267,
+          "rank": 4
+        },
+        {
+          "label": "Shanghai SpaceSail",
+          "total": 248,
+          "rank": 5
+        }
+      ]
+    },
+    "agency": {
+      "groups": 13,
+      "assigned": 1146,
+      "unmatched": 31999,
+      "leading": [
+        {
+          "label": "NOAA",
+          "total": 411,
+          "rank": 1
+        },
+        {
+          "label": "U.S. Department of Defense",
+          "total": 152,
+          "rank": 2
+        },
+        {
+          "label": "European Space Agency",
+          "total": 117,
+          "rank": 3
+        },
+        {
+          "label": "Space Development Agency",
+          "total": 103,
+          "rank": 4
+        },
+        {
+          "label": "NASA",
+          "total": 94,
+          "rank": 5
+        }
+      ]
+    },
+    "organization": {
+      "groups": 26,
+      "assigned": 608,
+      "unmatched": 32537,
+      "leading": [
+        {
+          "label": "Intelsat (catalog)",
+          "total": 145,
+          "rank": 1
+        },
+        {
+          "label": "Shanghai Academy of Spaceflight Technology",
+          "total": 123,
+          "rank": 2
+        },
+        {
+          "label": "Khrunichev Space Center",
+          "total": 102,
+          "rank": 3
+        },
+        {
+          "label": "China Academy of Launch Vehicle Technology",
+          "total": 79,
+          "rank": 4
+        },
+        {
+          "label": "EUTELSAT (catalog)",
+          "total": 33,
+          "rank": 5
+        }
+      ]
+    },
+    "owner": {
+      "groups": 104,
+      "assigned": 32421,
+      "unmatched": 724,
+      "leading": [
+        {
+          "label": "United States",
+          "total": 17201,
+          "rank": 1
+        },
+        {
+          "label": "China",
+          "total": 5848,
+          "rank": 2
+        },
+        {
+          "label": "CIS / former USSR",
+          "total": 5827,
+          "rank": 3
+        },
+        {
+          "label": "United Kingdom",
+          "total": 757,
+          "rank": 4
+        },
+        {
+          "label": "France",
+          "total": 504,
+          "rank": 5
+        }
+      ]
+    }
+  },
+  "institutions": 16354,
+  "debrisWithParent": 7348,
+  "recordChecks": 840,
+  "leadingGroupChecks": 319,
+  "study": {
+    "chapters": 6,
+    "lessons": 24,
+    "terms": 70
+  }
+}

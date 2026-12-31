@@ -1,0 +1,116 @@
+{
+  "method": "Read the local ledger, manifest and edition history for NORAD 101779 before and after an unattended check on 31 December 2026. The local service was already running. Neither a manual refresh nor a direct upstream request was made by this check. Elapsed values are milliseconds between logged attempts. Stage matches require the same permanent ID, complete designator and type.",
+  "first": {
+    "observedAt": "2026-12-31T04:42:32.700Z",
+    "verified": "2026-12-31T04:42:47.930Z",
+    "nextCheck": "2026-12-31T04:44:50.369Z",
+    "manifest": "ct-c852acf6aa7451e703ea443024c872c3",
+    "entries": [
+      {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "assembled": "2026-12-31T02:44:51.635Z",
+        "tracks": 33142
+      },
+      {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "assembled": "2026-12-31T02:05:25.709Z",
+        "tracks": 33142
+      },
+      {
+        "id": "ct-fd43052af112e02fa433d052144419d5",
+        "assembled": "2026-12-31T00:44:46.681Z",
+        "tracks": 33141
+      }
+    ],
+    "stage": [
+      {
+        "id": "101779",
+        "snapshot": "ct-fd43052af112e02fa433d052144419d5",
+        "category": "Rocket body",
+        "designator": "2026-293B"
+      }
+    ],
+    "attempts": {
+      "gp": "2026-12-31T02:44:45.544Z",
+      "gp-active": "2026-12-31T02:44:46.010Z",
+      "gp-analyst": "2026-12-31T02:44:48.413Z",
+      "gp-rocket-bodies": "2026-12-31T02:44:48.594Z",
+      "gp-debris": "2026-12-31T02:44:48.920Z",
+      "gp-cosmos": "2026-12-31T02:44:49.915Z",
+      "gp-westford": "2026-12-31T02:44:50.240Z",
+      "gp-vela": "2026-12-31T02:44:50.369Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    }
+  },
+  "last": {
+    "observedAt": "2026-12-31T04:45:16.444Z",
+    "verified": "2026-12-31T04:45:20.228Z",
+    "nextCheck": "2026-12-31T06:44:54.304Z",
+    "manifest": "ct-57a3f25cdbe15db08a932c72793ac4ba",
+    "entries": [
+      {
+        "id": "ct-57a3f25cdbe15db08a932c72793ac4ba",
+        "assembled": "2026-12-31T04:44:55.381Z",
+        "tracks": 33145
+      },
+      {
+        "id": "ct-c852acf6aa7451e703ea443024c872c3",
+        "assembled": "2026-12-31T02:44:51.635Z",
+        "tracks": 33142
+      },
+      {
+        "id": "ct-a575a4028b9299906ce657dfddb35342",
+        "assembled": "2026-12-31T02:05:25.709Z",
+        "tracks": 33142
+      }
+    ],
+    "stage": [],
+    "attempts": {
+      "gp": "2026-12-31T04:44:51.310Z",
+      "gp-active": "2026-12-31T04:44:51.801Z",
+      "gp-analyst": "2026-12-31T04:44:52.902Z",
+      "gp-rocket-bodies": "2026-12-31T04:44:53.079Z",
+      "gp-debris": "2026-12-31T04:44:53.295Z",
+      "gp-cosmos": "2026-12-31T04:44:53.752Z",
+      "gp-westford": "2026-12-31T04:44:54.000Z",
+      "gp-vela": "2026-12-31T04:44:54.304Z",
+      "satcat-full": "2026-12-30T20:30:28.280Z"
+    }
+  },
+  "gains": [
+    {
+      "group": "gp",
+      "elapsed": 7205766
+    },
+    {
+      "group": "gp-active",
+      "elapsed": 7205791
+    },
+    {
+      "group": "gp-analyst",
+      "elapsed": 7204489
+    },
+    {
+      "group": "gp-rocket-bodies",
+      "elapsed": 7204485
+    },
+    {
+      "group": "gp-debris",
+      "elapsed": 7204375
+    },
+    {
+      "group": "gp-cosmos",
+      "elapsed": 7203837
+    },
+    {
+      "group": "gp-westford",
+      "elapsed": 7203760
+    },
+    {
+      "group": "gp-vela",
+      "elapsed": 7203935
+    }
+  ],
+  "delayMs": 941,
+  "rolledOut": "ct-fd43052af112e02fa433d052144419d5"
+}
