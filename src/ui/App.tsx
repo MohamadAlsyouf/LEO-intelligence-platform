@@ -3,7 +3,9 @@ import {
   ChartColumn,
   ChevronDown,
   CircleHelp,
-  Crosshair,
+  Eye,
+  EyeOff,
+  Orbit,
   Database,
   Expand,
   FileUp,
@@ -24,15 +26,19 @@ import {
   clean,
   leo,
   operationLabels,
+  orbitChoice,
+  withOrbit,
   palettes,
   shownTypes,
   toggleType,
 } from '../core/filters'
 import { ago, count, date, stale } from '../core/policy'
+import { orbitInfo, primaryOrbits } from '../physics/regimes'
 import { Display } from '../scene/display'
 import { associationName } from '../core/entities'
 import { categoryKind } from '../scene/hardware'
 import './discovery.css'
+import { StationShortcuts } from './StationShortcuts'
 import { keyImage } from './key'
 import { categories, type Panel } from '../shared'
 import { OnDemand, onDemand } from './onDemand'
@@ -209,34 +215,62 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
   )
 }
 
+const quickOrbits = [...primaryOrbits, 'all'] as const
+function OrbitPicker({ a, s }: Part) {
+  const selected = orbitChoice(s.filters)
+  const expanded = s.panel === 'scope'
+  return (
+    <div className="orbit-picker">
+      <button
+        type="button"
+        className="scope-button"
+        data-opens="scope"
+        aria-expanded={expanded}
+        title="Change orbit type"
+        onClick={() => (expanded ? a.close() : a.open('scope'))}
+      >
+        <Orbit size={18} />
+        Orbits
+        <strong>{selected === 'all' ? 'All' : selected}</strong>
+        <ChevronDown size={16} />
+      </button>
+      <fieldset className="desktop-only quick-orbits" aria-label="Orbit shortcuts">
+        {quickOrbits.map((code) => (
+          <button
+            type="button"
+            key={code}
+            title={code === 'all' ? 'All loaded orbits' : orbitInfo[code].name}
+            aria-pressed={selected === code}
+            onClick={() => {
+              a.filter(withOrbit(s.filters, code))
+              if (expanded) a.close()
+            }}
+          >
+            {code === 'all' ? 'All' : code}
+          </button>
+        ))}
+      </fieldset>
+    </div>
+  )
+}
+
 function Hud({ a, s }: Part) {
   const { filters: f, members: m, prefs, manifest } = s
   const filtered = activeFilters(f) || s.preview !== undefined
   const types = shownTypes(f)
-  const canISS = a.population?.indices.get('25544')
+  const byType = s.layers.color === 'category'
+  const color = s.layers.color
   const mobileBusy = s.panel && s.panel !== 'inspect'
   const zero = Boolean(manifest && !s.computing && !m.matches.length)
   const noLeo = zero && !m.scopeCount && f.scope === 'leo' && !s.entries.some(leo)
   return (
     <>
       <div className="hud">
-        <button type="button" className="icon scope-button" onClick={() => a.open('scope')}>
-          {f.orbit ? `${f.orbit} orbits` : f.scope === 'leo' ? 'Low Earth orbit' : 'All loaded orbits'}{' '}
-          <ChevronDown size={14} />
-        </button>
+        <OrbitPicker a={a} s={s} />
         <div className="count">
           <strong data-count={m.matches.length}>
             {manifest && m.mask.length ? count(m.matches.length) : '—'}
           </strong>
-          {filtered && s.panel !== 'altitude' && (
-            <button
-              type="button"
-              className="icon reset-filters"
-              onClick={() => a.filter(clean(f.scope))}
-            >
-              Reset
-            </button>
-          )}
           <span>
             {filtered
               ? m.matches.length === 1
@@ -246,6 +280,15 @@ function Hud({ a, s }: Part) {
                 ? 'object'
                 : 'objects'}
           </span>
+          {filtered && s.panel !== 'altitude' && (
+            <button
+              type="button"
+              className="icon reset-filters"
+              onClick={() => a.filter(clean(f.scope))}
+            >
+              Reset
+            </button>
+          )}
         </div>
         {Boolean(f.operation || f.associations?.length) && (
           <button type="button" className="icon group-focus" onClick={() => a.open('filters')}>
@@ -262,69 +305,56 @@ function Hud({ a, s }: Part) {
             <ChevronDown size={12} />
           </button>
         )}
-        {manifest?.catalog && f.scope === 'all' && s.context === 'globe' && !s.panel && !s.selected && (
-          <fieldset aria-label="Camera framing" className="orbit-framing">
-            <button
-              type="button"
-              className="icon"
-              title="Zoom to Earth and low orbits"
-              onClick={() => a.frameView(1)}
-            >
-              Earth
-            </button>
-            <button
-              type="button"
-              className="icon"
-              title="Zoom to the geostationary belt"
-              onClick={() => a.frameView(0.19)}
-            >
-              GEO
-            </button>
-            <button
-              type="button"
-              className="icon"
-              title="Fit all matching orbit heights"
-              onClick={() => a.frameView()}
-            >
-              Fit all
-            </button>
-          </fieldset>
-        )}
         <fieldset className="desktop-only category-key" aria-label="Toggle object types">
+          <legend>{byType ? 'Legend' : 'Object types'}</legend>
           {categories.map((c, i) => (
-            <button
-              type="button"
-              className="icon"
-              key={c}
-              aria-pressed={types.includes(c)}
-              onClick={() => a.filter(toggleType(f, c))}
-              title={
-                f.operation && c !== 'Payload'
-                  ? 'Include this type and clear the payload status filter'
-                  : `${count(m.categoryCounts[i])} ${c.toLowerCase()} objects before type filter`
-              }
-            >
-              <img
-                className="type-mark"
-                data-kind={categoryKind(c)}
-                src={keyImage(c)}
-                alt=""
-                style={{
-                  borderColor: s.layers.color === 'category' ? palettes[prefs.palette][i] : undefined,
-                }}
-              />
-              {c}
-            </button>
+            <div className="category-row" key={c}>
+              <button
+                type="button"
+                className="icon"
+                aria-describedby={`type-count-${i}`}
+                aria-pressed={types.includes(c)}
+                onClick={() => a.filter(toggleType(f, c))}
+                title={
+                  f.operation && c !== 'Payload'
+                    ? 'Include this type and clear the payload status filter'
+                    : `${count(m.categoryCounts[i])} ${c.toLowerCase()} objects before type filter`
+                }
+              >
+                <img
+                  className="type-mark"
+                  data-kind={categoryKind(c)}
+                  src={keyImage(c)}
+                  alt=""
+                  style={{ borderColor: byType ? palettes[prefs.palette][i] : undefined }}
+                />
+                <span>{c}</span>
+                {types.includes(c) ? <Eye size={15} /> : <EyeOff size={15} />}
+              </button>
+              <small id={`type-count-${i}`}>
+                {f.operation && c !== 'Payload' ? '—' : count(m.categoryCounts[i])}
+              </small>
+            </div>
           ))}
         </fieldset>
-        {s.layers.color !== 'category' && (
-          <button type="button" className="icon color-key" onClick={() => a.open('layers')}>
-            {s.layers.color}
-            {!s.legend && (
+        {!byType && (
+          <button type="button" className="color-key" onClick={() => a.open('layers')}>
+            <span>
+              Color by {color} <ChevronDown size={14} />
+            </span>
+            {color === 'owner' || color === 'group' ? (
+              <span className="color-swatches">
+                {Array.from(s.legend ?? [], ([name, paint]) => (
+                  <i key={name} title={name} className="swatch" style={{ background: paint }} />
+                ))}
+              </span>
+            ) : (
               <>
                 <span className="ramp" />
-                {m.colorRange[0].toFixed(0)}–{m.colorRange[1].toFixed(0)}{' '}
-                {s.layers.color === 'inclination' ? '°' : s.layers.color === 'period' ? 'min' : 'km'}
+                <span>
+                  {m.colorRange[0].toFixed(0)}–{m.colorRange[1].toFixed(0)}{' '}
+                  {color === 'inclination' ? '°' : color === 'period' ? 'min' : 'km'}
+                </span>
               </>
             )}
           </button>
@@ -335,21 +365,45 @@ function Hud({ a, s }: Part) {
               type="button"
               key={id}
               data-opens={id}
-              onClick={() => a.open(id)}
-              aria-pressed={s.panel === id}
+              onClick={() => (s.panel === id ? a.close() : a.open(id))}
+              aria-expanded={s.panel === id}
+              data-filtered={(id === 'filters' && filtered) || undefined}
             >
               <Icon size={16} />
               {name}
             </button>
           ))}
         </div>
-        {canISS !== undefined && m.mask[canISS] === 2 && !s.selected && !s.panel && (
-          <button type="button" className="icon shortcut" onClick={() => a.select({ id: '25544' })}>
-            <Crosshair size={15} />
-            Find ISS
-          </button>
-        )}
+        <StationShortcuts a={a} s={s} />
       </div>
+      {manifest?.catalog && f.scope === 'all' && s.context === 'globe' && !s.panel && !s.selected && (
+        <fieldset aria-label="Camera framing" className="orbit-framing">
+          <button
+            type="button"
+            className="icon"
+            title="Zoom to Earth and low orbits"
+            onClick={() => a.frameView(1)}
+          >
+            Earth
+          </button>
+          <button
+            type="button"
+            className="icon"
+            title="Zoom to the geostationary belt"
+            onClick={() => a.frameView(0.19)}
+          >
+            GEO view
+          </button>
+          <button
+            type="button"
+            className="icon"
+            title="Fit all matching orbit heights"
+            onClick={() => a.frameView()}
+          >
+            Fit all
+          </button>
+        </fieldset>
+      )}
       <div className={`camera-controls${s.panel ? ' has-panel' : ''}`}>
         {s.context === 'globe' && (
           <>

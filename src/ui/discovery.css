@@ -430,6 +430,10 @@ image[data-kind="debris"] {
   border-color: #68442d;
 }
 .orbit-framing {
+  position: fixed;
+  z-index: 5;
+  right: max(var(--inset), env(safe-area-inset-right));
+  bottom: calc(var(--deck) + 62px);
   display: inline-flex;
   align-items: center;
   margin: 10px 0 0;
@@ -438,7 +442,7 @@ image[data-kind="debris"] {
   border: 1px solid #334358;
   border-radius: 8px;
 }
-.hud .orbit-framing button.icon {
+.orbit-framing button.icon {
   font-size: 0.79rem;
   color: #cce4fd;
   min-height: 30px;
@@ -447,24 +451,25 @@ image[data-kind="debris"] {
 }
 @media (max-width: 760px) {
   .orbit-framing {
-    position: fixed;
-    right: 14px;
-    top: calc(var(--header) + 71px);
+    bottom: auto;
+    top: calc(var(--header) + 11px);
     margin: 0;
   }
-  .hud .orbit-framing button.icon {
+  .atlas:has(.station-shortcuts) .orbit-framing {
+    top: calc(var(--header) + 110px);
+  }
+  .orbit-framing button.icon {
     min-width: 44px;
     min-height: 44px;
     padding-inline: 6px;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 422px) {
   .orbit-framing {
-    right: 7px;
+    top: calc(var(--header) + 107px);
   }
-  .hud:has(.orbit-framing) button.group-focus {
-    font-size: 0.75rem;
-    max-width: 38vw;
+  .atlas:has(.group-focus) .orbit-framing {
+    display: none;
   }
 }
 @media (max-height: 520px) {

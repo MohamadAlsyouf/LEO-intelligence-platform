@@ -163,7 +163,8 @@ export class Display {
         records.some((r) =>
           [...r.addedNodes, ...r.removedNodes].some(
             (n) =>
-              n instanceof Element && n.matches('[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud'),
+              n instanceof Element &&
+              n.matches('[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud'),
           ),
         )
       )
@@ -188,7 +189,9 @@ export class Display {
   private watchPanels() {
     this.observerSize.disconnect()
     this.observerSize.observe(this.host)
-    for (const box of document.querySelectorAll('[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud'))
+    for (const box of document.querySelectorAll(
+      '[data-leo-to-geo-panel],[data-leo-to-geo-deck],.ap-header,.hud',
+    ))
       this.observerSize.observe(box)
     this.remeasure()
   }
@@ -227,19 +230,20 @@ export class Display {
     const header = bar?.bottom ?? (mobile ? 52 : 58)
     this.headerBottom = header
     const deckY = deck?.top ?? height - (mobile ? 58 : 72)
-    const bottom = panel && !drawer ? panel.top : deckY - (mobile && !drawer && height > 570 ? 120 : 0)
+    // On short phones the two rows of actions sit beside the source.
+    // In landscape they flank the globe, leaving its full height available.
+    const controls = height > 570 ? 120 : height >= width ? 100 : 0
+    const bottom = panel && !drawer ? panel.top : deckY - (mobile && !drawer ? controls : 0)
     const right = drawer && panel ? panel.left - 7 : width
-    const left = mobile
-      ? 0
-      : drawer
-        ? Math.min(210, right * (height <= 500 ? 0.42 : 0.21))
-        : this.map
-          ? 192
-          : 0
-    const hudBottom = mobile ? document.querySelector('.hud')?.getBoundingClientRect().bottom : 0
+    const hud = document.querySelector('.hud')?.getBoundingClientRect()
+    // The desktop HUD can shrink or disappear with a drawer open. Leave
+    // space for the map's latitude labels outside the plotted rectangle.
+    const left = mobile ? 0 : (hud?.right ?? 0) + (this.map ? 32 : 0)
+    // The selected label extends 44px from its object, plus a 4px halo.
+    this.label.style.maxWidth = mobile ? '' : `${Math.max(0, (right - left) / 2 - 48)}px`
     const top =
-      mobile && !drawer && (hudBottom ?? 0) > 0
-        ? Math.min(hudBottom ?? header, header + (bottom - header) * 0.35)
+      mobile && !drawer && hud && hud.bottom > 0
+        ? Math.min(hud.bottom, header + (bottom - header) * 0.35)
         : header
     this.a.rig.fit({
       width: Math.max(1, width),
@@ -319,7 +323,7 @@ export class Display {
     const p = this.lastPoint
     const clipped =
       !p ||
-      p.x < selectedRadius ||
+      p.x < rig.box.left + selectedRadius ||
       p.x > rig.box.right - selectedRadius ||
       p.y < this.headerBottom + selectedRadius ||
       p.y > rig.box.bottom - selectedRadius
@@ -408,7 +412,8 @@ export class Display {
       const r = this.lastRatio
       this.label.style.transform = `translate3d(${(Math.round(x * r) / r - x).toFixed(2)}px,${(Math.round(y * r) / r - y).toFixed(2)}px,0)`
     }
-    this.marker.classList.toggle('left', x > box.right - (box.mobile ? 149 : 181))
+    const labelRoom = box.mobile ? 149 : Math.min(181, (box.right - box.left) / 2)
+    this.marker.classList.toggle('left', x > box.right - labelRoom)
     this.marker.classList.toggle('below', y < box.top + 62 && y < box.bottom - 62)
   }
   private buildIndex() {
@@ -450,7 +455,7 @@ export class Display {
     this.hoverRing.style.setProperty('--ring', `${2 * radius + 4}px`)
     this.tooltip.hidden = this.hoverRing.hidden && !this.label.hidden
     if (this.tooltip.hidden) return
-    const { top, right } = this.a.rig.box
+    const { top, left, right } = this.a.rig.box
     const entry = this.a.s.entries[hit.index]
     const kind = hardwareKind(entry)
     if (this.hoverImage.dataset.kind !== kind) {
@@ -464,7 +469,7 @@ export class Display {
     if (this.hoverName.textContent !== entry.name) this.hoverName.textContent = entry.name
     const y = hit.y < top + radius + 70 ? hit.y + radius + 4 : hit.y - radius - 68
     const x = hit.x + radius + 246 > right ? hit.x - radius - 240 : hit.x + radius + 6
-    this.tooltip.style.transform = `translate(${clamp(x, 6, right - 240)}px,${y}px)`
+    this.tooltip.style.transform = `translate(${clamp(x, left + 6, right - 240)}px,${y}px)`
   }
   private choose(x: number, y: number, touch = false) {
     if (this.a.s.locating) {
@@ -563,7 +568,7 @@ export class Display {
   private key = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return
     const r = this.a.rig
-    if (e.key === 'Enter') this.choose(r.cx, r.cy, true)
+    if (e.key === 'Enter') this.choose(this.map ? (r.box.left + r.box.right) / 2 : r.cx, r.cy, true)
     else if (this.map) return
     else if (e.key === '+' || e.key === '=') this.a.zoom(1.18)
     else if (e.key === '-') this.a.zoom(1 / 1.18)
