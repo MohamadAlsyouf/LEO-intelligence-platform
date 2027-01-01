@@ -4,7 +4,7 @@ Local review needs only `npm ci` and `npm start`.
 
 ## Cloudflare Pages and GitHub Actions
 
-The cloud build serves the atlas from Pages. A Pages Function handles only `/api/*`. It reads the public [catalog release](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/releases/tag/orbit-catalog) without a token. Browsers fetch the compressed snapshot from the same origin and validate the decoded bytes before displaying or storing it. The public API denies access to edition history.
+The cloud build serves the atlas from Pages. A Pages Function serves the root document for workspace, lesson and object paths. Only `/api/*` reads the public [catalog release](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/releases/tag/orbit-catalog) without a token. Browsers fetch the compressed snapshot from the same origin and validate the decoded bytes before displaying or storing it. The public API denies access to edition history.
 
 Every push to `main` starts the [release workflow](../.github/workflows/checks.yml). After `npm run check` passes, `npm run build:cloud` builds the real-data atlas and adds the Pages Function, routing, headers and a [top-level 404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) to `dist/`. Missing workers must return 404. HTML cached under a JavaScript URL can otherwise leave the globe empty even with a healthy API.
 

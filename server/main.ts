@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path'
 import { loadEnvFile } from 'node:process'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
+import { parsePath } from '../src/core/routes'
 import type { createProvider } from './providers'
 
 if (existsSync('.env')) loadEnvFile()
@@ -236,7 +237,7 @@ async function start() {
       vite.middlewares(req, res)
       return
     }
-    const local = path === '/' ? 'index.html' : path.slice(1)
+    const local = parsePath(path) ? 'index.html' : path.slice(1)
     const type = mime[extname(local)]
     if (
       !type ||

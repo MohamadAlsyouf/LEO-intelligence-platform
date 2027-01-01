@@ -2,6 +2,8 @@
 const catalog =
   'https://github.com/MohamadAlsyouf/LEO-intelligence-platform/releases/download/orbit-catalog/'
 const snapshotPath = /^\/api\/snapshots\/(ct-[0-9a-f]{32})$/
+// Match the document paths in src/core/routes.ts without rewriting missing assets.
+const documentPath = /^\/(?:guide(?:\/[a-z][a-z0-9-]{0,63})?|directory|rankings|object\/[1-9]\d{0,8})$/
 
 function reply(status, body = null, extra = {}) {
   return new Response(body, {
@@ -60,6 +62,8 @@ async function readManifest(name, timeout, retry) {
 export default {
   async fetch(request, env) {
     const { origin, pathname } = new URL(request.url)
+    if (documentPath.test(pathname) && (request.method === 'GET' || request.method === 'HEAD'))
+      return env.ASSETS.fetch(new Request(origin + '/', request))
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     const from = request.headers.get('Origin')
     if (request.method !== 'GET' && request.method !== 'HEAD') {

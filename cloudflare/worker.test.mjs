@@ -8,6 +8,18 @@ const id = 'ct-0123456789abcdef0123456789abcdef'
 const manifest = { id, kind: 'public', valid: 33123, retain: true }
 const request = (path, options) => new Request(origin + path, options)
 
+test('document routes use the atlas entry point and leave missing assets alone', async () => {
+  const env = { ASSETS: { fetch: (r) => new Response(r.url) } }
+  for (const path of ['/guide', '/guide/geo', '/directory', '/rankings', '/object/25544']) {
+    const response = await worker.fetch(request(path + '?graphics=map'), env)
+    assert.equal(await response.text(), origin + '/')
+  }
+  for (const path of ['/guide/missing.js', '/object/invalid', '/assets/missing.js']) {
+    const response = await worker.fetch(request(path), env)
+    assert.equal(await response.text(), origin + path)
+  }
+})
+
 test('static requests go to Pages and API requests are read-only and same-origin', async (t) => {
   t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected network request'))
   const env = { ASSETS: { fetch: () => new Response('atlas') } }
