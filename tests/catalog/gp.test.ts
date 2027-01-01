@@ -321,7 +321,7 @@ describe('CelesTrak GP normalization', () => {
 })
 
 it('validates legacy TLE checksums, widths and identity without converting GP to TLE', () => {
-  const [a, b] = JSON.parse(readFileSync('leo-to-geo-brief/iss-check.json', 'utf8')).tle
+  const [a, b] = JSON.parse(readFileSync('docs/brief/iss-check.json', 'utf8')).tle
   expect(() => validateTLE(a, b)).not.toThrow()
   expect(() => validateTLE(a.slice(1), b)).toThrow('fixed-width')
   expect(() => validateTLE(a, `${b.slice(0, -1)}9`)).toThrow('checksum')

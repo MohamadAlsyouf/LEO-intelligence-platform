@@ -156,7 +156,7 @@ To adopt a newer release, omit `--check`, review the differences and rerun the c
 
 ## Server settings
 
-If you already configured the service, update the application settings in your `.env` file or process environment to the `LEO_TO_GEO_` names in [the example file](../.env.example). Keep the same cache path and offline settings when upgrading.
+If you already configured the service, update the application settings in your `.env` file or process environment to the `LEO_TO_GEO_` names in [the example file](../server/.env.example). Keep the same cache path and offline settings when upgrading.
 
 | Setting | Default | Effect |
 |---|---|---|

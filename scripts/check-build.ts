@@ -18,7 +18,7 @@ for (const entry of await readdir('dist', { recursive: true, withFileTypes: true
   const contents = await readFile(path)
   if (
     !/^(?:index\.html|leo-to-geo\.svg|assets\/[\w.-]+|maps\/[\w.-]+|licenses\/[\w.-]+)$/.test(local) ||
-    /(?:leo-to-geo-brief|\.env\b|\.map$|ct-[a-f0-9]{32})/i.test(local)
+    /(?:docs\/brief|\.env\b|\.map$|ct-[a-f0-9]{32})/i.test(local)
   )
     throw Error(`Unexpected public file ${local}`)
   if (contents.includes(sentinel)) throw Error('Exposed server test marker')

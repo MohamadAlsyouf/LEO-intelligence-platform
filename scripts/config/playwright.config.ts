@@ -1,12 +1,12 @@
 import { defineConfig } from '@playwright/test'
-import { sentinel } from './scripts/test-marker'
+import { sentinel } from '../test-marker'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 if (existsSync('.cache/browsers') && !process.env.PLAYWRIGHT_BROWSERS_PATH)
   process.env.PLAYWRIGHT_BROWSERS_PATH = resolve('.cache/browsers')
 const baseURL = 'http://127.0.0.1:4194'
 export default defineConfig({
-  testDir: 'tests/browser',
+  testDir: '../../tests/browser',
   testMatch: '**/*.spec.ts',
   use: {
     baseURL,
@@ -22,7 +22,7 @@ export default defineConfig({
   workers: 1,
   reporter: [
     ['list'],
-    ['json', { outputFile: 'test-results/browser.json' }],
+    ['json', { outputFile: '../../test-results/browser.json' }],
     ...(process.env.GITHUB_ACTIONS ? [['github'] as ['github']] : []),
   ],
   projects: [
@@ -44,6 +44,7 @@ export default defineConfig({
     },
   ],
   webServer: {
+    cwd: resolve(import.meta.dirname, '../..'),
     command: 'node --import tsx server/main.ts',
     env: { PORT: '4194', LEO_TO_GEO_OFFLINE: '1', LEOLABS_TOKEN: sentinel },
     url: `${baseURL}/api/manifest`,

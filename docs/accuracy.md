@@ -44,7 +44,7 @@ The unchanged [TLE fixture](../tests/physics/SGP4-VER.TLE) and [reference output
 
 ### Historical ISS
 
-The January 2014 demo uses the historical TLE published by Brandon Rhodes in the [Skyfield Earth satellites example](https://rhodesmill.org/skyfield/earth-satellites.html). Only the orbit inputs ship with the demo. The test reads the independent [ISS fixture](../leo-to-geo-brief/iss-check.json), including the Bluffton observer and expected events, from disk.
+The January 2014 demo uses the historical TLE published by Brandon Rhodes in the [Skyfield Earth satellites example](https://rhodesmill.org/skyfield/earth-satellites.html). Only the orbit inputs ship with the demo. The test reads the independent [ISS fixture](brief/iss-check.json), including the Bluffton observer and expected events, from disk.
 
 | Check | Measured | Ceiling |
 |---|---:|---:|

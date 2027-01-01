@@ -9,7 +9,7 @@ const maps = {
   clouds: 'content-feature/bluemarble/images/cloud_combined_2048.jpg',
 }
 await mkdir('.cache/maps', { recursive: true })
-await mkdir('public/maps', { recursive: true })
+await mkdir('src/public/maps', { recursive: true })
 for (const [layer, url] of Object.entries(maps)) {
   const file = `.cache/maps/${layer}.jpg`
   const source = await readFile(file).catch(async () => {
@@ -26,7 +26,7 @@ for (const [layer, url] of Object.entries(maps)) {
   if (meta.width !== meta.height * 2) throw Error('Unexpected map ratio')
   for (const detail of [false, true]) {
     const width = detail ? Math.min(4096, meta.width) : 1024
-    const target = `public/maps/${layer}${detail ? '-detail' : ''}.webp`
+    const target = `src/public/maps/${layer}${detail ? '-detail' : ''}.webp`
     const result = await sharp(source)
       .resize(width)
       .webp({ quality: detail ? 91 : 85 })

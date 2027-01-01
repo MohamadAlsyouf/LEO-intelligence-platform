@@ -8,7 +8,7 @@ for (const name of deps) {
   const license = name === 'satellite.js' ? 'LICENSE.md' : 'LICENSE'
   sections.push(`${name} ${version}\n\n${(await readFile(`${dir}/${license}`, 'utf8')).trim()}`)
 }
-const path = 'public/licenses/third-party.txt'
+const path = 'src/public/licenses/third-party.txt'
 const expected = `${sections.join(`\n\n${'-'.repeat(64)}\n\n`).replaceAll('\r\n', '\n')}\n`
 if (process.argv.includes('--write')) await writeFile(path, expected)
 else if ((await readFile(path, 'utf8')).replaceAll('\r\n', '\n') !== expected)

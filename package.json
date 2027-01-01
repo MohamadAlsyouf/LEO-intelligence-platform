@@ -9,16 +9,16 @@
   "scripts": {
     "start": "tsx server/main.ts --dev",
     "dev": "npm start",
-    "build": "node scripts/notices.mjs && vite build && tsx scripts/check-build.ts",
+    "build": "node scripts/notices.mjs && vite build --config scripts/config/vite.config.ts && tsx scripts/check-build.ts",
     "build:cloud": "node scripts/build-cloud.mjs && tsx scripts/bundle-catalog.ts",
     "verify:cloud": "tsx scripts/cloud-check.ts",
     "preview": "tsx server/main.ts",
     "ingest": "tsx server/main.ts --ingest",
     "resume": "tsx server/main.ts --resume",
-    "lint": "biome lint src server tests scripts vite.config.ts playwright.config.ts",
+    "lint": "biome lint --config-path=scripts/config/biome.json src server tests scripts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:browser": "playwright test",
+    "test": "vitest run --config scripts/config/vite.config.ts",
+    "test:browser": "playwright test --config scripts/config/playwright.config.ts",
     "report:browser": "node scripts/report-browser.mjs",
     "report:bench": "node scripts/report-performance.mjs",
     "bench": "tsx scripts/bench.ts",
@@ -32,7 +32,7 @@
     "verify:catalog": "tsx scripts/catalog-check.ts",
     "bench:baseline": "tsx scripts/bench.ts --baseline --only=entry,desktop,interactions,mobile,public",
     "capture": "tsx scripts/capture.ts",
-    "check": "npm run lint && npm run typecheck && npm test && node --test cloudflare/worker.test.mjs && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && node --test server/cloudflare/worker.test.mjs && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/geist": "6.0.0",

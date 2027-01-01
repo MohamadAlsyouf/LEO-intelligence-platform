@@ -1,10 +1,16 @@
+import { resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 
 // The single-threaded browser build tree-shakes satellite.js's Node-only
 // Emscripten branches. The distribution check also rejects surviving imports.
 const external = ['node:module', 'node:worker_threads']
+const repo = resolve(import.meta.dirname, '../..')
 export default defineConfig({
+  root: resolve(repo, 'src'),
+  envDir: repo,
   build: {
+    outDir: resolve(repo, 'dist'),
+    emptyOutDir: true,
     target: 'es2022',
     chunkSizeWarningLimit: 650,
     rolldownOptions: {
@@ -24,6 +30,7 @@ export default defineConfig({
   },
   worker: { format: 'es', rolldownOptions: { external } },
   test: {
+    root: repo,
     // Keep simultaneous on-disk catalog fixtures from starving one another.
     // Each restart test still exercises concurrent writers inside its worker.
     maxWorkers: 2,

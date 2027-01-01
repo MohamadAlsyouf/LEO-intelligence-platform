@@ -64,7 +64,7 @@ npm start
 
 Open **[localhost:5173](http://localhost:5173/)**. The local app offers a synthetic demo while the catalog loads. The hosted atlas opens directly on public data.
 
-For offline use after installation, set `LEO_TO_GEO_CACHE_ONLY=1` in [`.env`](.env.example) before starting. The ISS replay works with an empty cache. With [saved editions](docs/gallery/README.md#inspect-an-earlier-orbit), you can compare earlier orbits on your local server.
+For offline use after installation, set `LEO_TO_GEO_CACHE_ONLY=1` in a root `.env` file before starting (see the [example](server/.env.example)). The ISS replay works with an empty cache. With [saved editions](docs/gallery/README.md#inspect-an-earlier-orbit), you can compare earlier orbits on your local server.
 
 ## How it works
 
@@ -97,7 +97,7 @@ npm run verify:orbit
 npm run verify:gpu
 ```
 
-The tests use local fixtures, including the [historical ISS reference](leo-to-geo-brief/iss-check.json). The catalog check, gallery capture and benchmarks can use an existing public cache without refreshing it.
+The tests use local fixtures, including the [historical ISS reference](docs/brief/iss-check.json). The catalog check, gallery capture and benchmarks can use an existing public cache without refreshing it.
 
 ```sh
 npm run capture
@@ -128,4 +128,4 @@ LEO to GEO is an independent educational project. It uses no LeoLabs tracking da
 
 ## License
 
-[MIT License](LICENSE) © 2026–2027 Mohamad Alsyouf. Third-party data, imagery, fonts and software retain their own terms. See the [source and asset credits](docs/credits.md) and [software notices](public/licenses/third-party.txt).
+[MIT License](LICENSE) © 2026–2027 Mohamad Alsyouf. Third-party data, imagery, fonts and software retain their own terms. See the [source and asset credits](docs/credits.md) and [software notices](src/public/licenses/third-party.txt).

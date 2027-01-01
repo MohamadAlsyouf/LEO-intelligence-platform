@@ -1,6 +1,6 @@
 # LEO to GEO acceptance ledger
 
-The eight journeys below refer to [the build brief](../leo-to-geo-brief/BUILD.md). The [gallery](gallery/README.md) contains the app's own captures. Both design PNGs and the independent ISS fixture stay outside the build. Specialists reviewed the catalog, orbital model, controls, source attribution, study examples and server restarts. Integration checks used the complete app. The [evidence guide](results/README.md) identifies the earlier measurements whose labels were normalized during the rename.
+The eight journeys below refer to [the build brief](brief/BUILD.md). The [gallery](gallery/README.md) contains the app's own captures. Both design PNGs and the independent ISS fixture stay outside the build. Specialists reviewed the catalog, orbital model, controls, source attribution, study examples and server restarts. Integration checks used the complete app. The [evidence guide](results/README.md) identifies the earlier measurements whose labels were normalized during the rename.
 
 | Item | Local result | Evidence and remaining check |
 | --- | --- | --- |

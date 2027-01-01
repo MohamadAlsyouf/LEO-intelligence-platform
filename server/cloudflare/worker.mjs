@@ -63,7 +63,7 @@ export default {
   async fetch(request, env) {
     const { origin, pathname } = new URL(request.url)
     if (documentPath.test(pathname) && (request.method === 'GET' || request.method === 'HEAD'))
-      return env.ASSETS.fetch(new Request(origin + '/', request))
+      return env.ASSETS.fetch(new Request(`${origin}/`, request))
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     const from = request.headers.get('Origin')
     if (request.method !== 'GET' && request.method !== 'HEAD') {

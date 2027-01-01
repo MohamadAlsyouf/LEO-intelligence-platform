@@ -118,7 +118,7 @@ export const fixture: {
   dayUtc: string
   passesUtc: Array<{ rise: string; peak: string; set: string }>
   tolerance: { angleDeg: number; rangeKm: number; eventSeconds: number }
-} = JSON.parse(file('../../leo-to-geo-brief/iss-check.json'))
+} = JSON.parse(file('../../docs/brief/iss-check.json'))
 
 export const observer = {
   latitude: fixture.observer.latitudeDeg,

@@ -409,7 +409,7 @@ test('same-origin service denies undocumented endpoints, cross-site reads, secre
   request,
 }) => {
   for (const path of [
-    '/leo-to-geo-brief/BUILD.md',
+    '/docs/brief/BUILD.md',
     '/.env',
     '/server/main.ts',
     '/.cache/catalog/ledger.json',

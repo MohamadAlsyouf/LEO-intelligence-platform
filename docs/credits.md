@@ -21,7 +21,7 @@ SatTrack also credits Jonathan McDowell’s [General Catalog of Artificial Space
 
 ## Examples and verification
 
-- **Historical ISS.** Brandon Rhodes’ [Skyfield Earth Satellites example](https://rhodesmill.org/skyfield/earth-satellites.html) supplies the January 2014 [orbital elements](../src/physics/historical.ts), observer site and reference times. The [README chart](iss-passes.svg) plots LEO to GEO’s [calculated elevations](../tests/physics/reference.ts) between the two 30° crossings of each pass. The [expected values](../leo-to-geo-brief/iss-check.json) are used only for comparison.
+- **Historical ISS.** Brandon Rhodes’ [Skyfield Earth Satellites example](https://rhodesmill.org/skyfield/earth-satellites.html) supplies the January 2014 [orbital elements](../src/physics/historical.ts), observer site and reference times. The [README chart](iss-passes.svg) plots LEO to GEO’s [calculated elevations](../tests/physics/reference.ts) between the two 30° crossings of each pass. The [expected values](brief/iss-check.json) are used only for comparison.
 - **SGP4.** The [verification cases from Vallado, Crawford, Hujsak and Kelso](https://celestrak.org/publications/AIAA/2006-6753/) come from [python-sgp4](https://github.com/brandon-rhodes/python-sgp4). See the [distribution notice](../tests/physics/python-sgp4.LICENSE) and [source revision and accuracy checks](accuracy.md#vallado-verification).
 - **Synthetic demo.** LEO to GEO [generates](../src/core/generate.ts) the population, owner labels and scale fixtures. The demo’s ISS is fictional. Choose **Historical ISS · 2014** to replay the Skyfield example.
 
@@ -39,7 +39,7 @@ NASA Earth Observatory provides the three equirectangular inputs. See [NASA Eart
 | Night | [Black Marble 2016 color, 3 km](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/), NASA Earth Observatory, Suomi NPP VIIRS | An illustrative warm emission map attenuated on the sunlit side |
 | Clouds | [The Blue Marble, 2002](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/), NASA Earth Observatory, Reto Stöckli and Robert Simmon | Static combined cloud mask, switchable in Layers |
 
-[The optional conversion script](../scripts/earth.mjs) names each source file. It reuses local originals under the ignored cache and downloads missing originals only when invoked manually. It resizes to 1,024 × 512 for entry, 4,096 × 2,048 for refined day and night, and 2,048 × 1,024 for refined clouds. Checked-in [WebP derivatives](../public/maps/) work offline. The oblate surface, blended atmosphere, terminator, colors and star field form a composite. Stars are generated decorative points.
+[The optional conversion script](../scripts/earth.mjs) names each source file. It reuses local originals under the ignored cache and downloads missing originals only when invoked manually. It resizes to 1,024 × 512 for entry, 4,096 × 2,048 for refined day and night, and 2,048 × 1,024 for refined clouds. Checked-in [WebP derivatives](../src/public/maps/) work offline. The oblate surface, blended atmosphere, terminator, colors and star field form a composite. Stars are generated decorative points.
 
 ## Study material
 
@@ -51,6 +51,6 @@ The [orbit rules](orbit-regimes.md) and [attribution notes](attribution.md) list
 
 ## Software and type
 
-[Geist Sans](../public/licenses/geist.txt) and [Geist Mono](../public/licenses/geist-mono.txt) are local Latin variable WOFF2 files distributed through Fontsource under the SIL Open Font License. [Bundled software notices](../public/licenses/third-party.txt) cover React, React DOM, Scheduler, Lucide React, Three.js and satellite.js. Regenerate after updating dependencies with `node scripts/notices.mjs --write`.
+[Geist Sans](../src/public/licenses/geist.txt) and [Geist Mono](../src/public/licenses/geist-mono.txt) are local Latin variable WOFF2 files distributed through Fontsource under the SIL Open Font License. [Bundled software notices](../src/public/licenses/third-party.txt) cover React, React DOM, Scheduler, Lucide React, Three.js and satellite.js. Regenerate after updating dependencies with `node scripts/notices.mjs --write`.
 
 The [Node LTS schedule](https://nodejs.org/en/about/previous-releases), [npm releases](https://github.com/npm/cli/releases), [React versions](https://react.dev/versions), [Vite guide](https://vite.dev/guide/), [Three.js releases](https://github.com/mrdoob/three.js/releases) and [satellite.js releases](https://github.com/shashwatak/satellite-js/releases) informed the pinned toolchain. Deterministic browser checks use [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core). The local CI definition pins the upstream [checkout](https://github.com/actions/checkout/releases/tag/v7.0.1) and [setup-node](https://github.com/actions/setup-node/releases/tag/v7.2.0) actions.

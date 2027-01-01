@@ -30,7 +30,7 @@ if (
   (additional.origin !== process.env.LEO_TO_GEO_ORIGIN || additional.protocol !== 'https:')
 )
   throw Error('LEO_TO_GEO_ORIGIN must be an HTTPS origin with no path or trailing slash.')
-for (const folder of [resolve('public'), resolve('dist'), dist]) {
+for (const folder of [resolve('src/public'), resolve('dist'), dist]) {
   if ((cacheDir + sep).toLowerCase().startsWith((folder + sep).toLowerCase()))
     throw Error('Place LEO_TO_GEO_CACHE_DIR outside the public and build directories.')
 }
@@ -123,6 +123,7 @@ async function start() {
   const server = createServer()
   const vite = dev
     ? await (await import('vite')).createServer({
+        configFile: 'scripts/config/vite.config.ts',
         server: {
           middlewareMode: true,
           hmr: { server },
@@ -137,7 +138,7 @@ async function start() {
               '**/.git/**',
               '**/.cache/**',
               `${cacheDir.split(sep).join('/')}/**`,
-              '**/leo-to-geo-brief/**',
+              '**/docs/brief/**',
               '**/server/**',
               '**/tests/**',
             ],

@@ -11,8 +11,8 @@ const request = (path, options) => new Request(origin + path, options)
 test('document routes use the atlas entry point and leave missing assets alone', async () => {
   const env = { ASSETS: { fetch: (r) => new Response(r.url) } }
   for (const path of ['/guide', '/guide/geo', '/directory', '/rankings', '/object/25544']) {
-    const response = await worker.fetch(request(path + '?graphics=map'), env)
-    assert.equal(await response.text(), origin + '/')
+    const response = await worker.fetch(request(`${path}?graphics=map`), env)
+    assert.equal(await response.text(), `${origin}/`)
   }
   for (const path of ['/guide/missing.js', '/object/invalid', '/assets/missing.js']) {
     const response = await worker.fetch(request(path), env)

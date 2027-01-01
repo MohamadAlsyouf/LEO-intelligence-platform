@@ -1,5 +1,6 @@
 import './local'
 import { strict as assert } from 'node:assert'
+import { resolve } from 'node:path'
 import { chromium, expect, type Page } from '@playwright/test'
 import { server } from './local'
 import { sentinel } from './test-marker'
@@ -13,7 +14,7 @@ const failures: string[] = []
 // pass should pull focus back from a control reached with Tab.
 async function delayedFocus(page: Page, view: 'Guide' | 'Rankings') {
   const guide = view === 'Guide'
-  const chunk = guide ? /\/src\/study\/Guide\.tsx/ : /\/src\/ui\/Rankings\.tsx/
+  const chunk = guide ? /\/study\/Guide\.tsx/ : /\/ui\/Rankings\.tsx/
   await page.setViewportSize({ width: guide ? 900 : 390, height: 798 })
   let resume!: () => void
   const hold = new Promise<void>((resolve) => {
@@ -112,12 +113,15 @@ try {
     assert.ok(!content.includes(sentinel))
     for (const name of [
       'server/main.ts',
-      'leo-to-geo-brief/BUILD.md',
-      '.env.example',
+      'docs/brief/BUILD.md',
+      'server/.env.example',
       'tests/fixtures/tiny.csv',
     ]) {
-      const r = await page.request.get(`${app.url}/${name}`, { headers: { accept: 'text/plain' } })
-      assert.ok([403, 404].includes(r.status()), `Should not serve ${name} (HTTP ${r.status()})`)
+      // Paths outside src/ must also be denied through Vite's filesystem route.
+      for (const path of [name, `@fs/${resolve(name).replaceAll('\\', '/')}`]) {
+        const r = await page.request.get(`${app.url}/${path}`, { headers: { accept: 'text/plain' } })
+        assert.ok([403, 404].includes(r.status()), `Should not serve ${path} (HTTP ${r.status()})`)
+      }
     }
     await delayedFocus(page, 'Guide')
     await delayedFocus(page, 'Rankings')
