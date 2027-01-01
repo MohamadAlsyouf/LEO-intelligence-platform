@@ -120,6 +120,16 @@ export function createProvider(options: Options): CatalogProvider {
         'Accept-Encoding': 'gzip, br',
         'User-Agent': 'LEO-to-GEO/1.0 (local educational orbit atlas)',
       },
+    }).catch((error: unknown) => {
+      // A directory probe can lose its connection before any HTTP response.
+      // Keep the attempt and wait its full interval. Refusals, bad content
+      // and storage failures still take the operator-review path below.
+      if (
+        directory &&
+        (error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError'))
+      )
+        throw new ProviderError('paused', 'Waiting for the next directory check')
+      throw error
     })
     if (response.status !== 200) {
       // Record a known HTTP refusal promptly even if body disposal stalls.
@@ -385,7 +395,14 @@ export function createProvider(options: Options): CatalogProvider {
       }
       if (lock === 'abandoned')
         return report('Abandoned cache lock. Automatic recovery on the next CelesTrak check.')
-      if (waiting) return report('Waiting for the next CelesTrak update')
+      if (waiting) {
+        const missing = families.find((key) => ledger.attempts[key] && !ledger.attempts[key]?.hash)
+        if (missing && ledger.nextCheck)
+          return report(
+            `CelesTrak ${missing} directory unavailable. Automatic check due ${new Date(ledger.nextCheck).toISOString()}.`,
+          )
+        return report('Waiting for the next CelesTrak update')
+      }
       const supplement = broad ? ledger.bulk?.sattrack : undefined
       if (supplement?.issue && current) {
         const why = supplement.status ? ` (HTTP ${supplement.status})` : ''

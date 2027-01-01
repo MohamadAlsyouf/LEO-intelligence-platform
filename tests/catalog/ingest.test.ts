@@ -665,6 +665,39 @@ describe('durable public ingestion with an injected transport', () => {
     expect((await restart().manifest())?.valid).toBe(1)
   })
 
+  it.each([new TypeError(secret), new DOMException(secret, 'TimeoutError')])(
+    'recovers a failed GP directory connection after its full interval without manual resume',
+    async (error) => {
+      const { provider, restart, current, raw, advance, clock, calls } = await setup()
+      await provider.check()
+      const original = await current()
+      advance()
+      raw.gp = () => Promise.reject(error)
+      expect(await restart().check()).toBe(clock.t + 2 * hour)
+      expect(await restart().status()).toContain('Automatic check due')
+      expect(await restart().status()).not.toContain(secret)
+      expect(await current()).toEqual(original)
+      clock.t += 2 * hour - 1
+      await restart().check()
+      expect(calls).toEqual(['gp', 'gp-active', 'gp'])
+      clock.t++
+      raw.gp = () => Response.json([{ FILE_NAME: 'gp-data.csv', FILE_MTIME: stamp(clock.t) }])
+      await restart().check()
+      expect(calls).toEqual(['gp', 'gp-active', 'gp', 'gp', 'gp-active'])
+      expect((await current()).manifest.generated).toBe(clock.t)
+    },
+  )
+
+  it('keeps a directory HTTP refusal paused even after its request interval', async () => {
+    const { provider, restart, raw, clock, calls } = await setup()
+    raw.gp = () => new Response(null, { status: 429 })
+    await provider.check()
+    clock.t += 24 * hour
+    await restart().check()
+    expect(await restart().status()).toContain('HTTP 429')
+    expect(calls).toEqual(['gp'])
+  })
+
   it.each([301, 403, 404, 429, 500, 503])(
     'stops all datasets on HTTP %i, including across restarts',
     async (status) => {
