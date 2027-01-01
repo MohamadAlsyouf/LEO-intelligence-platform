@@ -196,7 +196,7 @@ export class Atlas {
       members: initialMembers,
       manifest: null,
       latest: null,
-      status: 'Reading local cache…',
+      status: this.publicCatalogOnly ? 'Checking public catalog…' : 'Reading local cache…',
       issues: [],
       sourceMessage: '',
       busy: this.publicCatalogOnly ? 'Checking public catalog…' : 'Preparing orbit models…',
@@ -360,7 +360,7 @@ export class Atlas {
       if (this.stopped || sequence !== this.publicSequence) return
       updating = Boolean(result.refreshing)
       this.patch({
-        status: typeof result.status === 'string' ? result.status.slice(0, 300) : 'Local service ready',
+        status: typeof result.status === 'string' ? result.status.slice(0, 300) : 'Catalog service ready',
       })
       if (result.manifest) {
         const meta = validateManifest(result.manifest)
@@ -369,10 +369,18 @@ export class Atlas {
         this.serviceEdition = meta
       }
       if (manual)
-        this.notice(service ? 'Local cache checked.' : 'No public snapshot in the local cache yet.')
+        this.notice(
+          !service
+            ? 'No public catalog is available yet.'
+            : service.id === this.s.manifest?.id
+              ? 'You’re viewing the latest available catalog.'
+              : 'Public catalog available.',
+        )
     } catch {
-      if (!this.stopped && sequence === this.publicSequence)
-        this.patch({ status: 'Local snapshot service unavailable.' })
+      if (!this.stopped && sequence === this.publicSequence) {
+        this.patch({ status: 'Catalog service unavailable.' })
+        if (manual) this.notice('Could not check for updates. Try again later.')
+      }
     }
     if (this.stopped || sequence !== this.publicSequence) return
     const saved = await browser
@@ -516,7 +524,7 @@ export class Atlas {
           this.attemptedPublic = undefined
           this.patch({
             latest: undefined,
-            status: 'Stored snapshot unavailable. Checking the local service.',
+            status: 'Stored snapshot unavailable. Checking the catalog service.',
           })
           if (this.serviceEdition) {
             this.consider(this.serviceEdition)
@@ -583,7 +591,7 @@ export class Atlas {
     if (plan.source.kind === 'public' && !plan.source.cached && !plan.replay && this.rejectedCache) {
       this.rejectedCache = undefined
       this.patch({
-        status: 'Stored copy unavailable. Using a verified publication from the local service.',
+        status: 'Stored copy unavailable. Using a verified publication from the catalog service.',
       })
     }
     this.pair = null

@@ -40,7 +40,7 @@ export function OnDemand<P extends { a: Atlas }>({
         if (!active) return
         if (panel) atlas.close()
         else atlas.workspace()
-        atlas.notice('This view could not load. Check the local server and reload the page.', 8000)
+        atlas.notice('This view could not load. Check your connection and reload the page.', 8000)
       },
     )
     // A result may be cached for reopening, but must never move the user

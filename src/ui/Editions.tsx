@@ -288,6 +288,8 @@ function OpenHistory({ a, manifest, row, retry }: Props & { retry: () => void })
 export function Editions(props: Props) {
   const [expanded, toggle] = useState(false)
   const [attempt, retry] = useState(0)
+  // The public site serves the current catalog only. History is a local service feature.
+  if (props.a.publicCatalogOnly) return null
   return (
     <div className="editions">
       <button

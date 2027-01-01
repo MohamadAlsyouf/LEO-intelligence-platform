@@ -129,7 +129,7 @@ function Sources({ a, s, panel }: BodyProps) {
           {m.kind === 'public' && (
             <>
               <p className={a.earlier ? 'warn' : ''}>
-                {a.earlier ? 'Earlier edition' : 'Local edition'} · {utc(m.generated)}
+                {a.earlier ? 'Earlier edition' : 'Published'} · {utc(m.generated)}
               </p>
               {a.earlier && (
                 <button type="button" className="primary full" onClick={a.current}>
@@ -180,7 +180,7 @@ function Sources({ a, s, panel }: BodyProps) {
       )}
       <button type="button" onClick={() => void a.refresh(true)}>
         <RefreshCcw size={16} />
-        Check local cache
+        Check for updates
       </button>
       <hr />
       {!a.publicCatalogOnly && (

@@ -51,8 +51,10 @@ export function Share({ a, s }: BodyProps) {
       <h3>{s.selected?.name ?? 'Earth orbit'}</h3>
       <strong>{utc(scene.t)}</strong>
       <p>
-        The link opens paused at this instant, with the same filters, layers and units. Your local
-        address only works where LEO to GEO is running. An unavailable snapshot is identified on arrival.
+        The link opens paused at this instant, with the same filters, layers and units.{' '}
+        {a.publicCatalogOnly
+          ? 'Older snapshots may no longer be available when the link is opened.'
+          : 'A local address only works on a device running LEO to GEO.'}
       </p>
       <label>
         View link
@@ -137,8 +139,8 @@ export function Settings({ a, s }: BodyProps) {
         Check for current data
       </label>
       <p>
-        While enabled, this tab checks the local snapshot cache every five minutes. Updates respect your
-        current scene.
+        This tab checks for a newer catalog every five minutes while enabled. You can keep exploring
+        your current view.
       </p>
       <button type="button" onClick={() => a.open('sources')}>
         Data sources
