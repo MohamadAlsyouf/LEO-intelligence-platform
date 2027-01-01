@@ -17,30 +17,41 @@ function reply(status, body = null, extra = {}) {
   })
 }
 
-async function download(name) {
+async function download(name, timeout, retry = true) {
   // Never forward a visitor's headers, cookies, or query string to GitHub.
-  return fetch(catalog + name, {
-    headers: { 'User-Agent': 'LEO-to-GEO/1.0', 'Accept-Encoding': 'identity' },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(20_000),
-  })
+  const get = (ms) =>
+    fetch(catalog + name, {
+      headers: { 'User-Agent': 'LEO-to-GEO/1.0', 'Accept-Encoding': 'identity' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(ms),
+    })
+  if (!retry) return get(timeout)
+
+  // Retry a connection failure or 5xx once, before streaming any bytes.
+  const deadline = Date.now() + timeout
+  const first = await get(Math.floor(timeout * 0.6)).catch(() => null)
+  if (first && first.status < 500) return first
+  await first?.body?.cancel()
+  return get(Math.max(1, deadline - Date.now()))
 }
 
-async function latest() {
-  // The publisher keeps the prior pointer across its two asset renames.
-  for (const name of ['manifest.json', 'manifest.previous.json']) {
-    const file = await download(name)
+async function readManifest(name, timeout, retry) {
+  try {
+    const file = await download(name, timeout, retry)
     if (file.status !== 200) {
       await file.body?.cancel()
-      continue
+      return null
     }
     const data = await file.json()
     const m = data.manifest
     if (m?.kind === 'public' && /^ct-[0-9a-f]{32}$/.test(m.id) && m.valid > 0 && m.retain) {
       return JSON.stringify({ manifest: m, status: data.status, refreshing: false })
     }
+  } catch {
+    // A timed-out or truncated manifest must not prevent reading the previous one.
+    return null
   }
-  throw Error('No public catalog available')
+  return null
 }
 
 export default {
@@ -61,12 +72,16 @@ export default {
     const head = request.method === 'HEAD'
     try {
       if (pathname === '/api/manifest') {
-        const data = await latest()
+        // Leave time for the previous publication within the browser's five-second limit.
+        const data =
+          (await readManifest('manifest.json', 3000, true)) ??
+          (await readManifest('manifest.previous.json', 1100, false))
+        if (!data) return reply(503, null, { 'Retry-After': '60' })
         return reply(200, head ? null : data)
       }
       const id = snapshotPath.exec(pathname)?.[1]
       if (!id) return reply(404)
-      const file = await download(`${id}.json.gz`)
+      const file = await download(`${id}.json.gz`, 26_000)
       if (file.status !== 200 || head) {
         await file.body?.cancel()
         if (file.status !== 200) return reply(file.status === 404 ? 404 : 503)

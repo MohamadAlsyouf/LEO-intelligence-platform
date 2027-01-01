@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { gzipSync, gunzipSync } from 'node:zlib'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import worker from './worker.mjs'
 
 const origin = 'https://leotogeo.space'
@@ -37,6 +37,43 @@ test('returns the previous public manifest during a release update', async (t) =
   assert.equal(r.status, 200)
   assert.match(r.headers.get('cache-control'), /no-store/)
   assert.deepEqual(await r.json(), { manifest, status: 'Ready', refreshing: false })
+})
+
+test('retries a transient 503 on the current manifest before using an older one', async (t) => {
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls.push(url.split('/').pop())
+    return calls.length === 1 ? new Response(null, { status: 503 }) : Response.json({ manifest })
+  })
+  const r = await worker.fetch(request('/api/manifest'))
+  assert.deepEqual((await r.json()).manifest, manifest)
+  assert.deepEqual(calls, ['manifest.json', 'manifest.json'])
+})
+
+test('falls back to a previous publication after a network error and truncated response', async (t) => {
+  let attempts = 0
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (url.endsWith('/manifest.previous.json')) return Response.json({ manifest })
+    if (++attempts === 1) throw Error('Connection closed')
+    return new Response('{')
+  })
+  const r = await worker.fetch(request('/api/manifest'))
+  assert.deepEqual((await r.json()).manifest, manifest)
+  assert.equal(attempts, 2)
+})
+
+test('retries only the requested snapshot and respects rate limits', async (t) => {
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls.push(url.split('/').pop())
+    if (calls.length === 1) throw Error('Connection closed')
+    return new Response(null, { status: 429 })
+  })
+  const r = await worker.fetch(request(`/api/snapshots/${id}`))
+  assert.equal(r.status, 503)
+  assert.deepEqual(calls, [`${id}.json.gz`, `${id}.json.gz`])
+  await worker.fetch(request(`/api/snapshots/${id}`))
+  assert.equal(calls.length, 3)
 })
 
 test('streams the original gzip bytes without forwarding client credentials or filters', async (t) => {
