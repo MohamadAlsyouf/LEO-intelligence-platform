@@ -1,14 +1,30 @@
-# Operating a single LEO to GEO service
+# Deploying LEO to GEO
 
 Local review needs only `npm ci` and `npm start`.
 
-## Start with real orbital data
+## Cloudflare Pages and GitHub Actions
+
+The cloud build serves the atlas from Pages. A Pages Function handles only `/api/*`. It reads the public [catalog release](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/releases/tag/orbit-catalog) without a token. Browsers fetch the compressed snapshot from the same origin and validate the decoded bytes before displaying or storing it. The public API denies access to edition history.
+
+1. Run `npm ci`, `npm run check` and `npm run build:cloud` with the Node version in `.nvmrc`. The last command builds with real data only and adds the Pages Function, routing and headers to `dist/`.
+2. Deploy just `dist/` to the `leotogeo` Pages project. Use `npx wrangler pages deploy dist --project-name leotogeo` with an authorized account or upload a ZIP containing the **contents** of `dist/` through [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/). A source commit alone does not update a direct-upload deployment.
+3. Check the Pages URL and the custom domain. The atlas should show Public GP, searching for 25544 should open the ISS, and `/api/manifest` should report a public snapshot. Check `/api/editions` returns 403. Roll back an app deployment through the project's Deployments tab if needed.
+
+The [catalog workflow](https://github.com/MohamadAlsyouf/LEO-intelligence-platform/actions/workflows/catalog.yml) checks hourly at minute 23. Provider schedules and rate limits determine when new data is available. The hosted runner restores its own update ledger and public input cache. Only the validated compressed snapshots and publication metadata go into the release. The workflow never needs the operator's computer, a Cloudflare credential or a local tunnel.
+
+If the data stops advancing, check the last workflow and the timestamps on the source panel. A failed job leaves the previous publication available. Investigate a provider stop before using **Run workflow** with the resume option. For a disabled schedule, re-enable the workflow and run it once. [GitHub may disable scheduled jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) after 60 days without repository activity. The [Pages Functions free allowance](https://developers.cloudflare.com/pages/functions/pricing/) is shared with other Workers on the account.
+
+## Single-host alternative
+
+To run the Node backend and frontend on one machine, follow the steps below.
+
+### Start with real orbital data
 
 Set `VITE_PUBLIC_CATALOG_ONLY=1` when running `npm run build` to open the public catalog directly. This build disables the synthetic demo and benchmark populations. If the service and verified browser cache are both unavailable, the atlas offers a retry. Historical ISS replay and private file imports remain available by explicit selection.
 
 Check that `/api/manifest` returns a public edition with a positive `valid` count and that its snapshot opens before routing traffic. The build flag controls the browser only. The server still needs a populated catalog or a working provider. Run local development and the regular offline test suite with the flag unset.
 
-## Build and configure
+### Build and configure
 
 1. Use one host with Node from [.nvmrc](../.nvmrc), npm 10.9.0 and a single persistent local volume per provider egress. Run `npm ci` and `npm run check`. Preserve the lockfile and the entire validated release. Run the production web service with `npm run preview` from that release. It uses Node and tsx, serves `dist/` and owns the cache API. The production server listens on the loopback addresses `127.0.0.1` and, where available, `::1`. The default port is 4173. Set `PORT` to change both listeners. They share a single refresh process.
 2. Keep the catalog volume outside every served or versioned directory. Set `LEO_TO_GEO_CACHE_DIR` to its absolute path. Restrict access to the service account. Retain the update ledger, staged data, lock and publication history together. The cache locking mechanism assumes local filesystem semantics and one PID namespace. Startup automatically reclaims a confirmed dead local writer and checks the next eligible update. Keep all writers on this version while sharing a cache. Avoid autoscaling independent pollers behind one network address.

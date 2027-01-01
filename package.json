@@ -9,6 +9,7 @@
     "start": "tsx server/main.ts --dev",
     "dev": "npm start",
     "build": "node scripts/notices.mjs && vite build && tsx scripts/check-build.ts",
+    "build:cloud": "node scripts/build-cloud.mjs",
     "preview": "tsx server/main.ts",
     "ingest": "tsx server/main.ts --ingest",
     "resume": "tsx server/main.ts --resume",
@@ -29,7 +30,7 @@
     "verify:catalog": "tsx scripts/catalog-check.ts",
     "bench:baseline": "tsx scripts/bench.ts --baseline --only=entry,desktop,interactions,mobile,public",
     "capture": "tsx scripts/capture.ts",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && node --test cloudflare/worker.test.mjs && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/geist": "6.0.0",
