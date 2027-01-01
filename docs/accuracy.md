@@ -24,7 +24,7 @@ npm run verify:orbit
 
 The tests run offline. The report command regenerates [raw verification residuals](results/physics.json) and the [display report](results/physics-display.json). The fixtures stay outside the browser build.
 
-The isolated Node 22.24.0 installation reproduced every numerical and sample field in the Node 22.12.0 reports. The only difference was the recorded Node version. The clean build and the workspace produced identical [three-engine vertex readbacks](results/vertices.json) for the 20 and 40 second spans. The original 366 contrast samples also matched across Node versions. The [Electric Lime contrast check](results/contrast.json) covers 386 regions across 13 scenes.
+The isolated Node 22.24.0 installation reproduced every numerical and sample field in the Node 22.12.0 reports. The only difference was the recorded Node version. The clean build and the workspace produced identical [three-engine vertex readbacks](results/vertices.json) for the 20 and 40 second spans. The original 366 contrast samples also matched across Node versions. The [Aurora Mint contrast check](results/contrast.json) covers 386 regions across 13 scenes.
 
 ### Vallado verification
 
