@@ -1,5 +1,22 @@
 import { button, expect, open, pause, test } from './model'
 
+test('switching stations keeps the initiating catalog row as the return point', async ({ page }) => {
+  await open(page, false, '&graphics=map')
+  await button(page, 'Catalog').click()
+  const search = page.getByLabel('Filter catalog rows')
+  const row = page.locator('.catalog .object-row')
+  await search.fill('25544')
+  for (const action of ['Back to Catalog', 'Find Tiangong']) {
+    await row.click()
+    await expect(page.locator('[data-object]')).toHaveAttribute('data-object', '25544')
+    await button(page, 'Find Tiangong').click()
+    await expect(page.locator('[data-object]')).toHaveAttribute('data-object', '48274')
+    await button(page, action).click()
+    await expect(search).toHaveValue('25544')
+    await expect(row).toBeFocused()
+  }
+})
+
 test('filtering out the inspected object skips its details but keeps Catalog', async ({ page }) => {
   await open(page, false, '&graphics=map')
   await button(page, 'Catalog').click()

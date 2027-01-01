@@ -241,10 +241,15 @@ export class Display {
     const left = mobile ? 0 : (hud?.right ?? 0) + (this.map ? 32 : 0)
     // The selected label extends 44px from its object, plus a 4px halo.
     this.label.style.maxWidth = mobile ? '' : `${Math.max(0, (right - left) / 2 - 48)}px`
-    const top =
-      mobile && !drawer && hud && hud.bottom > 0
-        ? Math.min(hud.bottom, header + (bottom - header) * 0.35)
+    const controlsBottom = mobile && !drawer ? hud?.bottom || header : header
+    const stations = panel && document.querySelector('.station-shortcuts')?.getBoundingClientRect()
+    // A full-height phone sheet and landscape drawers can leave just the
+    // fixed station switcher above the globe. Keep the marker clear of it.
+    const stationEdge =
+      stations && stations.right > left && (mobile || stations.left < (left + right) / 2)
+        ? stations.bottom
         : header
+    const top = Math.min(Math.max(controlsBottom, stationEdge), Math.max(header, bottom - 60))
     this.a.rig.fit({
       width: Math.max(1, width),
       height: Math.max(1, height),

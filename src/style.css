@@ -374,12 +374,14 @@ input[type="radio"] {
   text-overflow: ellipsis;
 }
 .hud {
-  --gap: 14px;
+  --gap: clamp(10px, 1.55dvh, 19px);
+  --control: clamp(38px, min(2.6vw, 5dvh), 52px);
+  --label: clamp(0.875rem, 0.62rem + 0.31vw, 1.125rem);
   position: fixed;
   z-index: 5;
   top: calc(var(--header) + var(--inset));
   left: max(var(--inset), env(safe-area-inset-left));
-  width: clamp(232px, 15.5rem, 29vw);
+  width: clamp(248px, 10rem + 9vw, min(22.5rem, 30vw));
   padding: var(--gap);
   background: #0b111af5;
   border: 1px solid #2d3948;
@@ -404,7 +406,7 @@ input[type="radio"] {
   border: none;
 }
 .hud legend {
-  font: 520 0.72rem / 1.4 var(--mono);
+  font: 520 calc(var(--label) * 0.82) / 1.4 var(--mono);
   color: #a8b9cd;
   padding: 0;
   text-transform: uppercase;
@@ -414,8 +416,8 @@ input[type="radio"] {
 .scope-button {
   width: 100%;
   padding: 8px 10px;
-  min-height: 40px;
-  font-size: 0.96rem;
+  min-height: calc(var(--control) + 4px);
+  font-size: calc(var(--label) * 1.12);
   font-weight: 560;
   color: var(--text);
   background: #192332;
@@ -427,7 +429,7 @@ input[type="radio"] {
 }
 .scope-button strong {
   margin-left: auto;
-  font: 550 0.84rem var(--mono);
+  font: 550 var(--label) var(--mono);
 }
 .scope-button:where([aria-expanded="true"]) svg:where(:last-child) {
   transform: rotate(180deg);
@@ -435,18 +437,18 @@ input[type="radio"] {
 .quick-orbits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
+  gap: clamp(5px, 0.36vw, 8px);
 }
 .hud .quick-orbits {
-  margin-top: 7px;
+  margin-top: clamp(7px, 0.48vw, 11px);
 }
 .quick-orbits button {
-  font: 480 0.78rem var(--mono);
+  font: 530 var(--label) var(--mono);
   border-color: #2b3849;
   color: #cad7e8;
   background: #101823;
   padding: 5px 0;
-  min-height: 31px;
+  min-height: var(--control);
 }
 .hud .quick-orbits button[aria-pressed="true"] {
   background: #482a1e;
@@ -461,19 +463,19 @@ input[type="radio"] {
   margin: var(--gap) 0;
 }
 .count strong {
-  font: 540 1.86rem / 1.16 var(--mono);
+  font: 540 calc(var(--label) * 2.1) / 1.16 var(--mono);
   letter-spacing: -0.055em;
 }
 .count span {
   color: var(--muted);
-  font-size: 0.87rem;
+  font-size: var(--label);
 }
 .hud .reset-filters {
   color: #ffad85;
   padding: 0 2px;
   margin-left: auto;
   align-self: center;
-  font-size: 0.81rem;
+  font-size: calc(var(--label) * 0.95);
 }
 .hud .category-key {
   display: grid;
@@ -492,12 +494,12 @@ input[type="radio"] {
   display: grid;
   grid-template-columns: subgrid;
   padding: 3px;
-  min-height: 35px;
+  min-height: var(--control);
   text-align: left;
   gap: inherit;
   border: 0;
   font-weight: 450;
-  font-size: 0.85rem;
+  font-size: var(--label);
   background: transparent;
   color: var(--text);
   overflow-wrap: anywhere;
@@ -506,7 +508,7 @@ input[type="radio"] {
   grid-column: 3;
   grid-row: 1;
   pointer-events: none;
-  font: 450 0.75rem var(--mono);
+  font: 450 calc(var(--label) * 0.89) var(--mono);
   color: #bdcde0;
 }
 .category-key svg {
@@ -541,6 +543,10 @@ input[type="radio"] {
   border-left: 3px solid transparent;
   filter: drop-shadow(0 1px 2px #000);
 }
+.hud .type-mark {
+  width: 1.9em;
+  height: 1.8em;
+}
 .category-key button[aria-pressed="false"] .type-mark,
 .choices input:not(:checked) + .type-mark {
   opacity: 0.45;
@@ -558,10 +564,10 @@ input[type="radio"] {
 }
 .hud-actions button,
 .hud .shortcut {
-  font-size: 0.84rem;
+  font-size: var(--label);
   font-weight: 480;
   padding: 7px 4px;
-  min-height: 37px;
+  min-height: var(--control);
   gap: 7px;
   background: #111b28;
   border-color: #324154;
@@ -577,6 +583,27 @@ input[type="radio"] {
   color: #b3deff;
   background: #102233;
   border-color: #2b4960;
+}
+.hud .shortcut[aria-pressed="true"] {
+  color: #fff0e9;
+  border-color: #ed834f;
+  background: #482a1e;
+  font-weight: 580;
+}
+.hud .shortcut[aria-pressed="true"] :where(svg) {
+  stroke-width: 2.6;
+  color: #ff9a66;
+}
+.hud button :where(svg) {
+  width: 1.15em;
+  height: 1.15em;
+}
+@media (hover: hover) {
+  .hud :is(.scope-button, .shortcut, .hud-actions button, .quick-orbits button):not([aria-pressed="true"]):hover {
+    background: #203245;
+    border-color: #6f8eab;
+    color: #fff;
+  }
 }
 .station-shortcuts .shortcut:only-of-type {
   grid-column: 1 / -1;
@@ -753,12 +780,22 @@ dialog.toast {
     opacity: 1;
   }
 }
+@media (min-width: 761px) and (max-height: 830px) {
+  .hud {
+    --gap: clamp(7px, 1.15dvh, 10px);
+    --control: clamp(35px, 4.8dvh, 39px);
+    --label: clamp(0.875rem, 0.62rem + 0.31vw, 1rem);
+  }
+  .hud .category-key button.icon {
+    min-height: 34px;
+    padding-block: 2px;
+  }
+}
 @media (max-height: 750px) {
   :root {
     --deck: calc(64px + env(safe-area-inset-bottom));
   }
   .hud {
-    --gap: 10px;
     top: calc(var(--header) + 12px);
     max-height: calc(100dvh - var(--header) - var(--deck) - 66px);
   }
@@ -780,7 +817,22 @@ dialog.toast {
 }
 @media (min-width: 761px) and (max-width: 980px) {
   .atlas[data-panel] .hud {
+    display: contents;
+  }
+  .atlas[data-panel] .hud > :not(.station-shortcuts),
+  .atlas[data-panel] .station-shortcuts legend {
     display: none;
+  }
+  .atlas[data-panel] .hud .station-shortcuts {
+    position: fixed;
+    z-index: 5;
+    inset: calc(var(--header) + 10px) auto auto var(--inset);
+    margin: 0;
+    grid-template-columns: auto auto;
+  }
+  .atlas[data-panel] .hud .shortcut {
+    min-height: 44px;
+    padding-inline: 12px;
   }
 }
 @media (min-width: 761px) and (max-height: 710px),
@@ -800,10 +852,14 @@ dialog.toast {
     justify-content: start;
     padding-inline: 10px;
   }
+  .atlas[data-panel="inspect"] .station-shortcuts {
+    right: calc(var(--inspector-width) + var(--inset) + 12px);
+  }
 }
 @media (max-height: 610px) and (min-width: 761px) {
   .hud {
-    width: 202px;
+    width: 234px;
+    --label: 0.875rem;
   }
   .category-row {
     gap: 5px;
@@ -834,6 +890,7 @@ dialog.toast {
     display: none;
   }
   .hud {
+    --label: 0.875rem;
     top: calc(var(--header) + 10px);
     display: flex;
     align-items: start;
@@ -851,6 +908,7 @@ dialog.toast {
   }
   .hud .scope-button {
     font-size: 0.87rem;
+    padding-inline: 9px;
     min-height: 44px;
     gap: 7px;
   }
@@ -870,14 +928,14 @@ dialog.toast {
     top: calc(var(--header) + 10px);
     right: max(var(--inset), env(safe-area-inset-right));
     margin: 0;
-    grid-template-columns: 1fr;
-    gap: 4px;
+    grid-template-columns: auto auto;
+    gap: 6px;
   }
   .hud .shortcut {
     min-height: 44px;
-    min-width: 106px;
-    padding: 6px 9px;
-    justify-content: start;
+    min-width: 60px;
+    padding: 6px 8px;
+    gap: 5px;
   }
   .count:has(.reset-filters) span {
     display: none;
@@ -921,9 +979,7 @@ dialog.toast {
   .atlas[data-panel] .source-block {
     display: none;
   }
-  .atlas[data-panel]:has(.ap-frame[data-size="half"], .ap-frame[data-size="peek"]):not(
-      :has(.reset-filters)
-    )
+  .atlas[data-panel]:where(:has(.ap-frame[data-size="half"], .ap-frame[data-size="peek"]):not(:has(.reset-filters)))
     .source-block {
     display: flex;
     inset: calc(var(--header) + 4px) var(--inset) auto auto;
@@ -981,9 +1037,22 @@ dialog.toast {
     min-height: 44px;
     padding-inline: 6px;
   }
-  .atlas:has([data-leo-to-geo-panel][data-size="full"]) .hud,
-  .atlas:has([data-leo-to-geo-panel][data-size="full"]) .reset-filters {
+  .atlas:has(.ap-frame[data-size="full"]) .hud > :not(.station-shortcuts),
+  .atlas:has(.ap-frame[data-size="full"]) .hud::before {
     display: none;
+  }
+  /* Keep both stations in reach while the phone inspector is open. */
+  .atlas[data-panel="inspect"]:has(.station-shortcuts) .source-block {
+    top: calc(var(--header) + 54px);
+  }
+  .atlas:has(.ap-frame[data-size="full"]) .hud .station-shortcuts {
+    top: calc(var(--header) + 2px);
+  }
+  .atlas:has(.station-shortcuts) .ap-frame[data-leo-to-geo-panel="inspect"][data-size="full"] {
+    /* A tall phone can show both the switcher and the two-line object label.
+       On the shortest screens leave enough room for the marker itself. */
+    --map-space: clamp(118px, 40dvh - 110px, 190px);
+    --ap-size: min(68dvh, calc(100dvh - var(--header) - var(--ap-floor) - var(--map-space)));
   }
   .status-line {
     top: calc(var(--header) + 108px);
@@ -999,6 +1068,22 @@ dialog.toast {
   }
   .target-label {
     font-size: 0.73rem;
+  }
+}
+@media (max-width: 378px) {
+  .hud .shortcut {
+    min-width: 46px;
+    padding-inline: 6px;
+    font-size: 0.8125rem;
+    gap: 3px;
+  }
+  .hud:has(.station-shortcuts) .scope-button svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .hud .shortcut[aria-pressed="false"] svg {
+    display: none;
   }
 }
 @media (max-width: 490px) and (min-height: 571px) {
@@ -1053,16 +1138,23 @@ dialog.toast {
   }
 }
 @media (max-width: 760px) and (max-height: 500px) {
-  .atlas[data-panel] :is(.hud, .reset-filters),
+  .atlas[data-panel] .hud > :not(.station-shortcuts),
+  .atlas[data-panel] .hud::before,
   .atlas[data-panel] .source-block .source {
     display: none;
+  }
+  .atlas[data-panel="inspect"] .hud .station-shortcuts {
+    inset: calc(var(--header) + 2px) auto auto var(--inset);
   }
   .sheet-source {
     display: block;
   }
 }
 @media (min-width: 560px) and (max-width: 760px) and (max-height: 500px) {
-  .atlas[data-panel]:has(.ap-frame[data-size="half"], .ap-frame[data-size="peek"]) .source-block {
+  .atlas:has(.station-shortcuts) .ap-frame[data-leo-to-geo-panel="inspect"][data-size="full"] {
+    --ap-size: calc(100dvh - var(--header) - var(--ap-floor) - 54px);
+  }
+  .atlas[data-panel]:has(.ap-frame:is([data-size="half"], [data-size="peek"])) .source-block {
     display: flex;
     inset: calc(var(--header) + 4px) var(--inset) auto auto;
     width: 40%;
@@ -1112,8 +1204,11 @@ dialog.toast {
   }
 }
 @media (min-width: 761px) {
+  .atlas {
+    --inspector-width: min(max(348px, 17rem, min(22vw, 420px)), 46vw);
+  }
   .camera-controls.has-panel {
-    right: calc(max(345px, 15.5rem) + var(--inset));
+    right: calc(var(--inspector-width) + var(--inset) + 10px);
   }
 }
 @media (min-width: 761px) and (pointer: coarse), (min-width: 761px) and (max-height: 500px) {

@@ -21,7 +21,7 @@ The header opens **Rankings**, **Directory** and **Field guide** directly from t
 - On desktop, choose **LEO**, **MEO**, **GSO**, **GEO**, **Polar**, **SSO**, **HEO** or **All** directly. These shortcuts and **Filters → Orbit type** stay in sync. **All** removes the orbit restriction while keeping your other filters.
 - Select a row in the **Legend** to hide or show that object type. On phones use **Filters → Object type**. Each row shows how many objects match before the type selection. The total above the legend reflects the visible types. Selecting a non-payload type clears any payload status filter.
 - Use **Reset** beside the total to clear filters. If you were in LEO, the atlas stays in LEO. Other orbit selections reset to **All**.
-- Choose **ISS** or **Tiangong** to inspect a space station. Shortcuts appear when the panel is closed, no object is selected and the station matches the filters at the chosen time. Both stations use simulated orbits in the demo.
+- Choose **ISS** or **Tiangong** to inspect a space station. Matching stations stay available while you inspect an object. A check mark identifies the selected station. Switching stations keeps your Follow and Ground track settings and the height of the phone sheet. Select the checked station again to go back. The shortcuts respect filters and time limits. Both stations use simulated orbits in the demo.
 - In the inspector, expand the orbit tags to see the matching evidence. Expand the next line to see the recorded source, the evidence behind any organization match and links back to rankings.
 
 ## Find a rocket, an inactive spacecraft or an unplaced record

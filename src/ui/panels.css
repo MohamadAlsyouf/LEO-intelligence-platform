@@ -704,11 +704,6 @@
   }
 }
 @media (max-width: 365px) {
-  .mobile-tray button {
-    padding: 5px 8px;
-    gap: 5px;
-    font-size: 0.84rem;
-  }
   .bound {
     padding-inline: 8px;
   }

@@ -38,15 +38,16 @@ export class Rig {
   private targetX = 0
   private targetY = 0
   reduced = false
-  get moving() {
-    return Boolean(
-      this.flight ||
-        Math.abs(this.vx) + Math.abs(this.vy) > 0.00001 ||
-        Math.abs(this.cx - this.targetX) +
-          Math.abs(this.cy - this.targetY) +
-          Math.abs(this.baseRadius - this.targetRadius) >
-          0.1,
+  private get fitting() {
+    return (
+      Math.abs(this.cx - this.targetX) +
+        Math.abs(this.cy - this.targetY) +
+        Math.abs(this.baseRadius - this.targetRadius) >
+      0.1
     )
+  }
+  get moving() {
+    return Boolean(this.flight || Math.abs(this.vx) + Math.abs(this.vy) > 0.00001 || this.fitting)
   }
   get view(): Projection {
     return {
@@ -180,6 +181,13 @@ export class Rig {
     this.cx += (this.targetX - this.cx) * k
     this.cy += (this.targetY - this.cy) * k
     this.baseRadius += (this.targetRadius - this.baseRadius) * k
+    // Finish the panel transition before recording Follow's effective zoom.
+    // Otherwise the next frame can still change the radius after Follow stops.
+    if (!this.fitting) {
+      this.cx = this.targetX
+      this.cy = this.targetY
+      this.baseRadius = this.targetRadius
+    }
     const { width: w, height: h } = this.box
     const camera = this.camera
     const f = (h * 0.5) / Math.tan((camera.fov * DEG) / 2)

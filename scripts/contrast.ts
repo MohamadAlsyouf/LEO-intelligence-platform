@@ -163,7 +163,7 @@ async function measure(page: Page, scene: string) {
   const mobile = (page.viewportSize()?.width ?? 0) <= 760
   const actions = mobile ? '.mobile-tray button' : '.hud-actions button'
   if (!mobile || scene === 'overview' || scene.startsWith('daylit')) {
-    if (labels.filter((l) => l.selector === actions).length !== (mobile ? 3 : 4))
+    if (labels.filter((l) => l.selector === actions).length !== 4)
       throw Error(`${scene} has obscured ${actions}`)
   }
   if (

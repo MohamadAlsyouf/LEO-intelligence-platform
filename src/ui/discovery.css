@@ -320,7 +320,7 @@ image[data-kind="debris"] {
 }
 @media (min-width: 761px) {
   .ap-frame[data-leo-to-geo-panel="inspect"] {
-    width: min(max(348px, 17rem), 46vw);
+    width: var(--inspector-width);
   }
   .ap-object img {
     height: 65px;
