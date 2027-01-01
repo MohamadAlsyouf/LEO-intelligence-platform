@@ -12,7 +12,7 @@
   <a href="#data-sources">Sources</a>
 </p>
 
-[![LEO to GEO gallery. The ISS above the Indian Ocean, its orbit in orange, with an altitude chart and playback timeline.](docs/gallery/iss.webp)](docs/gallery/README.md)
+[![LEO to GEO gallery. The ISS above the Indian Ocean, its orbit in electric lime, with an altitude chart and playback timeline.](docs/gallery/iss.webp)](docs/gallery/README.md)
 
 > **Thank you to the team at LeoLabs.** Your [Low Earth Orbit Visualization](https://platform.leolabs.space/visualization) inspired me to build LEO to GEO.
 

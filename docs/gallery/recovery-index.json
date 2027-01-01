@@ -7,6 +7,7 @@
     {
       "file": "recovery-listed.webp",
       "width": 1440,
+      "height": 900,
       "dpr": 1,
       "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
       "loaded": 33138,
@@ -16,12 +17,12 @@
       "state": "unplaced",
       "epoch": null,
       "selected": null,
-      "simulation": "2026-12-30T23:08:56.142Z",
-      "height": 900
+      "simulation": "2026-12-30T23:08:56.307Z"
     },
     {
       "file": "recovery-tracked.webp",
       "width": 1440,
+      "height": 900,
       "dpr": 1,
       "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
       "loaded": 33141,
@@ -31,8 +32,7 @@
       "state": "tracked",
       "epoch": "2026-12-30T08:48:03.495Z",
       "selected": null,
-      "simulation": "2026-12-30T23:08:56.129Z",
-      "height": 900
+      "simulation": "2026-12-30T23:08:56.164Z"
     },
     {
       "file": "recovery-inspect.webp",
@@ -47,12 +47,13 @@
       "state": "tracked",
       "epoch": "2026-12-30T08:48:03.495Z",
       "selected": "32210",
-      "simulation": "2026-12-30T23:08:59.585Z",
-      "altitudeKm": 802.5101105834947
+      "simulation": "2026-12-30T23:08:59.458Z",
+      "altitudeKm": 802.511509218939
     },
     {
       "file": "phone-recovery-listed.webp",
       "width": 390,
+      "height": 844,
       "dpr": 2,
       "snapshot": "ct-5be73e3841b72f9db49984f7c0301ff7",
       "loaded": 33138,
@@ -62,12 +63,12 @@
       "state": "unplaced",
       "epoch": null,
       "selected": null,
-      "simulation": "2026-12-30T23:08:56.179Z",
-      "height": 844
+      "simulation": "2026-12-30T23:08:56.135Z"
     },
     {
       "file": "phone-recovery-tracked.webp",
       "width": 390,
+      "height": 844,
       "dpr": 2,
       "snapshot": "ct-b2bc040e2d146e230964e9a1dfffef52",
       "loaded": 33141,
@@ -77,8 +78,7 @@
       "state": "tracked",
       "epoch": "2026-12-30T08:48:03.495Z",
       "selected": null,
-      "simulation": "2026-12-30T23:08:56.120Z",
-      "height": 844
+      "simulation": "2026-12-30T23:08:56.103Z"
     },
     {
       "file": "phone-recovery-inspect.webp",
@@ -93,8 +93,8 @@
       "state": "tracked",
       "epoch": "2026-12-30T08:48:03.495Z",
       "selected": "32210",
-      "simulation": "2026-12-30T23:08:58.904Z",
-      "altitudeKm": 802.5176265722612
+      "simulation": "2026-12-30T23:08:59.000Z",
+      "altitudeKm": 802.5165646355008
     }
   ]
 }
