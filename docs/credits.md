@@ -1,6 +1,6 @@
 # Sources and credits
 
-The [LeoLabs Low Earth Orbit Visualization](https://platform.leolabs.space/visualization) inspired LEO to GEO. This independent educational atlas uses no LeoLabs data or services. Its interface, shaders and artwork were built for this repository.
+The [LeoLabs Low Earth Orbit Visualization](https://platform.leolabs.space/visualization) inspired LEO to GEO. This independent educational atlas uses no LeoLabs tracking data or services. The project’s original code and documentation are available under the [MIT License](../LICENSE). Third-party materials retain their own terms.
 
 ## Orbital data
 
@@ -11,6 +11,9 @@ LEO to GEO matches records by NORAD catalog number. When two sets of orbital ele
 | USSPACECOM via [Space-Track.org](https://www.space-track.org/documentation) | Orbital elements delivered through [SatTrack’s *Objects in orbit now*](https://www.sattrackapp.com/data/objects) dataset. |
 | [CelesTrak GP](https://celestrak.org/NORAD/elements/) and [Supplemental GP](https://celestrak.org/NORAD/elements/supplemental/) | LEO to GEO requests general perturbations (GP) data by [group and object name](https://celestrak.org/NORAD/documentation/gp-data-formats.php). It identifies supplemental elements separately when SatTrack flags them. |
 | [CelesTrak SATCAT](https://celestrak.org/satcat/satcat-format.php) | The satellite catalog supplies object types, [owner codes](https://celestrak.org/satcat/sources.php) and payload status. Directory records without usable elements have no modeled position. |
+| [General Catalog of Artificial Space Objects](https://planet4589.org/space/gcat/) (GCAT) | The atlas uses selected mission dates and parent links to interpret payload history and identify the sources of debris. |
+
+**GCAT adaptations.** The [mission dates](../src/catalog/mission-ends.json) and [debris evidence](../server/providers/gcat-evidence.json) adapt the December 29, 2026 release of GCAT, © 2020–2026 Jonathan McDowell, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). LEO to GEO filters the source records, checks object identities and condenses the fields into two reference tables. The [provider guide](providers.md#dated-mission-and-debris-evidence) documents those changes and how to reproduce them.
 
 **Citing a snapshot.** Open the source badge and record the content ID, retrieval times and simulation time in UTC. For snapshots that include [Francis Nwobu’s SatTrack](https://www.sattrackapp.com/about), use the displayed release ID to find the matching [dated export](https://www.sattrackapp.com/data/api) and its `citation` field. The latest download can change.
 
@@ -39,6 +42,8 @@ NASA Earth Observatory provides the three equirectangular inputs. See [NASA Eart
 [The optional conversion script](../scripts/earth.mjs) names each source file. It reuses local originals under the ignored cache and downloads missing originals only when invoked manually. It resizes to 1,024 × 512 for entry, 4,096 × 2,048 for refined day and night, and 2,048 × 1,024 for refined clouds. Checked-in [WebP derivatives](../public/maps/) work offline. The oblate surface, blended atmosphere, terminator, colors and star field form a composite. Stars are generated decorative points.
 
 ## Study material
+
+The [acronym flashcards](study.md#study-acronyms) draw on the April 2024 LeoLabs handout *You Are Speaking My Language…*. The [study entries](../src/study/content/acronyms.json) identify the relevant pages and include explanations for the atlas.
 
 Space Foundation’s [*The Space Briefing Book* (2019, PDF)](https://www.spacefoundation.org/wp-content/uploads/2019/10/SpaceFoundation_Space101.pdf) informs the six chapters of the [field guide](study.md). The lessons reference the PDF’s page numbers. The course, interactive diagrams, quiz questions and glossary are written for LEO to GEO. Neither the original PDF nor its page images are part of the app. The [lesson files](../src/study/content/) include individual links for further reading.
 
