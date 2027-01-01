@@ -37,6 +37,7 @@ import {
 import { DEMO_ID, DEMO_UTC, HISTORICAL_UTC, HISTORY_ID, isDemoId } from './generate'
 import { DAY, inSpan, stale } from './policy'
 import { Population } from './population'
+import { parsePath, routePath } from './routes'
 import {
   type Camera,
   decodeScene,
@@ -189,6 +190,10 @@ export class Atlas {
   private pendingSeek = false
   private benchmark = false
   private restored = false
+  private lastURL = ''
+  private checkingCatalog = false
+  private pendingObject?: string
+  private routeQueued = false
   private lastOrbitStatus: Reading['orbit'] = null
   private guardSwitch = false
   // A server-side update may span many short manifest polls. These must not
@@ -280,11 +285,13 @@ export class Atlas {
       })
       return
     }
-    if (location.hash) this.openHash()
+    this.checkingCatalog = true
+    this.readLocation()
     if (!this.publicCatalogOnly && !this.loading) this.load({ source: { kind: 'demo' }, startup: true })
     void this.refresh()
     window.addEventListener('online', this.reconnect)
-    window.addEventListener('hashchange', this.openHash)
+    window.addEventListener('popstate', this.readLocation)
+    window.addEventListener('hashchange', this.readLocation)
   }
   touch = () => {
     this.touched = true
@@ -301,14 +308,75 @@ export class Atlas {
     this.patch({ notice: message })
     if (message && ms) this.noticeTimer = window.setTimeout(() => this.patch({ notice: '' }), ms)
   }
-  private openHash = () => {
-    this.touch()
-    if (!location.hash) return
-    try {
-      this.restore(decodeScene(location.hash))
-    } catch {
-      this.notice('This link is invalid or from an unsupported version. Showing the local view.', 0)
+  private readLocation = () => {
+    // A single traversal can fire both popstate and hashchange.
+    if (this.lastURL === location.href) return
+    this.lastURL = location.href
+    this.pendingObject = undefined
+    if (location.hash) {
+      try {
+        this.restore(decodeScene(location.hash))
+      } catch {
+        this.notice('This link is invalid or from an unsupported version. Showing the local view.', 0)
+      }
+      return
     }
+    const { workspace, object } = parsePath(location.pathname) ?? {}
+    const lesson = window.history?.state?.lesson
+    if (workspace?.page === 'guide' && !workspace.lesson && typeof lesson === 'string')
+      workspace.lesson = lesson
+    this.patch({ workspace })
+    if (workspace) return
+    if (object) {
+      this.pendingObject = object
+      this.resolveObject()
+    } else if (this.s.selected) this.dismiss()
+  }
+  private resolveObject() {
+    // The local demo may be ready while the first public snapshot is still in flight.
+    const id = this.pendingObject
+    if (!id || !this.population || this.checkingCatalog || this.loading) return
+    this.pendingObject = undefined
+    const index = this.population.indices.get(id)
+    if (index === undefined) {
+      if (this.s.selected) this.dismiss()
+      this.notice('Object missing from this snapshot.')
+      window.history.replaceState(null, '', `/${location.search}`)
+      this.lastURL = location.href
+      return
+    }
+    if (this.s.selected?.id !== id || this.s.panel !== 'inspect')
+      this.select({ id, reveal: this.s.computing || !this.visible(this.s.entries[index], index) })
+  }
+  rememberGuideLesson = (lesson: string) => {
+    // Back to /guide should restore the lesson that was visible when we left it,
+    // even though the next lesson has since changed local study progress.
+    const target = this.s.workspace
+    if (target?.page !== 'guide' || this.benchmark) return
+    queueMicrotask(() => {
+      if (this.stopped || this.s.workspace !== target || this.lastURL !== location.href) return
+      window.history.replaceState({ lesson }, '', `/guide${location.search}`)
+      this.lastURL = location.href
+    })
+  }
+  private syncRoute() {
+    if (this.benchmark || this.routeQueued || !this.lastURL) return
+    this.pendingObject = undefined
+    this.routeQueued = true
+    // A single action can close a workspace and select an object. Record only
+    // the final destination, without an intermediate atlas history entry.
+    queueMicrotask(() => {
+      this.routeQueued = false
+      if (this.stopped || this.lastURL !== location.href) return
+      const { workspace, selected } = this.s
+      const path = routePath({
+        workspace,
+        object: this.persistable ? selected?.id : undefined,
+      })
+      if (path === location.pathname && !location.hash) return
+      window.history.pushState(null, '', path + location.search)
+      this.lastURL = location.href
+    })
   }
   private discardPending() {
     this.pendingPublic?.pop.dispose()
@@ -408,6 +476,19 @@ export class Atlas {
   }
   refresh = async (manual = false) => {
     if (this.stopped || this.benchmark) return
+    const sequence = ++this.publicSequence
+    try {
+      await this.checkCatalog(sequence, manual)
+    } finally {
+      // A reconnect can supersede the startup request. Only the newest check
+      // knows whether an incoming public worker will replace the local demo.
+      if (!this.stopped && sequence === this.publicSequence) {
+        this.checkingCatalog = false
+        this.resolveObject()
+      }
+    }
+  }
+  private async checkCatalog(sequence: number, manual: boolean) {
     if (this.publicCatalogOnly && !this.s.manifest && !this.loading) {
       this.guardSwitch = false
       this.patch({ busy: 'Checking public catalog…', ...(manual && { notice: '' }) })
@@ -415,7 +496,6 @@ export class Atlas {
     // Deduplicate in-flight work, but don't blacklist a failed ID forever.
     if (!this.loading && (this.publicCatalogOnly || manual)) this.attemptedPublic = undefined
     clearTimeout(this.refreshTimer)
-    const sequence = ++this.publicSequence
     let updating = false
     let service: Manifest | undefined
     // Read only the small metadata here. The population worker verifies
@@ -611,6 +691,7 @@ export class Atlas {
               message + (this.s.manifest ? ' Keeping the current view.' : ''),
               this.s.manifest ? 8500 : 0,
             )
+          this.resolveObject()
         }
         if (
           plan.source.kind === 'public' &&
@@ -782,6 +863,8 @@ export class Atlas {
     if (plan.auto || plan.replay) this.tick(performance.now())
     else this.population.at(this.clock.at(), this.clock.rate)
     this.activatePending()
+    this.resolveObject()
+    if (!plan.auto && !plan.startup && (!plan.scene || plan.replay || !location.hash)) this.syncRoute()
   }
   switchSource = (source: Source) => {
     if (this.publicCatalogOnly && (source.kind === 'demo' || source.kind === 'benchmark')) return
@@ -966,6 +1049,7 @@ export class Atlas {
   workspace = (target?: Workspace) => {
     this.touch()
     this.patch({ workspace: target })
+    this.syncRoute()
   }
   showPopulation = (filters: Filters) => {
     this.workspace()
@@ -1038,6 +1122,10 @@ export class Atlas {
     this.patch({ panel: null, locating: false })
   }
   clear = (restore = true) => {
+    if (this.s.selected) this.syncRoute()
+    this.clearSelection(restore)
+  }
+  private clearSelection(restore: boolean) {
     if (restore && this.previous) this.rig.go(this.previous)
     this.previous = undefined
     this.analysis.select()
@@ -1068,7 +1156,11 @@ export class Atlas {
   inspectFromPanel = (selection: Selection) => this.choose(selection, 'push')
   replaceSelection = (selection: Selection) => this.choose(selection, 'replace')
   select = (selection: Selection, keepCamera = false) => this.choose(selection, 'new', keepCamera)
-  private choose({ id, reveal }: Selection, navigation: 'new' | 'push' | 'replace', keepCamera = false) {
+  private choose(
+    { id, reveal }: Selection,
+    navigation: 'new' | 'push' | 'replace' | 'scene',
+    keepCamera = false,
+  ) {
     this.touch()
     const idx = this.population?.indices.get(id)
     if (idx === undefined) {
@@ -1107,6 +1199,7 @@ export class Atlas {
       locating: false,
     })
     mark('leo-to-geo.selection.input')
+    if (navigation !== 'scene') this.syncRoute()
   }
   candidates = (indices: number[]) => {
     if (indices.length === 1) this.select({ id: this.s.entries[indices[0]].id })
@@ -1374,6 +1467,7 @@ export class Atlas {
     this.patch({ sourceMessage: '', busy: '', workspace: undefined })
     if (scene.snapshot === this.s.manifest?.id) {
       this.applyScene(scene)
+      if (!location.hash) this.syncRoute()
       return
     }
     const source: Source =
@@ -1385,7 +1479,8 @@ export class Atlas {
     this.load({ source, scene })
   }
   private applyScene(scene: SceneSpec) {
-    this.clear(false)
+    // Applying a scene must never replace the incoming hash with an object URL.
+    this.clearSelection(false)
     this.dirtyMask = true
     this.previewRate = undefined
     this.history = []
@@ -1404,7 +1499,7 @@ export class Atlas {
     })
     if (scene.camera) this.rig.go(scene.camera, true)
     else this.rig.home(scene.t, this.overviewZoom(), true)
-    if (scene.selection) this.select({ id: scene.selection }, Boolean(scene.camera))
+    if (scene.selection) this.choose({ id: scene.selection }, 'scene', Boolean(scene.camera))
     this.timeChanged(true)
   }
   get canSwitch() {
@@ -1437,7 +1532,9 @@ export class Atlas {
     clearTimeout(this.noticeTimer)
     clearTimeout(this.refreshTimer)
     window.removeEventListener('online', this.reconnect)
-    window.removeEventListener('hashchange', this.openHash)
+    window.removeEventListener('popstate', this.readLocation)
+    window.removeEventListener('hashchange', this.readLocation)
+    this.lastURL = ''
     this.cancelSource()
     this.population?.dispose()
     this.population = undefined

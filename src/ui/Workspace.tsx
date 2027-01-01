@@ -101,7 +101,6 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
       {target.page === 'guide' ? (
         <OnDemand
           view={Guide}
-          key={target.lesson}
           params={{ a, s, preserveFocus, lesson: target.lesson }}
         >
           {opening}

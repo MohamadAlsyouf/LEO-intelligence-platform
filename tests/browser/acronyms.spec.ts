@@ -24,7 +24,7 @@ test('acronyms keep alternate meanings together and remember the review list', a
   await page.setViewportSize({ width: 320, height: 700 })
   await page.reload()
   await ready(page)
-  await button(page, 'Field guide').click()
+  await expect(page.getByRole('dialog', { name: 'Field guide' })).toBeVisible()
   await button(page, 'Acronyms').click()
   await expect(query).toHaveValue('')
   await button(page, 'To review (1)').click()

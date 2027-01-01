@@ -379,10 +379,9 @@ test('study guide links, glossary, answer feedback, bookmarks, and private local
     JSON.parse(localStorage.getItem('leo-to-geo.study.1') ?? '{}'),
   )
   expect(stored).toEqual({ current: 'sso', saved: ['orbit'], answers: { orbit: 1 } })
-  expect(page.url()).not.toContain('sso')
+  expect(new URL(page.url()).pathname).toBe('/guide/sso')
   await page.reload()
   await ready(page, 'demo')
-  await enter(page, 'Field guide')
   await expect(desk(page).locator('h1')).toContainText('SSO')
   await expect(desk(page).locator('.guide-practice')).toContainText('1 of 24 correct')
   await action(page, 'Saved').click()

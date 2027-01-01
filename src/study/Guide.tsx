@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -395,7 +403,9 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     const saved = readProgress()
     if (!lesson || !getLesson(lesson)) return saved
     const comparison =
-      lesson === 'geo' && s.workspace?.page === 'guide' ? s.workspace.comparison : undefined
+      lesson === 'geo' && s.workspace?.page === 'guide'
+        ? (s.workspace.comparison ?? (saved.current === lesson ? saved.comparison : undefined))
+        : undefined
     return { ...saved, current: lesson, comparison }
   })
   const [session, setSession] = useState(false)
@@ -434,7 +444,7 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     setView(next)
     collapse()
   }
-  function open(id: string, term?: string) {
+  function displayLesson(id: string, term?: string) {
     const next = getLesson(id)
     if (!next) return
     const code = term?.trim().toUpperCase()
@@ -445,6 +455,19 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     setSection('contents')
     mode('read')
   }
+  function open(id: string, term?: string) {
+    displayLesson(id, term)
+    if (id !== item.id && s.workspace?.page === 'guide')
+      a.workspace({ ...s.workspace, lesson: id, comparison: undefined })
+  }
+  const followRoute = useEffectEvent((id?: string) => {
+    if (id && getLesson(id)) {
+      if (id !== item.id) displayLesson(id)
+    } else a.rememberGuideLesson(item.id)
+  })
+  useLayoutEffect(() => {
+    followRoute(lesson)
+  }, [lesson])
   useEffect(() => {
     setSession(!writeProgress(progress))
   }, [progress])

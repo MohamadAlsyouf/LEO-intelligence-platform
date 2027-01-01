@@ -1,6 +1,6 @@
 # Study Space 101 in LEO to GEO
 
-Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the briefing book to the current catalog, including the offline demo. Bookmarks, the most recent lesson and quiz answers stay in this browser. **Practice** revisits missed questions. **Glossary** offers 70 flashcards, and **Acronyms** has its own study deck.
+Open **Field guide** in the header. The book icon does the same on a phone. The six chapters connect the briefing book to the current catalog, including the offline demo. The guide remembers your last lesson locally. When you choose a lesson, its ID appears in the URL so you can share it. Bookmarks and quiz answers stay in this browser. **Practice** revisits missed questions. **Glossary** offers 70 flashcards, and **Acronyms** has its own study deck.
 
 Try one question before opening a lesson. **If a satellite circles Earth once a day, can I aim a dish at it and leave the dish alone?**
 

@@ -13,7 +13,7 @@ export function Share({ a, s }: BodyProps) {
       const value = a.scene()
       return {
         t: value.t,
-        url: location.origin + location.pathname + encodeScene(value),
+        url: `${location.origin}/${encodeScene(value)}`,
         camera: Boolean(value.camera),
       }
     } catch {
