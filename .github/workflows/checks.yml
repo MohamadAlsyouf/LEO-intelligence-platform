@@ -28,6 +28,8 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'MohamadAlsyouf/LEO-intelligence-platform'
         run: |
           npm run build:cloud
+          npx --no-install playwright install --with-deps --only-shell chromium
+          npm run verify:cloud
           printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cloud.outcome == 'success'
@@ -66,6 +68,8 @@ jobs:
           test -s dist/_routes.json
           test -s dist/_headers
           test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/catalog/manifest.json
           npm install --prefix "$RUNNER_TEMP/pages" --no-audit --no-fund wrangler@4.177.0
       - name: Skip superseded commits and old reruns
         id: head
@@ -95,8 +99,24 @@ jobs:
           for attempt in {1..18}; do
             revision=$(curl -fsS --max-time 8 "https://leotogeo.space/revision.txt?sha=$GITHUB_SHA") || revision=''
             if [ "$revision" = "$GITHUB_SHA" ]; then
-              curl -fsS --max-time 10 --retry 3 https://leotogeo.space/api/manifest \
-                | jq -es 'length == 1 and (.[0].manifest | .kind == "public" and .valid > 0 and (.id | test("^ct-[0-9a-f]{32}$")))'
+              # Request the exact browser URLs. A cache-busting query would hide
+              # a cached HTML response at a worker's real URL.
+              site=https://leotogeo.space
+              for file in dist/assets/{population,analysis}.worker-*.js; do
+                mime=$(curl -fsS --compressed --max-time 15 --retry 2 -w '%{content_type}' \
+                  -o "$RUNNER_TEMP/script" "$site/${file#dist/}")
+                [[ "$mime" == *javascript* ]]
+                cmp "$file" "$RUNNER_TEMP/script"
+              done
+              test "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$site/assets/missing-$GITHUB_SHA.js")" = 404
+              curl -fsS --max-time 15 --retry 2 "$site/catalog/manifest.json" | cmp dist/catalog/manifest.json -
+              for file in dist/catalog/*.bin; do
+                curl -fsS --max-time 30 --retry 2 "$site/${file#dist/}" | cmp "$file" -
+              done
+              id=$(curl -fsS --max-time 10 --retry 3 "$site/api/manifest" \
+                | jq -er '.manifest | select(.kind == "public" and .valid > 0) | .id | select(test("^ct-[0-9a-f]{32}$"))')
+              curl -fsS --compressed --max-time 35 --retry 2 "$site/api/snapshots/$id" \
+                | jq -e --arg id "$id" '.manifest.id == $id and .manifest.valid > 0 and (.records | length) == .manifest.valid'
               exit 0
             fi
             sleep 5

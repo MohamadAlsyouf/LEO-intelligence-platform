@@ -10,6 +10,7 @@
     "dev": "npm start",
     "build": "node scripts/notices.mjs && vite build && tsx scripts/check-build.ts",
     "build:cloud": "node scripts/build-cloud.mjs && tsx scripts/bundle-catalog.ts",
+    "verify:cloud": "tsx scripts/cloud-check.ts",
     "preview": "tsx server/main.ts",
     "ingest": "tsx server/main.ts --ingest",
     "resume": "tsx server/main.ts --resume",
