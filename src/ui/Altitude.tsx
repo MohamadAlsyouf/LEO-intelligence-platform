@@ -236,7 +236,7 @@ export function Altitude({ a, s }: BodyProps) {
           second. Dragging holds time still.
         </p>
         <p>
-          Gray shows other filters. Orange shows matches. Each {step} km bin includes its lower edge.
+          Gray shows other filters. Lime green shows matches. Each {step} km bin includes its lower edge.
           Only the last includes its upper edge. Typed bounds include both ends.
         </p>
         <p>

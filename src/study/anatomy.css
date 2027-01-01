@@ -68,12 +68,12 @@
 }
 
 .guide-anatomy .ga-pin[aria-pressed="true"] span {
-  border-color: #ff965c;
-  color: #140a06;
-  background: #ff783e;
+  border-color: var(--accent-text);
+  color: var(--accent-ink);
+  background: var(--accent);
   box-shadow:
     0 0 0 3px #090f17,
-    0 0 0 4px #ff783e88;
+    0 0 0 4px color-mix(in srgb, var(--accent) 53%, transparent);
 }
 
 .guide-anatomy .ga-pin:focus-visible {
@@ -99,7 +99,7 @@
 
 .guide-anatomy .ga-index {
   font: 550 0.75rem / 1.35 var(--mono);
-  color: #ff965f;
+  color: var(--accent-text);
   white-space: nowrap;
 }
 

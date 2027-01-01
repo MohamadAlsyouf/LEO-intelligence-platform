@@ -47,7 +47,7 @@
   content: "";
   width: 1.15em;
   height: 2px;
-  background: #ff783e;
+  background: var(--accent);
 }
 
 .guide-link figcaption span + span::before {
@@ -89,9 +89,9 @@
 }
 
 .guide-link fieldset button[aria-pressed="true"] {
-  color: #ff9d70;
-  border-color: #ff783e;
-  background: #ff783e14;
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
 }
 
 .guide-link .lg-controls label {
@@ -103,12 +103,12 @@
 }
 
 .guide-link .lg-controls label span {
-  color: #ff996a;
+  color: var(--accent-text);
   font: 600 0.94rem / 1.2 var(--mono);
 }
 
 .guide-link fieldset button[aria-pressed="true"] span {
-  color: #ffbf9d;
+  color: var(--accent-soft);
 }
 
 .guide-link .lg-angle {
@@ -122,7 +122,7 @@
 
 .guide-link .lg-angle input {
   height: 44px;
-  accent-color: #ff783e;
+  accent-color: var(--accent);
   cursor: pointer;
   margin: 0;
   padding: 0;
@@ -153,7 +153,7 @@
 }
 
 .guide-link .lg-controls dl div:first-child dd {
-  color: #ff9b69;
+  color: var(--accent-text);
 }
 
 .guide-link .lg-controls dl div:last-child dd {

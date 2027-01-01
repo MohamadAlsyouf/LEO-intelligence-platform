@@ -34,9 +34,9 @@ const stars = Array.from({ length: 94 }, (_, i) => {
 
 function Marker({ x, y, behind = false }: { x: number; y: number; behind?: boolean }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke="#ff7b42" strokeWidth="2">
+    <g transform={`translate(${x} ${y})`} stroke="var(--accent)" strokeWidth="2">
       <circle r="11" fill="#0a101b" fillOpacity=".6" strokeDasharray={behind ? '3 3' : undefined} />
-      <circle r="4.8" fill={behind ? 'none' : '#fff5ea'} stroke="none" />
+      <circle r="4.8" fill={behind ? 'none' : 'var(--accent-soft)'} stroke="none" />
     </g>
   )
 }
@@ -141,7 +141,7 @@ export function OrbitLab({
               strokeDasharray="4 5"
             />
             <path d={path} fill="none" stroke="#05101d" strokeWidth="4" />
-            <path d={path} fill="none" stroke="#ff925c" strokeWidth="2.3" />
+            <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2.3" />
             <Marker {...ground} />
           </svg>
         ) : (
@@ -154,7 +154,7 @@ export function OrbitLab({
               {stars}
               <path
                 d={view.back}
-                stroke="#ff9f68"
+                stroke="var(--accent-soft)"
                 strokeDasharray="5 4"
                 strokeWidth="1.75"
                 opacity=".88"
@@ -164,7 +164,7 @@ export function OrbitLab({
             <GlobeIllustration projection={view} spin={state.spin} />
             <svg viewBox="0 0 620 310" aria-hidden="true">
               <path d={view.front} stroke="#0a141e" strokeWidth="4" opacity=".8" fill="none" />
-              <path d={view.front} stroke="#ff8449" strokeWidth="2.3" fill="none" />
+              <path d={view.front} stroke="var(--accent)" strokeWidth="2.3" fill="none" />
               <Marker x={point.x} y={point.y} behind={behind} />
             </svg>
           </>

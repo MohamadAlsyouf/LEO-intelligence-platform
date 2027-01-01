@@ -93,9 +93,9 @@
   color: #bac8d8;
 }
 .dir-scopes button[aria-pressed="true"]:not(.primary) {
-  background: #211916;
-  border-color: #d56636;
-  color: #ffa478;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent-soft);
 }
 .dir-scopes button span {
   gap: 7px;
@@ -204,12 +204,12 @@
 }
 .dir-record[aria-expanded="true"] > svg {
   transform: rotate(180deg);
-  color: var(--orange);
+  color: var(--accent);
 }
 .dir-line:has([aria-expanded="true"]),
 .dir-facts {
   background: #131e2a;
-  box-shadow: inset 2px 0 0 var(--orange);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .dir-object {
   gap: clamp(8px, 1.1vw, 16px);
@@ -254,7 +254,7 @@
 }
 [data-coverage="unplaced"] .dir-state,
 .dir-state small[data-stale="true"] {
-  color: #f4c28e;
+  color: var(--accent-soft);
 }
 .dir-line .dir-inspect {
   color: var(--blue);
@@ -320,7 +320,7 @@
 }
 .dir-evidence a:hover,
 .dir-evidence summary:hover {
-  color: var(--orange);
+  color: var(--accent);
 }
 .directory .dir-evidence svg {
   flex-shrink: 0;

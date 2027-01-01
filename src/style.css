@@ -18,7 +18,12 @@
   --line: #29333f;
   --text: #f3f5f7;
   --muted: #a8b5c3;
-  --orange: #ff7038;
+  --accent: #c5f450;
+  --accent-soft: color-mix(in srgb, var(--accent) 78%, white);
+  --accent-ink: #160c08;
+  --accent-bg: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  --accent-border: color-mix(in srgb, var(--accent) 72%, var(--panel));
+  --accent-text: color-mix(in srgb, var(--accent) 17%, white);
   --mono: "Geist Mono", Consolas, monospace;
   --header: calc(58px + env(safe-area-inset-top));
   --deck: calc(72px + env(safe-area-inset-bottom));
@@ -108,18 +113,18 @@ button.icon {
   padding: 5px;
 }
 button.primary {
-  color: #100b08;
-  background: var(--orange);
+  color: var(--accent-ink);
+  background: var(--accent);
   border-color: transparent;
   font-weight: 610;
 }
 button[aria-pressed="true"]:not(.primary) {
-  background: #ff703812;
-  border-color: #b4532e;
-  color: #ff9767;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 button.primary[aria-pressed="true"] {
-  background: #ffc1a7;
+  background: var(--accent-soft);
 }
 svg {
   display: block;
@@ -138,12 +143,12 @@ a {
 }
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--orange);
+  accent-color: var(--accent);
   height: 17px;
   width: 17px;
 }
 :focus-visible {
-  outline: 2px solid #ff9a6b;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 @media (hover: hover) {
@@ -154,9 +159,9 @@ input[type="radio"] {
     background: #19222f;
   }
   button.primary:hover:not(:disabled) {
-    color: #100b08;
-    background: #ff8957;
-    border-color: #ff9567;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
   }
 }
 .sr-only {
@@ -186,13 +191,13 @@ input[type="radio"] {
 }
 .viewport:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px #ff966b;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .viewport:focus-visible:after {
   content: "";
   position: absolute;
   inset: var(--header) 1px var(--deck);
-  border: 2px solid #ff9767;
+  border: 2px solid var(--accent);
   pointer-events: none;
 }
 .viewport.holding {
@@ -227,7 +232,7 @@ input[type="radio"] {
   box-sizing: border-box;
   width: 48px;
   height: 48px;
-  border: 2px solid var(--orange);
+  border: 2px solid var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 1px 1px #000b;
   background: #090f18eb;
@@ -425,7 +430,7 @@ input[type="radio"] {
 }
 .scope-button svg:where(:first-child),
 .scope-button strong {
-  color: #ff9666;
+  color: var(--accent);
 }
 .scope-button strong {
   margin-left: auto;
@@ -451,9 +456,9 @@ input[type="radio"] {
   min-height: var(--control);
 }
 .hud .quick-orbits button[aria-pressed="true"] {
-  background: #482a1e;
-  color: #fff0e9;
-  border-color: #dc784c;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
 }
 .count {
   display: flex;
@@ -471,7 +476,7 @@ input[type="radio"] {
   font-size: var(--label);
 }
 .hud .reset-filters {
-  color: #ffad85;
+  color: var(--accent);
   padding: 0 2px;
   margin-left: auto;
   align-self: center;
@@ -520,7 +525,7 @@ input[type="radio"] {
   text-decoration: line-through;
 }
 .category-key :where(button[aria-pressed="false"]) svg {
-  color: #ffad85;
+  color: var(--accent);
 }
 .hud .category-key button.icon:hover {
   background: #1b2635;
@@ -575,9 +580,9 @@ input[type="radio"] {
 .hud-actions button[aria-expanded="true"],
 .hud-actions button[data-filtered],
 .mobile-tray button[data-filtered] {
-  background: #332117;
-  border-color: #b85e33;
-  color: #ffb58f;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent-soft);
 }
 .hud .shortcut {
   color: #b3deff;
@@ -585,14 +590,14 @@ input[type="radio"] {
   border-color: #2b4960;
 }
 .hud .shortcut[aria-pressed="true"] {
-  color: #fff0e9;
-  border-color: #ed834f;
-  background: #482a1e;
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
   font-weight: 580;
 }
 .hud .shortcut[aria-pressed="true"] :where(svg) {
   stroke-width: 2.6;
-  color: #ff9a66;
+  color: var(--accent);
 }
 .hud button :where(svg) {
   width: 1.15em;
@@ -626,7 +631,7 @@ input[type="radio"] {
 .ramp {
   height: 4px;
   width: 100%;
-  background: linear-gradient(90deg, #6f91c3, #9ad9f5, #fff0c1, #ff915c);
+  background: linear-gradient(90deg, #6f91c3, #9ad9f5, #fff0c1, var(--accent));
   border-radius: 2px;
 }
 .source-block {
@@ -646,7 +651,7 @@ button.source {
   white-space: nowrap;
 }
 button.source.stale {
-  color: #ffd59b;
+  color: var(--accent-soft);
 }
 .source i {
   color: #67768a;
@@ -660,9 +665,9 @@ button.file-link {
   color: #c1d2e6;
 }
 button.fresh {
-  color: #ffd0bc;
-  background: #2a1813;
-  border-color: #6c3b2b;
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
   font-size: 0.8rem;
 }
 .camera-controls {
@@ -718,7 +723,7 @@ button.fresh {
   margin-top: 14px;
 }
 .sheet-source.stale {
-  color: #ffd59b;
+  color: var(--accent-soft);
 }
 .status-line,
 .toast {
@@ -750,7 +755,7 @@ button.fresh {
   pointer-events: auto;
 }
 button:active:not(:disabled) {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .viewport.close-up ~ :is(.hud, .source-block) button {
   text-shadow: 0 1px 3px #000;

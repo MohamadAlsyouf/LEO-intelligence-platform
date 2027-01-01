@@ -24,9 +24,9 @@
   min-height: 36px;
 }
 .lab-bands button.icon[aria-pressed="true"] {
-  color: #ffe3d3;
-  background: #47291f;
-  border-color: #864c30;
+  color: var(--accent-soft);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 .lab-scene {
   position: relative;
@@ -93,7 +93,7 @@
   width: 38px;
 }
 .lab-transport input {
-  accent-color: var(--orange);
+  accent-color: var(--accent);
   cursor: pointer;
   flex: 1;
   padding: 0;

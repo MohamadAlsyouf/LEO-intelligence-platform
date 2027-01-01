@@ -79,23 +79,23 @@ function CrossSection({ link, elevation }: { link: Link; elevation: number }) {
           stroke="#a6b9ca"
           strokeWidth="1"
         />
-        <path d={`M${x} ${y}L302 57`} stroke="#ff783e" strokeWidth="2.5" />
+        <path d={`M${x} ${y}L302 57`} stroke="var(--accent)" strokeWidth="2.5" />
         <g transform={`translate(${x} ${y})`}>
           <path
             d={`M0 0L${43 * Math.cos(angle)} ${43 * Math.sin(angle)}`}
-            stroke="#f6bb97"
+            stroke="var(--accent-soft)"
             strokeDasharray="2 3"
           />
           {elevation > 0 && (
             <path
               d={`M0 0L${18 * Math.cos(angle)} ${18 * Math.sin(angle)}A18 18 0 0 0 ${18 * Math.cos(ray)} ${18 * Math.sin(ray)}Z`}
-              fill="#ff783e"
+              fill="var(--accent)"
               fillOpacity=".22"
-              stroke="#ff9f65"
+              stroke="var(--accent-text)"
             />
           )}
-          <circle r="6.2" fill="#ff783e" stroke="#081320" strokeWidth="1.6" />
-          <circle r="2.1" fill="white" />
+          <circle r="6.2" fill="var(--accent)" stroke="#081320" strokeWidth="1.6" />
+          <circle r="2.1" fill="var(--accent-ink)" />
         </g>
         <Satellite />
         <g

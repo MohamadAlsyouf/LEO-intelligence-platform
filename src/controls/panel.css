@@ -50,7 +50,7 @@
   min-width: 0;
 }
 .ap-frame-head .ap-frame-reveal {
-  color: var(--orange);
+  color: var(--accent);
   padding: 4px 8px;
   font-size: 0.84375rem;
 }
@@ -65,7 +65,7 @@
   width: 11px;
   height: 11px;
   border-radius: 2px;
-  background: var(--orange);
+  background: var(--accent);
   margin-right: 10px;
   vertical-align: -0.5px;
 }

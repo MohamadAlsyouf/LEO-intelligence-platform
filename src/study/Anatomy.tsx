@@ -171,7 +171,7 @@ function Materials({ id }: { id: string }) {
     steel: ['#283541', '#96acc0', '#506378', '#303f54', '#151d26', '#54677b'],
     gold: ['#9c541e', '#ffe59a', '#dfa644', '#bb6f20', '#753910', '#d18d36'],
     oxygen: ['#407591', '#d5f2ff', '#80caeb', '#438db5', '#184169', '#347497'],
-    fuel: ['#ab501f', '#ffe4a8', '#ffb253', '#d96a27', '#893411', '#ca6227'],
+    fuel: ['#638536', '#edffb9', 'var(--accent)', '#88ad39', '#405b20', '#789c32'],
   }
   return (
     <defs>
@@ -399,7 +399,7 @@ function Rocket({ paint }: { paint: Paint }) {
       />
       <path
         fill={paint('fuel')}
-        stroke="#ffbf74"
+        stroke="var(--accent-soft)"
         d="M417 101H447C477 101 477 159 447 159H417C387 159 387 101 417 101Z"
       />
       <path
@@ -416,7 +416,7 @@ function Rocket({ paint }: { paint: Paint }) {
         d="M331 101V159M372 102V158M421 101V159M451 102V158"
       />
       <path fill="none" stroke="#abdcf3" strokeWidth="3" d="M391 130H393V100H472V113H481" />
-      <path fill="none" stroke="#e89743" strokeWidth="3" d="M470 130H474V148H481" />
+      <path fill="none" stroke="var(--accent)" strokeWidth="3" d="M470 130H474V148H481" />
       <path stroke="#1c2836" d="M162 90V170M168 91V169M295 92V168M478 92V168" />
       <path
         stroke="#202c3c"
@@ -459,10 +459,10 @@ function Locator({ vehicle }: { vehicle: Vehicle }) {
             {vehicle === 'satellite' ? <Satellite paint={paint} /> : <Rocket paint={paint} />}
             <path
               d={selected.outline}
-              fill="#ff783e"
+              fill="var(--accent)"
               fillOpacity=".12"
               fillRule="evenodd"
-              stroke="#ff884f"
+              stroke="var(--accent)"
               strokeWidth="1.7"
               vectorEffect="non-scaling-stroke"
               strokeLinejoin="round"
@@ -471,7 +471,7 @@ function Locator({ vehicle }: { vehicle: Vehicle }) {
               const [x, y] = line[line.length - 1]
               const chosen = active === index
               return (
-                <g key={name} strokeLinejoin="round" color={chosen ? '#ff783e' : '#a6dafa'}>
+                <g key={name} strokeLinejoin="round" color={chosen ? 'var(--accent)' : '#a6dafa'}>
                   <polyline
                     points={line.join(' ')}
                     stroke="#04080fcc"

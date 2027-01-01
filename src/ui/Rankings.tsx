@@ -656,7 +656,7 @@ export default function Rankings({
                 reset()
                 changeType(c)
               }}
-              style={{ '--ink': c ? colors[i - 1] : 'var(--orange)' } as CSSProperties}
+              style={{ '--ink': c ? colors[i - 1] : 'var(--accent)' } as CSSProperties}
             >
               {c ? (
                 <img src={hardwareImage(categoryKind(c))} data-kind={categoryKind(c)} alt="" />

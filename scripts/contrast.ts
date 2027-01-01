@@ -57,12 +57,20 @@ async function measure(page: Page, scene: string) {
   const boxes = await page.evaluate(
     ({ selectors, icons }) => {
       const labels = []
+      // Chromium serializes color-mix(in srgb, ...) with channels in [0, 1].
+      function channels(value: string) {
+        const parts = value.match(/[\d.]+/g)?.map(Number)
+        if (!parts || parts.length < 3) throw Error(value)
+        if (value.startsWith('rgb')) return parts
+        if (value.startsWith('color(srgb '))
+          return parts.map((channel, i) => (i < 3 ? channel * 255 : channel))
+        throw Error(value)
+      }
       for (const selector of selectors) {
         for (const el of document.querySelectorAll<HTMLElement>(selector)) {
           if (!el.offsetWidth || el.closest('[hidden],button:disabled')) continue
           const style = getComputedStyle(el)
-          const color = style.color.match(/[\d.]+/g)?.map(Number)
-          if (!color || !style.color.startsWith('rgb')) throw Error(style.color)
+          const color = channels(style.color)
           let opacity = color[3] ?? 1
           for (let parent: HTMLElement | null = el; parent; parent = parent.parentElement)
             opacity *= Number(getComputedStyle(parent).opacity)
@@ -93,8 +101,7 @@ async function measure(page: Page, scene: string) {
         const button = svg.closest('button')
         if (!button || button.disabled || !rect.width || !rect.height) continue
         const style = getComputedStyle(svg)
-        const color = style.stroke.match(/[\d.]+/g)?.map(Number)
-        if (!color || !style.stroke.startsWith('rgb')) throw Error(style.stroke)
+        const color = channels(style.stroke)
         labels.push({
           selector: 'svg',
           label: button.ariaLabel || button.textContent?.trim() || 'icon',

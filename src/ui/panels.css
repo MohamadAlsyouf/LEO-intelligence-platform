@@ -23,7 +23,7 @@
 }
 .stack p.warn,
 .brush p.warn {
-  color: #ffb18d;
+  color: var(--accent-soft);
 }
 .stack hr {
   border: 0;
@@ -145,11 +145,11 @@
   gap: 7px;
   max-width: 100%;
   font-size: 0.79rem;
-  color: #ffe0d4;
+  color: var(--accent-text);
   min-height: 30px;
   padding: 4px 8px;
-  background: #2f1d16;
-  border-color: #6d3926;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 .chips :where(button) span {
   white-space: nowrap;
@@ -203,8 +203,8 @@
 .scope-option svg {
   position: absolute;
   left: -7px;
-  background: var(--orange);
-  color: #140c06;
+  background: var(--accent);
+  color: var(--accent-ink);
   border-radius: 50%;
   stroke-width: 3px;
 }
@@ -220,7 +220,7 @@
   font: 550 0.92rem var(--mono);
 }
 .filter-panel .text-action {
-  color: #ffc1a3;
+  color: var(--accent-soft);
 }
 .orbit-filter p {
   margin-top: 6px;
@@ -396,22 +396,22 @@
   position: absolute;
 }
 .bar b {
-  background: var(--orange);
+  background: var(--accent);
 }
 .bar.hot b {
-  background: #ffad77;
+  background: var(--accent-text);
 }
 .brush-line {
   position: absolute;
   top: -4px;
   bottom: 0;
-  background: var(--orange);
+  background: var(--accent);
   width: 2px;
   margin-left: -1px;
 }
 .brush-line:before {
   content: "";
-  background: var(--orange);
+  background: var(--accent);
   position: absolute;
   top: -2px;
   left: -3.5px;
@@ -492,7 +492,7 @@
   appearance: none;
 }
 .bound:focus-within {
-  outline: 2px solid #ff9a6b;
+  outline: 2px solid var(--accent);
 }
 .bound input:focus {
   outline: 0;
@@ -637,7 +637,7 @@
   color: var(--text);
 }
 .events button:nth-child(2) strong {
-  color: #ff996d;
+  color: var(--accent);
 }
 .events small {
   font-size: 0.66rem;

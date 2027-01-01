@@ -36,7 +36,7 @@
 }
 .edition-trigger svg:first-child,
 .edition-trigger[aria-expanded="true"] {
-  color: #ffb084;
+  color: var(--accent-soft);
 }
 .editions button svg:last-child {
   margin-left: auto;
@@ -55,7 +55,7 @@
   padding: 0 2px 3px;
 }
 .edition-list p[role="alert"] {
-  color: #ffb18d;
+  color: var(--accent-soft);
 }
 .edition-action span {
   display: grid;

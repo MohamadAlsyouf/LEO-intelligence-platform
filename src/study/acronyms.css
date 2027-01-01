@@ -26,9 +26,9 @@
 }
 .guide-menu :is(.acronym-link, .review-button)[aria-current],
 .guide-bar button[aria-current] {
-  color: #ffac80;
-  background: #2e1d17;
-  border-color: #874529;
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 .acronyms,
 .acronym-session {
@@ -155,7 +155,7 @@
   width: 100%;
   height: 7px;
   margin: 12px 0 24px;
-  accent-color: var(--orange);
+  accent-color: var(--accent);
 }
 .acronym-card,
 .acronym-empty {

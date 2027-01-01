@@ -158,7 +158,7 @@ function Ruler(props: RulerProps) {
                 : label}
             </text>
           ))}
-        <g ref={playhead} transform={`translate(${cursor} 0)`} fill="var(--orange)">
+        <g ref={playhead} transform={`translate(${cursor} 0)`} fill="var(--accent)">
           <rect x="-.8" width="1.6" height="32" />
           <path d="M-7 0H7L0 11Z" />
         </g>

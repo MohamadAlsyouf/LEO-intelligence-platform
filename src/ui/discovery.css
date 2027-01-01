@@ -425,9 +425,9 @@ image[data-kind="debris"] {
   border-color: #295449;
 }
 .dossier .status-mark[data-op="inactive"] {
-  color: #ffca93;
-  background: #362519;
-  border-color: #68442d;
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--panel));
 }
 .orbit-framing {
   position: fixed;

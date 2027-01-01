@@ -103,7 +103,7 @@ input.ap-seek {
 }
 .ap-rate:hover,
 .ap-deck button.icon:hover {
-  color: var(--orange);
+  color: var(--accent);
 }
 .ap-deck button:disabled {
   opacity: 0.4;
@@ -112,7 +112,7 @@ input.ap-seek {
 .ap-ruler:has(:focus-visible),
 .ap-plot:has(:focus-visible) {
   border-radius: var(--radius);
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .ap-ruler:has(:focus-visible) {
@@ -128,7 +128,7 @@ input.ap-seek {
   width: auto;
   height: auto;
   min-height: 44px;
-  color: var(--orange);
+  color: var(--accent);
   font: 500 clamp(1.04rem, 1.35vw, 1.3rem) var(--mono);
   line-height: 1.18;
   white-space: nowrap;
@@ -148,14 +148,14 @@ input.ap-seek {
   font-weight: 500;
 }
 .ap-deck .ap-reset:hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .ap-deck .ap-return {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(100% + 10px);
-  color: var(--orange);
+  color: var(--accent);
   background: var(--panel);
 }
 .ap-editor {
@@ -194,7 +194,7 @@ input.ap-seek {
   font-size: 0.8rem;
 }
 .ap-editor > span[role="alert"] {
-  color: var(--orange);
+  color: var(--accent);
 }
 .ap-eclipse-key::before {
   content: "";

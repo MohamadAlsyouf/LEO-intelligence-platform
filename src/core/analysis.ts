@@ -87,7 +87,7 @@ export class Analysis {
     if (!this.sat || !this.entry) return
     const period = this.entry.period * 60000
     if (Math.abs(this.center - t) < period * 0.12) return
-    // Quantization holds the time axis steady while the orange cursor moves.
+    // Quantization holds the time axis steady while the cursor moves.
     this.center = Math.round(t / (period * 0.125)) * period * 0.125
     const start = Math.max(this.center - 0.5 * period, this.entry.epoch - SPAN)
     const end = Math.min(this.center + 0.5 * period, this.entry.epoch + SPAN)

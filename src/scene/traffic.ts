@@ -229,7 +229,8 @@ export class Track {
         float d=abs(edge)*(ground ? 2.1 : 2.4);
         float ink=1.-smoothstep(ground ? .35 : .53,ground ? 1.06 : 1.36,d);
         float coverage=1.-smoothstep(ground ? 1.04 : 1.28,ground ? 2.1 : 2.4,d);
-        vec3 color=ground ? vec3(.69,.88,1.) : vec3(1.,past ? .57 : .45,past ? .26 : .14);
+        const vec3 accent=vec3(197.,244.,80.)/255.;
+        vec3 color=ground ? vec3(.69,.88,1.) : mix(accent,vec3(1.),past ? .18 : 0.);
         vec3 edgeColor=vec3(.013,.025,.045);
         float opacity=mix(.68,(ground || past) ? .94 : 1.,ink);
         gl_FragColor=vec4(mix(edgeColor,color,ink),coverage*opacity);

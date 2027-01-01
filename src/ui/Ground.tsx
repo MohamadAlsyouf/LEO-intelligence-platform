@@ -30,7 +30,7 @@ function Sky({ look, threshold, kind }: { look: Look; threshold: number; kind: H
           cx="109"
           cy="109"
           r={(80 * (90 - threshold)) / 90}
-          stroke="#e0b68c"
+          stroke="var(--accent-border)"
           strokeDasharray="4 4"
         />
       </g>
@@ -58,7 +58,7 @@ function Sky({ look, threshold, kind }: { look: Look; threshold: number; kind: H
       </g>
       {look.elevation >= 0 && (
         <g transform={`translate(${109 + r * Math.sin(angle)},${109 - r * Math.cos(angle)})`}>
-          <circle r="12" fill="#101822" stroke="#ff7038" strokeWidth="2" />
+          <circle r="12" fill="#101822" stroke="var(--accent)" strokeWidth="2" />
           <image data-kind={kind} href={hardwareImage(kind)} x="-10" y="-10" width="20" height="20" />
         </g>
       )}

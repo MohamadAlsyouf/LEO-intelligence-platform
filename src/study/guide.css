@@ -132,7 +132,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 .guide-practice {
   border-top: 1px solid var(--line);
@@ -366,7 +366,7 @@
   margin-left: auto;
 }
 .chapter-head[aria-expanded="true"] svg:first-child {
-  color: var(--orange);
+  color: var(--accent);
 }
 .chapter-head[aria-expanded="true"] svg:last-child {
   transform: rotate(180deg);
@@ -668,9 +668,10 @@
   color: #b6f2dc;
   border-color: #488772;
 }
-.quiz-choices button[data-result="miss"] {
-  border-color: #be6240;
-  background: #2b1b18;
+.quiz-choices button[data-result="miss"]:disabled {
+  border-color: #bd5966;
+  background: #30191f;
+  color: #ffbec6;
 }
 @media (max-height: 760px) {
   .contents-inner {
