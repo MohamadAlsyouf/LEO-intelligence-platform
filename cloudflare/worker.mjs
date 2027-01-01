@@ -22,6 +22,9 @@ async function download(name, timeout, retry = true) {
   const get = (ms) =>
     fetch(catalog + name, {
       headers: { 'User-Agent': 'LEO-to-GEO/1.0', 'Accept-Encoding': 'identity' },
+      // Release pointers change in place. Only content-addressed snapshots
+      // are safe to reuse across requests.
+      ...(name.endsWith('.json') && { cache: 'no-store' }),
       redirect: 'follow',
       signal: AbortSignal.timeout(ms),
     })

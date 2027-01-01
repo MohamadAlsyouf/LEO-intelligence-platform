@@ -658,12 +658,6 @@ button.source.stale {
   margin: 0 2px;
   font-style: normal;
 }
-button.file-link {
-  font-size: 0.8rem;
-  padding: 5px 9px;
-  min-height: 30px;
-  color: #c1d2e6;
-}
 button.fresh {
   color: var(--accent-soft);
   background: var(--accent-bg);
@@ -953,16 +947,6 @@ dialog.toast {
     gap: 3px;
     width: 98%;
   }
-  .source-block .file-link {
-    width: 44px;
-    min-height: 44px;
-    background: transparent;
-    border-color: transparent;
-    padding: 0;
-  }
-  .source-block .file-link span {
-    display: none;
-  }
   .source-block .source {
     min-height: 44px;
     font-size: 0.75rem;
@@ -993,7 +977,7 @@ dialog.toast {
     width: 46%;
     container-type: inline-size;
   }
-  .atlas[data-panel] .source-block :is(.file-link, .fresh, .source svg, .source-title i) {
+  .atlas[data-panel] .source-block :is(.fresh, .source svg, .source-title i) {
     display: none;
   }
   .atlas[data-panel] .source-title {
@@ -1199,9 +1183,6 @@ dialog.toast {
   }
   .source-block .source {
     font-size: 0.75rem;
-  }
-  .source-block .file-link span {
-    display: none;
   }
 
   .count:has(.reset-filters) span {

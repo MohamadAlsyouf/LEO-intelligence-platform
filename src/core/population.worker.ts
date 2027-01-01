@@ -92,15 +92,22 @@ async function load(source: Source): Promise<Snapshot> {
         const saved = await storedPublic(source.id).catch(() => undefined)
         if (saved) return saved
       }
-      const response = await fetch(`/api/snapshots/${source.id}`, {
+      const url = source.bundled ? `/catalog/${source.id}.bin` : `/api/snapshots/${source.id}`
+      const response = await fetch(url, {
         signal: AbortSignal.timeout(30_000),
-        cache: source.readOnly ? 'no-store' : 'default',
+        cache: 'no-store',
         redirect: 'error',
       })
       if (!response.ok) throw Error(`Snapshot unavailable (HTTP ${response.status}).`)
       if (Number(response.headers.get('Content-Length')) > MAX_SNAPSHOT_BYTES)
         throw Error('Snapshot too large.')
-      const bytes = new Uint8Array(await response.arrayBuffer())
+      // Pages serves the self-contained backup as gzip bytes even if the
+      // API is down. Both paths must pass the same content and schema checks.
+      const body =
+        source.bundled && response.body
+          ? new Response(response.body.pipeThrough(new DecompressionStream('gzip')))
+          : response
+      const bytes = new Uint8Array(await body.arrayBuffer())
       const snapshot = await validatePublicBytes(bytes, source.id)
       if (snapshot.manifest.retain && !source.readOnly) storeAfterIndex = bytes
       return snapshot

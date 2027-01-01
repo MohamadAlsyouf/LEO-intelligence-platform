@@ -41,6 +41,7 @@ const mime: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.json': 'application/json',
+  '.bin': 'application/octet-stream',
   '.wasm': 'application/wasm',
   '.txt': 'text/plain; charset=utf-8',
 }
@@ -241,7 +242,9 @@ async function start() {
       !type ||
       !/^[\w./-]+$/.test(local) ||
       local.includes('..') ||
-      (local !== favicon && !/^(index\.html|assets\/|maps\/|licenses\/)/.test(local))
+      (local !== favicon &&
+        !/^(index\.html|assets\/|maps\/|licenses\/)/.test(local) &&
+        !/^catalog\/(manifest\.json|ct-[a-f0-9]{32}\.bin)$/.test(local))
     ) {
       res.writeHead(404)
       res.end('Not found')

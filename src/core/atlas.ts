@@ -133,6 +133,7 @@ type ParentPanel = { panel: Panel; size: SheetSize; visit: PanelVisit }
 type Replay = { accept: (m: Manifest, pop: Population) => boolean; fail: () => void }
 type FetchPlan = {
   source: Source
+  backups?: Source[]
   scene?: SceneSpec
   substitution?: boolean
   auto?: boolean
@@ -176,6 +177,7 @@ export class Atlas {
   private touched = false
   private stopped = false
   private refreshTimer?: number
+  private retryDelay = 3000
   private recheck = 0
   private noticeTimer?: number
   private previewRate?: number
@@ -281,6 +283,7 @@ export class Atlas {
     if (location.hash) this.openHash()
     if (!this.publicCatalogOnly && !this.loading) this.load({ source: { kind: 'demo' }, startup: true })
     void this.refresh()
+    window.addEventListener('online', this.reconnect)
     window.addEventListener('hashchange', this.openHash)
   }
   touch = () => {
@@ -356,21 +359,69 @@ export class Atlas {
     }
     this.load(plan)
   }
+  private reconnect = () => {
+    if (!this.loading && (!this.s.manifest || this.s.prefs.autoRefresh)) void this.refresh()
+  }
+  private retryLater() {
+    if (this.stopped || (this.s.manifest && !this.s.prefs.autoRefresh)) return
+    clearTimeout(this.refreshTimer)
+    this.refreshTimer = window.setTimeout(this.reconnect, this.retryDelay)
+    this.retryDelay = Math.min(60_000, this.retryDelay * 2)
+  }
+  // The cloud artifact contains a verified public release independent of the API.
+  // Use it only for an empty globe. Never apply a saved scene to a different ID.
+  private async recoverStartup(generation: number, saved?: Manifest) {
+    if (this.stopped || generation !== this.sourceGeneration || this.s.manifest || this.loading) return
+    this.patch({ busy: 'Opening backup catalog…' })
+    const candidates: { generated: number; source: Source }[] = []
+    if (saved && saved.id !== this.rejectedCache) {
+      try {
+        const m = validateManifest(saved)
+        if (m.kind === 'public' && m.retain)
+          candidates.push({ generated: m.generated, source: { kind: 'public', id: m.id, cached: true } })
+      } catch {
+        // An invalid local header cannot rule out the bundled edition.
+      }
+    }
+    try {
+      const response = await fetch('/catalog/manifest.json', {
+        cache: 'no-store',
+        redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!response.ok) throw Error()
+      const m = validateManifest(await response.json())
+      if (m.kind === 'public' && m.retain)
+        candidates.push({ generated: m.generated, source: { kind: 'public', id: m.id, bundled: true } })
+    } catch {
+      // A single-host install may not have a deployment backup.
+    }
+    if (this.stopped || generation !== this.sourceGeneration) return
+    this.tryBackup(candidates.sort((a, b) => b.generated - a.generated).map((item) => item.source))
+  }
+  private tryBackup([source, ...backups]: Source[]) {
+    if (source) this.load({ auto: true, source, backups })
+    else {
+      this.patch({ busy: '', status: 'Reconnecting to the catalog service.' })
+      this.retryLater()
+    }
+  }
   refresh = async (manual = false) => {
     if (this.stopped || this.benchmark) return
-    if (this.publicCatalogOnly && manual && !this.s.manifest && !this.loading) {
-      // Allow an explicit retry of the same edition after a failed download or shared link.
+    if (this.publicCatalogOnly && !this.s.manifest && !this.loading) {
       this.guardSwitch = false
-      this.attemptedPublic = undefined
-      this.patch({ busy: 'Checking public catalog…', notice: '' })
+      this.patch({ busy: 'Checking public catalog…', ...(manual && { notice: '' }) })
     }
+    // Deduplicate in-flight work, but don't blacklist a failed ID forever.
+    if (!this.loading && (this.publicCatalogOnly || manual)) this.attemptedPublic = undefined
     clearTimeout(this.refreshTimer)
     const sequence = ++this.publicSequence
     let updating = false
     let service: Manifest | undefined
     // Read only the small metadata here. The population worker verifies
     // cached bytes and their exact edition before changing the active view.
-    const browser = !this.s.latest ? cachedManifest().catch(() => undefined) : undefined
+    const browser =
+      !this.s.latest || !this.s.manifest ? cachedManifest().catch(() => undefined) : undefined
     try {
       const response = await fetch('/api/manifest', {
         cache: 'no-store',
@@ -382,7 +433,8 @@ export class Atlas {
       if (this.stopped || sequence !== this.publicSequence) return
       updating = Boolean(result.refreshing)
       this.patch({
-        status: typeof result.status === 'string' ? result.status.slice(0, 300) : 'Catalog service ready',
+        status:
+          typeof result.status === 'string' ? result.status.slice(0, 300) : 'Catalog service ready',
       })
       if (result.manifest) {
         const meta = validateManifest(result.manifest)
@@ -408,6 +460,10 @@ export class Atlas {
     const saved = await browser
     let preferStored = false
     if (this.stopped || sequence !== this.publicSequence) return
+    if (this.publicCatalogOnly && !service && !this.s.manifest && !this.loading) {
+      void this.recoverStartup(this.sourceGeneration, saved)
+      return
+    }
     if (saved && saved.id !== this.rejectedCache) {
       try {
         const m = validateManifest(saved)
@@ -428,7 +484,11 @@ export class Atlas {
       }
     }
     if (service) this.consider(service, false, preferStored)
-    if (this.publicCatalogOnly && !this.s.manifest && !this.loading) this.patch({ busy: '' })
+    if (this.publicCatalogOnly && !service && !this.loading) {
+      this.retryLater()
+      return
+    }
+    if (service && service.id === this.s.manifest?.id) this.retryDelay = 3000
     if (!updating) this.recheck = 0
     if (this.stopped || sequence !== this.publicSequence || !this.s.prefs.autoRefresh) return
     const delay = updating && this.recheck++ < 45 ? 2500 : 300_000
@@ -444,7 +504,7 @@ export class Atlas {
     this.cancelSource()
     if (plan.auto && plan.source.kind === 'public' && this.s.latest?.id === plan.source.id)
       this.attemptedPublic = plan.source.id
-    if (plan.source.kind === 'public' && !plan.source.cached && !plan.replay)
+    if (plan.source.kind === 'public' && !plan.source.cached && !plan.source.bundled && !plan.replay)
       this.failedPublic = undefined
     const generation = this.sourceGeneration
     this.patch({
@@ -501,6 +561,12 @@ export class Atlas {
         if (pop !== this.loading) return
         this.loading = undefined
         pop.dispose()
+        if (plan.backups) {
+          // A second manifest check may already have prepared a live worker.
+          // Consume it before retrying so its pending ID cannot block recovery.
+          if (!this.activatePending()) this.tryBackup(plan.backups)
+          return
+        }
         this.patch({ busy: '' })
         if (plan.replay) {
           plan.replay.fail()
@@ -512,7 +578,18 @@ export class Atlas {
           // Explicit local replay failures returned above. An unavailable shared
           // link has the same fallback on initial load and on a hash change.
           if (this.publicCatalogOnly) {
-            this.notice(message + (this.s.manifest ? ' Keeping the current view.' : ''), 8500)
+            if (!this.s.manifest) {
+              if (plan.scene) {
+                this.guardSwitch = false
+                this.notice('Linked snapshot unavailable. Opening the current catalog.', 8500)
+                void this.refresh()
+              } else {
+                void this.recoverStartup(generation)
+              }
+              return
+            }
+            if (plan.auto) this.retryLater()
+            else this.notice(`${message} Keeping the current view.`, 8500)
           } else if (plan.scene && plan.source.kind !== 'demo') {
             this.load({
               source: { kind: 'demo' },
@@ -553,14 +630,21 @@ export class Atlas {
             if (this.loading) return
           }
         }
-        if (plan.source.kind === 'public' && !plan.source.cached) {
+        if (plan.source.kind === 'public' && !plan.source.cached && !plan.source.bundled) {
           const source = plan.source
           this.failedPublic = source.id
           void cachedManifest()
             .catch(() => undefined)
             .then((saved) => {
               if (generation !== this.sourceGeneration || this.stopped) return
-              if (saved?.id === source.id) {
+              if (this.publicCatalogOnly && plan.auto && !this.s.manifest) {
+                void this.recoverStartup(
+                  generation,
+                  source.preferStored && saved?.id === source.id ? undefined : saved,
+                )
+                return
+              }
+              if (saved?.id === source.id && saved.id !== this.rejectedCache && !source.preferStored) {
                 this.load({ ...plan, source: { ...source, cached: true } })
                 return
               }
@@ -569,6 +653,7 @@ export class Atlas {
               // replace an active scene after the user has touched it.
               if (
                 saved &&
+                saved.id !== source.id &&
                 saved.id !== this.rejectedCache &&
                 plan.auto &&
                 (!this.s.manifest || (!this.touched && this.s.manifest.kind === 'demo'))
@@ -597,6 +682,16 @@ export class Atlas {
     this.population?.dispose()
     this.population = pop
     this.loading = undefined
+    if (this.publicCatalogOnly && plan.auto && plan.source.kind === 'public') {
+      if (plan.backups || plan.source.cached) {
+        if (!this.s.latest || manifest.generated > this.s.latest.generated) {
+          this.latestCached = true
+          this.patch({ latest: manifest })
+        }
+        this.patch({ status: 'Showing a verified backup of the public catalog.' })
+        if (this.s.prefs.autoRefresh) this.retryLater()
+      } else this.retryDelay = 3000
+    }
     if (plan.source.kind === 'public' && plan.source.cached && this.s.latest?.id === manifest.id) {
       this.latestCached = true
       this.failedPublic = undefined
@@ -610,7 +705,13 @@ export class Atlas {
       this.latestCached = false
       this.patch({ latest: manifest })
     }
-    if (plan.source.kind === 'public' && !plan.source.cached && !plan.replay && this.rejectedCache) {
+    if (
+      plan.source.kind === 'public' &&
+      !plan.source.cached &&
+      !plan.backups &&
+      !plan.replay &&
+      this.rejectedCache
+    ) {
       this.rejectedCache = undefined
       this.patch({
         status: 'Stored copy unavailable. Using a verified publication from the catalog service.',
@@ -959,7 +1060,9 @@ export class Atlas {
       selected: null,
       following: false,
       outside: false,
-      ...(leaving ? { panel: parent?.panel ?? null, size: parent?.size ?? 'half', locating: false } : {}),
+      ...(leaving
+        ? { panel: parent?.panel ?? null, size: parent?.size ?? 'half', locating: false }
+        : {}),
     })
   }
   inspectFromPanel = (selection: Selection) => this.choose(selection, 'push')
@@ -1189,7 +1292,8 @@ export class Atlas {
     this.configure()
     this.dirtyMask = true
     if (fields.autoRefresh === true) void this.refresh()
-    if (fields.autoRefresh === false) clearTimeout(this.refreshTimer)
+    if (fields.autoRefresh === false && (!this.publicCatalogOnly || this.s.manifest))
+      clearTimeout(this.refreshTimer)
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs))
     } catch {
@@ -1332,6 +1436,7 @@ export class Atlas {
     this.media.removeEventListener('change', this.configure)
     clearTimeout(this.noticeTimer)
     clearTimeout(this.refreshTimer)
+    window.removeEventListener('online', this.reconnect)
     window.removeEventListener('hashchange', this.openHash)
     this.cancelSource()
     this.population?.dispose()

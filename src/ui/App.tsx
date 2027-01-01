@@ -8,7 +8,6 @@ import {
   Orbit,
   Database,
   Expand,
-  FileUp,
   Layers as LayersIcon,
   List,
   Minus,
@@ -32,7 +31,7 @@ import {
   shownTypes,
   toggleType,
 } from '../core/filters'
-import { ago, count, date, stale } from '../core/policy'
+import { count, date, stale } from '../core/policy'
 import { orbitInfo, primaryOrbits } from '../physics/regimes'
 import { Display } from '../scene/display'
 import { associationName } from '../core/entities'
@@ -155,7 +154,7 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
   }, [])
   const m = s.manifest
   const publicData = m?.kind === 'public'
-  const isStale = Boolean(publicData && stale(m.fetched))
+  const isStale = Boolean(publicData && stale(m.generated))
   const source = a.earlier
     ? 'Earlier GP'
     : publicData
@@ -163,12 +162,18 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
         ? 'Public GP'
         : 'CelesTrak'
       : m?.source
-  const age = publicData ? (isStale ? 'Stale · ' : '') + ago(m.fetched) : m && date(m.fetched)
+  // The oldest contributing provider download can predate a fresh publication.
+  // Show exact times per source in Data sources.
+  const detail = publicData
+    ? isStale
+      ? 'Stale · Modeled'
+      : 'Modeled'
+    : m && `${date(m.fetched)} · Modeled`
   if (embedded)
     return (
       m && (
         <footer className={`sheet-source${isStale ? ' stale' : ''}`}>
-          {source} · {age} · Modeled
+          {source} · {detail}
         </footer>
       )
     )
@@ -180,7 +185,7 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
             ? 'Retry public data'
             : a.earlier
               ? 'Return to latest'
-              : s.latest && stale(s.latest.fetched)
+              : s.latest && stale(s.latest.generated)
                 ? 'Cached data ready'
                 : 'Current data ready'}
         </button>
@@ -190,27 +195,15 @@ function Provenance({ a, s, embedded = false }: Part & { embedded?: boolean }) {
           type="button"
           className={`icon source${isStale ? ' stale' : ''}`}
           onClick={() => a.open('sources')}
-          title="Data sources, refresh and local file"
+          title="Data sources and updates"
         >
           <Database size={15} />
           <span>
             <span className="source-title">
               {source} <i>·</i>{' '}
             </span>
-            {age} <i>·</i> Modeled
+            {detail}
           </span>
-        </button>
-      )}
-      {!publicData && (
-        <button
-          type="button"
-          className="file-link"
-          aria-label="Load GP file"
-          title="Load GP file"
-          onClick={() => document.querySelector<HTMLInputElement>('#local-gp')?.click()}
-        >
-          <FileUp size={18} />
-          <span>Load GP file</span>
         </button>
       )}
     </div>
@@ -490,7 +483,7 @@ function Hud({ a, s }: Part) {
         {s.sourceMessage && <span>{s.sourceMessage}</span>}
         {a.publicCatalogOnly && !s.manifest && !s.busy && (
           <button type="button" onClick={() => void a.refresh(true)}>
-            Public catalog unavailable · Retry
+            Reconnecting to catalog · Retry now
           </button>
         )}
         {s.locating && (
