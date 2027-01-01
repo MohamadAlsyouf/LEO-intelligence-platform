@@ -339,6 +339,9 @@
 .dir-footer .flat-link:disabled {
   visibility: hidden;
 }
+.dir-footer .flat-link.dir-return {
+  display: none;
+}
 .dir-footer .icon {
   width: 44px;
   height: 44px;
@@ -475,6 +478,19 @@
   .dir-footer .flat-link {
     margin-left: 0;
   }
+  .dir-footer .flat-link.dir-return {
+    display: inline-flex;
+    margin-right: 0;
+    min-width: 44px;
+  }
+  .dir-footer .flat-link:disabled {
+    display: none;
+  }
+  .dir-footer [role="status"] {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .dir-footer input {
     width: 3.35rem;
   }
@@ -507,6 +523,9 @@
   }
 }
 @container work (width <= 26.5rem) {
+  .dir-footer .dir-return span {
+    display: none;
+  }
   .dir-scopes button span svg {
     display: none;
   }
@@ -529,11 +548,23 @@
     padding-inline: 6px;
   }
   .dir-footer {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    justify-items: center;
+    padding-inline: 8px;
+  }
+  .dir-footer .flat-link {
+    margin: 0;
+    padding: 0;
+  }
+  .dir-footer .flat-link:disabled {
+    display: inline-flex;
   }
   .dir-footer .micro {
-    flex: 1 1 4rem;
-    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .directory {
+    scroll-padding-bottom: 106px;
   }
 }
 @container work (width < 19rem) {

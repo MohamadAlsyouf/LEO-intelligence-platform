@@ -231,7 +231,12 @@ function Contents({
         )}
       </div>
       <div className="guide-practice">
-        <button type="button" className="review-button" onClick={() => mode('review')}>
+        <button
+          type="button"
+          className="review-button"
+          aria-current={view === 'review' ? 'page' : undefined}
+          onClick={() => mode('review')}
+        >
           <GraduationCap size={18} />
           Practice questions <ChevronRight size={16} />
         </button>
@@ -397,12 +402,19 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
   const [view, setView] = useState<StudyMode>('read')
   const [section, setSection] = useState<Section>('contents')
   const [nav, setNav] = useState(false)
+  const menuOpener = useRef<HTMLButtonElement | null>(null)
   const main = useRef<HTMLDivElement>(null)
   const lastPage = useRef('')
   const scroll = useRef<HTMLDivElement>(null)
   const item = getLesson(progress.current) ?? lessons[0]
   const [chapter, show] = useState(item.chapter)
   const [q, search] = useState('')
+  const [acronymSearch, startAcronymSearch] = useState({ query: '', version: 0 })
+  function showMenu(button: HTMLButtonElement, tab: Section) {
+    menuOpener.current = button
+    setSection(tab)
+    setNav(true)
+  }
   const collapse = useCallback(() => {
     setNav(false)
   }, [])
@@ -410,6 +422,15 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
     setProgress((previous) => ({ ...previous, ...patch }))
   }
   function mode(next: StudyMode) {
+    // A guide search can open a matching set of cards. Searching within
+    // those cards must not also filter the lesson and glossary menus.
+    if (next === 'acronyms' && (view !== next || q.trim())) {
+      // Repeating the same guide query should also leave an active deck
+      // and replace any search the reader made inside the card list.
+      startAcronymSearch(({ version }) => ({ query: q, version: version + 1 }))
+      search('')
+    }
+    menuOpener.current = null
     setView(next)
     collapse()
   }
@@ -439,12 +460,17 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
       scroll.current?.querySelector<HTMLButtonElement>('.guide-hide')?.focus({ preventScroll: true })
       return
     }
-    const page = view + item.id
+    if (menuOpener.current) {
+      menuOpener.current.focus({ preventScroll: true })
+      menuOpener.current = null
+      return
+    }
+    const page = view === 'acronyms' ? view + acronymSearch.version : view + item.id
     if (lastPage.current !== page) root.scrollTop = 0
     lastPage.current = page
     if (!root.querySelector('.lab-bands :focus') && !preserveFocus?.())
       root.focus({ preventScroll: true })
-  }, [view, item.id, nav, preserveFocus])
+  }, [view, item.id, nav, preserveFocus, acronymSearch.version])
   useEffect(() => {
     if (!nav) return
     const key = (e: KeyboardEvent) => {
@@ -463,10 +489,8 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
         <button
           type="button"
           className="icon"
-          onClick={() => {
-            setSection('contents')
-            setNav(true)
-          }}
+          aria-current={view === 'read' ? 'page' : undefined}
+          onClick={(e) => showMenu(e.currentTarget, 'contents')}
         >
           <Menu size={18} />
           Lessons
@@ -474,10 +498,8 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
         <button
           type="button"
           className="icon"
-          onClick={() => {
-            setSection('terms')
-            setNav(true)
-          }}
+          aria-current={view === 'cards' ? 'page' : undefined}
+          onClick={(e) => showMenu(e.currentTarget, 'terms')}
         >
           <BookOpen size={16} />
           Glossary
@@ -491,7 +513,12 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
           <BookA size={16} />
           Acronyms
         </button>
-        <button type="button" className="icon" onClick={() => mode('review')}>
+        <button
+          type="button"
+          className="icon"
+          aria-current={view === 'review' ? 'page' : undefined}
+          onClick={() => mode('review')}
+        >
           <GraduationCap size={17} />
           Practice
         </button>
@@ -527,7 +554,12 @@ export default function Guide({ a, s, lesson, preserveFocus }: WorkProps & { les
             item={item}
           />
         ) : view === 'acronyms' ? (
-          <Acronyms progress={progress} change={change} query={q} search={search} />
+          <Acronyms
+            key={acronymSearch.version}
+            progress={progress}
+            change={change}
+            initialQuery={acronymSearch.query}
+          />
         ) : view === 'review' ? (
           <Review {...tools} />
         ) : (

@@ -1,7 +1,7 @@
-import { Globe2, X } from 'lucide-react'
-import { WorkspaceLinks } from '../controls/WorkspaceLinks'
+import { ArrowLeft, Globe2 } from 'lucide-react'
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { Wordmark } from '../controls/Wordmark'
+import { WorkspaceLinks } from '../controls/WorkspaceLinks'
 import type { Atlas, Model, Workspace as Target } from '../core/atlas'
 import { utc } from '../core/policy'
 import { OnDemand, onDemand } from './onDemand'
@@ -77,10 +77,17 @@ export default function Workspace({ a, s, target }: WorkProps & { target: Target
         <nav aria-label="Workspace">
           <WorkspaceLinks current={target.page} navigate={(page) => a.workspace({ page })} />
         </nav>
-        <button type="button" className="icon work-close" aria-label="Back to atlas" onClick={close}>
+        <button
+          type="button"
+          className="icon work-close"
+          aria-label="Back to atlas"
+          title="Back to atlas"
+          onClick={close}
+        >
           <Globe2 size={16} />
+          <ArrowLeft size={16} />
           <span>Back to atlas</span>
-          <X size={19} />
+          <span>Atlas</span>
         </button>
       </div>
       {a.earlier && s.manifest && (

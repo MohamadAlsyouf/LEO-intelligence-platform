@@ -856,6 +856,26 @@
     max-width: 100%;
   }
 }
+@media (max-height: 560px) {
+  .contents-inner {
+    min-height: 100%;
+    height: auto;
+  }
+  .guide-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #0b1017;
+  }
+  .guide-menu {
+    scroll-padding-top: 50px;
+  }
+  .guide-scroll {
+    min-height: 0;
+    overflow: visible;
+    flex: none;
+  }
+}
 @container work (width <= 23rem) {
   .guide-bar .icon {
     font-size: 0.78rem;

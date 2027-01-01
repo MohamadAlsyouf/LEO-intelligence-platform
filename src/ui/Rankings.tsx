@@ -521,6 +521,12 @@ export default function Rankings({
     setMethod(false)
     if (table.current) table.current.scrollTop = 0
   }
+  function changeScope(globe: boolean) {
+    reset()
+    setOperation(undefined)
+    setView(globe)
+    setOrbit(undefined)
+  }
   useLayoutEffect(() => {
     if (!preserveFocus?.()) title.current?.focus({ preventScroll: true })
   }, [preserveFocus])
@@ -584,12 +590,7 @@ export default function Rankings({
             <select
               aria-label="Ranking scope"
               value={inView ? 'globe' : 'catalog'}
-              onChange={(e) => {
-                reset()
-                setOperation(undefined)
-                setView(e.target.value === 'globe')
-                setOrbit(undefined)
-              }}
+              onChange={(e) => changeScope(e.target.value === 'globe')}
             >
               <option value="catalog">Tracked orbits</option>
               <option value="globe">Globe matches</option>
@@ -599,6 +600,7 @@ export default function Rankings({
             <Orbit size={16} />
             <select
               aria-label="Rank by orbit type"
+              aria-describedby={fixedOrbit ? 'rank-fixed-orbit' : undefined}
               disabled={Boolean(fixedOrbit)}
               value={fixedOrbit ?? orbit ?? ''}
               onChange={(e) => {
@@ -627,6 +629,21 @@ export default function Rankings({
           </button>
         </div>
       </div>
+      {fixedOrbit && (
+        <p className="rank-advisory">
+          <span id="rank-fixed-orbit">Globe matches use the {fixedOrbit} filter from the atlas.</span>
+          <button
+            type="button"
+            className="flat-link"
+            onClick={() => {
+              changeScope(false)
+              title.current?.focus()
+            }}
+          >
+            Rank all tracked orbits
+          </button>
+        </p>
+      )}
       <fieldset className="rank-types" aria-label="Rank by object type">
         {([undefined, ...categories] as const).map((c, i) => {
           const id = c ? objectLabels[c] : 'All objects'

@@ -11,6 +11,7 @@ import {
   Database,
   Earth,
   History,
+  ListFilter,
   Orbit,
   ScanLine,
   Search,
@@ -583,6 +584,19 @@ export function Directory({
           )}
         </div>
         <div className="dir-footer">
+          <button
+            type="button"
+            className="flat-link dir-return"
+            aria-label="Back to directory filters"
+            title="Back to directory filters"
+            onClick={() => {
+              if (scroll.current) scroll.current.scrollTop = 0
+              title.current?.focus({ preventScroll: true })
+            }}
+          >
+            <ListFilter size={18} />
+            <span>Filters</span>
+          </button>
           <span role="status" className="micro" aria-atomic="true">
             {results.length
               ? count(start + 1) +

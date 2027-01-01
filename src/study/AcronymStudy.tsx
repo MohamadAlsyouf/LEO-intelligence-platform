@@ -4,10 +4,7 @@ import { type Acronym, acronyms, meaningCount, searchAcronyms } from './acronyms
 import type { StudyProps } from './Practice'
 import './acronyms.css'
 
-type Props = Pick<StudyProps, 'progress' | 'change'> & {
-  query: string
-  search: (query: string) => void
-}
+type Props = Pick<StudyProps, 'progress' | 'change'> & { initialQuery: string }
 
 function Meanings({ card, focus = false }: { card: Acronym; focus?: boolean }) {
   return (
@@ -121,7 +118,8 @@ function focusStudy(element: HTMLElement | null) {
   element?.focus()
 }
 
-export function Acronyms({ progress, change, query, search }: Props) {
+export function Acronyms({ progress, change, initialQuery }: Props) {
+  const [query, search] = useState(initialQuery)
   const [deck, study] = useState<Acronym[]>()
   const [filter, setFilter] = useState<'all' | 'multiple' | 'review'>('all')
   const flagged = progress.reviewTerms ?? []

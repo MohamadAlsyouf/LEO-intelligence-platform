@@ -2,7 +2,7 @@
 
 ## Move between the atlas, rankings, directory and lessons
 
-The header opens **Rankings**, **Directory** and **Field guide** directly from the atlas. On narrow screens use the bar chart, list and book icons. **Back to atlas**, the close button or Esc returns to the view you left. An explicit action such as **Show on atlas** changes the view. The globe stops drawing behind the workspace. A running clock advances when you return, so pause first for comparisons at a specific time.
+The header opens **Rankings**, **Directory** and **Field guide** directly from the atlas. On narrow screens use the bar chart, list and book icons. **Back to atlas** (**Atlas** on phones) or Esc returns to the view you left. An explicit action such as **Show on atlas** changes the view. The globe stops drawing behind the workspace. A running clock advances when you return, so pause first for comparisons at a specific time.
 
 1. In **Rankings**, choose **Tracked orbits** or **Globe matches**. Pick a type or orbit. Switch between countries, companies, agencies, other organizations and raw catalog codes. Searching for a name keeps the original ranks. The last row below the list opens unmatched objects.
 2. Select a group for its category totals and altitude versus inclination diagram. Move over a point or tap it for details. **Browse objects** lets you search the group by name, number or international designator. An object marked **Reveal** is outside the current filters. Selecting a globe match from an altitude preview applies those bounds.
