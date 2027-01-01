@@ -85,7 +85,7 @@ export const palettes = {
   normal: ['#fff8e9', '#98ceff', '#ff404b', '#889ab1'],
   safe: ['#ffffff', '#74dbff', '#ff7277', '#c695e2'],
 }
-export const ramp = ['#6f91c3', '#9ad9f5', '#fff0c1', '#c5f450']
+export const ramp = ['#6f91c3', '#9ad9f5', '#fff0c1', '#36e6c2']
 const categorical = [
   '#b9e9ff',
   '#ffe4a4',

@@ -18,7 +18,7 @@
   --line: #29333f;
   --text: #f3f5f7;
   --muted: #a8b5c3;
-  --accent: #c5f450;
+  --accent: #36e6c2;
   --accent-soft: color-mix(in srgb, var(--accent) 78%, white);
   --accent-ink: #160c08;
   --accent-bg: color-mix(in srgb, var(--accent) 15%, var(--panel));

@@ -171,7 +171,7 @@ function Materials({ id }: { id: string }) {
     steel: ['#283541', '#96acc0', '#506378', '#303f54', '#151d26', '#54677b'],
     gold: ['#9c541e', '#ffe59a', '#dfa644', '#bb6f20', '#753910', '#d18d36'],
     oxygen: ['#407591', '#d5f2ff', '#80caeb', '#438db5', '#184169', '#347497'],
-    fuel: ['#638536', '#edffb9', 'var(--accent)', '#88ad39', '#405b20', '#789c32'],
+    fuel: ['#227b6b', '#b3fff0', 'var(--accent)', '#27a58c', '#145343', '#25937e'],
   }
   return (
     <defs>
