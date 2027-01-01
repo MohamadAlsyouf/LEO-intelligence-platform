@@ -7,7 +7,105 @@ permissions:
   contents: read
 
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      LEO_TO_GEO_OFFLINE: '1'
+      LEOLABS_TOKEN: L2G_DONT_EXPORT_ZZ7462
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --no-fund --no-audit
+      - run: npm run check
+      - name: Build the real-data site
+        id: cloud
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'MohamadAlsyouf/LEO-intelligence-platform'
+        run: |
+          npm run build:cloud
+          printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.cloud.outcome == 'success'
+        with:
+          name: pages-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'MohamadAlsyouf/LEO-intelligence-platform'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://leotogeo.space
+    concurrency:
+      group: leotogeo-production
+      cancel-in-progress: false
+    steps:
+      # This job has no source checkout. Only the upload receives the Pages token.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages-${{ github.sha }}
+          path: dist
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Prepare the Pages uploader
+        run: |
+          test "$(cat dist/revision.txt)" = "$GITHUB_SHA"
+          test -s dist/_worker.js
+          test -s dist/_routes.json
+          test -s dist/_headers
+          test -s dist/index.html
+          npm install --prefix "$RUNNER_TEMP/pages" --no-audit --no-fund wrangler@4.177.0
+      - name: Skip superseded commits and old reruns
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$latest" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer commit is already on main."
+          fi
+      - name: Deploy the app and API
+        if: steps.head.outputs.current == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          "$RUNNER_TEMP/pages/node_modules/.bin/wrangler" pages deploy dist \
+            --project-name leotogeo --branch main --commit-hash "$GITHUB_SHA" \
+            --commit-message "Deploy $GITHUB_SHA"
+      - name: Verify the deployed revision and public catalog
+        if: steps.head.outputs.current == 'true'
+        shell: bash
+        run: |
+          for attempt in {1..18}; do
+            revision=$(curl -fsS --max-time 8 "https://leotogeo.space/revision.txt?sha=$GITHUB_SHA") || revision=''
+            if [ "$revision" = "$GITHUB_SHA" ]; then
+              curl -fsS --max-time 10 --retry 3 https://leotogeo.space/api/manifest \
+                | jq -es 'length == 1 and (.[0].manifest | .kind == "public" and .valid > 0 and (.id | test("^ct-[0-9a-f]{32}$")))'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The domain did not serve $GITHUB_SHA."
+          exit 1
+
   verify:
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -22,7 +120,7 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci --no-fund --no-audit
-      - run: npm run check
+      - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: npm run verify:dev
       - run: npm run test:browser
