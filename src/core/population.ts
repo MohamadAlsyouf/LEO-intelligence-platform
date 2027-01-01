@@ -1,5 +1,6 @@
 import type { CatalogListing, Entry, Manifest } from '../shared'
 import type { CatalogIndex } from './catalog-index'
+import workerUrl from './population.worker.ts?worker&url'
 import {
   current,
   inside,
@@ -20,7 +21,7 @@ export class Population {
   directory: CatalogListing[] = []
   readonly indices = new Map<string, number>()
   index?: CatalogIndex
-  readonly worker = new Worker(new URL('./population.worker.ts', import.meta.url), { type: 'module' })
+  worker!: Worker
   private pair: Pair | null = null
   private neighbor: Pair | null = null
   private unseenNeighbor = false
@@ -51,9 +52,23 @@ export class Population {
     if (result !== undefined) this.report(result)
   }
   constructor(source: Source) {
+    this.startWorker(source, false)
+  }
+  private startWorker(source: Source, retry: boolean) {
     const directory: CatalogListing[] = []
-    this.worker.onerror = () =>
-      this.report('The catalog worker stopped. Reopen the data menu to try again.')
+    // An edge or browser can have cached an HTML fallback at the hashed URL.
+    // Retry once with a fresh cache key before any data has been accepted.
+    const url = retry ? `${workerUrl}${workerUrl.includes('?') ? '&' : '?'}retry=${Date.now()}` : workerUrl
+    this.worker = new Worker(url, { type: 'module' })
+    this.worker.onerror = (event) => {
+      if (!retry && !this.ready && !this.entries.length) {
+        event.preventDefault()
+        this.worker.terminate()
+        this.startWorker(source, true)
+        return
+      }
+      this.report('The orbit calculator could not run.')
+    }
     this.worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
       if (data.catalog !== this.catalog) return
       switch (data.type) {

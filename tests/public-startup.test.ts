@@ -36,16 +36,21 @@ it.each([true, false])('offers only supported catalog actions when public-only i
   expect(share.includes('Older snapshots')).toBe(hosted)
 })
 
-it('starts without a demo and retries a failed public edition without substituting data', async () => {
+it('retries a failed worker once per public load without substituting demo data', async () => {
   const id = 'ct-0123456789abcdef0123456789abcdef'
   const manifest = { ...generated(1).manifest, id, kind: 'public', bytes: 1024 }
   const loads: string[] = []
-  class FailedDownload {
-    onerror?: () => void
+  const urls: string[] = []
+  class FailedWorker {
+    onerror?: (event: Event) => void
+    constructor(url: string) {
+      urls.push(url)
+    }
     postMessage(m: WorkerRequest) {
       if (m.type !== 'load') return
       loads.push(m.source.kind)
-      if (m.source.kind === 'public') queueMicrotask(() => this.onerror?.())
+      if (m.source.kind === 'public')
+        queueMicrotask(() => this.onerror?.(new Event('error', { cancelable: true })))
     }
     terminate() {}
   }
@@ -53,7 +58,7 @@ it('starts without a demo and retries a failed public edition without substituti
   vi.stubGlobal('window', Object.assign(new EventTarget(), { setTimeout }))
   vi.stubGlobal('matchMedia', () => new EventTarget())
   vi.stubGlobal('document', { documentElement: { dataset: {} } })
-  vi.stubGlobal('Worker', FailedDownload)
+  vi.stubGlobal('Worker', FailedWorker)
   vi.stubGlobal(
     'fetch',
     vi
@@ -82,7 +87,9 @@ it('starts without a demo and retries a failed public edition without substituti
       await atlas.refresh(true)
       await vi.waitFor(() => expect(atlas.retryPublic).toBe(true))
       expect(atlas.s.manifest).toBeNull()
-      expect(loads).toEqual(Array(attempt).fill('public'))
+      expect(loads).toEqual(Array(attempt * 2).fill('public'))
+      expect(urls.at(-1)).toMatch(/[?&]retry=\d+$/)
+      expect(urls.at(-1)?.replace(/[?&]retry=\d+$/, '')).toBe(urls.at(-2))
     }
   } finally {
     atlas.dispose()
