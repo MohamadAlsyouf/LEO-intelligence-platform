@@ -318,7 +318,16 @@ if (ingest || resume) {
     await update()
     const manifest = await provider.manifest()
     console.log(manifest)
-    if (!manifest || !/^CelesTrak(?: and SatTrack)? snapshot available\b/.test(await provider.status()))
+    const status = await provider.status()
+    const healthy = /^CelesTrak(?: and SatTrack)? snapshot available\b/.test(status)
+    // An optional supplement outage can still produce a validated edition
+    // with newer CelesTrak elements. Preserve provider stops and cooldowns.
+    const degraded = status.startsWith('SatTrack update unavailable')
+    if (!manifest || (!healthy && !degraded) || process.exitCode) {
       process.exitCode = 1
+      if (process.env.GITHUB_ACTIONS) console.error(`::error::Catalog ingestion failed. ${status}`)
+    } else if (degraded && process.env.GITHUB_ACTIONS) {
+      console.warn(`::warning::${status}`)
+    }
   }
 } else await start()

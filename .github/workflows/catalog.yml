@@ -3,7 +3,7 @@ name: Refresh orbital catalog
 on:
   schedule:
     # The provider enforces its own 2h, 6h and 12h intervals across runs.
-    - cron: '23 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       resume:
@@ -12,9 +12,6 @@ on:
         default: false
   push:
     branches: [main]
-    paths:
-      - .github/workflows/catalog.yml
-      - scripts/publish-catalog.mjs
 
 concurrency:
   group: orbital-catalog
