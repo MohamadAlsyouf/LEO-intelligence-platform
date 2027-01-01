@@ -264,6 +264,26 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
+/* Keep the query and sorting controls in place while the rows scroll.
+   A virtual list can have several million pixels of intrinsic height. */
+.ap-frame[data-size="full"] .panel-body:has(.catalog .virtual) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.ap-frame[data-size="full"] .catalog:has(.virtual) {
+  flex: 1 0 auto;
+}
+.ap-frame[data-size="full"] .catalog .virtual {
+  flex: 1 0 8rem;
+  min-height: 8rem;
+  height: 8rem;
+}
+@media (min-width: 761px) {
+  .ap-frame[data-leo-to-geo-panel="catalog"]:has(.virtual) {
+    height: min(82dvh, 900px);
+  }
+}
 .virtual ul {
   position: relative;
 }
@@ -670,8 +690,8 @@
   .bound input {
     font-size: 1.07rem;
   }
-  .catalog .virtual {
-    height: 47dvh;
+  .ap-frame[data-leo-to-geo-panel="catalog"][data-size="full"] {
+    --ap-size: min(82dvh, calc(100dvh - var(--header) - var(--ap-floor) - 12px));
   }
   .ap-frame[data-leo-to-geo-panel="altitude"][data-size="half"] {
     --ap-size: clamp(350px, 43dvh, 442px);

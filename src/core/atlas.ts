@@ -28,6 +28,7 @@ import {
   heightsAt,
   leo,
   type Membership,
+  type Numeric,
   membership,
   overviewScale,
   type Range,
@@ -109,6 +110,26 @@ export type Reading = {
   orbit: 'playing' | 'ended' | null
 }
 const initialMembers = membership([], new Float64Array(), 0, clean())
+
+// Transient return points belong to the active panel stack only. They never
+// enter preferences, shared scenes or a different catalog edition.
+type PanelVisit = {
+  scroll?: number
+  focus?: string
+  expanded?: number[]
+  catalog?: {
+    sort: 'name' | 'id' | 'category' | Numeric
+    ascending: boolean
+    pages: boolean
+    page: number
+    query: string
+    offset: number
+    height: number
+  }
+  searchName?: string
+  profile?: { name: string; view: string }
+}
+type ParentPanel = { panel: Panel; size: SheetSize; visit: PanelVisit }
 type Replay = { accept: (m: Manifest, pop: Population) => boolean; fail: () => void }
 type FetchPlan = {
   source: Source
@@ -158,7 +179,8 @@ export class Atlas {
   private recheck = 0
   private noticeTimer?: number
   private previewRate?: number
-  private history: Panel[] = []
+  private history: ParentPanel[] = []
+  panelVisit: PanelVisit = {}
   private previous?: Camera
   private privateCamera = false
   private pickThreshold = 10
@@ -601,6 +623,7 @@ export class Atlas {
     this.selectedIndex = -1
     this.previous = undefined
     this.history = []
+    this.panelVisit = {}
     this.analysis.select()
     this.previewRate = undefined
     this.anchor =
@@ -849,13 +872,35 @@ export class Atlas {
     this.filter(filters)
     this.home()
   }
-  open = (panel: Panel) => {
+  get parentPanel() {
+    return this.history.at(-1)?.panel
+  }
+  private rememberPanel(focus?: string) {
+    const { panel, size } = this.s
+    if (!panel) return
+    this.panelVisit.focus = focus
+    this.history.push({ panel, size, visit: this.panelVisit })
+  }
+  openChild = (panel: Panel) => this.open(panel, true)
+  open = (panel: Panel, nested = false) => {
     this.touch()
     if (this.s.panel === panel) return
     if (this.s.panel === 'altitude') this.cancelPreview()
-    if (this.s.panel && this.s.panel !== 'candidates') this.history.push(this.s.panel)
-    if (this.history.length > 6) this.history.shift()
-    this.patch({ panel, size: panel === 'catalog' || panel === 'scope' ? 'full' : 'half', locating: false })
+    // Selecting an existing parent returns there. Peer toolbar controls
+    // replace one another instead of building a trail of unrelated tools.
+    const parent = this.history.findIndex((entry) => entry.panel === panel)
+    if (parent >= 0) {
+      this.returnTo(parent)
+      return
+    }
+    if (nested || this.s.panel === 'inspect') this.rememberPanel(nested ? panel : undefined)
+    else this.history.length = this.history.findIndex((entry) => entry.panel === 'inspect') + 1
+    this.panelVisit = {}
+    this.patch({
+      panel,
+      size: panel === 'catalog' || panel === 'scope' ? 'full' : 'half',
+      locating: false,
+    })
     if (
       panel === 'ground' &&
       this.s.observer &&
@@ -867,16 +912,29 @@ export class Atlas {
   size = (size: SheetSize) => this.patch({ size })
   close = () => {
     if (this.s.locating) {
-      this.patch({ locating: false })
+      this.patch({ locating: false, size: 'half' })
       return
     }
+    this.back()
+  }
+  back = () => {
+    if (!this.history.length) return this.dismiss()
     if (this.s.panel === 'altitude') this.cancelPreview()
-    if (this.s.panel === 'inspect') {
-      this.clear()
-      return
-    }
-    const panel = this.history.pop() ?? (this.s.selected ? 'inspect' : null)
-    this.patch({ panel, size: 'half', locating: false })
+    this.returnTo(this.history.length - 1)
+  }
+  private returnTo(index: number) {
+    const [{ panel, size, visit }, ...exited] = this.history.splice(index)
+    if (this.s.panel === 'inspect' || exited.some((entry) => entry.panel === 'inspect')) this.clear()
+    this.panelVisit = visit
+    if (panel === 'catalog' || panel === 'altitude') this.dirtyHeights = true
+    this.patch({ panel, size, locating: false })
+  }
+  dismiss = () => {
+    if (this.s.panel === 'altitude') this.cancelPreview()
+    this.history = []
+    this.panelVisit = {}
+    if (this.s.selected) this.clear()
+    this.patch({ panel: null, locating: false })
   }
   clear = (restore = true) => {
     if (restore && this.previous) this.rig.go(this.previous)
@@ -888,15 +946,26 @@ export class Atlas {
     this.reveal = false
     if (this.clock.orbit) this.clock.speed(0)
     this.lastUi = 0
-    this.history = this.history.filter((x) => x !== 'inspect' && x !== 'ground')
+    // A filter can invalidate the selection while another tool is open. Only
+    // the object-specific panels depend on it. Keep the originating list.
+    this.history = this.history.filter(({ panel }) => panel !== 'inspect' && panel !== 'ground')
+    const leaving = this.s.panel === 'inspect' || this.s.panel === 'ground'
+    const parent = leaving ? this.history.pop() : undefined
+    if (leaving) {
+      this.panelVisit = parent?.visit ?? {}
+      if (parent?.panel === 'catalog') this.dirtyHeights = true
+    }
     this.patch({
       selected: null,
       following: false,
       outside: false,
-      panel: ['inspect', 'ground'].includes(this.s.panel ?? '') ? null : this.s.panel,
+      ...(leaving ? { panel: parent?.panel ?? null, size: parent?.size ?? 'half', locating: false } : {}),
     })
   }
-  select = ({ id, reveal }: Selection, keepCamera = false) => {
+  inspectFromPanel = (selection: Selection) => this.choose(selection, 'push')
+  replaceSelection = (selection: Selection) => this.choose(selection, 'replace')
+  select = (selection: Selection, keepCamera = false) => this.choose(selection, 'new', keepCamera)
+  private choose({ id, reveal }: Selection, navigation: 'new' | 'push' | 'replace', keepCamera = false) {
     this.touch()
     const idx = this.population?.indices.get(id)
     if (idx === undefined) {
@@ -915,7 +984,11 @@ export class Atlas {
     this.analysis.select(entry, this.sat)
     if (this.clock.orbit) this.clock.speed(0)
     this.selectedIndex = idx
-    this.history = []
+    // Switching directly between stations replaces just the inspector. The
+    // parent still points to the original row, even in a filtered catalog.
+    if (navigation !== 'replace' || this.s.panel !== 'inspect') this.history = []
+    if (navigation === 'push') this.rememberPanel(id)
+    this.panelVisit = {}
     this.lastUi = 0
     this.reveal = !keepCamera
     this.t = this.clock.at()
@@ -953,6 +1026,7 @@ export class Atlas {
     this.cancelPreview()
     this.previous = undefined
     this.history = []
+    this.panelVisit = {}
     this.patch({ panel: null, locating: false })
     this.rig.home(this.clock.at(), this.overviewZoom(), this.privateCamera)
     this.privateCamera = false
@@ -1211,6 +1285,7 @@ export class Atlas {
     this.dirtyMask = true
     this.previewRate = undefined
     this.history = []
+    this.panelVisit = {}
     this.privateCamera = false
     this.clock.set(scene.t)
     this.t = scene.t

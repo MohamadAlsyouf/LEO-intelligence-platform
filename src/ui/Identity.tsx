@@ -142,10 +142,10 @@ export function Settings({ a, s }: BodyProps) {
         This tab checks for a newer catalog every five minutes while enabled. You can keep exploring
         your current view.
       </p>
-      <button type="button" onClick={() => a.open('sources')}>
+      <button type="button" data-panel-link="sources" onClick={() => a.openChild('sources')}>
         Data sources
       </button>
-      <button type="button" onClick={() => a.open('help')}>
+      <button type="button" data-panel-link="help" onClick={() => a.openChild('help')}>
         Keyboard shortcuts
       </button>
       <h3>Local preferences</h3>
@@ -204,21 +204,25 @@ export function Settings({ a, s }: BodyProps) {
 }
 export function Profile({ a, s }: BodyProps) {
   const p = s.prefs
-  const [name, change] = useState(p.profile)
-  const [view, title] = useState('')
+  const [name, change] = useState(a.panelVisit.profile?.name ?? p.profile)
+  const [view, title] = useState(a.panelVisit.profile?.view ?? '')
+  function open(panel: 'share' | 'settings' | 'sources') {
+    a.panelVisit.profile = { name, view }
+    a.openChild(panel)
+  }
   const savable = Boolean(s.manifest && !['benchmark', 'import'].includes(s.manifest.kind))
   return (
     <div className="stack">
       <p>Guest workspace on this browser. No sign-in, upload or cloud sync.</p>
       <div className="pair">
-        <button type="button" onClick={() => a.open('share')}>
+        <button type="button" data-panel-link="share" onClick={() => open('share')}>
           Share
         </button>
-        <button type="button" onClick={() => a.open('settings')}>
+        <button type="button" data-panel-link="settings" onClick={() => open('settings')}>
           Settings
         </button>
       </div>
-      <button type="button" onClick={() => a.open('sources')}>
+      <button type="button" data-panel-link="sources" onClick={() => open('sources')}>
         Data sources
       </button>
       <form
@@ -256,7 +260,11 @@ export function Profile({ a, s }: BodyProps) {
               <button
                 type="button"
                 disabled={!entry}
-                onClick={() => a.select({ id, reveal: idx !== undefined && s.members.mask[idx] !== 2 })}
+                data-panel-link={id}
+                onClick={() => {
+                  a.panelVisit.profile = { name, view }
+                  a.inspectFromPanel({ id, reveal: idx !== undefined && s.members.mask[idx] !== 2 })
+                }}
               >
                 <Bookmark size={15} />
                 {entry?.name ?? 'Unavailable'} · {id}

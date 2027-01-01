@@ -31,7 +31,7 @@ export default function InspectorContent({ a, s }: { a: Atlas; s: Model }) {
       onWatch={a.watch}
       onFollow={a.follow}
       onGroundTrack={() => a.layer({ track: !s.layers.track })}
-      onGround={() => a.open('ground')}
+      onGround={() => a.openChild('ground')}
       onSeek={a.seek}
       onSeekStart={a.beginSeek}
       onSeekEnd={a.endSeek}
@@ -40,7 +40,7 @@ export default function InspectorContent({ a, s }: { a: Atlas; s: Model }) {
       warning={a.warning}
       sourceAge={manifest.kind === 'public' ? ago(elementFetch(selected, manifest)) : undefined}
       dossier={<Dossier a={a} entry={selected} manifest={manifest} units={prefs.units} />}
-      onSource={() => a.open('sources')}
+      onSource={() => a.openChild('sources')}
     />
   )
 }

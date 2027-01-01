@@ -8,7 +8,7 @@
   right: max(var(--inset), env(safe-area-inset-right));
   display: flex;
   flex-direction: column;
-  width: min(max(326px, 15rem), 46vw);
+  width: min(max(326px, 15rem, min(22vw, 420px)), 46vw);
   max-height: calc(100dvh - var(--header) - var(--ap-floor) - var(--ap-gap) - var(--inset));
   overflow: hidden;
   border: 1px solid #3d4754;
@@ -37,6 +37,18 @@
 .ap-frame-head h2:focus {
   outline: none;
 }
+.ap-frame-head button.ap-frame-back {
+  flex: none;
+  min-height: 36px;
+  margin-left: -9px;
+  gap: 0;
+  padding: 0 7px 0 2px;
+  font-size: 0.85rem;
+  color: var(--blue);
+}
+.ap-frame-head .ap-frame-back + h2 {
+  min-width: 0;
+}
 .ap-frame-head .ap-frame-reveal {
   color: var(--orange);
   padding: 4px 8px;
@@ -57,9 +69,13 @@
   margin-right: 10px;
   vertical-align: -0.5px;
 }
+.ap-frame[data-leo-to-geo-panel="inspect"] .ap-frame-back + h2::before {
+  display: none;
+}
 .ap-frame-actions {
   display: inline-flex;
   align-items: center;
+  margin-left: auto;
 }
 .ap-frame-actions button.icon {
   padding: 0;
@@ -183,6 +199,23 @@
   }
   .ap-frame-head h2 {
     font-size: 1.28rem;
+  }
+  .ap-frame-head button.ap-frame-back {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    margin-left: -12px;
+  }
+  .ap-frame-back span,
+  .ap-frame-back ~ .ap-frame-reveal span span {
+    display: none;
+  }
+  .ap-frame-head .ap-frame-back + :where(h2) {
+    font-size: 1.06rem;
+  }
+  .ap-frame[data-leo-to-geo-panel="inspect"] .ap-frame-back + h2 {
+    font-size: clamp(0.7rem, 3.4vw, 0.8125rem);
+    letter-spacing: 0.02em;
   }
   .ap-frame-reveal {
     min-height: 44px;

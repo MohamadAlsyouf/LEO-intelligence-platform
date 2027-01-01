@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { WorkspacePage } from './WorkspaceLinks'
+import type { Atlas } from '../core/atlas'
 import type { Entry, Manifest, Panel, Sample, Selection, SheetSize, Units } from '../shared'
 
 export interface HeaderProps {
@@ -44,6 +45,9 @@ export interface PanelFrameProps {
   title: string
   onReveal?: () => void
   onClose: () => void
+  back?: { title: string; action: () => void }
+  onEscape?: () => void
+  visit?: Atlas['panelVisit']
   children: ReactNode
   size?: SheetSize
   onSize?: (size: SheetSize) => void

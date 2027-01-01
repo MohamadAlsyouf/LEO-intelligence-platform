@@ -9,6 +9,12 @@ The header opens **Rankings**, **Directory** and **Field guide** directly from t
 3. **Directory** lists the whole source, including objects hidden by atlas filters. Search by name, NORAD ID or international designator. This also works in the demo and with local files.
 4. In **Field guide**, use **Lessons** on small screens to reach the chapter list and search. Pick an orbit above the diagram to open its lesson and update the highlighted menu entry. The example orbit has its own clock. Choose **[Acronyms](study.md#study-acronyms)** for searchable definitions and flashcards.
 
+## Return to a menu
+
+- Use the back arrow in a panel header or press Esc to return one level. For example, open **Catalog**, choose an object and open **Ground view**. Go back once for the object details and again for your place in **Catalog**. While picking an observer location, Esc cancels the pick first.
+- **Catalog** remembers your search, sort order, list position or page, and sheet height on return. If a search has no results, **Clear search** keeps your atlas filters. **Clear filters** keeps the search text.
+- Use **×** to dismiss the whole stack. Opening **Catalog** again starts a fresh list.
+
 ## Choose orbits, objects and stations
 
 - Open **Orbits** above the object count for the full list. Its totals cover the loaded orbits before filters and time limits. An object can count toward several types. **Learn about orbit types** opens the relevant lesson.

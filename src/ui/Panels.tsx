@@ -291,7 +291,7 @@ function Scope({ a, s }: BodyProps) {
         Altitude is instantaneous height above WGS84. Mean apogee uses a reference Earth radius and can
         differ from the maximum instantaneous height.
       </p>
-      <button type="button" onClick={() => a.open('sources')}>
+      <button type="button" data-panel-link="sources" onClick={() => a.openChild('sources')}>
         Data sources
       </button>
     </div>
@@ -329,7 +329,8 @@ export default function Panels(props: BodyProps) {
               type="button"
               className="object-row"
               key={e.id}
-              onClick={() => a.select({ id: e.id })}
+              data-panel-link={e.id}
+              onClick={() => a.inspectFromPanel({ id: e.id })}
             >
               <img data-kind={hardwareKind(e)} src={hardwareImage(hardwareKind(e))} alt="" />
               <span>

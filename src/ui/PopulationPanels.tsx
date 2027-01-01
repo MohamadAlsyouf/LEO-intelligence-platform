@@ -1,7 +1,7 @@
 import { provisional } from '../catalog/origins'
 import { aliasIds, matchesAlias } from '../controls/search'
 import { ArrowDown, ArrowUp, ArrowUpDown, Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { associationName } from '../core/entities'
 import {
   activeFilters,
@@ -237,7 +237,7 @@ export function OrbitFilter({ a, s }: Omit<BodyProps, 'panel'>) {
 }
 export function FiltersPanel({ a, s }: BodyProps) {
   const f = s.filters
-  const [name, setName] = useState('')
+  const [name, setName] = useState(a.panelVisit.searchName ?? '')
   const [revision, bump] = useState(0)
   const owners = useMemo(
     () => [...new Set(s.entries.map((e) => e.owner ?? 'Unknown'))].sort(),
@@ -265,7 +265,15 @@ export function FiltersPanel({ a, s }: BodyProps) {
       <OrbitFilter a={a} s={s} />
       <Types a={a} s={s} />
       <h3>Orbital parameters</h3>
-      <button type="button" className="full" onClick={() => a.open('altitude')}>
+      <button
+        type="button"
+        className="full"
+        data-panel-link="altitude"
+        onClick={() => {
+          a.panelVisit.searchName = name
+          a.openChild('altitude')
+        }}
+      >
         Altitude distribution <ChevronRight size={16} />
       </button>
       {numeric.map((key) => (
@@ -346,15 +354,20 @@ export function FiltersPanel({ a, s }: BodyProps) {
   )
 }
 
-type Sort = 'name' | 'id' | 'altitude' | 'inclination' | 'period' | 'perigee' | 'category'
+type Sort = 'name' | 'id' | Numeric | 'category'
 export function Catalog({ a, s }: BodyProps) {
-  const [sort, setSort] = useState<Sort>('name')
-  const [ascending, direction] = useState(true)
-  const [pages, pageMode] = useState(false)
-  const [page, setPage] = useState(0)
-  const [offset, setOffset] = useState(0)
-  const [query, setQuery] = useState('')
+  const saved = a.panelVisit.catalog
+  const [sort, setSort] = useState<Sort>(saved?.sort ?? 'name')
+  const [ascending, direction] = useState(saved?.ascending ?? true)
+  const [pages, pageMode] = useState(saved?.pages ?? false)
+  const [page, setPage] = useState(saved?.page ?? 0)
+  const [offset, setOffset] = useState(saved?.offset ?? 0)
+  const [query, setQuery] = useState(saved?.query ?? '')
+  const search = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (saved && scroller.current) scroller.current.scrollTop = saved.offset
+  }, [saved])
   const model = s.members
   const entries = s.entries
   const byName = a.population?.index?.byName
@@ -396,7 +409,7 @@ export function Catalog({ a, s }: BodyProps) {
   const currentPage = Math.min(page, pagesCount - 1)
   // The row grows when the user enlarges text. Measure one nonwrapping row
   // and use the same stride for layout, keyboard focus and scroll offsets.
-  const [height, setHeight] = useState(62)
+  const [height, setHeight] = useState(saved?.height ?? 62)
   const measure = useCallback((node: HTMLButtonElement | null) => {
     if (!node) return
     const observer = new ResizeObserver(([size]) => {
@@ -446,7 +459,9 @@ export function Catalog({ a, s }: BodyProps) {
       </div>
       <input
         type="search"
+        ref={search}
         aria-label="Filter catalog rows"
+        data-panel-fallback=""
         value={query}
         placeholder="Name, designator or NORAD"
         onChange={(e) => {
@@ -485,16 +500,30 @@ export function Catalog({ a, s }: BodyProps) {
         </button>
       </div>
       {!total && (
-        <button
-          type="button"
-          onClick={() => {
-            a.filter(clean(s.filters.scope))
-            setQuery('')
-            reset()
-          }}
-        >
-          No matches · Clear filters
-        </button>
+        <>
+          <p role="status">No matching objects in this view.</p>
+          {query.trim() ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('')
+                reset()
+                search.current?.focus()
+              }}
+            >
+              Clear search
+            </button>
+          ) : null}
+          {activeFilters(s.filters) ? (
+            <button type="button" onClick={() => a.filter(clean(s.filters.scope))}>
+              Clear filters
+            </button>
+          ) : s.filters.scope === 'leo' ? (
+            <button type="button" onClick={() => a.filter(clean('all'))}>
+              Show all orbits
+            </button>
+          ) : null}
+        </>
       )}
       {pages && (
         <div className="row pager">
@@ -550,7 +579,19 @@ export function Catalog({ a, s }: BodyProps) {
                   ref={!pages && k === 0 ? measure : undefined}
                   type="button"
                   className="icon object-row"
-                  onClick={() => a.select({ id: e.id })}
+                  data-panel-link={e.id}
+                  onClick={() => {
+                    a.panelVisit.catalog = {
+                      sort,
+                      ascending,
+                      pages,
+                      page: currentPage,
+                      query,
+                      height,
+                      offset: scroller.current?.scrollTop ?? offset,
+                    }
+                    a.inspectFromPanel({ id: e.id })
+                  }}
                 >
                   <img data-kind={hardwareKind(e)} src={hardwareImage(hardwareKind(e))} alt="" />
                   <span>

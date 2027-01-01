@@ -542,13 +542,17 @@ function Hud({ a, s }: Part) {
 function PanelArea({ a, s }: Part) {
   const { panel } = s
   if (!panel) return null
+  const parent = a.parentPanel
   return (
     <PanelFrame
       panel={panel}
       key={panel}
       title={titles[panel]}
       onReveal={s.outside && panel === 'inspect' && !s.following ? a.showSelected : undefined}
-      onClose={a.close}
+      visit={a.panelVisit}
+      back={parent ? { title: titles[parent], action: a.back } : undefined}
+      onClose={a.dismiss}
+      onEscape={a.close}
       size={s.size}
       onSize={a.size}
     >

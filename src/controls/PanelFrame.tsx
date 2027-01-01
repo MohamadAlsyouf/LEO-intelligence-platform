@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Crosshair, X } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronUp, Crosshair, X } from 'lucide-react'
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import type { SheetSize } from '../shared'
@@ -13,7 +13,7 @@ export function sheetTarget(size: SheetSize, delta: number, height: number) {
 }
 
 export function PanelFrame(props: PanelFrameProps) {
-  const { panel, title, children, onClose, onSize, onReveal } = props
+  const { panel, title, children, onClose, onSize, onReveal, back, visit } = props
   const id = useId()
   const frame = useRef<HTMLElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -57,12 +57,32 @@ export function PanelFrame(props: PanelFrameProps) {
   }, [])
 
   useLayoutEffect(() => {
-    if (frame.current?.dataset.leoToGeoPanel !== panel) return
-    if (body.current) body.current.scrollTop = 0
-    heading.current?.focus({ preventScroll: true })
-  }, [panel])
+    const content = body.current
+    if (!content || frame.current?.dataset.leoToGeoPanel !== panel) return
+    const disclosures = () => [...content.querySelectorAll('details')]
+    if (visit?.expanded) {
+      const details = disclosures()
+      for (const i of visit.expanded) if (details[i]) details[i].open = true
+    }
+    content.scrollTop = visit?.scroll ?? 0
+    const opener = visit?.focus
+      ? [...content.querySelectorAll<HTMLButtonElement>('[data-panel-link]')].find(
+          (button) => button.dataset.panelLink === visit.focus && !button.disabled,
+        )
+      : undefined
+    const fallback =
+      visit?.focus && !opener ? content.querySelector<HTMLElement>('[data-panel-fallback]') : null
+    if (fallback) content.scrollTop = 0
+    const target = opener ?? fallback ?? heading.current
+    target?.focus({ preventScroll: true })
+    return () => {
+      if (!visit) return
+      visit.scroll = content.scrollTop
+      visit.expanded = disclosures().flatMap((node, index) => (node.open ? [index] : []))
+    }
+  }, [panel, visit])
 
-  const closeCurrent = useEffectEvent(() => onClose())
+  const closeCurrent = useEffectEvent(() => (props.onEscape ?? onClose)())
   useEffect(() => {
     function dismissKey(e: KeyboardEvent) {
       if (
@@ -150,6 +170,18 @@ export function PanelFrame(props: PanelFrameProps) {
         onPointerCancel={end}
         onLostPointerCapture={end}
       >
+        {back && (
+          <button
+            type="button"
+            className="icon ap-frame-back"
+            aria-label={`Back to ${back.title}`}
+            title={`Back to ${back.title} (Esc)`}
+            onClick={back.action}
+          >
+            <ChevronLeft size={19} />
+            <span>Back</span>
+          </button>
+        )}
         <h2 id={id} ref={heading} tabIndex={-1} className={onReveal ? 'sr-only' : undefined}>
           {title}
         </h2>
@@ -157,13 +189,16 @@ export function PanelFrame(props: PanelFrameProps) {
           <button
             type="button"
             className="ap-frame-reveal"
+            aria-label="Reveal object"
             onClick={() => {
               heading.current?.focus({ preventScroll: true })
               onReveal()
             }}
           >
             <Crosshair size={16} />
-            Reveal object
+            <span>
+              Reveal<span> object</span>
+            </span>
           </button>
         )}
         <div className="ap-frame-actions">
@@ -188,7 +223,7 @@ export function PanelFrame(props: PanelFrameProps) {
           <button
             type="button"
             aria-label={`Close ${title}`}
-            title="Close (Esc)"
+            title={back ? 'Close panels' : 'Close (Esc)'}
             className="icon"
             onClick={onClose}
           >
@@ -207,7 +242,7 @@ const shortcuts = [
   ['Find an object', '/', 'Ctrl + K', '⌘ + K'],
   ['Move through search results', '↑', '↓'],
   ['Select a result', 'Enter'],
-  ['Close the current panel', 'Esc'],
+  ['Go back or close the panel', 'Esc'],
   ['Play or pause', 'Space'],
   ['Fit the globe', 'Home'],
   ['Show shortcuts', '?'],

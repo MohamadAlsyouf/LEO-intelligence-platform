@@ -357,7 +357,7 @@ export default function Ground({ a, s }: BodyProps) {
           )}
         </>
       )}
-      <button type="button" onClick={a.close} className="full">
+      <button type="button" onClick={a.back} className="full">
         Return to orbit
       </button>
     </div>

@@ -173,7 +173,7 @@ function Details({ entry, sample, manifest, units, sourceAge, onSource }: Inspec
         <p>— indicates unavailable data.</p>
       )}
       {onSource && (
-        <button type="button" onClick={onSource}>
+        <button type="button" data-panel-link="sources" onClick={onSource}>
           Data sources
         </button>
       )}
@@ -324,7 +324,7 @@ export function Inspector(props: InspectorProps) {
             {orbitText}
           </button>
         )}
-        <button type="button" className="icon" onClick={onGround}>
+        <button type="button" className="icon" data-panel-link="ground" onClick={onGround}>
           <Telescope size={16} />
           Ground view
         </button>
